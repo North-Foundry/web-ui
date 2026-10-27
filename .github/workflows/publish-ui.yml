@@ -1,0 +1,45 @@
+# Publishes @north-foundry/web-ui to npm when a tag such as v0.1.0 is pushed. npm trusts this
+# file by its name, so there is no token to keep: renaming it means changing the package's settings too.
+name: Publish UI
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-ui
+  cancel-in-progress: false
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Check that the tag is the package's version
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn build
+      # Yarn packs, as it swaps the exports from the sources to the build; npm publishes, as it signs
+      # in through GitHub.
+      - run: yarn pack --out "$RUNNER_TEMP/ui.tgz"
+      - run: npm publish "$RUNNER_TEMP/ui.tgz" --access public
