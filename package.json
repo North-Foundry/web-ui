@@ -31,6 +31,10 @@
       "types": "./src/components/checkbox/index.ts",
       "default": "./src/components/checkbox/index.ts"
     },
+    "./christmas-tree": {
+      "types": "./src/components/christmas-tree/index.ts",
+      "default": "./src/components/christmas-tree/index.ts"
+    },
     "./radio-group": {
       "types": "./src/components/radio-group/index.ts",
       "default": "./src/components/radio-group/index.ts"

@@ -6,6 +6,7 @@ Shared UI components for North Foundry frontends.
 - [Badge](src/components/badge/) — Compact labels for status, categories and counts.
 - [Button](src/components/button/) — Controls for actions and navigation.
 - [Checkbox](src/components/checkbox/) — Controls for toggling individual options and showing partial selections.
+- [ChristmasTree](src/components/christmas-tree/) — A decorative animated Christmas tree.
 - [DitherUnderlay](src/components/dither-underlay/) — Decorative dithered textures and gradients.
 - [Icon](src/components/icon/) — Lucide glyphs at the theme's size steps.
 - [Input](src/components/input/) — Single-line text entry.
