@@ -13,6 +13,7 @@ Shared UI components for North Foundry frontends.
 - [DitherUnderlay](src/components/dither-underlay/) — Decorative dithered textures and gradients.
 - [Icon](src/components/icon/) — Lucide glyphs at the theme's size steps.
 - [Input](src/components/input/) — Single-line text entry.
+- [InputGroup](src/components/input-group/) — A field that joins an input or textarea with icons, text and buttons.
 - [Label](src/components/label/) — Accessible labels for form controls.
 - [NorthArrow](src/components/north-arrow/) — The North Foundry brand mark.
 - [RadioGroup](src/components/radio-group/) — Controls for choosing one option from a visible set.

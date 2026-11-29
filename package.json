@@ -59,6 +59,10 @@
       "types": "./src/components/textarea/index.ts",
       "default": "./src/components/textarea/index.ts"
     },
+    "./input-group": {
+      "types": "./src/components/input-group/index.ts",
+      "default": "./src/components/input-group/index.ts"
+    },
     "./label": {
       "types": "./src/components/label/index.ts",
       "default": "./src/components/label/index.ts"

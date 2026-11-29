@@ -27,6 +27,7 @@ export * from './components/select';
 export * from './components/switch';
 export * from './components/input';
 export * from './components/textarea';
+export * from './components/input-group';
 export * from './components/label';
 export * from './components/alert-dialog';
 export * from './components/avatar';
