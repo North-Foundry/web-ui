@@ -17,17 +17,20 @@ const props = withDefaults(
 );
 
 /**
- * Focuses the group's control unless the click landed on a button inside the addon.
+ * Focuses the group's control when the click lands on passive content, such as an icon or a unit;
+ * buttons and links inside the addon keep the focus they take.
  */
 function focusControl(event: MouseEvent): void {
   const target = event.target as HTMLElement | null;
   const currentTarget = event.currentTarget as HTMLElement | null;
 
-  if (target?.closest('button')) {
+  if (target?.closest('button, a[href], [role="button"]')) {
     return;
   }
 
-  currentTarget?.parentElement?.querySelector<HTMLElement>('input, textarea')?.focus();
+  currentTarget?.parentElement
+    ?.querySelector<HTMLElement>('[data-slot="input-group-control"]')
+    ?.focus();
 }
 </script>
 

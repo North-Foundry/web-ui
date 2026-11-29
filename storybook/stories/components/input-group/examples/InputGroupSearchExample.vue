@@ -10,7 +10,7 @@ import {
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-md p-6 sm:p-8">
+  <div class="w-full max-w-md">
     <InputGroup>
       <InputGroupInput placeholder="Search" aria-label="Search" />
       <InputGroupAddon><SearchIcon /></InputGroupAddon>

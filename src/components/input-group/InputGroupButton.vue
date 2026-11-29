@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * A compact button inside the group, such as send, clear or copy.
+ * A compact button inside the group, such as send, clear or copy. It is `type="button"` unless a
+ * `type` is passed, so it never submits a surrounding form by accident.
  */
 import type { HTMLAttributes } from 'vue';
 
@@ -20,6 +21,7 @@ const props = withDefaults(
 
 <template>
   <Button
+    type="button"
     :data-size="props.size"
     :variant="props.variant"
     :class="cn(inputGroupButtonVariants({ size: props.size }), props.class)"

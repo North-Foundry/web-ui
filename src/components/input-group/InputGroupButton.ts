@@ -1,7 +1,9 @@
 import { type VariantProps, cva } from 'class-variance-authority';
 
 /**
- * Returns the classes of a button inside the group, in sizes that fit the field's height.
+ * Returns the classes of a button inside the group, in sizes that fit the field's height. The
+ * button keeps the hover, focus and active states of its variant. Once the group is dimmed for a
+ * disabled control, a disabled button is not dimmed a second time.
  */
 export const inputGroupButtonVariants = cva(
   `
@@ -12,6 +14,8 @@ export const inputGroupButtonVariants = cva(
     text-sm
 
     shadow-none
+
+    group-has-[[data-slot=input-group-control]:disabled]/input-group:disabled:opacity-100
   `,
   {
     variants: {

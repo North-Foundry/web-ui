@@ -3,6 +3,10 @@ import { type VariantProps, cva } from 'class-variance-authority';
 /**
  * Returns an addon's classes for its position: before or after the control on the same line, or
  * on its own row above or below it.
+ *
+ * An icon at the field's edge sits one step closer to it than text does. Icon glyphs carry their
+ * own inner whitespace, so this frames the icon as evenly on the side as above and below, and
+ * lines its drawn edge up with the text of a plain input. Text keeps the input's inset.
  */
 export const inputGroupAddonVariants = cva(
   `
@@ -21,7 +25,7 @@ export const inputGroupAddonVariants = cva(
     cursor-text
     select-none
 
-    group-data-[disabled=true]/input-group:opacity-50
+    group-has-[[data-slot=input-group-control]:disabled]/input-group:cursor-not-allowed
 
     [&>kbd]:rounded-xs
     [&>svg:not([class*='size-'])]:size-4
@@ -34,6 +38,7 @@ export const inputGroupAddonVariants = cva(
 
           pl-3
 
+          has-[>svg]:pl-2.5
           has-[>button]:-ml-2
           has-[>kbd]:-ml-1.5
         `,
@@ -42,6 +47,7 @@ export const inputGroupAddonVariants = cva(
 
           pr-3
 
+          has-[>svg]:pr-2.5
           has-[>button]:-mr-2
           has-[>kbd]:-mr-1.5
         `,
