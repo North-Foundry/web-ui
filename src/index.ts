@@ -21,6 +21,7 @@ export * from './components/breadcrumb';
 export * from './components/button';
 export * from './components/checkbox';
 export * from './components/christmas-tree';
+export * from './components/combobox';
 export * from './components/radio-group';
 export * from './components/select';
 export * from './components/switch';
