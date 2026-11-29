@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { afterAll, beforeAll, test } from 'vitest';
+import { createServer, type ViteDevServer } from 'vite';
 import type { renderDither as renderDitherFunction } from '../../src/components/dither-underlay/render.ts';
 
 type RenderDither = typeof renderDitherFunction;
@@ -12,12 +13,30 @@ type RenderOptions = NonNullable<Parameters<RenderDither>[4]>;
 type Snowflake = { y: number; pixels: [number, number, number][]; alpha: number };
 
 /**
- * Run with: yarn test
+ * Runs with: yarn test
  */
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const server = await createServer({ root, configFile: false, server: { middlewareMode: true, hmr: false, ws: false } });
+let server: ViteDevServer;
 
-try {
+/**
+ * Starts Vite so the tests can load the dither renderer through the workspace aliases.
+ */
+beforeAll(async () => {
+  server = await createServer({
+    root,
+    configFile: false,
+    server: { middlewareMode: true, hmr: false, ws: false },
+  });
+});
+
+/**
+ * Closes the Vite server used to load the dither source.
+ */
+afterAll(async () => {
+  await server.close();
+});
+
+test('preserves dither effects, edges, motion, particles and loops', async () => {
   const { renderDither } = await server.ssrLoadModule('/src/components/dither-underlay/render.ts') as { renderDither: RenderDither };
   /** Creates the mutable frame buffer used by the renderer. */
   const image = (): Frame => ({ width: 120, height: 80, data: new Uint8ClampedArray(120 * 80 * 4) }) as Frame;
@@ -331,7 +350,4 @@ try {
   const reused = draw('branching', 0.17, 0.9, { edge: 'bottom' });
   renderDither(reused, 0, 'phyllotaxis', 0.31, { edge: 'bottom' });
   assert.equal(count(reused), 0, 'Particle masks must clear between renders');
-  console.log('Dither: original parity, edges, motions, snow direction and fading, patterns and loops passed.');
-} finally {
-  await server.close();
-}
+});

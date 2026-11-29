@@ -1,0 +1,151 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks';
+import * as CalendarStories from './calendar.stories';
+import root from '../../../../src/components/calendar/CalendarRoot.vue?raw';
+import toolbar from '../../../../src/components/calendar/CalendarToolbar.vue?raw';
+import monthView from '../../../../src/components/calendar/CalendarMonthView.vue?raw';
+import timeGrid from '../../../../src/components/calendar/CalendarTimeGrid.vue?raw';
+import agendaView from '../../../../src/components/calendar/CalendarAgendaView.vue?raw';
+import event from '../../../../src/components/calendar/CalendarEvent.vue?raw';
+import eventDetails from '../../../../src/components/calendar/CalendarEventDetails.vue?raw';
+import eventEditor from '../../../../src/components/calendar/CalendarEventEditor.vue?raw';
+
+<Meta of={CalendarStories} />
+
+# Calendar
+
+Import the shared theme in your app stylesheet; the calendar is styled with its Tailwind utilities.
+The Vue examples use the public `@north-foundry/web-ui/calendar` entry point.
+
+<Source language="css" code={"@import 'tailwindcss';\n@import '@north-foundry/web-ui/styles.css';"} />
+
+Every story has a **Code** panel with the complete Vue example. The implementation sections below
+show the source of the shared components.
+
+## CalendarRoot
+
+Use the composed calendar for navigation, view switching, and event details. Subscribe to
+`range-change` when an API supplies events by date range. The component README lists every input,
+event and slot.
+
+<Canvas of={CalendarStories.Overview} sourceState="shown" />
+
+<details>
+  <summary>CalendarRoot.vue implementation</summary>
+  <Source code={root} language="html" />
+</details>
+
+## Editing
+
+Set `editable` and `selectable` to drag, resize, create, edit and delete entries. The calendar
+never changes `events`: apply `event-create`, `event-change` and `event-delete` in the host. A
+template ref opens the editor from your own controls.
+
+<Canvas of={CalendarStories.Editable} sourceState="shown" />
+
+## Custom templates and permissions
+
+`CalendarRoot` infers the type of each entry's `data`. Use the `event` slot for entry content,
+`event-details` and `event-actions` for the details surface, `eventAttrs` for styling hooks, and an
+`editable` function for per-entry permissions.
+
+<Canvas of={CalendarStories.CustomTemplates} sourceState="shown" />
+
+## Custom editor
+
+Replace the built-in form with the `event-editor` slot. Call `submit(draft)` to create or update the
+entry, or `cancel()` to leave.
+
+<Canvas of={CalendarStories.CustomEditor} sourceState="shown" />
+
+<details>
+  <summary>CalendarEventEditor.vue implementation</summary>
+  <Source code={eventEditor} language="html" />
+</details>
+
+## Custom views
+
+Combine view factories such as `workWeekView`, `timeGridView` and `agendaView`, or add your own
+view with `defineCalendarView`. A custom view reads the calendar with `useCalendar()`.
+
+<Canvas of={CalendarStories.CustomViews} sourceState="shown" />
+
+## Host-owned surfaces and layout
+
+Set `surface="none"` to show details in your own UI, cancel default actions with
+`preventDefault()`, and compose `CalendarToolbar` and `CalendarViewport` in the default slot.
+
+<Canvas of={CalendarStories.HostPanel} sourceState="shown" />
+
+## CalendarToolbar
+
+Use the toolbar with your own date state and handle the previous, next, and today actions.
+
+<Source of={CalendarStories.Toolbar} />
+
+<details>
+  <summary>CalendarToolbar.vue implementation</summary>
+  <Source code={toolbar} language="html" />
+</details>
+
+## CalendarMonthView
+
+Pass a selected date, today's date, the first weekday, and the events. Listen to day, event,
+and overflow selection when composing the view yourself.
+
+<Source of={CalendarStories.MonthView} />
+
+<details>
+  <summary>CalendarMonthView.vue implementation</summary>
+  <Source code={monthView} language="html" />
+</details>
+
+## CalendarTimeGrid
+
+Supply a day or week range. The same component lays out all-day and overlapping timed events.
+
+<Source of={CalendarStories.TimeGrid} />
+
+<details>
+  <summary>CalendarTimeGrid.vue implementation</summary>
+  <Source code={timeGrid} language="html" />
+</details>
+
+## CalendarAgendaView
+
+Supply a date range and events to group them by their first visible day.
+
+<Source of={CalendarStories.AgendaView} />
+
+<details>
+  <summary>CalendarAgendaView.vue implementation</summary>
+  <Source code={agendaView} language="html" />
+</details>
+
+## CalendarEvent
+
+Use the event control in your own layout. Its variant determines the presentation.
+
+<Source of={CalendarStories.Event} />
+
+<details>
+  <summary>CalendarEvent.vue implementation</summary>
+  <Source code={event} language="html" />
+</details>
+
+## CalendarEventDetails
+
+Render the event fields inline or inside a host panel or dialog.
+
+<Source of={CalendarStories.EventDetails} />
+
+<details>
+  <summary>CalendarEventDetails.vue implementation</summary>
+  <Source code={eventDetails} language="html" />
+</details>
+
+## Custom event details
+
+Use the `event-details` slot to supply your own dialog body. CalendarRoot provides the accessible
+title and a `close` callback.
+
+<Source of={CalendarStories.CustomEventDetails} />

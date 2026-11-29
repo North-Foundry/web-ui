@@ -1,0 +1,1 @@
+export { effectScope } from 'vue';

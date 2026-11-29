@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import test from 'node:test';
-import { createServer } from 'vite';
-import { effectScope } from 'vue';
+import { afterAll, beforeAll, test, vi } from 'vitest';
+import { createServer, type ViteDevServer } from 'vite';
+
+type SelectScrollModule = typeof import('../../src/components/select/useSelectScroll.ts');
 
 interface SelectFixture {
   button: { closest(selector: string): SelectFixture['content'] | null };
@@ -76,26 +77,45 @@ function pointerEvent(button: SelectFixture['button']): PointerEvent {
 }
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const server = await createServer({
-  root,
-  configFile: false,
-  server: { middlewareMode: true, hmr: false, ws: false },
+let server: ViteDevServer;
+let selectScroll: SelectScrollModule;
+let effectScope: typeof import('vue').effectScope;
+
+/**
+ * Starts Vite so the tests can load the select scroll hook through the workspace aliases.
+ */
+beforeAll(async () => {
+  server = await createServer({
+    root,
+    configFile: false,
+    server: { middlewareMode: true, hmr: false, ws: false },
+  });
+  selectScroll = await server.ssrLoadModule(
+    '/src/components/select/useSelectScroll.ts',
+  ) as SelectScrollModule;
+  effectScope = ((await server.ssrLoadModule(
+    '/storybook/tests/fixtures/vue-scope.ts',
+  )) as typeof import('vue')).effectScope;
 });
 
-try {
-  const { DEFAULT_SELECT_SCROLL_SPEED_FACTOR, useSelectScroll } = await server.ssrLoadModule(
-    '/src/components/select/useSelectScroll.ts',
-  );
+/**
+ * Closes the Vite server used to load the select source.
+ */
+afterAll(async () => {
+  await server.close();
+});
 
-  await test('select pointer scrolling uses live item-scaled steps and cleans up', (t) => {
-    t.mock.timers.enable({ apis: ['setInterval'] });
+test('select pointer scrolling uses live item-scaled steps and cleans up', () => {
+  vi.useFakeTimers();
+  try {
+    const { DEFAULT_SELECT_SCROLL_SPEED_FACTOR, useSelectScroll } = selectScroll;
     assert.equal(DEFAULT_SELECT_SCROLL_SPEED_FACTOR, 0.25);
 
     for (const direction of [-1, 1] as const) {
       const fixture = createFixture();
       const scroll = useSelectScroll(direction, () => undefined);
       scroll.start(pointerEvent(fixture.button));
-      t.mock.timers.tick(50);
+      vi.advanceTimersByTime(50);
       assert.equal(fixture.viewport.scrollTop, 100 + direction * 10, 'Default speed must move one quarter item in either direction');
       assert.deepEqual(fixture.focused, [{ preventScroll: true }]);
       scroll.stop();
@@ -104,7 +124,7 @@ try {
     const fullStep = createFixture({ checked: false });
     const fullSpeed = useSelectScroll(1, () => 1);
     fullSpeed.start(pointerEvent(fullStep.button));
-    t.mock.timers.tick(50);
+    vi.advanceTimersByTime(50);
     assert.equal(fullStep.viewport.scrollTop, 140, 'Factor one must move one full first item');
     fullSpeed.stop();
 
@@ -113,20 +133,20 @@ try {
     const liveSpeed = useSelectScroll(1, () => factor);
     liveSpeed.start(pointerEvent(live.button));
     liveSpeed.start(pointerEvent(live.button));
-    t.mock.timers.tick(50);
+    vi.advanceTimersByTime(50);
     assert.equal(live.viewport.scrollTop, 120, 'Repeated starts must keep one interval');
     factor = 0.25;
-    t.mock.timers.tick(50);
+    vi.advanceTimersByTime(50);
     assert.equal(live.viewport.scrollTop, 130, 'The factor must be read again on each interval');
     liveSpeed.stop();
-    t.mock.timers.tick(50);
+    vi.advanceTimersByTime(50);
     assert.equal(live.viewport.scrollTop, 130, 'Stop must cancel further scrolling');
 
     for (const invalid of [Number.NaN, Number.POSITIVE_INFINITY, -1]) {
       const fixture = createFixture();
       const scroll = useSelectScroll(1, () => invalid);
       scroll.start(pointerEvent(fixture.button));
-      t.mock.timers.tick(50);
+      vi.advanceTimersByTime(50);
       assert.equal(fixture.viewport.scrollTop, 110, 'Invalid factors must use the default speed');
       scroll.stop();
     }
@@ -134,7 +154,7 @@ try {
     const zero = createFixture();
     const zeroSpeed = useSelectScroll(1, () => 0);
     zeroSpeed.start(pointerEvent(zero.button));
-    t.mock.timers.tick(100);
+    vi.advanceTimersByTime(100);
     assert.equal(zero.viewport.scrollTop, 100, 'Zero speed must pause without moving');
     zeroSpeed.stop();
 
@@ -142,27 +162,27 @@ try {
     detached.viewport.isConnected = false;
     const detachedScroll = useSelectScroll(1, () => 1);
     detachedScroll.start(pointerEvent(detached.button));
-    t.mock.timers.tick(50);
+    vi.advanceTimersByTime(50);
     detached.viewport.isConnected = true;
-    t.mock.timers.tick(50);
+    vi.advanceTimersByTime(50);
     assert.equal(detached.viewport.scrollTop, 100, 'A detached viewport must pause the interval');
 
     const edge = createFixture({ initialTop: 500, maxTop: 500 });
     const edgeScroll = useSelectScroll(1, () => 1);
     edgeScroll.start(pointerEvent(edge.button));
-    t.mock.timers.tick(100);
+    vi.advanceTimersByTime(100);
     assert.equal(edge.viewport.scrollTop, 500, 'Reaching the scroll edge must pause the interval');
     edge.viewport.scrollTop = 450;
-    t.mock.timers.tick(50);
+    vi.advanceTimersByTime(50);
     assert.equal(edge.viewport.scrollTop, 450, 'Scrolling must remain paused after moving away from the edge');
 
     const scoped = createFixture();
     const scope = effectScope();
     scope.run(() => useSelectScroll(1, () => 1).start(pointerEvent(scoped.button)));
     scope.stop();
-    t.mock.timers.tick(50);
+    vi.advanceTimersByTime(50);
     assert.equal(scoped.viewport.scrollTop, 100, 'Disposing the Vue scope must cancel scrolling');
-  });
-} finally {
-  await server.close();
-}
+  } finally {
+    vi.useRealTimers();
+  }
+});
