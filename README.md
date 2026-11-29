@@ -3,6 +3,7 @@
 Shared UI components for North Foundry frontends.
 
 - [AlertDialog](src/components/alert-dialog/) — Confirmation dialogs for actions that need an explicit decision.
+- [Avatar](src/components/avatar/) — A person's picture, with their initials as a fallback.
 - [Badge](src/components/badge/) — Compact labels for status, categories and counts.
 - [Breadcrumb](src/components/breadcrumb/) — The trail of pages leading to the current one.
 - [Button](src/components/button/) — Controls for actions and navigation.
