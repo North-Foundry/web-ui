@@ -17,6 +17,7 @@ export { cn } from './lib/utils';
 export { type Scheme, useScheme } from './lib/scheme';
 export * from './components/dither-underlay';
 export * from './components/badge';
+export * from './components/breadcrumb';
 export * from './components/button';
 export * from './components/checkbox';
 export * from './components/christmas-tree';

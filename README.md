@@ -4,6 +4,7 @@ Shared UI components for North Foundry frontends.
 
 - [AlertDialog](src/components/alert-dialog/) — Confirmation dialogs for actions that need an explicit decision.
 - [Badge](src/components/badge/) — Compact labels for status, categories and counts.
+- [Breadcrumb](src/components/breadcrumb/) — The trail of pages leading to the current one.
 - [Button](src/components/button/) — Controls for actions and navigation.
 - [Checkbox](src/components/checkbox/) — Controls for toggling individual options and showing partial selections.
 - [ChristmasTree](src/components/christmas-tree/) — A decorative animated Christmas tree.
