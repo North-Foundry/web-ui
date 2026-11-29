@@ -3,7 +3,10 @@
  */
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import { Avatar } from '@north-foundry/web-ui';
+import AvatarOverviewExample from './examples/AvatarOverviewExample.vue';
+import avatarOverviewSource from './examples/AvatarOverviewExample.vue?raw';
+import AvatarPlaygroundExample from './examples/AvatarPlaygroundExample.vue';
+import avatarPlaygroundSource from './examples/AvatarPlaygroundExample.vue?raw';
 
 interface AvatarStoryArgs {
   name: string;
@@ -29,22 +32,21 @@ const meta = {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     labelled: { control: 'boolean', description: 'Exposes the name to assistive technology.' },
   },
+  parameters: {
+    docs: { codePanel: true },
+  },
   /**
-   * Centres the avatar on the canvas.
+   * Passes the controls to the standalone example shown in the Code panel.
    */
   render: (args) => ({
-    components: { Avatar },
+    components: { AvatarPlaygroundExample },
     /**
-     * Exposes the story args to the template.
+     * Exposes the story args to the example.
      */
     setup() {
       return { args };
     },
-    template: `
-      <div class="grid min-h-40 place-items-center p-12">
-        <Avatar :name="args.name" :src="args.src || null" :size="args.size" :labelled="args.labelled" />
-      </div>
-    `,
+    template: '<AvatarPlaygroundExample v-bind="args" />',
   }),
 } satisfies Meta<AvatarStoryArgs>;
 
@@ -53,31 +55,28 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** One avatar, with its props as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {
+  parameters: {
+    docs: {
+      source: { code: avatarPlaygroundSource, language: 'html', type: 'code' },
+    },
+  },
+};
 
 /** Every size, with names and an email, on the dark scheme and on paper side by side. */
 export const Overview: Story = {
-  parameters: { layout: 'fullscreen', controls: { disable: true } },
+  parameters: {
+    layout: 'fullscreen',
+    controls: { disable: true },
+    docs: {
+      source: { code: avatarOverviewSource, language: 'html', type: 'code' },
+    },
+  },
   /**
-   * Repeats the same row in both schemes.
+   * Renders the complete overview shown in the Code panel.
    */
   render: () => ({
-    components: { Avatar },
-    /**
-     * Exposes the sizes and sample names to the template.
-     */
-    setup() {
-      return { sizes: ['sm', 'md', 'lg'], names: ['Ada Lovelace', 'grace.hopper@example.com', 'Linus'], schemes: ['dark', 'paper'] };
-    },
-    template: `
-      <div class="grid min-h-screen md:grid-cols-2">
-        <section v-for="scheme in schemes" :key="scheme" :class="scheme" class="flex flex-col gap-6 bg-background p-10">
-          <p class="label">.{{ scheme }}</p>
-          <div v-for="size in sizes" :key="size" class="flex items-center gap-3">
-            <Avatar v-for="name in names" :key="name" :name="name" :size="size" />
-          </div>
-        </section>
-      </div>
-    `,
+    components: { AvatarOverviewExample },
+    template: '<AvatarOverviewExample />',
   }),
 };
