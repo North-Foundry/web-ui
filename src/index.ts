@@ -19,6 +19,7 @@ export * from './components/dither-underlay';
 export * from './components/badge';
 export * from './components/breadcrumb';
 export * from './components/button';
+export * from './components/calendar';
 export * from './components/checkbox';
 export * from './components/christmas-tree';
 export * from './components/combobox';

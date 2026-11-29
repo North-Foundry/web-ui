@@ -7,6 +7,7 @@ Shared UI components for North Foundry frontends.
 - [Badge](src/components/badge/) — Compact labels for status, categories and counts.
 - [Breadcrumb](src/components/breadcrumb/) — The trail of pages leading to the current one.
 - [Button](src/components/button/) — Controls for actions and navigation.
+- [Calendar](src/components/calendar/) — An extensible event calendar with editable entries, custom views and templates.
 - [Checkbox](src/components/checkbox/) — Controls for toggling individual options and showing partial selections.
 - [ChristmasTree](src/components/christmas-tree/) — A decorative animated Christmas tree.
 - [Combobox](src/components/combobox/) — A searchable select over a fixed list or a remote search, with custom option templates.

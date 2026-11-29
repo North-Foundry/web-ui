@@ -75,6 +75,10 @@
       "types": "./src/components/icon/index.ts",
       "default": "./src/components/icon/index.ts"
     },
+    "./calendar": {
+      "types": "./src/components/calendar/index.ts",
+      "default": "./src/components/calendar/index.ts"
+    },
     "./styles.css": "./src/styles/index.css",
     "./tokens.css": "./src/styles/tokens.css",
     "./package.json": "./package.json"
