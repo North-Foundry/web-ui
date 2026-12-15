@@ -23,7 +23,7 @@ export const buttonVariants = cva(
 
     rounded-md
 
-    text-sm
+    text-control
     font-medium
 
     transition-all
@@ -105,7 +105,7 @@ export const buttonVariants = cva(
       },
       size: {
         default: `
-          h-9
+          h-control
           px-4
           py-2
 
@@ -114,7 +114,7 @@ export const buttonVariants = cva(
         sm: `
           gap-1.5
 
-          h-8
+          h-control-sm
           px-3
 
           rounded-md
@@ -122,16 +122,16 @@ export const buttonVariants = cva(
           has-[>svg]:px-2.5
         `,
         lg: `
-          h-10
+          h-control-lg
           px-6
 
           rounded-md
 
           has-[>svg]:px-4
         `,
-        icon: 'size-9',
-        'icon-sm': 'size-8',
-        'icon-lg': 'size-10',
+        icon: 'size-control',
+        'icon-sm': 'size-control-sm',
+        'icon-lg': 'size-control-lg',
       },
     },
     defaultVariants: {

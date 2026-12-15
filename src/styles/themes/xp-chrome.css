@@ -1,0 +1,800 @@
+/*
+ * XP theme chrome: the shapes that colour tokens cannot carry — gradient buttons with an amber
+ * hover glow, square white fields, bevelled check boxes, group boxes, square menus and windows
+ * with a blue title bar.
+ *
+ * Applies only inside `[data-theme='xp']` and finds components by their `data-slot` (and, for
+ * buttons, `data-variant`). It reads the chrome tokens of `xp.css`, so it follows the scheme it is
+ * placed in. The rules are deliberately outside any cascade layer: they must win over the
+ * components' Tailwind utilities, which live in the `utilities` layer.
+ */
+
+/*
+ * Buttons: the default, outline and secondary variants share the XP push button. A button used as
+ * a menu trigger through `as-child` carries the trigger's `data-slot`, so any `*-trigger` with a
+ * button variant counts too.
+ */
+[data-theme='xp']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger']
+  ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']),
+[data-theme='xp'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
+  border: 1px solid var(--control-edge);
+  border-radius: 3px;
+  background: var(--control-face);
+  color: var(--control-foreground);
+  box-shadow: none;
+  font-weight: 400;
+  transition: none;
+
+  &:not(:disabled):hover {
+    box-shadow: var(--control-hover-glow);
+  }
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    background: var(--control-face-pressed);
+    box-shadow: none;
+  }
+
+  &:focus {
+    box-shadow: var(--control-focus-glow);
+  }
+}
+
+/* The default variant is the dialog's default button: it keeps the blue focus glow at rest. */
+[data-theme='xp']
+  :is([data-slot='button'], [data-slot='alert-dialog-action'])[data-variant='default']:not(
+    :disabled
+  ):not(:hover):not(:active):not([data-state='open']) {
+  box-shadow: var(--control-focus-glow);
+}
+
+/* Destructive keeps its fill but takes the XP shape. */
+[data-theme='xp']
+  :is([data-slot='button'], [data-slot='alert-dialog-action'], [data-slot='alert-dialog-cancel'])[data-variant='destructive'] {
+  border: 1px solid var(--control-edge);
+  border-radius: 3px;
+
+  &:not(:disabled):hover {
+    box-shadow: var(--control-hover-glow);
+  }
+}
+
+/* Ghost buttons are flat toolbar buttons that raise a frame on hover. */
+[data-theme='xp'] [data-slot='button'][data-variant='ghost'] {
+  border: 1px solid transparent;
+  border-radius: 3px;
+
+  &:not(:disabled):hover {
+    border-color: var(--rule);
+    background: var(--control-face);
+    color: var(--control-foreground);
+  }
+}
+
+/* Links are the classic underlined blue. */
+[data-theme='xp'] [data-slot='button'][data-variant='link'] {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+/*
+ * XP changes a button's state at once: no variant animates its colours, glow or focus rectangle.
+ * Without this, the components' `transition-all` would slide the dotted rectangle into place.
+ */
+[data-theme='xp']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  ),
+[data-theme='xp'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
+  transition: none;
+}
+
+/*
+ * Focus, by keyboard or by mouse, draws XP.css's dotted rectangle four pixels inside every button,
+ * in the button's own text colour; a link takes it just outside its text.
+ */
+[data-theme='xp']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  ):focus,
+[data-theme='xp'] [data-slot='dropdown-menu-trigger']:not([data-variant]):focus {
+  outline: 1px dotted currentColor;
+  outline-offset: -4px;
+}
+
+[data-theme='xp'] [data-slot='button'][data-variant='link']:focus {
+  outline-offset: 1px;
+}
+
+/*
+ * Button proportions after XP.css. Heights and text come from the theme's control scale; the
+ * chrome only adds the push button's minimum width, which XP.css sets at 75 pixels for a 23-pixel
+ * button and here follows the button's height, its tighter padding and smaller glyphs, and lets
+ * buttons inside a field group shrink to their content.
+ */
+[data-theme='xp']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  ) {
+  &:is([data-size='default'], [data-size='lg']) {
+    min-width: calc(var(--control-size) * 75 / 23);
+    padding-inline: 0.75rem;
+  }
+
+  &[data-size='sm'] {
+    padding-inline: 0.5rem;
+  }
+
+  & svg:not([class*='size-']) {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+[data-theme='xp'] [data-slot='input-group'] [data-slot='button'] {
+  min-width: 0;
+
+  &:is([data-size='xs'], [data-size='sm']) {
+    padding-inline: 0.375rem;
+  }
+}
+
+/* Fields: square, white, with the thin steel-blue edge. */
+[data-theme='xp']
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='input-group'],
+    [data-slot='select-trigger'],
+    [data-slot='combobox-trigger']
+  ) {
+  border: 1px solid var(--field-edge);
+  border-radius: 0;
+  background: var(--field);
+  box-shadow: none;
+
+  &:is(:focus-visible, :has(:focus-visible), [data-state='open']) {
+    border-color: var(--ring);
+  }
+
+  &:is([aria-invalid='true'], :has([aria-invalid='true'])) {
+    border-color: var(--destructive);
+  }
+}
+
+/*
+ * Field padding follows XP.css's text box, three by four pixels; heights and text come from the
+ * control scale.
+ */
+[data-theme='xp'] :is([data-slot='input'], [data-slot='textarea']) {
+  padding: 3px 4px;
+}
+
+[data-theme='xp'] [data-slot='input-group'] {
+  & [data-slot='input-group-control'] {
+    padding: 3px 4px;
+  }
+
+  & [data-slot='input-group-addon'] {
+    padding-block: 1px;
+    padding-inline: 4px;
+  }
+
+  /* An addon holding a button keeps it one pixel inside the field's edge. */
+  & [data-slot='input-group-addon']:has(> [data-slot='button']) {
+    margin-inline: 0;
+    padding-inline-end: 1px;
+  }
+
+  & [data-slot='input-group-addon'] svg:not([class*='size-']) {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+/*
+ * Drop-downs, after XP.css's `select`: a white field, sized by the control scale, with the pale,
+ * square-cornered arrow button set two pixels inside its right edge. The trigger's chevron
+ * becomes that button, as tall as the field allows and as wide as XP.css's 15 by 17 proportion;
+ * its glyph is XP.css's pixel chevron, drawn in `--nf-iris-850` at its original size.
+ */
+[data-theme='xp'] :is([data-slot='select-trigger'], [data-slot='combobox-trigger']) {
+  align-items: stretch;
+  gap: 0.25rem;
+  padding: 2px 2px 2px 0.25rem;
+  border-color: var(--field-edge);
+
+  & > :first-child {
+    align-self: center;
+  }
+
+  & > svg:last-child {
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    aspect-ratio: 15 / 17;
+    border: 1px solid var(--dropdown-arrow-edge);
+    border-radius: 0;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 15 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M4 6h1m5 0h1M3 7h3m3 0h3M4 8h3m1 0h3M5 9h5M6 10h3M7 11h1'/%3E%3C/svg%3E")
+        center / 15px 17px no-repeat,
+      var(--dropdown-arrow);
+    opacity: 1;
+
+    & * {
+      display: none;
+    }
+  }
+
+  &:not(:disabled):hover > svg:last-child {
+    border-color: var(--dropdown-arrow-hover-edge);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 15 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M4 6h1m5 0h1M3 7h3m3 0h3M4 8h3m1 0h3M5 9h5M6 10h3M7 11h1'/%3E%3C/svg%3E"),
+      var(--dropdown-arrow-hover);
+  }
+
+  &:not(:disabled):active > svg:last-child {
+    border-color: var(--dropdown-arrow-pressed-edge);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 15 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M4 6h1m5 0h1M3 7h3m3 0h3M4 8h3m1 0h3M5 9h5M6 10h3M7 11h1'/%3E%3C/svg%3E"),
+      var(--dropdown-arrow-pressed);
+  }
+
+  /*
+   * Focus, by keyboard or by mouse, and an open list fill the field with the selection blue
+   * inside a two-pixel white margin, as XP.css's `select:focus` does. The edge stays put, and
+   * secondary text in a custom value turns white with the rest.
+   */
+  &:is(:focus, [data-state='open']) {
+    --muted-foreground: var(--selection-foreground);
+    --faint-foreground: var(--selection-foreground);
+
+    border-color: var(--field-edge);
+    background: var(--selection);
+    color: var(--selection-foreground);
+    box-shadow: inset 2px 2px var(--field), inset -2px -2px var(--field);
+    outline: none;
+  }
+
+  &:disabled {
+    color: var(--faint-foreground);
+
+    & > svg:last-child {
+      filter: grayscale(1);
+    }
+  }
+}
+
+[data-theme='xp'] :is([data-slot='select-trigger'], [data-slot='combobox-trigger'])[data-size='sm'] {
+  padding-block: 1px;
+}
+
+/*
+ * Field sets with a legend are group boxes, after XP.css's `fieldset`: a thin, slightly rounded
+ * edge with the legend set into its top line, in the heading blue at the control text size and
+ * regular weight. Nested sets nest their boxes; a set without a legend stays an open column.
+ */
+[data-theme='xp'] [data-slot='field-set']:has(> [data-slot='field-legend']) {
+  padding: 0.5rem 0.625rem 0.625rem;
+  border: 1px solid var(--groupbox-edge);
+  border-radius: 3px;
+}
+
+/*
+ * Field spacing follows the dense XP dialog: a label sits just above its control and fields
+ * stack a few pixels apart.
+ */
+[data-theme='xp'] [data-slot='field-set'] {
+  gap: 0.5rem;
+}
+
+[data-theme='xp'] [data-slot='field-group'] {
+  gap: 0.75rem;
+
+  & > [data-slot='field-group'] {
+    gap: 0.5rem;
+  }
+}
+
+/* A field group marked as a checkbox group carries that slot instead of its own. */
+[data-theme='xp'] [data-slot='checkbox-group'] {
+  gap: 0.375rem;
+}
+
+[data-theme='xp'] [data-slot='field'][data-orientation='vertical'] {
+  gap: 0.25rem;
+}
+
+[data-theme='xp'] [data-slot='field-legend'] {
+  margin-bottom: 0.375rem;
+  padding-inline: 2px;
+  color: var(--groupbox-legend);
+  font-size: var(--control-text);
+  font-weight: 400;
+  line-height: var(--control-leading);
+}
+
+/* Rules between fields take the group box's edge. */
+[data-theme='xp'] [data-slot='field-separator-line'] {
+  background: var(--groupbox-edge);
+}
+
+/*
+ * A choice card is a small group box: the same edge and corners, and the focus blue with a faint
+ * blue wash once its control is checked.
+ */
+[data-theme='xp'] [data-slot='field-label']:has(> [data-slot='field']) {
+  border-color: var(--groupbox-edge);
+  border-radius: 3px;
+
+  &:has([data-state='checked']) {
+    border-color: var(--ring);
+    background: var(--signal-soft);
+  }
+}
+
+/*
+ * Check boxes and radio buttons, after XP.css: a 13-pixel bevelled box or circle with an amber
+ * hover glow. Disabled ones keep full opacity and turn to a white face with a pale edge. The
+ * default marks become XP.css's pixel artwork from `images/xp/`: the green tick, and the green dot
+ * for radios; the mixed state, which XP.css leaves out, is XP's green square. A consumer's own
+ * indicator, passed through the slot, keeps its look.
+ */
+[data-theme='xp'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--check-edge);
+  background: var(--check-face);
+  color: var(--check-mark);
+  box-shadow: none;
+
+  &:not(:disabled):hover {
+    box-shadow: var(--check-hover-glow);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    border-color: var(--check-disabled-edge);
+    background: var(--field);
+    opacity: 1;
+  }
+}
+
+[data-theme='xp'] [data-slot='checkbox'] {
+  border-radius: 0;
+}
+
+[data-theme='xp']
+  :is(
+    [data-slot='checkbox-check-mark'],
+    [data-slot='checkbox-mixed-mark'],
+    [data-slot='radio-group-dot']
+  ) {
+  background: center / 100% 100% no-repeat;
+
+  & * {
+    display: none;
+  }
+}
+
+[data-theme='xp'] :is([data-slot='checkbox-check-mark'], [data-slot='checkbox-mixed-mark']) {
+  width: 11px;
+  height: 11px;
+}
+
+[data-theme='xp'] [data-slot='checkbox-check-mark'] {
+  background-image: url('../images/xp/check.svg');
+}
+
+[data-theme='xp'] [data-slot='checkbox']:disabled [data-slot='checkbox-check-mark'] {
+  background-image: url('../images/xp/check-disabled.svg');
+}
+
+[data-theme='xp'] [data-slot='checkbox-mixed-mark'] {
+  background-image: url('../images/xp/check-mixed.svg');
+}
+
+[data-theme='xp'] [data-slot='checkbox']:disabled [data-slot='checkbox-mixed-mark'] {
+  background-image: url('../images/xp/check-mixed-disabled.svg');
+}
+
+[data-theme='xp'] [data-slot='radio-group-dot'] {
+  width: 5px;
+  height: 5px;
+  background-image: url('../images/xp/radio-dot.svg');
+}
+
+[data-theme='xp'] [data-slot='radio-group-item']:disabled [data-slot='radio-group-dot'] {
+  background-image: url('../images/xp/radio-dot-disabled.svg');
+}
+
+/*
+ * Sliders, after XP.css's track bar: a two-pixel sunken groove with no fill, and XP.css's green-
+ * capped thumb pointing down at it, or right on a vertical slider. The thumb's artwork lives in
+ * `images/xp/` (MIT, from XP.css). Focus draws the dotted rectangle around the whole control.
+ */
+[data-theme='xp'] [data-slot='slider'] {
+  &:has([data-slot='slider-thumb']:focus) {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+  }
+
+  &[data-orientation='horizontal'] {
+    min-height: 1.3125rem;
+  }
+
+  &[data-orientation='vertical'] {
+    min-width: 1.3125rem;
+  }
+}
+
+[data-theme='xp'] [data-slot='slider-track'] {
+  box-sizing: border-box;
+  overflow: visible;
+  border: 0 solid var(--trackbar-light);
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  border-radius: 2px;
+  background: var(--trackbar-groove);
+  box-shadow:
+    1px 0 0 var(--trackbar-light),
+    1px 1px 0 var(--trackbar-light),
+    0 1px 0 var(--trackbar-light),
+    -1px 0 0 var(--trackbar-shade),
+    -1px -1px 0 var(--trackbar-shade),
+    0 -1px 0 var(--trackbar-shade),
+    -1px 1px 0 var(--trackbar-light),
+    1px -1px 0 var(--trackbar-shade);
+
+  &[data-orientation='horizontal'] {
+    height: 2px;
+  }
+
+  &[data-orientation='vertical'] {
+    width: 2px;
+  }
+}
+
+[data-theme='xp'] [data-slot='slider-range'] {
+  display: none;
+}
+
+[data-theme='xp'] [data-slot='slider-thumb'] {
+  width: 11px;
+  height: 21px;
+  border: 0;
+  border-radius: 0;
+  background: url('../images/xp/slider-thumb.svg') center / 100% 100% no-repeat;
+  box-shadow: none;
+  outline: none;
+  transition: none;
+
+  &[data-orientation='vertical'],
+  [data-orientation='vertical'] > & {
+    width: 21px;
+    height: 11px;
+    background-image: url('../images/xp/slider-thumb-vertical.svg');
+  }
+}
+
+/*
+ * Menus, after the XP context menu: a white panel with a thin grey edge, two pixels of padding and
+ * a hard drop shadow; compact square rows in the system face, highlighted in the selection blue
+ * with white text. Drop-down lists start from the same panel and are tightened further below.
+ */
+[data-theme='xp']
+  :is([data-slot='select-content'], [data-slot='dropdown-menu-content'], [data-slot='combobox-content']) {
+  padding: 2px;
+  border: 1px solid var(--menu-edge);
+  border-radius: 0;
+  background: var(--popover);
+  box-shadow: var(--float-shadow);
+  font-family: var(--font-family-sans);
+}
+
+[data-theme='xp'] :is([data-slot='select-viewport'], [data-slot='combobox-viewport']) {
+  padding: 0;
+}
+
+[data-theme='xp']
+  :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-radio-item'][data-appearance='row']) {
+  min-height: 1.375rem;
+  padding-block: 0.1875rem;
+  border-radius: 0;
+
+  /*
+   * XP menus have no destructive colour and no secondary text on a highlight: a highlighted row
+   * is always white on blue, captions and shortcuts included.
+   */
+  &[data-highlighted] {
+    --muted-foreground: var(--accent-foreground);
+    --faint-foreground: var(--accent-foreground);
+
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+/*
+ * A chosen radio row shows Windows' round menu bullet instead of the Lucide circle. It is a mask,
+ * so it takes the row's text colour and turns white on a highlighted row.
+ */
+[data-theme='xp'] [data-slot='dropdown-menu-radio-dot'] {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  mask: url('../images/xp/menu-bullet.svg') center / 100% 100% no-repeat;
+
+  & * {
+    display: none;
+  }
+}
+
+/* Plain items leave a gutter for icons and marks, as XP menus do. */
+[data-theme='xp'] [data-slot='dropdown-menu-item'] {
+  padding-inline: 0.5rem 1.25rem;
+}
+
+/* Group headings read as bold captions in the title blue. */
+[data-theme='xp'] [data-slot='dropdown-menu-label'] {
+  padding-block: 0.25rem 0.125rem;
+  color: var(--menu-heading);
+  font-size: var(--control-text);
+  font-weight: 700;
+}
+
+/*
+ * A heading that carries an avatar is the account the menu belongs to: it becomes the Start
+ * menu's banner, on the title-bar gradient with white text and a framed picture.
+ */
+[data-theme='xp'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
+  margin: -2px -2px 0;
+  padding: 0.5rem 0.625rem;
+  background: var(--window-title);
+  color: var(--window-title-foreground);
+  font-family: var(--window-title-font);
+  font-weight: 400;
+  text-shadow: 1px 1px var(--window-frame);
+
+  & * {
+    color: inherit;
+  }
+
+  & :first-child:is(span) {
+    font-weight: 700;
+  }
+
+  & [data-slot='avatar'] {
+    outline: 2px solid var(--window-title-foreground);
+    outline-offset: -1px;
+    border-radius: 3px;
+    text-shadow: none;
+  }
+}
+
+/* The banner replaces the separator below it. */
+[data-theme='xp']
+  [data-slot='dropdown-menu-label']:has([data-slot='avatar'])
+  + [data-slot='dropdown-menu-separator'] {
+  display: none;
+}
+
+[data-theme='xp'] [data-slot='dropdown-menu-separator'] {
+  margin: 3px 1px;
+  background: var(--menu-edge);
+}
+
+/* Segments are toolbar buttons: flat at rest, framed on hover, sunken when chosen. */
+[data-theme='xp'] [data-slot='dropdown-menu-radio-item'][data-appearance='segment'] {
+  border: 1px solid transparent;
+  border-radius: 3px;
+  box-shadow: none;
+  color: var(--foreground);
+
+  &[data-highlighted] {
+    border-color: var(--menu-edge);
+    background: var(--control-face);
+    color: var(--foreground);
+  }
+
+  &[data-state='checked'] {
+    border-color: var(--control-edge);
+    background: var(--control-face-pressed);
+    box-shadow: none;
+  }
+}
+
+/*
+ * The open list hangs straight off the field, as a native one does: a thin dark edge, no shadow,
+ * no padding and short rows. The selected row is shown by its highlight alone, and a long
+ * list scrolls with the Luna scroll bar instead of scroll arrows.
+ */
+[data-theme='xp'] :is([data-slot='select-content'], [data-slot='combobox-content']) {
+  padding: 0;
+  border-color: var(--dropdown-list-edge);
+  box-shadow: none;
+  translate: none;
+
+  &[data-side='bottom'] {
+    margin-top: -1px;
+  }
+
+  &[data-side='top'] {
+    margin-bottom: -1px;
+  }
+}
+
+[data-theme='xp'] [data-slot='combobox-content'][data-side='bottom'] {
+  margin-top: -5px;
+}
+
+[data-theme='xp'] [data-slot='combobox-content'][data-side='top'] {
+  margin-bottom: -5px;
+}
+
+[data-theme='xp'] :is([data-slot='select-scroll-up-button'], [data-slot='select-scroll-down-button']) {
+  display: none;
+}
+
+[data-theme='xp'] [data-reka-select-viewport] {
+  scrollbar-width: auto;
+}
+
+[data-theme='xp'] [data-reka-select-viewport]::-webkit-scrollbar {
+  display: block;
+}
+
+[data-theme='xp'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
+  min-height: 0;
+  padding: 2px 0.25rem;
+  border-radius: 0;
+
+  /* A highlighted row is white on blue throughout, its secondary text included. */
+  &[data-highlighted] {
+    --muted-foreground: var(--selection-foreground);
+    --faint-foreground: var(--selection-foreground);
+
+    background: var(--selection);
+    color: var(--selection-foreground);
+  }
+
+  /* Disabled rows are greyed text, not faded rows. */
+  &[data-disabled] {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+
+  /* The check mark of the select's item indicator. */
+  & > span.absolute {
+    display: none;
+  }
+}
+
+/*
+ * Groups follow the native `optgroup`: a bold caption in the text colour, the group's rows indented
+ * under it and no rule between groups.
+ */
+[data-theme='xp'] [data-slot='select-label'] {
+  padding: 2px 0.25rem;
+  color: var(--popover-foreground);
+  font-size: var(--control-text);
+  font-weight: 700;
+  line-height: var(--control-leading);
+}
+
+[data-theme='xp'] [data-slot='select-group'] [data-slot='select-item'] {
+  padding-left: 1rem;
+}
+
+[data-theme='xp'] [data-slot='select-separator'] {
+  display: none;
+}
+
+/* The combobox's search row takes the menu edge and smaller glyphs. */
+[data-theme='xp'] [data-slot='combobox-search'] {
+  border-color: var(--menu-edge);
+
+  & svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+/* Dialogs are windows: a blue frame, a glossy title bar and the window face below. */
+[data-theme='xp'] [data-slot='alert-dialog-content'] {
+  overflow: hidden;
+  border: 3px solid var(--window-frame);
+  border-top: 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--window-body);
+  box-shadow: var(--float-shadow);
+}
+
+[data-theme='xp'] [data-slot='alert-dialog-title'] {
+  margin: -1.5rem -1.5rem 0.25rem;
+  padding: 0.375rem 0.625rem;
+  background: var(--window-title);
+  color: var(--window-title-foreground);
+  font-family: var(--window-title-font);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: left;
+  text-shadow: 1px 1px var(--window-frame);
+}
+
+/*
+ * Scroll bars, after XP.css's Luna scroll bar: a 17-pixel warm track, a periwinkle thumb with a
+ * white rim and a ribbed grip, and arrow buttons that match the drop-down's arrow. The glyphs are
+ * XP.css's pixel chevrons, drawn in `--nf-iris-850`.
+ */
+[data-theme='xp']::-webkit-scrollbar,
+[data-theme='xp'] ::-webkit-scrollbar {
+  width: 17px;
+  height: 17px;
+}
+
+[data-theme='xp']::-webkit-scrollbar-track,
+[data-theme='xp'] ::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+[data-theme='xp']::-webkit-scrollbar-thumb,
+[data-theme='xp'] ::-webkit-scrollbar-thumb {
+  border: 1px solid var(--scrollbar-thumb-edge);
+  border-radius: 3px;
+  background: var(--scrollbar-grip) center / 7px 8px no-repeat, var(--scrollbar-thumb);
+  box-shadow: inset -3px 0 var(--scrollbar-thumb-shade), inset 1px 1px var(--scrollbar-thumb-shade);
+}
+
+[data-theme='xp']::-webkit-scrollbar-button,
+[data-theme='xp'] ::-webkit-scrollbar-button {
+  display: none;
+}
+
+[data-theme='xp']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='xp'] ::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='xp']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='xp'] ::-webkit-scrollbar-button:vertical:end:increment {
+  display: block;
+  height: 17px;
+  border: 1px solid var(--scrollbar-thumb-edge);
+  border-radius: 3px;
+}
+
+[data-theme='xp']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='xp'] ::-webkit-scrollbar-button:vertical:start:decrement {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M8 5h1M7 6h3M6 7h5M5 8h3m1 0h3M4 9h3m3 0h3M5 10h1m5 0h1'/%3E%3C/svg%3E")
+      center / 17px 17px no-repeat,
+    var(--dropdown-arrow);
+}
+
+[data-theme='xp']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='xp'] ::-webkit-scrollbar-button:vertical:end:increment {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M5 6h1m5 0h1M4 7h3m3 0h3M5 8h3m1 0h3M6 9h5M7 10h3M8 11h1'/%3E%3C/svg%3E")
+      center / 17px 17px no-repeat,
+    var(--dropdown-arrow);
+}
+
+[data-theme='xp']::-webkit-scrollbar-corner,
+[data-theme='xp'] ::-webkit-scrollbar-corner {
+  background: var(--window-body);
+}

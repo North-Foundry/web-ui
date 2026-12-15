@@ -11,7 +11,7 @@ export const inputGroupButtonVariants = cva(
     items-center
     gap-2
 
-    text-sm
+    text-control
 
     shadow-none
 
@@ -23,7 +23,7 @@ export const inputGroupButtonVariants = cva(
         xs: `
           gap-1
 
-          h-6
+          h-control-xs
           px-2
 
           rounded-sm
@@ -35,7 +35,7 @@ export const inputGroupButtonVariants = cva(
         sm: `
           gap-1.5
 
-          h-8
+          h-control-sm
           px-2.5
 
           rounded-md
@@ -43,7 +43,7 @@ export const inputGroupButtonVariants = cva(
           has-[>svg]:px-2.5
         `,
         'icon-xs': `
-          size-6
+          size-control-xs
           p-0
 
           rounded-sm
@@ -51,7 +51,7 @@ export const inputGroupButtonVariants = cva(
           has-[>svg]:p-0
         `,
         'icon-sm': `
-          size-8
+          size-control-sm
           p-0
 
           has-[>svg]:p-0

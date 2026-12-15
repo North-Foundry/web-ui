@@ -25,6 +25,8 @@ const delegatedProps = reactiveOmit(props, 'class', 'variant', 'size');
 <template>
   <AlertDialogAction
     data-slot="alert-dialog-action"
+    :data-variant="variant ?? 'default'"
+    :data-size="size ?? 'default'"
     v-bind="delegatedProps"
     :class="cn(buttonVariants({ variant, size }), props.class)"
   >

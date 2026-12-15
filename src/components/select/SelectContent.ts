@@ -33,9 +33,12 @@ export const selectContentClasses = `
 `;
 
 /**
- * Extra classes when the list is positioned next to the trigger: a small gap on its side.
+ * Extra classes when the list is positioned next to the trigger: exactly the trigger's width, as
+ * the combobox's list is, and a small gap on its side. Long options wrap instead of widening it.
  */
 export const selectContentPopperClasses = `
+  w-(--reka-select-trigger-width)
+
   data-[side=bottom]:translate-y-1
   data-[side=left]:-translate-x-1
   data-[side=right]:translate-x-1
@@ -48,11 +51,10 @@ export const selectContentPopperClasses = `
 export const selectViewportClasses = 'p-1';
 
 /**
- * Extra viewport classes next to the trigger: at least as wide as the trigger.
+ * Extra viewport classes next to the trigger: the list's full width.
  */
 export const selectViewportPopperClasses = `
   h-(--reka-select-trigger-height)
   w-full
-  min-w-(--reka-select-trigger-width)
   scroll-my-1
 `;

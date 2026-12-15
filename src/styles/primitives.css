@@ -66,11 +66,68 @@
   --nf-red-400: #e8877d;
   --nf-red-600: #ba3533;
 
+  /*
+   * XP theme families, used only by `themes/xp.css`. Where an XP colour lies within 2.5 ΔE of a
+   * graphite or blue step, the theme reuses that step instead (white, the pale button and focus
+   * tints, the selection blue).
+   */
+
+  /* Sand: the warm window face and its bevel shades. */
+  --nf-sand-100: #ece9d8;
+  --nf-sand-200: #d8d0c4;
+  --nf-sand-300: #cac8bb;
+  --nf-sand-400: #aca899;
+  --nf-sand-500: #9d9c99;
+  --nf-sand-600: #716f64;
+  --nf-sand-700: #55534a;
+
+  /* Luna: the saturated title-bar blues, the field edge and the focus glow. */
+  --nf-luna-300: #98b8ea;
+  --nf-luna-400: #7f9db9;
+  --nf-luna-450: #0997ff;
+  --nf-luna-500: #0066ff;
+  --nf-luna-550: #0058ee;
+  --nf-luna-650: #003dd7;
+  --nf-luna-700: #0000ff;
+  --nf-luna-850: #003c74;
+
+  /*
+   * Iris: the drop-down arrow button and the scroll bar — the thumb's face, the edges, the grip
+   * lines and the glyph. The arrow's faces reuse blue steps.
+   */
+  --nf-iris-200: #c8d6fb;
+  --nf-iris-300: #b8cbf6;
+  --nf-iris-350: #8cb0f8;
+  --nf-iris-400: #97aee2;
+  --nf-iris-500: #7d9df1;
+  --nf-iris-600: #838fda;
+  --nf-iris-850: #4d6185;
+
+  /* Amber: the glow around a hovered control. */
+  --nf-amber-100: #fff0cf;
+  --nf-amber-200: #fdd889;
+  --nf-amber-300: #fbc761;
+  --nf-amber-400: #f8b636;
+  --nf-amber-500: #e5a01a;
+
+  /* Green: check marks only. */
+  --nf-green-600: #21a121;
+
   /* Typography. */
   --nf-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   --nf-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --nf-font-serif: Newsreader, 'Iowan Old Style', Georgia, serif;
   --nf-font-hand: 'Architects Daughter', 'Segoe Print', 'Bradley Hand', cursive;
+
+  /*
+   * XP typography, after XP.css: its pixelated MS Sans Serif and Perfect DOS VGA 437, bundled in
+   * `fonts.css`, then the system faces of the era as fallbacks.
+   */
+  --nf-font-ms-sans-serif: 'Pixelated MS Sans Serif', Tahoma, Arial, sans-serif;
+  --nf-font-trebuchet: 'Trebuchet MS', 'Lucida Grande', sans-serif;
+  --nf-font-dos-vga: 'Perfect DOS VGA 437', 'Lucida Console', 'Courier New', monospace;
+  --nf-font-palatino: 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
+  --nf-font-comic: 'Comic Sans MS', 'Comic Neue', cursive;
 
   --nf-weight-book: 450;
   --nf-weight-medium: 500;
@@ -91,6 +148,29 @@
   --nf-leading-tight: 1.02;
   --nf-leading-snug: 1.22;
   --nf-leading-normal: 1.62;
+
+  /*
+   * Control scale: the heights of buttons, fields and their compact steps, and the text and line
+   * height set inside them. Themes pick one scale and expose it as `--control-*`.
+   */
+  --nf-control-xs: 1.5rem;
+  --nf-control-sm: 2rem;
+  --nf-control-md: 2.25rem;
+  --nf-control-lg: 2.5rem;
+  --nf-text-control: 0.875rem;
+  --nf-leading-control: 1.25rem;
+  --nf-text-control-touch: 1rem;
+  --nf-leading-control-touch: 1.5rem;
+
+  /*
+   * XP control scale: XP.css's compact proportions, enlarged to about nine tenths of the default
+   * scale so the theme sits comfortably on modern screens. Its text is `--nf-text-caption`.
+   */
+  --nf-control-xp-xs: 1.375rem;
+  --nf-control-xp-sm: 1.75rem;
+  --nf-control-xp-md: 2rem;
+  --nf-control-xp-lg: 2.25rem;
+  --nf-leading-xp: 1rem;
 
   --nf-tracking-tight: -0.028em;
   --nf-tracking-snug: -0.01em;
@@ -113,6 +193,9 @@
    */
   --nf-shadow-float-dark: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 18px 40px -12px rgb(0 0 0 / 0.7);
   --nf-shadow-float-light: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 18px 40px -12px rgb(14 17 22 / 0.18);
+
+  /* XP menus and windows: a short, hard drop shadow to the lower right. */
+  --nf-shadow-float-xp: 2px 2px 4px rgb(0 0 0 / 0.35);
 
   --nf-duration-fast: 120ms;
   --nf-duration-base: 220ms;

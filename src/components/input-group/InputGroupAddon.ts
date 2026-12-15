@@ -18,7 +18,7 @@ export const inputGroupAddonVariants = cva(
     h-auto
     py-1.5
 
-    text-sm
+    text-control
     font-medium
     text-muted-foreground
 

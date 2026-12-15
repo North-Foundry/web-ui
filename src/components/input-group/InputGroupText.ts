@@ -6,7 +6,7 @@ export const inputGroupTextClasses = `
   items-center
   gap-2
 
-  text-sm
+  text-control
   text-muted-foreground
 
   [&_svg]:pointer-events-none

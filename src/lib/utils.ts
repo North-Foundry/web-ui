@@ -1,5 +1,28 @@
 import { type ClassValue, clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+/**
+ * tailwind-merge taught the theme's own scales. Without them it reads `text-control` or
+ * `text-caption` as a text colour and drops it next to `text-foreground`, and it cannot tell that
+ * `h-control` and `h-12` set the same property.
+ */
+const twMerge = extendTailwindMerge({
+  extend: {
+    theme: {
+      text: [
+        'micro',
+        'caption',
+        'lede',
+        'title',
+        'headline',
+        'display',
+        'control',
+        'control-touch',
+      ],
+      spacing: ['control', 'control-xs', 'control-sm', 'control-lg'],
+    },
+  },
+});
 
 /**
  * Joins class names, letting later Tailwind utilities win over conflicting earlier ones.

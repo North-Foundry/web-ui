@@ -109,7 +109,7 @@ export const comboboxSearchClasses = `
   items-center
   gap-2
 
-  h-9
+  h-control
   px-2
 
   border-b
@@ -131,7 +131,7 @@ export const comboboxInputClasses = `
 
   bg-transparent
 
-  text-sm
+  text-control
   text-foreground
 
   outline-none
@@ -167,7 +167,7 @@ export const comboboxItemClasses = `
 
   rounded-sm
 
-  text-sm
+  text-control
 
   outline-hidden
   cursor-default
@@ -196,7 +196,7 @@ export const comboboxMessageClasses = `
   py-6
 
   text-center
-  text-sm
+  text-control
   text-muted-foreground
 `;
 

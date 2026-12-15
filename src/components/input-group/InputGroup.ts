@@ -14,7 +14,7 @@ export const inputGroupClasses = `
   flex
   items-center
 
-  h-9
+  h-control
   w-full
   min-w-0
 

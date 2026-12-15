@@ -27,7 +27,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
   >
     <RadioGroupIndicator data-slot="radio-group-indicator" :class="radioGroupIndicatorClasses">
       <slot v-bind="slotProps">
-        <Circle class="size-2 fill-current" />
+        <Circle data-slot="radio-group-dot" class="size-2 fill-current" />
       </slot>
     </RadioGroupIndicator>
   </RadioGroupItem>

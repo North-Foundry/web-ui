@@ -18,15 +18,15 @@ export const selectTriggerClasses = `
 
   bg-transparent
 
-  text-sm
+  text-control
 
   shadow-xs
   transition-[color,box-shadow]
   outline-none
 
   data-placeholder:text-muted-foreground
-  data-[size=default]:h-9
-  data-[size=sm]:h-8
+  data-[size=default]:h-control
+  data-[size=sm]:h-control-sm
   focus-visible:border-ring
   focus-visible:ring-3
   focus-visible:ring-ring/50

@@ -1,0 +1,326 @@
+/*
+ * XP theme — a nostalgic desktop skin after XP.css: warm window faces, glossy blue title bars,
+ * gradient buttons with an amber hover glow and green check marks.
+ *
+ * Active on any element with `data-theme="xp"`, usually `<html>`. It defines the same semantic
+ * contract as `north-foundry.css`, in the same two colour schemes:
+ *
+ * - dark, a night variant with the same blue chrome, on the themed element and on any `.dark`
+ *   element inside it;
+ * - paper, the classic daylight look, on any `.paper` element inside it or on the themed element
+ *   itself.
+ *
+ * Every selector carries `[data-theme='xp']`, so each one outranks its North Foundry counterpart
+ * and the scheme classes nest as they do there. Besides the shared contract, control scale
+ * included, it adds chrome tokens (`--control-face*`, `--control-edge`, `--control-foreground`,
+ * `--control-*-glow`, `--check-*`, `--field-*`, `--window-*`, `--menu-*`, `--dropdown-*`,
+ * `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`) that only `xp-chrome.css` reads. This file
+ * only refers to primitives.
+ */
+
+/* Shared by both schemes. */
+[data-theme='xp'] {
+  --radius: var(--nf-radius-md);
+
+  /*
+   * Control scale: XP.css's compact controls, a step smaller than the default scale but not its
+   * 23-pixel original, with 13-pixel text.
+   */
+  --control-size-xs: var(--nf-control-xp-xs);
+  --control-size-sm: var(--nf-control-xp-sm);
+  --control-size: var(--nf-control-xp-md);
+  --control-size-lg: var(--nf-control-xp-lg);
+  --control-text: var(--nf-text-caption);
+  --control-leading: var(--nf-leading-xp);
+
+  /* XP keeps its compact field text on small screens too; iOS may zoom in on focus. */
+  --control-text-touch: var(--nf-text-caption);
+  --control-leading-touch: var(--nf-leading-xp);
+
+  --font-family-sans: var(--nf-font-ms-sans-serif);
+  --font-family-mono: var(--nf-font-dos-vga);
+  --font-family-serif: var(--nf-font-palatino);
+  --font-family-hand: var(--nf-font-comic);
+
+  /* The glossy title bar: a bright rim, a deep band and a dark lower lip. */
+  --window-title: linear-gradient(
+    180deg,
+    var(--nf-luna-450),
+    var(--nf-luna-550) 8%,
+    var(--nf-luna-550) 40%,
+    var(--nf-luna-500) 88%,
+    var(--nf-luna-500) 93%,
+    var(--nf-luna-650) 96%,
+    var(--nf-luna-650)
+  );
+  --window-title-foreground: var(--nf-graphite-25);
+  --window-title-font: var(--nf-font-trebuchet);
+  --window-frame: var(--nf-luna-650);
+
+  /* Hover lights a control from inside in amber; focus does it in pale blue. */
+  --control-hover-glow:
+    inset -1px 1px var(--nf-amber-100), inset 1px 2px var(--nf-amber-200),
+    inset -2px 2px var(--nf-amber-300), inset 2px -2px var(--nf-amber-500);
+  --control-focus-glow:
+    inset -1px 1px var(--nf-blue-200), inset 1px 2px var(--nf-luna-300),
+    inset -2px 2px var(--nf-blue-300), inset 2px -2px var(--nf-luna-300);
+  --check-hover-glow: inset -2px -2px var(--nf-amber-400), inset 2px 2px var(--nf-amber-200);
+  --check-mark: var(--nf-green-600);
+
+  /*
+   * The drop-down arrow button: pale periwinkle at rest, nearly white on hover and saturated
+   * while pressed, as in XP.css. The same button sits on either ground.
+   */
+  --dropdown-arrow: linear-gradient(
+    160deg,
+    var(--nf-blue-200),
+    var(--nf-blue-300) 60%,
+    var(--nf-blue-350)
+  );
+  --dropdown-arrow-edge: var(--nf-iris-300);
+  --dropdown-arrow-hover: linear-gradient(160deg, var(--nf-graphite-25), var(--nf-blue-200));
+  --dropdown-arrow-hover-edge: var(--nf-iris-400);
+  --dropdown-arrow-pressed: linear-gradient(160deg, var(--nf-iris-500), var(--nf-luna-300));
+  --dropdown-arrow-pressed-edge: var(--nf-iris-600);
+  --dropdown-arrow-glyph: var(--nf-iris-850);
+
+  /* The Luna scroll bar: a warm track and a periwinkle thumb with a ribbed grip. */
+  --scrollbar-track: linear-gradient(
+    90deg,
+    var(--nf-sand-100),
+    var(--nf-graphite-50) 6%,
+    var(--nf-graphite-25) 80%,
+    var(--nf-sand-100)
+  );
+  --scrollbar-thumb: var(--nf-iris-200);
+  --scrollbar-thumb-edge: var(--nf-graphite-25);
+  --scrollbar-thumb-shade: var(--nf-iris-300);
+  --scrollbar-grip: repeating-linear-gradient(
+    180deg,
+    var(--nf-graphite-50) 0 1px,
+    var(--nf-iris-350) 1px 2px
+  );
+}
+
+/* Dark scheme. */
+[data-theme='xp'],
+[data-theme='xp'].dark,
+[data-theme='xp'] .dark {
+  color-scheme: dark;
+
+  /* Surfaces and text. */
+  --background: var(--nf-graphite-900);
+  --foreground: var(--nf-graphite-50);
+
+  --card: var(--nf-graphite-850);
+  --card-foreground: var(--nf-graphite-50);
+
+  --popover: var(--nf-graphite-850);
+  --popover-foreground: var(--nf-graphite-50);
+
+  --muted: var(--nf-graphite-800);
+  --muted-foreground: var(--nf-graphite-250);
+
+  --faint-foreground: var(--nf-graphite-350);
+
+  /* Actions. */
+  --primary: var(--nf-luna-450);
+  --primary-foreground: var(--nf-graphite-950);
+
+  --secondary: var(--nf-graphite-800);
+  --secondary-foreground: var(--nf-graphite-50);
+
+  /* Highlighted menu items take the selection blue, as XP menus do. */
+  --accent: var(--nf-blue-700);
+  --accent-foreground: var(--nf-graphite-25);
+
+  --destructive: var(--nf-red-400);
+  --destructive-foreground: var(--nf-graphite-950);
+
+  /* Lines and focus. */
+  --border: var(--nf-graphite-600);
+  --input: var(--nf-graphite-550);
+  --ring: var(--nf-luna-450);
+
+  --rule: var(--nf-graphite-600);
+  --rule-strong: var(--nf-graphite-400);
+
+  /* Editorial. */
+  --signal: var(--nf-luna-450);
+  --signal-soft: color-mix(in oklab, var(--nf-luna-450) 16%, transparent);
+
+  --link: var(--nf-luna-450);
+  --link-decoration: color-mix(in oklab, var(--nf-luna-450) 70%, transparent);
+
+  --selection: var(--nf-blue-700);
+  --selection-foreground: var(--nf-graphite-25);
+
+  --annotation: var(--nf-amber-300);
+  --float-shadow: var(--nf-shadow-float-xp);
+
+  --scrim: color-mix(in oklab, var(--nf-graphite-950) 60%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nf-graphite-700);
+  --tone-ink-2: var(--nf-graphite-550);
+  --tone-ink-3: var(--nf-graphite-400);
+  --tone-ink-4: var(--nf-graphite-200);
+  --tone-ink-5: var(--nf-graphite-50);
+
+  --tone-signal-1: var(--nf-luna-850);
+  --tone-signal-2: var(--nf-luna-650);
+  --tone-signal-3: var(--nf-luna-550);
+  --tone-signal-4: var(--nf-luna-450);
+  --tone-signal-5: var(--nf-luna-300);
+
+  /* Chrome: the daylight button and box, cast in graphite. */
+  --control-face: linear-gradient(
+    180deg,
+    var(--nf-graphite-700),
+    var(--nf-graphite-800) 86%,
+    var(--nf-graphite-850)
+  );
+  --control-face-pressed: linear-gradient(
+    180deg,
+    var(--nf-graphite-900),
+    var(--nf-graphite-800) 8%,
+    var(--nf-graphite-800) 94%,
+    var(--nf-graphite-700)
+  );
+  --control-edge: var(--nf-graphite-500);
+  --control-foreground: var(--nf-graphite-50);
+
+  --check-face: linear-gradient(135deg, var(--nf-graphite-850), var(--nf-graphite-700));
+  --check-edge: var(--nf-graphite-400);
+  --check-disabled-edge: var(--nf-graphite-600);
+
+  /* The slider's groove: a sunken line, shaded above and left, lit below and right. */
+  --trackbar-groove: var(--nf-graphite-900);
+  --trackbar-shade: var(--nf-graphite-950);
+  --trackbar-light: var(--nf-graphite-600);
+
+  --field: var(--nf-graphite-950);
+  --field-edge: var(--nf-graphite-550);
+
+  --window-body: var(--nf-graphite-850);
+
+  --menu-edge: var(--nf-graphite-550);
+  --menu-heading: var(--nf-luna-450);
+  --dropdown-list-edge: var(--nf-graphite-400);
+
+  /* Group boxes: a quiet edge and the legend in the heading blue. */
+  --groupbox-edge: var(--nf-graphite-600);
+  --groupbox-legend: var(--nf-luna-450);
+}
+
+/*
+ * Paper scheme: the daylight desktop. Windows and the page share the sand face; fields, cards and
+ * menus are white, as they were.
+ */
+[data-theme='xp'].paper,
+[data-theme='xp'] .paper {
+  color-scheme: light;
+
+  /* Surfaces and text. */
+  --background: var(--nf-sand-100);
+  --foreground: var(--nf-graphite-950);
+
+  --card: var(--nf-graphite-25);
+  --card-foreground: var(--nf-graphite-950);
+
+  --popover: var(--nf-graphite-25);
+  --popover-foreground: var(--nf-graphite-950);
+
+  --muted: var(--nf-graphite-50);
+  --muted-foreground: var(--nf-sand-700);
+
+  --faint-foreground: var(--nf-sand-600);
+
+  /* Actions. */
+  --primary: var(--nf-blue-700);
+  --primary-foreground: var(--nf-graphite-25);
+
+  --secondary: var(--nf-graphite-75);
+  --secondary-foreground: var(--nf-graphite-950);
+
+  --accent: var(--nf-blue-700);
+  --accent-foreground: var(--nf-graphite-25);
+
+  --destructive: var(--nf-red-600);
+  --destructive-foreground: var(--nf-graphite-25);
+
+  /* Lines and focus. */
+  --border: var(--nf-sand-400);
+  --input: var(--nf-luna-400);
+  --ring: var(--nf-blue-700);
+
+  --rule: var(--nf-sand-400);
+  --rule-strong: var(--nf-sand-600);
+
+  /* Editorial. */
+  --signal: var(--nf-luna-550);
+  --signal-soft: color-mix(in oklab, var(--nf-luna-550) 12%, transparent);
+
+  --link: var(--nf-luna-700);
+  --link-decoration: color-mix(in oklab, var(--nf-luna-700) 70%, transparent);
+
+  --selection: var(--nf-blue-700);
+  --selection-foreground: var(--nf-graphite-25);
+
+  --annotation: var(--nf-luna-550);
+  --float-shadow: var(--nf-shadow-float-xp);
+
+  --scrim: color-mix(in oklab, var(--nf-graphite-950) 30%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nf-sand-200);
+  --tone-ink-2: var(--nf-sand-400);
+  --tone-ink-3: var(--nf-sand-600);
+  --tone-ink-4: var(--nf-sand-700);
+  --tone-ink-5: var(--nf-graphite-950);
+
+  --tone-signal-1: var(--nf-luna-300);
+  --tone-signal-2: var(--nf-luna-450);
+  --tone-signal-3: var(--nf-luna-550);
+  --tone-signal-4: var(--nf-luna-650);
+  --tone-signal-5: var(--nf-luna-850);
+
+  /* Chrome. */
+  --control-face: linear-gradient(
+    180deg,
+    var(--nf-graphite-25),
+    var(--nf-graphite-75) 86%,
+    var(--nf-sand-200)
+  );
+  --control-face-pressed: linear-gradient(
+    180deg,
+    var(--nf-sand-200),
+    var(--nf-graphite-75) 8%,
+    var(--nf-graphite-75) 94%,
+    var(--nf-graphite-50)
+  );
+  --control-edge: var(--nf-luna-850);
+  --control-foreground: var(--nf-graphite-950);
+
+  --check-face: linear-gradient(135deg, var(--nf-graphite-100), var(--nf-graphite-25));
+  --check-edge: var(--nf-luna-850);
+  --check-disabled-edge: var(--nf-sand-300);
+
+  /* The slider's groove, as XP.css draws it. */
+  --trackbar-groove: var(--nf-sand-100);
+  --trackbar-shade: var(--nf-sand-500);
+  --trackbar-light: var(--nf-graphite-25);
+
+  --field: var(--nf-graphite-25);
+  --field-edge: var(--nf-luna-400);
+
+  --window-body: var(--nf-sand-100);
+
+  --menu-edge: var(--nf-sand-400);
+  --menu-heading: var(--nf-luna-650);
+  --dropdown-list-edge: var(--nf-graphite-950);
+
+  /* Group boxes, as XP.css draws them: a pale warm edge and a blue legend. */
+  --groupbox-edge: var(--nf-sand-200);
+  --groupbox-legend: var(--nf-luna-650);
+}

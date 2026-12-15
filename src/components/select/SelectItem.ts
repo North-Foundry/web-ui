@@ -14,7 +14,7 @@ export const selectItemClasses = `
 
   rounded-sm
 
-  text-sm
+  text-control
 
   outline-hidden
   cursor-default

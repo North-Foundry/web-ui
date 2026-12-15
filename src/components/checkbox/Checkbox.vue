@@ -27,8 +27,8 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
   >
     <CheckboxIndicator data-slot="checkbox-indicator" :class="checkboxIndicatorClasses">
       <slot :state="state">
-        <Minus v-if="state === 'indeterminate'" class="size-3.5" />
-        <Check v-else class="size-3.5" />
+        <Minus v-if="state === 'indeterminate'" data-slot="checkbox-mixed-mark" class="size-3.5" />
+        <Check v-else data-slot="checkbox-check-mark" class="size-3.5" />
       </slot>
     </CheckboxIndicator>
   </CheckboxRoot>

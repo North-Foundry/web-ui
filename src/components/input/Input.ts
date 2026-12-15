@@ -4,7 +4,7 @@
 export const inputClasses = `
   flex
 
-  h-9
+  h-control
   w-full
   min-w-0
   px-3
@@ -16,9 +16,9 @@ export const inputClasses = `
 
   bg-transparent
 
-  text-base
+  text-control-touch
   text-foreground
-  md:text-sm
+  md:text-control
 
   shadow-xs
   transition-[color,box-shadow]

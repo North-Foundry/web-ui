@@ -115,6 +115,18 @@
   --text-display: var(--nf-text-display);
   --text-display--line-height: var(--nf-leading-tight);
 
+  /* The control scale: `h-control`, `size-control-sm`, `text-control` and so on. */
+  --spacing-control-xs: var(--control-size-xs);
+  --spacing-control-sm: var(--control-size-sm);
+  --spacing-control: var(--control-size);
+  --spacing-control-lg: var(--control-size-lg);
+
+  --text-control: var(--control-text);
+  --text-control--line-height: var(--control-leading);
+
+  --text-control-touch: var(--control-text-touch);
+  --text-control-touch--line-height: var(--control-leading-touch);
+
   --font-weight-book: var(--nf-weight-book);
   --font-weight-medium: var(--nf-weight-medium);
   --font-weight-semibold: var(--nf-weight-semibold);

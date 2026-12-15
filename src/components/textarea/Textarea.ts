@@ -18,9 +18,9 @@ export const textareaClasses = `
 
   bg-transparent
 
-  text-base
+  text-control-touch
   text-foreground
-  md:text-sm
+  md:text-control
 
   shadow-xs
   transition-[color,box-shadow]

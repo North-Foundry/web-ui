@@ -6,7 +6,7 @@ export const labelClasses = `
   items-center
   gap-2
 
-  text-sm
+  text-control
   font-medium
   leading-none
   text-foreground

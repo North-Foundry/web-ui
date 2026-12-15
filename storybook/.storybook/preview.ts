@@ -24,9 +24,38 @@ const withScheme: Decorator = (story, context) => {
   return story();
 };
 
+/**
+ * Puts the theme picked in the toolbar on `<html>` as `data-theme`. North Foundry is the default
+ * and needs no attribute; any other theme remaps the semantic tokens under its own selector.
+ */
+const withTheme: Decorator = (story, context) => {
+  const theme = context.globals.theme;
+  const root = document.documentElement;
+  if (theme && theme !== 'north-foundry') {
+    root.dataset.theme = theme;
+  } else {
+    delete root.dataset.theme;
+  }
+  return story();
+};
+
 /** Global settings shared by every story: marks are small, so they read better centred. */
 const preview: Preview = {
-  decorators: [withScheme],
+  decorators: [withScheme, withTheme],
+  globalTypes: {
+    theme: {
+      description: 'Theme of the shared UI',
+      toolbar: {
+        title: 'Theme',
+        icon: 'paintbrush',
+        items: [
+          { value: 'north-foundry', title: 'North Foundry' },
+          { value: 'xp', title: 'XP' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
   parameters: {
     layout: 'centered',
     backgrounds: { options: backgrounds },
@@ -35,6 +64,7 @@ const preview: Preview = {
     },
   },
   initialGlobals: {
+    theme: 'north-foundry',
     backgrounds: { value: 'dark' },
   },
 };

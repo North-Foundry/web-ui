@@ -4,10 +4,12 @@
  *   @import 'tailwindcss';
  *   @import '@north-foundry/web-ui/styles.css';
  *
- * Primitives, semantic tokens and the Tailwind bridge. It has to come after `tailwindcss` so the
- * theme's utilities are part of the same build.
+ * Primitives, semantic tokens, the Tailwind bridge and the XP theme's chrome. It has to come after
+ * `tailwindcss` so the theme's utilities are part of the same build. Set `data-theme="xp"` on
+ * `<html>` to switch to the XP theme.
  */
 @import './tokens.css';
 @import './tailwind.css';
 @import './base.css';
 @import './utilities.css';
+@import './themes/xp-chrome.css';
