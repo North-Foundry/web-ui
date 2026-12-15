@@ -98,7 +98,8 @@ export interface NorthArrowOptions {
   /**
    * Palette to dither against. `dark` (the default) is the site ground; `light` is for pale pages.
    * The tones come from the theme's `--tone-*` tokens in the matching scheme (`.dark` or `.paper`),
-   * read at mount; without the theme stylesheet the built-in North Foundry tones are used.
+   * read at mount and again whenever the page's theme changes; without the theme stylesheet the
+   * built-in North Foundry tones are used.
    */
   ground?: Ground;
   /**
@@ -124,7 +125,8 @@ export interface NorthArrowHandle {
    */
   update(options?: NorthArrowOptions): void;
   /**
-   * Stops the animation loop and drops the effect. The canvas keeps its last frame.
+   * Stops the animation loop, stops following theme changes and drops the effect. The canvas
+   * keeps its last frame.
    */
   destroy(): void;
 }
@@ -283,6 +285,18 @@ export function mountNorthArrow(
     }
   };
 
+  /**
+   * Themes switch by changing the class or `data-theme` of `<html>` or `<body>`, or by following
+   * the system's light or dark setting. Any of these can remap the `--tone-*` tokens, so each one
+   * recolours the mark in place instead of waiting for the next mount.
+   */
+  const themeObserver = new MutationObserver(recolour);
+  for (const root of [document.documentElement, document.body]) {
+    themeObserver.observe(root, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+  }
+  const systemScheme = window.matchMedia('(prefers-color-scheme: dark)');
+  systemScheme.addEventListener('change', recolour);
+
   mount();
 
   return {
@@ -305,6 +319,8 @@ export function mountNorthArrow(
     },
     destroy() {
       stopAnimation();
+      themeObserver.disconnect();
+      systemScheme.removeEventListener('change', recolour);
       effect = null;
     },
   };
