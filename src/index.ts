@@ -25,6 +25,7 @@ export * from './components/christmas-tree';
 export * from './components/combobox';
 export * from './components/radio-group';
 export * from './components/select';
+export * from './components/slider';
 export * from './components/switch';
 export * from './components/input';
 export * from './components/textarea';

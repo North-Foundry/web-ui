@@ -19,6 +19,7 @@ Shared UI components for North Foundry frontends.
 - [NorthArrow](src/components/north-arrow/) — The North Foundry brand mark.
 - [RadioGroup](src/components/radio-group/) — Controls for choosing one option from a visible set.
 - [Select](src/components/select/) — A menu for choosing one option from a list.
+- [Slider](src/components/slider/) — Controls for picking a value or a range by dragging along a track.
 - [Switch](src/components/switch/) — Controls for turning settings on or off.
 - [Textarea](src/components/textarea/) — Multiline text entry.
 
