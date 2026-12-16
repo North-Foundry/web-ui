@@ -17,6 +17,7 @@ Shared UI components for North Foundry frontends.
 - [InputGroup](src/components/input-group/) — A field that joins an input or textarea with icons, text and buttons.
 - [Label](src/components/label/) — Accessible labels for form controls.
 - [NorthArrow](src/components/north-arrow/) — The North Foundry brand mark.
+- [Progress](src/components/progress/) — A bar showing how much of a task is done.
 - [RadioGroup](src/components/radio-group/) — Controls for choosing one option from a visible set.
 - [Select](src/components/select/) — A menu for choosing one option from a list.
 - [Slider](src/components/slider/) — Controls for picking a value or a range by dragging along a track.

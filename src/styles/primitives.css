@@ -72,7 +72,10 @@
    * tints, the selection blue).
    */
 
-  /* Sand: the warm window face, its bevel shades and the tree view's dotted lines. */
+  /*
+   * Sand: the warm window face, its bevel shades, the tree view's dotted lines and the progress
+   * bar's edge.
+   */
   --nf-sand-100: #ece9d8;
   --nf-sand-200: #d8d0c4;
   --nf-sand-300: #cac8bb;
@@ -80,6 +83,7 @@
   --nf-sand-500: #9d9c99;
   --nf-sand-550: #808080;
   --nf-sand-600: #716f64;
+  --nf-sand-650: #686868;
   --nf-sand-700: #55534a;
 
   /* Luna: the saturated title-bar blues, the field edge and the focus glow. */
@@ -111,7 +115,12 @@
   --nf-amber-400: #f8b636;
   --nf-amber-500: #e5a01a;
 
-  /* Green: check marks only. */
+  /* Green: check marks, and the glossy fill of a progress bar. */
+  --nf-green-100: #acedad;
+  --nf-green-200: #8fe791;
+  --nf-green-300: #7be47d;
+  --nf-green-400: #4cda50;
+  --nf-green-500: #2ed330;
   --nf-green-600: #21a121;
 
   /* Typography. */

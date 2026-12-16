@@ -27,6 +27,18 @@
 }
 
 @theme inline {
+  --animate-progress-indeterminate: progress-indeterminate 1.5s ease-in-out infinite;
+
+  @keyframes progress-indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+
+    to {
+      transform: translateX(300%);
+    }
+  }
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 

@@ -14,8 +14,8 @@
  * and the scheme classes nest as they do there. Besides the shared contract, control scale
  * included, it adds chrome tokens (`--control-face*`, `--control-edge`, `--control-foreground`,
  * `--control-*-glow`, `--check-*`, `--field-*`, `--window-*`, `--menu-*`, `--dropdown-*`,
- * `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`) that only `xp-chrome.css` reads.
- * This file only refers to primitives.
+ * `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`) that only
+ * `xp-chrome.css` reads. This file only refers to primitives.
  */
 
 /* Shared by both schemes. */
@@ -99,6 +99,19 @@
     180deg,
     var(--nf-graphite-50) 0 1px,
     var(--nf-iris-350) 1px 2px
+  );
+
+  /* Progress bars: XP.css's green bar, bright at top and bottom, saturated through the middle. */
+  --progress-fill: linear-gradient(
+    180deg,
+    var(--nf-green-100) 0,
+    var(--nf-green-300) 14%,
+    var(--nf-green-400) 28%,
+    var(--nf-green-500) 42%,
+    var(--nf-green-400) 57%,
+    var(--nf-green-300) 71%,
+    var(--nf-green-200) 85%,
+    var(--nf-graphite-25)
   );
 }
 
@@ -214,6 +227,10 @@
 
   /* Tree views: the dotted connector lines and the edge of the plus and minus boxes. */
   --tree-line: var(--nf-graphite-500);
+
+  /* Progress bars: a dark well, its edge and the gaps between the bar's blocks. */
+  --progress-well: var(--nf-graphite-950);
+  --progress-edge: var(--nf-graphite-550);
 }
 
 /*
@@ -329,4 +346,8 @@
 
   /* Tree views: XP.css's grey dotted lines and plus and minus boxes. */
   --tree-line: var(--nf-sand-550);
+
+  /* Progress bars: XP.css's white well, its grey edge and the gaps between the bar's blocks. */
+  --progress-well: var(--nf-graphite-25);
+  --progress-edge: var(--nf-sand-650);
 }

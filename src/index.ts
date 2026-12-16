@@ -23,6 +23,7 @@ export * from './components/calendar';
 export * from './components/checkbox';
 export * from './components/christmas-tree';
 export * from './components/combobox';
+export * from './components/progress';
 export * from './components/radio-group';
 export * from './components/select';
 export * from './components/slider';
