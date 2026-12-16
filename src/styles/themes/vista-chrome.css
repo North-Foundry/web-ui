@@ -1,8 +1,8 @@
 /*
  * Vista theme chrome: the shapes that colour tokens cannot carry, starting with the two-tone
  * glossy push buttons that light up blue, the sunken check boxes, the text fields with a darker
- * top edge, the drop-down select and its list, the dotted tree view, the jewel radio buttons, the
- * tabs standing on their panel and the glossy progress bars.
+ * top edge, the drop-down select, the combo box and their list, the dotted tree view, the jewel
+ * radio buttons, the tabs standing on their panel and the glossy progress bars.
  *
  * Applies only inside `[data-theme='vista']` and finds components by their `data-slot` (and, for
  * buttons, `data-variant`). It reads the chrome tokens of `vista.css`, so it follows the scheme it
@@ -295,11 +295,12 @@
 }
 
 /*
- * Drop-downs, after 7.css: the select's push button with 7.css's pixel triangle at its right edge,
- * painted in `--dropdown-glyph` through a mask in place of the chevron. Focus draws a pale blue
- * inner ring and the dotted rectangle.
+ * Drop-downs, after 7.css: push buttons with 7.css's pixel triangle at the right edge, painted in
+ * `--dropdown-glyph` through a mask in place of the trigger's chevron. Focus draws a pale blue
+ * inner ring and the dotted rectangle. The combobox takes the same triangle on its own button,
+ * below.
  */
-[data-theme='vista'] [data-slot='select-trigger'] {
+[data-theme='vista'] :is([data-slot='select-trigger'], [data-slot='combobox-trigger']) {
   padding-inline: 3px 0;
 
   & > svg:last-child {
@@ -321,12 +322,111 @@
     outline-offset: -4px;
   }
 
-  &[aria-invalid='true'] {
+  &:is([aria-invalid='true']) {
     border-color: var(--destructive);
   }
 
   &:disabled > svg:last-child {
     background: var(--dropdown-glyph-disabled);
+  }
+}
+
+/*
+ * The combobox, after 7.css's combo box: a white sunken field, edged like a text box, with a
+ * narrow push button holding the triangle fixed to its right edge. The field's edges turn blue
+ * under the pointer and deeper blue while its list is open; the button lights up blue under the
+ * pointer, fading as a push button does, and looks pressed while the list is open.
+ */
+[data-theme='vista'] [data-slot='combobox-trigger'] {
+  position: relative;
+  z-index: 0;
+  padding-inline: 4px 21px;
+  border: 1px solid;
+  border-color: var(--field-edges);
+  border-radius: 2px;
+  background: var(--field);
+  color: var(--foreground);
+  box-shadow: none;
+  font-weight: 400;
+  transition: border-color 0.5s;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    bottom: -1px;
+    z-index: -1;
+    width: 17px;
+    border: 1px solid var(--control-edge);
+    border-radius: 0 3px 3px 0;
+    pointer-events: none;
+  }
+
+  &::before {
+    background: var(--control-face);
+    box-shadow: var(--control-rim);
+  }
+
+  &::after {
+    border-color: var(--control-edge-hover);
+    background: var(--control-face-hover);
+    box-shadow: var(--control-rim);
+    opacity: 0;
+    transition: opacity 1s linear;
+  }
+
+  & > svg:last-child {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    translate: 0 -50%;
+  }
+
+  &:not(:disabled):hover {
+    border-color: var(--field-edges-hover);
+    transition-duration: 0.3s;
+
+    &::after {
+      opacity: 1;
+      transition-duration: 0.3s;
+    }
+  }
+
+  &:not(:disabled):is(:focus-visible, [data-state='open']) {
+    border-color: var(--field-edges-focus);
+    box-shadow: none;
+    outline: none;
+  }
+
+  &:not(:disabled)[data-state='open']::after {
+    border-color: var(--control-edge-pressed);
+    background: var(--control-face-pressed);
+    box-shadow: var(--control-rim-pressed);
+    opacity: 1;
+    transition-duration: 0.3s;
+  }
+
+  &[data-placeholder] {
+    color: var(--muted-foreground);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+
+  &:disabled {
+    border-color: var(--control-edge-disabled);
+    background: var(--control-face-disabled);
+    color: var(--control-foreground-disabled);
+    opacity: 1;
+
+    &::before {
+      border-color: var(--control-edge-disabled);
+      background: var(--control-face-disabled);
+      box-shadow: none;
+    }
   }
 }
 
@@ -752,12 +852,12 @@
 }
 
 /*
- * The open list of a select hangs straight off the button, as a native one does, after 7.css's
- * list box: white, with a thin grey-blue edge, a short shadow, a pixel of padding, and rows
- * highlighted in solid selection blue. Group headings read in Vista's main-instruction blue, and
- * separators are etched: a shaded line over a lit one.
+ * The open list of a select or a combobox hangs straight off its field, as a native one does,
+ * after 7.css's list box: white, with a thin grey-blue edge, a short shadow, a pixel of padding,
+ * and rows highlighted in solid selection blue. Group headings read in Vista's main-instruction
+ * blue, and separators are etched: a shaded line over a lit one.
  */
-[data-theme='vista'] [data-slot='select-content'] {
+[data-theme='vista'] :is([data-slot='select-content'], [data-slot='combobox-content']) {
   padding: 1px;
   border: 1px solid var(--dropdown-list-edge);
   border-radius: 0;
@@ -767,11 +867,25 @@
   translate: none;
 }
 
-[data-theme='vista'] [data-slot='select-viewport'] {
+[data-theme='vista'] :is([data-slot='select-viewport'], [data-slot='combobox-viewport']) {
   padding: 0;
 }
 
-[data-theme='vista'] [data-slot='select-item'] {
+/*
+ * The combobox places its list four pixels off the field rather than shifting it, so `translate`
+ * cannot take the gap back: a negative margin on the field's side does.
+ */
+[data-theme='vista'] [data-slot='combobox-content'] {
+  &[data-side='bottom'] {
+    margin-top: -4px;
+  }
+
+  &[data-side='top'] {
+    margin-bottom: -4px;
+  }
+}
+
+[data-theme='vista'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
   min-height: 0;
   padding: 2px;
   border: 0;
@@ -854,4 +968,32 @@
 
 [data-theme='vista'] [data-reka-select-viewport]::-webkit-scrollbar {
   display: block;
+}
+
+/*
+ * The combobox's search box is a 7.css text box at the top of the list, with the magnifier
+ * inside it.
+ */
+[data-theme='vista'] [data-slot='combobox-search'] {
+  margin: 2px 2px 3px;
+  padding-inline: 4px;
+  border: 1px solid;
+  border-color: var(--field-edges);
+  border-radius: 2px;
+  background: var(--field);
+  transition: border-color 0.5s;
+
+  &:hover {
+    border-color: var(--field-edges-hover);
+    transition-duration: 0.3s;
+  }
+
+  &:focus-within {
+    border-color: var(--field-edges-focus);
+  }
+
+  & svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
 }
