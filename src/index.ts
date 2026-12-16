@@ -34,3 +34,4 @@ export * from './components/label';
 export * from './components/alert-dialog';
 export * from './components/avatar';
 export * from './components/icon';
+export * from './components/tree-view';

@@ -14,8 +14,8 @@
  * and the scheme classes nest as they do there. Besides the shared contract, control scale
  * included, it adds chrome tokens (`--control-face*`, `--control-edge`, `--control-foreground`,
  * `--control-*-glow`, `--check-*`, `--field-*`, `--window-*`, `--menu-*`, `--dropdown-*`,
- * `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`) that only `xp-chrome.css` reads. This file
- * only refers to primitives.
+ * `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`) that only `xp-chrome.css` reads.
+ * This file only refers to primitives.
  */
 
 /* Shared by both schemes. */
@@ -211,6 +211,9 @@
   /* Group boxes: a quiet edge and the legend in the heading blue. */
   --groupbox-edge: var(--nf-graphite-600);
   --groupbox-legend: var(--nf-luna-450);
+
+  /* Tree views: the dotted connector lines and the edge of the plus and minus boxes. */
+  --tree-line: var(--nf-graphite-500);
 }
 
 /*
@@ -323,4 +326,7 @@
   /* Group boxes, as XP.css draws them: a pale warm edge and a blue legend. */
   --groupbox-edge: var(--nf-sand-200);
   --groupbox-legend: var(--nf-luna-650);
+
+  /* Tree views: XP.css's grey dotted lines and plus and minus boxes. */
+  --tree-line: var(--nf-sand-550);
 }

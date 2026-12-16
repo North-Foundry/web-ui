@@ -426,6 +426,176 @@
 }
 
 /*
+ * Tree views, after XP.css's `tree-view`: a white field with a thin edge, no icons, rows joined by
+ * grey dotted lines and branches opened with a plus or minus box. The rows' indent columns carry
+ * the lines: `data-guide` says whether a column continues an ancestor's line, ends a row's own
+ * branch (`elbow`) or passes it on (`tee`). The toggle column carries the stub that reaches the box
+ * or the label, and the line that drops from an open box to its children. As in XP.css, root rows
+ * have no lines of their own. Only the label of the selected row turns blue.
+ */
+[data-theme='xp'] [data-slot='tree-view'] {
+  gap: 0;
+  padding: 2px 5px;
+  border: 1px solid var(--field-edge);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--foreground);
+}
+
+[data-theme='xp'] [data-slot='tree-view-item'] {
+  gap: 0;
+  height: calc(var(--control-leading) + 4px);
+  padding-right: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-weight: 400;
+  box-shadow: none;
+
+  &:hover {
+    background: none;
+    color: inherit;
+  }
+
+  &:focus-visible [data-slot='tree-view-label'] {
+    outline: 1px dotted currentColor;
+  }
+
+  &[data-selected] [data-slot='tree-view-label'] {
+    background: var(--selection);
+    color: var(--selection-foreground);
+  }
+
+  &[data-disabled] {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+/*
+ * The columns sit edge to edge so the lines run unbroken; the label keeps XP.css's few pixels
+ * between the end of a line and the text, and the blue of a selected label pads its text.
+ */
+[data-theme='xp'] [data-slot='tree-view-toggle'] {
+  margin-right: 2px;
+}
+
+[data-theme='xp'] [data-slot='tree-view-label'] {
+  padding-inline: 2px;
+}
+
+[data-theme='xp'] [data-slot='tree-view-icon'] {
+  display: none;
+}
+
+/*
+ * Every line is a pseudo-element of its column, dotted with a two-pixel repeating pattern rather
+ * than a dotted border: a border spreads its dots to fill each piece's length, so two pieces
+ * meeting end to end can put two dots side by side. Columns are 20 pixels wide and rows an even
+ * height, and every piece starts at an edge or the centre, so the dots of all pieces stay in step.
+ */
+[data-theme='xp'] :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+  }
+}
+
+/* A vertical line through the column's centre: the whole row, or its top half on an elbow. */
+[data-theme='xp']
+  [data-slot='tree-view-guide']:is(
+    [data-guide='line'],
+    [data-guide='tee'],
+    [data-guide='elbow']
+  )::before {
+  content: '';
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(var(--tree-line) 50%, transparent 0) 0 0 / 1px 2px repeat-y;
+}
+
+[data-theme='xp'] [data-slot='tree-view-guide'][data-guide='elbow']::before {
+  bottom: 50%;
+}
+
+/* The row's own connector leaves the centre for the toggle column. */
+[data-theme='xp']
+  [data-slot='tree-view-guide']:is([data-guide='tee'], [data-guide='elbow'])::after {
+  content: '';
+  top: 50%;
+  right: 0;
+  left: 50%;
+  height: 1px;
+  background: linear-gradient(to right, var(--tree-line) 50%, transparent 0) 0 0 / 2px 1px repeat-x;
+}
+
+/*
+ * Below the root, the connector carries on into the toggle column: under the box to its centre on
+ * a branch, or across the whole column on a leaf.
+ */
+[data-theme='xp']
+  [data-slot='tree-view-item']:not([data-indent='1'])
+  [data-slot='tree-view-toggle']::before {
+  content: '';
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(to right, var(--tree-line) 50%, transparent 0) 0 0 / 2px 1px repeat-x;
+}
+
+[data-theme='xp']
+  [data-slot='tree-view-item']:not([data-indent='1'])
+  [data-slot='tree-view-toggle'][data-branch]::before {
+  right: 50%;
+}
+
+/* An open branch drops a line from its box to its first child. */
+[data-theme='xp']
+  [data-slot='tree-view-item'][data-expanded]
+  [data-slot='tree-view-toggle']::after {
+  content: '';
+  top: 50%;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(var(--tree-line) 50%, transparent 0) 0 0 / 1px 2px repeat-y;
+}
+
+/*
+ * The plus and minus box: nine pixels inside a grey edge, on the field's white, drawn over the
+ * lines. The minus is a centred bar; a closed branch adds the upright of the plus.
+ */
+[data-theme='xp'] [data-slot='tree-view-chevron'] {
+  z-index: 1;
+  box-sizing: border-box;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--tree-line);
+  background:
+    linear-gradient(currentColor, currentColor) center / 5px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 5px no-repeat,
+    var(--field);
+  color: var(--foreground);
+  rotate: none;
+  transition: none;
+
+  & * {
+    display: none;
+  }
+
+  [data-expanded] > * > & {
+    background:
+      linear-gradient(currentColor, currentColor) center / 5px 1px no-repeat,
+      var(--field);
+  }
+}
+
+/*
  * Sliders, after XP.css's track bar: a two-pixel sunken groove with no fill, and XP.css's green-
  * capped thumb pointing down at it, or right on a vertical slider. The thumb's artwork lives in
  * `images/xp/` (MIT, from XP.css). Focus draws the dotted rectangle around the whole control.

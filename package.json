@@ -63,6 +63,10 @@
       "types": "./src/components/input-group/index.ts",
       "default": "./src/components/input-group/index.ts"
     },
+    "./tree-view": {
+      "types": "./src/components/tree-view/index.ts",
+      "default": "./src/components/tree-view/index.ts"
+    },
     "./slider": {
       "types": "./src/components/slider/index.ts",
       "default": "./src/components/slider/index.ts"

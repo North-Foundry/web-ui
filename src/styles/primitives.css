@@ -72,12 +72,13 @@
    * tints, the selection blue).
    */
 
-  /* Sand: the warm window face and its bevel shades. */
+  /* Sand: the warm window face, its bevel shades and the tree view's dotted lines. */
   --nf-sand-100: #ece9d8;
   --nf-sand-200: #d8d0c4;
   --nf-sand-300: #cac8bb;
   --nf-sand-400: #aca899;
   --nf-sand-500: #9d9c99;
+  --nf-sand-550: #808080;
   --nf-sand-600: #716f64;
   --nf-sand-700: #55534a;
 

@@ -22,6 +22,7 @@ Shared UI components for North Foundry frontends.
 - [Slider](src/components/slider/) — Controls for picking a value or a range by dragging along a track.
 - [Switch](src/components/switch/) — Controls for turning settings on or off.
 - [Textarea](src/components/textarea/) — Multiline text entry.
+- [TreeView](src/components/tree-view/) — A tree of nested items with branches to open and close.
 
 ## Development
 
