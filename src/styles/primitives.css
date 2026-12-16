@@ -131,25 +131,30 @@
    */
 
   /*
-   * Aero: the pressed blue and cyan glow of a push button, and the theme's signal, link and
-   * annotation blues.
+   * Aero: the pressed blue and cyan glow of a push button, a check box's pale face and dark blue
+   * well under the pointer, and the theme's signal, link and annotation blues.
    */
+  --nf-aero-50: #def9fa;
   --nf-aero-100: #d9f0fc;
   --nf-aero-200: #34deff;
   --nf-aero-350: #74b8fc;
   --nf-aero-400: #68b3db;
   --nf-aero-500: #5794bf;
   --nf-aero-600: #3c7fb1;
+  --nf-aero-800: #27506d;
   --nf-aero-900: #003399;
 
   /*
-   * Steel: the grey edge of a push button, its steel-blue edge when pressed or the default, and
-   * the blue-grey edge of a field.
+   * Steel: the grey edge of a push button and a check box, its steel-blue edge when pressed or the
+   * default, and the blue-grey edge of a field.
    */
   --nf-steel-400: #abadb3;
   --nf-steel-500: #8e8f8f;
   --nf-steel-550: #6d91ab;
   --nf-steel-600: #5586a3;
+
+  /* Indigo: the check mark. */
+  --nf-indigo-700: #4a5f97;
 
   /* Typography. */
   --nf-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;

@@ -13,14 +13,16 @@
  *
  * Every selector carries `[data-theme='vista']`, so each one outranks its North Foundry counterpart
  * and the scheme classes nest as they do there. Besides the shared contract, control scale
- * included, it adds chrome tokens (the `--control-*` faces, edges and rims of push buttons, and
- * `--menu-highlight-edge`, which ghost buttons share with menus) that only `vista-chrome.css`
- * reads. This file only refers to primitives.
+ * included, it adds chrome tokens (the `--control-*` faces, edges and rims of push buttons,
+ * `--menu-highlight-edge`, which ghost buttons share with menus, and the `--check-*` wells, edges
+ * and marks of check boxes) that only `vista-chrome.css` reads. This file only refers to
+ * primitives.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
  * (https://github.com/jdan/98.css). MIT licences, copyright 2021 Khang Nguyen Duy and 2020 Adam
- * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`.
+ * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The pixel
+ * check mark is North Foundry's own design.
  */
 
 /* Shared by both schemes. */
@@ -175,6 +177,25 @@
   --control-foreground: var(--nf-graphite-25);
   --control-foreground-disabled: var(--nf-graphite-400);
 
+  /*
+   * Check boxes: a dark well, shaded from the upper left by inset shadows, turning blue under the
+   * pointer.
+   */
+  --check-face: var(--nf-graphite-900);
+  --check-well:
+    inset 0 0 0 1px var(--nf-graphite-900), inset 1px 1px 0 1px var(--nf-graphite-950),
+    inset -1px -1px 0 1px var(--nf-graphite-700), inset 3px 3px 6px var(--nf-graphite-950);
+  --check-face-hover: var(--nf-navy-800);
+  --check-well-hover:
+    inset 0 0 0 1px var(--nf-navy-800), inset 1px 1px 0 1px var(--nf-aero-800),
+    inset -1px -1px 0 1px var(--nf-navy-500), inset 3px 3px 6px var(--nf-aero-800);
+  --check-edge: var(--nf-graphite-500);
+  --check-edge-hover: var(--nf-aero-500);
+  --check-disabled-face: var(--nf-graphite-900);
+  --check-disabled-edge: var(--nf-graphite-700);
+  --check-mark: var(--nf-graphite-25);
+  --check-mark-disabled: var(--nf-graphite-600);
+
   /* The light blue edge of a highlighted menu row, shared by a ghost button under the pointer. */
   --menu-highlight-edge: color-mix(in oklab, var(--nf-aero-350) 60%, transparent);
 }
@@ -296,6 +317,29 @@
   );
   --control-foreground: var(--nf-graphite-800);
   --control-foreground-disabled: var(--nf-sand-550);
+
+  /*
+   * Check boxes, after 7.css: a near-white well, shaded from the upper left by inset shadows,
+   * turning pale blue under the pointer.
+   */
+  --check-face: var(--nf-graphite-25);
+  --check-well:
+    inset 0 0 0 1px var(--nf-graphite-50), inset 1px 1px 0 1px var(--nf-steel-400),
+    inset -1px -1px 0 1px var(--nf-graphite-100), inset 3px 3px 6px var(--nf-graphite-150);
+  --check-face-hover: var(--nf-aero-50);
+  --check-well-hover:
+    inset 0 0 0 1px var(--nf-aero-50), inset 1px 1px 0 1px var(--nf-blue-400),
+    inset -1px -1px 0 1px var(--nf-blue-200), inset 3px 3px 6px var(--nf-blue-300);
+  --check-edge: var(--nf-steel-500);
+  --check-edge-hover: var(--nf-aero-600);
+  --check-disabled-face: linear-gradient(
+    to bottom right,
+    var(--nf-graphite-50),
+    var(--nf-graphite-25)
+  );
+  --check-disabled-edge: var(--nf-steel-400);
+  --check-mark: var(--nf-indigo-700);
+  --check-mark-disabled: var(--nf-graphite-200);
 
   /* The light blue edge of a highlighted menu row, shared by a ghost button under the pointer. */
   --menu-highlight-edge: var(--nf-blue-300);

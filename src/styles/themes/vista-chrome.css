@@ -1,6 +1,6 @@
 /*
  * Vista theme chrome: the shapes that colour tokens cannot carry, starting with the two-tone
- * glossy push buttons that light up blue.
+ * glossy push buttons that light up blue and the sunken check boxes.
  *
  * Applies only inside `[data-theme='vista']` and finds components by their `data-slot` (and, for
  * buttons, `data-variant`). It reads the chrome tokens of `vista.css`, so it follows the scheme it
@@ -11,7 +11,8 @@
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
  * (https://github.com/jdan/98.css). MIT licences, copyright 2021 Khang Nguyen Duy and 2020 Adam
- * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`.
+ * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The pixel
+ * check mark is North Foundry's own design.
  */
 
 /*
@@ -236,4 +237,68 @@
   &:is([data-size='xs'], [data-size='sm']) {
     padding-inline: 0.375rem;
   }
+}
+
+/*
+ * Check boxes, after 7.css: a square well drawn with inset shadows, easing to blue under the
+ * pointer. Disabled boxes keep full opacity and turn flat.
+ */
+[data-theme='vista'] [data-slot='checkbox'] {
+  border: 1px solid var(--check-edge);
+  border-radius: 0;
+  background: var(--check-face);
+  color: var(--check-mark);
+  box-shadow: var(--check-well);
+  transition:
+    background-color 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s;
+
+  &:not(:disabled):hover {
+    border-color: var(--check-edge-hover);
+    background: var(--check-face-hover);
+    box-shadow: var(--check-well-hover);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    border-color: var(--check-disabled-edge);
+    background: var(--check-disabled-face);
+    color: var(--check-mark-disabled);
+    box-shadow: none;
+    opacity: 1;
+  }
+}
+
+/*
+ * The mark follows 7.css (MIT), the Aero counterpart of XP.css: a 14-pixel box with a bold slate
+ * check. 7.css types the check as a glyph; here it is our own pixel check, drawn after Aero's in
+ * `images/vista/` and used as a mask, so it takes `--check-mark` in either scheme. The mixed
+ * state, which 7.css leaves out, is a square in the same colour. A consumer's own indicator,
+ * passed through the slot, keeps its look.
+ */
+[data-theme='vista'] [data-slot='checkbox'] {
+  width: 14px;
+  height: 14px;
+}
+
+[data-theme='vista'] :is([data-slot='checkbox-check-mark'], [data-slot='checkbox-mixed-mark']) * {
+  display: none;
+}
+
+[data-theme='vista'] [data-slot='checkbox-check-mark'] {
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  mask: url('../images/vista/check.svg') center / 100% 100% no-repeat;
+}
+
+[data-theme='vista'] [data-slot='checkbox-mixed-mark'] {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
 }
