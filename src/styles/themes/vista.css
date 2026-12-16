@@ -18,8 +18,9 @@
  * the `--check-*` wells, edges and marks of check boxes, the `--radio-*` wells and bead of radio
  * buttons, the `--field-*` fill and edges of text fields, the `--dropdown-*` triangle and list of
  * selects, the `--progress-*` well, bar and tints of progress bars, the `--tab-*` panel of tabs,
- * and the `--tree-*` lines and boxes of tree views) that only `vista-chrome.css` reads. This file
- * only refers to primitives.
+ * the `--tree-*` lines and boxes of tree views, and the `--trackbar-*` groove of sliders) that
+ * only `vista-chrome.css` reads. This file refers to primitives and to 7.css's artwork in
+ * `images/vista/`.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
@@ -102,6 +103,9 @@
   --progress-tint: var(--nf-green-500);
   --progress-tint-paused: var(--nf-citron-200);
   --progress-tint-error: var(--nf-red-500);
+
+  /* The slider thumb's shadow, after 7.css. */
+  --trackbar-thumb-shadow: color-mix(in oklab, var(--nf-graphite-950) 13%, transparent);
   --progress-fill-rim: inset 0 0 0 1px color-mix(in oklab, var(--nf-graphite-25) 12%, transparent);
   --progress-marquee: var(--nf-green-500);
   --progress-shine: color-mix(in oklab, var(--nf-graphite-25) 50%, transparent);
@@ -299,6 +303,11 @@
   --tree-box: linear-gradient(var(--nf-graphite-800) 45%, var(--nf-graphite-850));
   --tree-box-edge: var(--nf-graphite-600);
   --tree-sign: var(--nf-aero-350);
+
+  /* The slider's groove: a dark channel, shaded along its top and right, lit below. */
+  --trackbar-groove: var(--nf-graphite-950);
+  --trackbar-shade: var(--nf-graphite-950);
+  --trackbar-light: var(--nf-graphite-700);
 
   /*
    * Menus and lists: the light blue edge of a highlighted menu row, shared by a ghost button under
@@ -513,6 +522,11 @@
   --tree-box: linear-gradient(var(--nf-graphite-50) 45%, var(--nf-graphite-75));
   --tree-box-edge: var(--nf-steel-500);
   --tree-sign: var(--nf-indigo-700);
+
+  /* The slider's groove, after 7.css: a three-pixel channel shaded along its top and right. */
+  --trackbar-groove: var(--nf-graphite-50);
+  --trackbar-shade: var(--nf-sand-500);
+  --trackbar-light: var(--nf-graphite-25);
 
   /*
    * Menus and lists, after 7.css: the light blue edge of a highlighted menu row, shared by a ghost

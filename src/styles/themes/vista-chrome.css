@@ -2,7 +2,8 @@
  * Vista theme chrome: the shapes that colour tokens cannot carry, starting with the two-tone
  * glossy push buttons that light up blue, the sunken check boxes, the text fields with a darker
  * top edge, the drop-down select, the combo box and their list, the dotted tree view, the jewel
- * radio buttons, the tabs standing on their panel and the glossy progress bars.
+ * radio buttons, the tabs standing on their panel, the glossy progress bars and the sliders with
+ * 7.css's pointer thumbs.
  *
  * Applies only inside `[data-theme='vista']` and finds components by their `data-slot` (and, for
  * buttons, `data-variant`). It reads the chrome tokens of `vista.css`, so it follows the scheme it
@@ -848,6 +849,112 @@
     &::before {
       display: none;
     }
+  }
+}
+
+/*
+ * Sliders, after 7.css's track bar: a three-pixel channel shaded along its top and right, with no
+ * fill, and 7.css's pointer thumb pointing down at it, or right on a vertical slider; with
+ * `indicator="box"` the thumb is 7.css's box indicator. The thumbs are 7.css's artwork in
+ * `images/vista/` (MIT), blue under the pointer and while dragged. Focus draws the dotted rectangle
+ * around the whole control.
+ */
+[data-theme='vista'] [data-slot='slider'] {
+  &:has([data-slot='slider-thumb']:focus-visible) {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+  }
+
+  &[data-orientation='horizontal'] {
+    min-height: 1.375rem;
+  }
+
+  &[data-orientation='vertical'] {
+    min-width: 1.375rem;
+  }
+}
+
+[data-theme='vista'] [data-slot='slider-track'] {
+  box-sizing: border-box;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: var(--trackbar-groove);
+
+  &[data-orientation='horizontal'] {
+    height: 3px;
+    box-shadow:
+      inset 1px 1px 1px var(--trackbar-shade),
+      inset -1px 0 var(--trackbar-shade),
+      0 1px var(--trackbar-light);
+  }
+
+  /* 7.css turns the whole slider a quarter left, so its shading turns with it. */
+  &[data-orientation='vertical'] {
+    width: 3px;
+    box-shadow:
+      inset 1px -1px 1px var(--trackbar-shade),
+      inset 0 1px var(--trackbar-shade),
+      1px 0 var(--trackbar-light);
+  }
+}
+
+[data-theme='vista'] [data-slot='slider-range'] {
+  display: none;
+}
+
+[data-theme='vista'] [data-slot='slider-thumb'] {
+  --vista-thumb: url('../images/vista/slider-thumb.png');
+  --vista-thumb-hover: url('../images/vista/slider-thumb-hover.png');
+  --vista-thumb-pressed: url('../images/vista/slider-thumb-pressed.png');
+  --vista-thumb-disabled: url('../images/vista/slider-thumb-disabled.png');
+
+  width: 10px;
+  height: 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--vista-thumb) center / 100% 100% no-repeat;
+  box-shadow: none;
+  outline: none;
+  filter: drop-shadow(1px 1px 0 var(--trackbar-thumb-shadow));
+  transition: none;
+
+  &:hover {
+    background-image: var(--vista-thumb-hover);
+  }
+
+  &:active {
+    background-image: var(--vista-thumb-pressed);
+  }
+
+  &[data-disabled] {
+    background-image: var(--vista-thumb-disabled);
+  }
+
+  &[data-orientation='vertical'],
+  [data-orientation='vertical'] > & {
+    --vista-thumb: url('../images/vista/slider-thumb-vertical.png');
+    --vista-thumb-hover: url('../images/vista/slider-thumb-vertical-hover.png');
+    --vista-thumb-pressed: url('../images/vista/slider-thumb-vertical-pressed.png');
+    --vista-thumb-disabled: url('../images/vista/slider-thumb-vertical-disabled.png');
+
+    width: 18px;
+    height: 10px;
+  }
+
+  &[data-indicator='box'] {
+    --vista-thumb: url('../images/vista/slider-thumb-box.png');
+    --vista-thumb-hover: url('../images/vista/slider-thumb-box-hover.png');
+    --vista-thumb-pressed: url('../images/vista/slider-thumb-box-pressed.png');
+    --vista-thumb-disabled: url('../images/vista/slider-thumb-box-disabled.png');
+  }
+
+  &[data-indicator='box'][data-orientation='vertical'],
+  [data-orientation='vertical'] > &[data-indicator='box'] {
+    --vista-thumb: url('../images/vista/slider-thumb-box-vertical.png');
+    --vista-thumb-hover: url('../images/vista/slider-thumb-box-vertical-hover.png');
+    --vista-thumb-pressed: url('../images/vista/slider-thumb-box-vertical-pressed.png');
+    --vista-thumb-disabled: url('../images/vista/slider-thumb-box-vertical-disabled.png');
   }
 }
 
