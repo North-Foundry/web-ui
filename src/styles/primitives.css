@@ -136,15 +136,19 @@
 
   /*
    * Aero: the pressed blue and cyan glow of a push button, a check box's pale face and dark blue
-   * well under the pointer, and the theme's signal, link and annotation blues.
+   * well under the pointer, the radio button's bead, and the theme's signal, link and annotation
+   * blues.
    */
   --nf-aero-50: #def9fa;
   --nf-aero-100: #d9f0fc;
   --nf-aero-200: #34deff;
+  --nf-aero-250: #7cd3eb;
   --nf-aero-350: #74b8fc;
   --nf-aero-400: #68b3db;
   --nf-aero-500: #5794bf;
+  --nf-aero-550: #1985c0;
   --nf-aero-600: #3c7fb1;
+  --nf-aero-700: #16638f;
   --nf-aero-800: #27506d;
   --nf-aero-900: #003399;
 

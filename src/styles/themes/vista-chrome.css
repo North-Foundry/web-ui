@@ -1,7 +1,8 @@
 /*
  * Vista theme chrome: the shapes that colour tokens cannot carry, starting with the two-tone
  * glossy push buttons that light up blue, the sunken check boxes, the text fields with a darker
- * top edge, the drop-down select and its list, and the glossy progress bars.
+ * top edge, the drop-down select and its list, the jewel radio buttons and the glossy progress
+ * bars.
  *
  * Applies only inside `[data-theme='vista']` and finds components by their `data-slot` (and, for
  * buttons, `data-variant`). It reads the chrome tokens of `vista.css`, so it follows the scheme it
@@ -330,12 +331,12 @@
 }
 
 /*
- * Check boxes, after 7.css: a square well drawn with inset shadows, easing to blue under the
- * pointer. Disabled boxes keep full opacity and turn flat.
+ * Check boxes and radio buttons, after 7.css: the well is drawn with inset shadows, so its shading
+ * follows the square box and the round button alike, and eases to blue under the pointer. Disabled
+ * boxes keep full opacity and turn flat; disabled radio buttons fade to grey.
  */
-[data-theme='vista'] [data-slot='checkbox'] {
+[data-theme='vista'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
   border: 1px solid var(--check-edge);
-  border-radius: 0;
   background: var(--check-face);
   color: var(--check-mark);
   box-shadow: var(--check-well);
@@ -354,29 +355,53 @@
     outline: 1px dotted var(--foreground);
     outline-offset: 2px;
   }
+}
 
-  &:disabled {
-    border-color: var(--check-disabled-edge);
-    background: var(--check-disabled-face);
-    color: var(--check-mark-disabled);
-    box-shadow: none;
-    opacity: 1;
+[data-theme='vista'] [data-slot='radio-group-item'] {
+  box-shadow: var(--radio-well);
+
+  &:not(:disabled):hover {
+    background: var(--check-face);
+    box-shadow: var(--radio-well-hover);
   }
 }
 
-/*
- * The mark follows 7.css (MIT), the Aero counterpart of XP.css: a 14-pixel box with a bold slate
- * check. 7.css types the check as a glyph; here it is our own pixel check, drawn after Aero's in
- * `images/vista/` and used as a mask, so it takes `--check-mark` in either scheme. The mixed
- * state, which 7.css leaves out, is a square in the same colour. A consumer's own indicator,
- * passed through the slot, keeps its look.
- */
+[data-theme='vista'] [data-slot='checkbox']:disabled {
+  border-color: var(--check-disabled-edge);
+  background: var(--check-disabled-face);
+  color: var(--check-mark-disabled);
+  box-shadow: none;
+  opacity: 1;
+}
+
+[data-theme='vista'] [data-slot='radio-group-item']:disabled {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
 [data-theme='vista'] [data-slot='checkbox'] {
+  border-radius: 0;
+}
+
+/*
+ * The marks follow 7.css (MIT), the Aero counterpart of XP.css: 14-pixel boxes, a bold slate check
+ * and an 8-pixel jewel. 7.css types the check as a glyph; here it is our own pixel check, drawn
+ * after Aero's in `images/vista/` and used as a mask, so it takes `--check-mark` in either scheme.
+ * The mixed state, which 7.css leaves out, is a square in the same colour. A consumer's own
+ * indicator, passed through the slot, keeps its look.
+ */
+[data-theme='vista'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
   width: 14px;
   height: 14px;
 }
 
-[data-theme='vista'] :is([data-slot='checkbox-check-mark'], [data-slot='checkbox-mixed-mark']) * {
+[data-theme='vista']
+  :is(
+    [data-slot='checkbox-check-mark'],
+    [data-slot='checkbox-mixed-mark'],
+    [data-slot='radio-group-dot']
+  )
+  * {
   display: none;
 }
 
@@ -391,6 +416,15 @@
   width: 6px;
   height: 6px;
   background: currentColor;
+}
+
+[data-theme='vista'] [data-slot='radio-group-dot'] {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--radio-dot-edge);
+  border-radius: 50%;
+  background: var(--radio-dot);
+  box-shadow: var(--radio-dot-shade);
 }
 
 /*

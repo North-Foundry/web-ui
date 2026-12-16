@@ -15,10 +15,10 @@
  * and the scheme classes nest as they do there. Besides the shared contract, control scale
  * included, it adds chrome tokens (the `--control-*` faces, edges and rims of push buttons, the
  * `--menu-*` highlight edge, separator and heading that ghost buttons and lists share with menus,
- * the `--check-*` wells, edges and marks of check boxes, the `--field-*` fill and edges of text
- * fields, the `--dropdown-*` triangle and list of selects, and the `--progress-*` well, bar and
- * tints of progress bars) that only `vista-chrome.css` reads. This file only refers to
- * primitives.
+ * the `--check-*` wells, edges and marks of check boxes, the `--radio-*` wells and bead of radio
+ * buttons, the `--field-*` fill and edges of text fields, the `--dropdown-*` triangle and list of
+ * selects, and the `--progress-*` well, bar and tints of progress bars) that only
+ * `vista-chrome.css` reads. This file only refers to primitives.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
@@ -54,6 +54,15 @@
   /* The focus and selection blue of every list, on either ground. */
   --dropdown-highlight: var(--nf-luna-450);
   --dropdown-highlight-foreground: var(--nf-graphite-25);
+
+  /*
+   * The radio button's bead, after 7.css: a pale cyan dot in a dark blue rim, shaded along its
+   * lower right edge.
+   */
+  --radio-dot: var(--nf-aero-250);
+  --radio-dot-edge: var(--nf-aero-800);
+  --radio-dot-shade:
+    inset -1px -1px 0 0.5px var(--nf-aero-700), inset -1px -1px 0 1px var(--nf-aero-550);
 
   /*
    * Progress bars, after 7.css: a bar with a glassy top half, darkened at both ends, over a tint
@@ -225,8 +234,8 @@
   --control-foreground-disabled: var(--nf-graphite-400);
 
   /*
-   * Check boxes: a dark well, shaded from the upper left by inset shadows, turning blue under the
-   * pointer.
+   * Check boxes and radio buttons: a dark well, shaded from the upper left by inset shadows that
+   * follow the box or the circle, turning blue under the pointer.
    */
   --check-face: var(--nf-graphite-900);
   --check-well:
@@ -236,6 +245,8 @@
   --check-well-hover:
     inset 0 0 0 1px var(--nf-navy-800), inset 1px 1px 0 1px var(--nf-aero-800),
     inset -1px -1px 0 1px var(--nf-navy-500), inset 3px 3px 6px var(--nf-aero-800);
+  --radio-well: var(--check-well);
+  --radio-well-hover: var(--check-well-hover);
   --check-edge: var(--nf-graphite-500);
   --check-edge-hover: var(--nf-aero-500);
   --check-disabled-face: var(--nf-graphite-900);
@@ -413,8 +424,8 @@
   --control-foreground-disabled: var(--nf-sand-550);
 
   /*
-   * Check boxes, after 7.css: a near-white well, shaded from the upper left by inset shadows,
-   * turning pale blue under the pointer.
+   * Check boxes and radio buttons, after 7.css: a near-white well, shaded from the upper left by
+   * inset shadows that follow the box or the circle, turning pale blue under the pointer.
    */
   --check-face: var(--nf-graphite-25);
   --check-well:
@@ -424,6 +435,12 @@
   --check-well-hover:
     inset 0 0 0 1px var(--nf-aero-50), inset 1px 1px 0 1px var(--nf-blue-400),
     inset -1px -1px 0 1px var(--nf-blue-200), inset 3px 3px 6px var(--nf-blue-300);
+  --radio-well:
+    inset 0 0 0 1.5px var(--nf-graphite-50), inset 1px 1px 0 1.5px var(--nf-steel-400),
+    inset -1px 0 0 1.5px var(--nf-graphite-100), inset 3px 3px 6px var(--nf-graphite-150);
+  --radio-well-hover:
+    inset 0 0 0 1.5px var(--nf-aero-50), inset 1px 1px 0 1.5px var(--nf-blue-400),
+    inset -1px -1px 0 1.5px var(--nf-blue-200), inset 3px 3px 6px var(--nf-blue-300);
   --check-edge: var(--nf-steel-500);
   --check-edge-hover: var(--nf-aero-600);
   --check-disabled-face: linear-gradient(
