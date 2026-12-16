@@ -100,7 +100,7 @@ export const Playground: Story = {
 
 /**
  * A property sheet after the classic Display Properties dialog: five tabs over one panel, the way
- * the XP theme draws them.
+ * the XP and Vista themes draw them.
  */
 export const PropertySheet: Story = {
   parameters: { controls: { disable: true } },

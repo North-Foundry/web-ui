@@ -1,8 +1,8 @@
 /*
  * Vista theme chrome: the shapes that colour tokens cannot carry, starting with the two-tone
  * glossy push buttons that light up blue, the sunken check boxes, the text fields with a darker
- * top edge, the drop-down select and its list, the jewel radio buttons and the glossy progress
- * bars.
+ * top edge, the drop-down select and its list, the jewel radio buttons, the tabs standing on
+ * their panel and the glossy progress bars.
  *
  * Applies only inside `[data-theme='vista']` and finds components by their `data-slot` (and, for
  * buttons, `data-variant`). It reads the chrome tokens of `vista.css`, so it follows the scheme it
@@ -425,6 +425,82 @@
   border-radius: 50%;
   background: var(--radio-dot);
   box-shadow: var(--radio-dot-shade);
+}
+
+/*
+ * Tabs, after 7.css: square push buttons standing on a white panel, glossy at rest and blue under
+ * the pointer. The panel covers the bottom of the tabs at rest; the chosen tab rises two pixels,
+ * widens over its neighbours and takes the panel's colour with no bottom edge. The list keeps no
+ * stacking context of its own, so the panel can sit between resting tabs and the chosen one.
+ */
+[data-theme='vista'] [data-slot='tabs'] {
+  gap: 0;
+}
+
+[data-theme='vista'] [data-slot='tabs-list'] {
+  position: relative;
+  align-items: flex-end;
+  height: auto;
+  margin-bottom: -2px;
+  padding: 0 0 0 2px;
+  border-radius: 0;
+  background: none;
+}
+
+[data-theme='vista'] [data-slot='tabs-trigger'] {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: auto;
+  margin: 0;
+  padding: 2px 6px 4px;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--control-face);
+  color: var(--control-foreground);
+  font-weight: 400;
+  line-height: var(--control-leading);
+  box-shadow: var(--control-rim);
+  transition:
+    background-color var(--nf-duration-fast) linear,
+    border-color var(--nf-duration-fast) linear;
+
+  &:not(:disabled):not([data-state='active']):hover {
+    border-color: var(--control-edge-hover);
+    background: var(--control-face-hover);
+  }
+
+  /*
+   * The chosen tab joins the panel at once: fading its bottom edge and face in, as a push button
+   * fades its hover, would show the edge and the panel's top line through it for a moment.
+   */
+  &[data-state='active'] {
+    z-index: 3;
+    margin: 0 -1px 0 -2px;
+    padding-top: 4px;
+    border-bottom-color: transparent;
+    background: var(--tab-panel);
+    box-shadow: none;
+    transition: none;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -4px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+[data-theme='vista'] [data-slot='tabs-content'] {
+  position: relative;
+  z-index: 2;
+  border: 1px solid var(--tab-panel-edge);
+  border-radius: 0;
+  background: var(--tab-panel);
+  box-shadow: none;
 }
 
 /*
