@@ -1078,19 +1078,30 @@
 }
 
 /*
- * Groups follow the native `optgroup`: a bold caption in the text colour, the group's rows indented
- * under it and no rule between groups.
+ * A select's groups take the group headers of the Vista theme, which the native drop-down never
+ * had: the heading in the heading blue, flush with the rows below it, runs on into a thin blue
+ * line. XP draws the line solid, without Vista's fade. The headings divide the groups, so there is
+ * no rule between them, and a later group keeps a little more room above its heading.
  */
 [data-theme='xp'] [data-slot='select-label'] {
-  padding: 2px 0.25rem;
-  color: var(--popover-foreground);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0.25rem 1px;
+  color: var(--menu-heading);
   font-size: var(--control-text);
-  font-weight: 700;
   line-height: var(--control-leading);
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--dropdown-group-line);
+  }
 }
 
-[data-theme='xp'] [data-slot='select-group'] [data-slot='select-item'] {
-  padding-left: 1rem;
+[data-theme='xp'] [data-slot='select-group']:not(:first-child) > [data-slot='select-label'] {
+  padding-top: 6px;
 }
 
 [data-theme='xp'] [data-slot='select-separator'] {

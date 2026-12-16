@@ -238,6 +238,7 @@
   --menu-edge: var(--nf-graphite-550);
   --menu-heading: var(--nf-luna-450);
   --dropdown-list-edge: var(--nf-graphite-400);
+  --dropdown-group-line: var(--nf-blue-750);
 
   /* Group boxes: a quiet edge and the legend in the heading blue. */
   --groupbox-edge: var(--nf-graphite-600);
@@ -370,6 +371,8 @@
   --menu-edge: var(--nf-sand-400);
   --menu-heading: var(--nf-luna-650);
   --dropdown-list-edge: var(--nf-graphite-950);
+  /* The line after a group's heading, after the Vista theme's group headers. */
+  --dropdown-group-line: var(--nf-luna-300);
 
   /* Group boxes, as XP.css draws them: a pale warm edge and a blue legend. */
   --groupbox-edge: var(--nf-sand-200);
