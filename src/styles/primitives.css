@@ -146,8 +146,12 @@
 
   /*
    * Steel: the grey edge of a push button and a check box, its steel-blue edge when pressed or the
-   * default, and the blue-grey edge of a field.
+   * default, and the blue-grey edges of a text field at rest, under the pointer and with focus.
    */
+  --nf-steel-150: #c5daed;
+  --nf-steel-200: #b7d5ea;
+  --nf-steel-250: #b5cfe7;
+  --nf-steel-300: #a4c9e3;
   --nf-steel-400: #abadb3;
   --nf-steel-500: #8e8f8f;
   --nf-steel-550: #6d91ab;

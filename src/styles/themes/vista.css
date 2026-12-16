@@ -14,9 +14,9 @@
  * Every selector carries `[data-theme='vista']`, so each one outranks its North Foundry counterpart
  * and the scheme classes nest as they do there. Besides the shared contract, control scale
  * included, it adds chrome tokens (the `--control-*` faces, edges and rims of push buttons,
- * `--menu-highlight-edge`, which ghost buttons share with menus, and the `--check-*` wells, edges
- * and marks of check boxes) that only `vista-chrome.css` reads. This file only refers to
- * primitives.
+ * `--menu-highlight-edge`, which ghost buttons share with menus, the `--check-*` wells, edges
+ * and marks of check boxes, and the `--field-*` fill and edges of text fields) that only
+ * `vista-chrome.css` reads. This file only refers to primitives.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
@@ -196,6 +196,16 @@
   --check-mark: var(--nf-graphite-25);
   --check-mark-disabled: var(--nf-graphite-600);
 
+  /*
+   * Fields: a sunken well, lighter along the top, blue under the pointer and with focus. Each value
+   * lists the top, right, bottom and left edges.
+   */
+  --field: var(--nf-graphite-950);
+  --field-edges: var(--nf-graphite-500) var(--nf-graphite-700) var(--nf-graphite-700)
+    var(--nf-graphite-700);
+  --field-edges-hover: var(--nf-aero-500) var(--nf-navy-500) var(--nf-navy-500) var(--nf-navy-500);
+  --field-edges-focus: var(--nf-aero-350) var(--nf-aero-600) var(--nf-aero-600) var(--nf-aero-600);
+
   /* The light blue edge of a highlighted menu row, shared by a ghost button under the pointer. */
   --menu-highlight-edge: color-mix(in oklab, var(--nf-aero-350) 60%, transparent);
 }
@@ -340,6 +350,17 @@
   --check-disabled-edge: var(--nf-steel-400);
   --check-mark: var(--nf-indigo-700);
   --check-mark-disabled: var(--nf-graphite-200);
+
+  /*
+   * Fields, after 7.css: white, with a darker blue-grey top edge and paler sides; the edges turn
+   * blue under the pointer and a deeper blue with focus. Each value lists the top, right, bottom
+   * and left edges.
+   */
+  --field: var(--nf-graphite-25);
+  --field-edges: var(--nf-steel-400) var(--nf-graphite-100) var(--nf-graphite-75)
+    var(--nf-graphite-75);
+  --field-edges-hover: var(--nf-aero-500) var(--nf-steel-200) var(--nf-blue-200) var(--nf-steel-150);
+  --field-edges-focus: var(--nf-aero-600) var(--nf-steel-300) var(--nf-blue-300) var(--nf-steel-250);
 
   /* The light blue edge of a highlighted menu row, shared by a ghost button under the pointer. */
   --menu-highlight-edge: var(--nf-blue-300);
