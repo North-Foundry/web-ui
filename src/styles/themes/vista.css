@@ -16,17 +16,18 @@
  * included, it adds chrome tokens (the `--control-*` faces, edges and rims of push buttons, the
  * `--menu-*` highlight edge, separator and heading that ghost buttons and lists share with menus,
  * the `--check-*` wells, edges and marks of check boxes, the `--radio-*` wells and bead of radio
- * buttons, the `--field-*` fill and edges of text fields, the `--dropdown-*` triangle and list of
- * selects, the `--progress-*` well, bar and tints of progress bars, the `--tab-*` panel of tabs,
- * the `--tree-*` lines and boxes of tree views, the `--trackbar-*` groove of sliders, and the
- * `--scrollbar-*` channel, thumb and arrows of scroll bars) that only `vista-chrome.css` reads.
+ * buttons, the `--switch-on` fill of switches, the `--field-*` fill and edges of text fields, the
+ * `--dropdown-*` triangle and list of selects, the `--progress-*` well, bar and tints of progress
+ * bars, the `--tab-*` panel of tabs, the `--tree-*` lines and boxes of tree views, the
+ * `--trackbar-*` groove of sliders, and the `--scrollbar-*` channel, thumb and arrows of scroll
+ * bars) that only `vista-chrome.css` reads.
  * This file refers to primitives and to 7.css's artwork in `images/vista/`.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
  * (https://github.com/jdan/98.css). MIT licences, copyright 2021 Khang Nguyen Duy and 2020 Adam
- * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The pixel
- * check mark is North Foundry's own design.
+ * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The switch and
+ * the pixel check mark are North Foundry's own design.
  */
 
 /* Shared by both schemes. */
@@ -237,6 +238,18 @@
   );
   --control-foreground: var(--nf-graphite-25);
   --control-foreground-disabled: var(--nf-graphite-400);
+
+  /*
+   * A switch that is on: Aero blue glass, split like a push button, between the hover blue and the
+   * deep selection blue.
+   */
+  --switch-on: linear-gradient(
+    180deg,
+    var(--nf-aero-500),
+    var(--nf-aero-600) 49%,
+    var(--nf-aero-700) 50%,
+    var(--nf-aero-600)
+  );
 
   /*
    * Check boxes and radio buttons: a dark well, shaded from the upper left by inset shadows that
@@ -508,6 +521,18 @@
   );
   --control-foreground: var(--nf-graphite-800);
   --control-foreground-disabled: var(--nf-sand-550);
+
+  /*
+   * A switch that is on: a push button's hover blue, split the same way, a shade deeper so the
+   * capsule reads as filled.
+   */
+  --switch-on: linear-gradient(
+    180deg,
+    var(--nf-blue-200),
+    var(--nf-blue-300) 45%,
+    var(--nf-blue-400) 45%,
+    var(--nf-aero-350)
+  );
 
   /*
    * Check boxes and radio buttons, after 7.css: a near-white well, shaded from the upper left by

@@ -41,8 +41,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   views, sliders and scroll bars copy its values; the Vista families and menu shadow in
   `src/styles/primitives.css`; and its slider thumbs, scroll-bar grips and scroll-bar arrows in
   `src/styles/images/vista/`, copied or turned for vertical use, with its licence beside them.
-- Not from 7.css: the pixel check mark in `src/styles/images/vista/`, which 7.css types as a
-  glyph, is North Foundry's own design.
+- Not from 7.css: the Vista switch, which neither 7.css nor Windows Vista has, and the pixel check
+  mark in `src/styles/images/vista/`, which 7.css types as a glyph, are North Foundry's own design.
+  The switch is assembled from 7.css's progress bar well and push button.
 
 ```text
 MIT License

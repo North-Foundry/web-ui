@@ -2,8 +2,9 @@
  * Vista theme chrome: the shapes that colour tokens cannot carry, starting with the two-tone
  * glossy push buttons that light up blue, the sunken check boxes, the text fields with a darker
  * top edge, the drop-down select, the combo box and their list, the dotted tree view, the jewel
- * radio buttons, the tabs standing on their panel, the glossy progress bars, the sliders with
- * 7.css's pointer thumbs and the scroll bars with their ribbed thumbs.
+ * radio buttons, the round switch with its push-button knob, the tabs standing on their panel, the
+ * glossy progress bars, the sliders with 7.css's pointer thumbs and the scroll bars with their
+ * ribbed thumbs.
  *
  * Applies only inside `[data-theme='vista']` and finds components by their `data-slot` (and, for
  * buttons, `data-variant`). It reads the chrome tokens of `vista.css`, so it follows the scheme it
@@ -14,8 +15,8 @@
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
  * (https://github.com/jdan/98.css). MIT licences, copyright 2021 Khang Nguyen Duy and 2020 Adam
- * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The pixel
- * check mark is North Foundry's own design.
+ * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The switch and
+ * the pixel check mark are North Foundry's own design.
  */
 
 /*
@@ -698,6 +699,57 @@
   border-radius: 50%;
   background: var(--radio-dot);
   box-shadow: var(--radio-dot-shade);
+}
+
+/*
+ * Switches: North Foundry's own design, since neither 7.css nor Windows Vista has a switch. A round
+ * capsule lined like a progress bar's well, with an even edge and a soft glass trough, and a glossy
+ * push-button knob that lights up blue under the pointer and looks pressed while held. When on,
+ * the capsule fills with Aero blue split like a push button, a shade deeper than its hover blue.
+ */
+[data-theme='vista'] [data-slot='switch'] {
+  padding: 1px;
+  border: 1px solid var(--progress-edge);
+  background: var(--progress-well);
+  box-shadow: var(--progress-rim);
+
+  &[data-state='checked'] {
+    border-color: var(--control-edge-hover);
+    background: var(--switch-on);
+    box-shadow: var(--control-rim);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+  }
+}
+
+[data-theme='vista'] [data-slot='switch-thumb'] {
+  border: 1px solid var(--control-edge);
+  background: var(--control-face);
+  box-shadow: var(--control-rim);
+
+  [data-slot='switch']:hover:not([data-disabled]) > & {
+    border-color: var(--control-edge-hover);
+    background: var(--control-face-hover);
+  }
+
+  [data-slot='switch']:active:not([data-disabled]) > & {
+    border-color: var(--control-edge-pressed);
+    background: var(--control-face-pressed);
+    box-shadow: var(--control-rim-pressed);
+  }
+
+  [data-slot='switch'][data-disabled] > & {
+    border-color: var(--control-edge-disabled);
+    background: var(--control-face-disabled);
+    box-shadow: none;
+  }
 }
 
 /*
