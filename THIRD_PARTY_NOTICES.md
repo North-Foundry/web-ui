@@ -37,8 +37,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - Project: [7.css](https://github.com/khang-nd/7.css) 0.21.1,
   [khang-nd.github.io/7.css](https://khang-nd.github.io/7.css/).
 - Used in: `src/styles/themes/vista.css` and `src/styles/themes/vista-chrome.css`, whose push
-  buttons, check boxes and text fields copy its values, and the Vista families and menu shadow in
-  `src/styles/primitives.css`.
+  buttons, check boxes, text fields and progress bars copy its values, and the Vista families and
+  menu shadow in `src/styles/primitives.css`.
 - Not from 7.css: the pixel check mark in `src/styles/images/vista/`, which 7.css types as a
   glyph, is North Foundry's own design.
 

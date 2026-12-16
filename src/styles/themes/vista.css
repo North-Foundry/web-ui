@@ -15,8 +15,9 @@
  * and the scheme classes nest as they do there. Besides the shared contract, control scale
  * included, it adds chrome tokens (the `--control-*` faces, edges and rims of push buttons,
  * `--menu-highlight-edge`, which ghost buttons share with menus, the `--check-*` wells, edges
- * and marks of check boxes, and the `--field-*` fill and edges of text fields) that only
- * `vista-chrome.css` reads. This file only refers to primitives.
+ * and marks of check boxes, the `--field-*` fill and edges of text fields, and the
+ * `--progress-*` well, bar and tints of progress bars) that only `vista-chrome.css` reads. This
+ * file only refers to primitives.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
@@ -48,6 +49,47 @@
   --font-family-mono: var(--nf-font-consolas);
   --font-family-serif: var(--nf-font-cambria);
   --font-family-hand: var(--nf-font-segoe-print);
+
+  /*
+   * Progress bars, after 7.css: a bar with a glassy top half, darkened at both ends, over a tint
+   * that is green while the task runs, yellow while it is paused and red when it has failed, and
+   * the white shine that sweeps along it while it runs.
+   */
+  --progress-fill:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--nf-graphite-50) 69%, transparent),
+      color-mix(in oklab, var(--nf-graphite-25) 69%, transparent) 3px,
+      color-mix(in oklab, var(--nf-graphite-100) 69%, transparent) 6px,
+      transparent 6px
+    ),
+    radial-gradient(
+      circle at 0 50%,
+      color-mix(in oklab, var(--nf-graphite-950) 18%, transparent) 10px,
+      transparent 30px
+    ),
+    radial-gradient(
+      circle at 100% 50%,
+      color-mix(in oklab, var(--nf-graphite-950) 18%, transparent) 10px,
+      transparent 30px
+    ),
+    linear-gradient(
+      180deg,
+      transparent 65%,
+      color-mix(in oklab, var(--nf-graphite-25) 33%, transparent)
+    ),
+    linear-gradient(
+      180deg,
+      transparent 6px,
+      color-mix(in oklab, var(--nf-graphite-150) 20%, transparent) 6px,
+      color-mix(in oklab, var(--nf-graphite-100) 20%, transparent)
+    );
+  --progress-tint: var(--nf-green-500);
+  --progress-tint-paused: var(--nf-citron-200);
+  --progress-tint-error: var(--nf-red-500);
+  --progress-fill-rim: inset 0 0 0 1px color-mix(in oklab, var(--nf-graphite-25) 12%, transparent);
+  --progress-marquee: var(--nf-green-500);
+  --progress-shine: color-mix(in oklab, var(--nf-graphite-25) 50%, transparent);
 }
 
 /* Dark scheme. */
@@ -206,6 +248,31 @@
   --field-edges-hover: var(--nf-aero-500) var(--nf-navy-500) var(--nf-navy-500) var(--nf-navy-500);
   --field-edges-focus: var(--nf-aero-350) var(--nf-aero-600) var(--nf-aero-600) var(--nf-aero-600);
 
+  /* Progress bars: a smoked glass well, shaded at both ends. */
+  --progress-well:
+    radial-gradient(
+      circle at 0 50%,
+      color-mix(in oklab, var(--nf-graphite-950) 30%, transparent) 10px,
+      transparent 30px
+    ),
+    radial-gradient(
+      circle at 100% 50%,
+      color-mix(in oklab, var(--nf-graphite-950) 30%, transparent) 10px,
+      transparent 30px
+    ),
+    linear-gradient(
+      180deg,
+      var(--nf-graphite-700),
+      var(--nf-graphite-800) 3px,
+      var(--nf-graphite-850) 6px,
+      var(--nf-graphite-900) 6px,
+      var(--nf-graphite-850)
+    );
+  --progress-edge: var(--nf-graphite-600);
+  --progress-rim:
+    inset 0 0 0 1px color-mix(in oklab, var(--nf-graphite-500) 30%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--nf-graphite-700) 50%, transparent);
+
   /* The light blue edge of a highlighted menu row, shared by a ghost button under the pointer. */
   --menu-highlight-edge: color-mix(in oklab, var(--nf-aero-350) 60%, transparent);
 }
@@ -361,6 +428,32 @@
     var(--nf-graphite-75);
   --field-edges-hover: var(--nf-aero-500) var(--nf-steel-200) var(--nf-blue-200) var(--nf-steel-150);
   --field-edges-focus: var(--nf-aero-600) var(--nf-steel-300) var(--nf-blue-300) var(--nf-steel-250);
+
+  /* Progress bars: 7.css's glossy grey well, shaded at both ends, with a pale inner rim. */
+  --progress-well:
+    radial-gradient(
+      circle at 0 50%,
+      color-mix(in oklab, var(--nf-graphite-950) 12%, transparent) 10px,
+      transparent 30px
+    ),
+    radial-gradient(
+      circle at 100% 50%,
+      color-mix(in oklab, var(--nf-graphite-950) 12%, transparent) 10px,
+      transparent 30px
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--nf-graphite-50) 69%, transparent),
+      color-mix(in oklab, var(--nf-graphite-25) 69%, transparent) 3px,
+      color-mix(in oklab, var(--nf-graphite-100) 69%, transparent) 6px,
+      color-mix(in oklab, var(--nf-sand-300) 69%, transparent) 6px,
+      color-mix(in oklab, var(--nf-graphite-150) 69%, transparent)
+    ),
+    var(--nf-graphite-100);
+  --progress-edge: var(--nf-steel-500);
+  --progress-rim:
+    inset 0 0 0 1px color-mix(in oklab, var(--nf-graphite-50) 53%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--nf-graphite-75) 53%, transparent);
 
   /* The light blue edge of a highlighted menu row, shared by a ghost button under the pointer. */
   --menu-highlight-edge: var(--nf-blue-300);

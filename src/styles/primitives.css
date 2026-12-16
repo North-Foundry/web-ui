@@ -62,8 +62,12 @@
   /* Pencil: the colour of hand annotations — graphite with a trace of blue. */
   --nf-pencil: #a7b6c6;
 
-  /* Red: error states only. 400 on dark grounds, 600 on paper. */
+  /*
+   * Red: error states only. 400 on dark grounds, 600 on paper; 500 is the Vista theme's failed
+   * progress bar, after 7.css.
+   */
   --nf-red-400: #e8877d;
+  --nf-red-500: #ef0000;
   --nf-red-600: #ba3533;
 
   /*
@@ -159,6 +163,9 @@
 
   /* Indigo: the check mark. */
   --nf-indigo-700: #4a5f97;
+
+  /* Citron: the fill of a paused progress bar. */
+  --nf-citron-200: #e6df1b;
 
   /* Typography. */
   --nf-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;

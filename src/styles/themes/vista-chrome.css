@@ -1,7 +1,7 @@
 /*
  * Vista theme chrome: the shapes that colour tokens cannot carry, starting with the two-tone
- * glossy push buttons that light up blue, the sunken check boxes and the text fields with a darker
- * top edge.
+ * glossy push buttons that light up blue, the sunken check boxes, the text fields with a darker
+ * top edge and the glossy progress bars.
  *
  * Applies only inside `[data-theme='vista']` and finds components by their `data-slot` (and, for
  * buttons, `data-variant`). It reads the chrome tokens of `vista.css`, so it follows the scheme it
@@ -354,4 +354,80 @@
   width: 6px;
   height: 6px;
   background: currentColor;
+}
+
+/*
+ * Progress bars, after 7.css: a 15-pixel glossy well with a thin edge and pale rim, and a green
+ * bar with a glassy top half, sized by width so its shaded ends sit at its own ends. While it runs
+ * a white shine sweeps along the bar; without a value a soft green band sweeps the empty well. A
+ * paused bar turns yellow and a failed one red, and both stand still, as in Windows; a bar without
+ * a value keeps its green band whatever its status.
+ */
+[data-theme='vista'] [data-slot='progress'] {
+  box-sizing: border-box;
+  height: 15px;
+  border: 1px solid var(--progress-edge);
+  border-radius: 3px;
+  background: var(--progress-well);
+  box-shadow: var(--progress-rim);
+}
+
+[data-theme='vista'] [data-slot='progress-indicator'] {
+  position: relative;
+  overflow: hidden;
+  width: var(--progress-value);
+  translate: none;
+  background: var(--progress-fill);
+  background-color: var(--progress-tint);
+  box-shadow: var(--progress-fill-rim);
+  transition: none;
+
+  [data-status='paused'] > &:not([data-state='indeterminate']) {
+    background-color: var(--progress-tint-paused);
+  }
+
+  [data-status='error'] > &:not([data-state='indeterminate']) {
+    background-color: var(--progress-tint-error);
+  }
+
+  :is([data-status='paused'], [data-status='error']) > &[data-state]::before {
+    display: none;
+  }
+
+  &[data-state='loading']::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--progress-shine), transparent 40%);
+    animation: vista-progress-sweep 3s linear infinite;
+  }
+
+  &[data-state='indeterminate'] {
+    width: 100%;
+    background: linear-gradient(90deg, transparent, var(--progress-marquee), transparent 35%);
+    box-shadow: none;
+    opacity: 0.5;
+    animation: vista-progress-sweep 3s linear infinite;
+  }
+}
+
+@keyframes vista-progress-sweep {
+  0% {
+    transform: translateX(-40%);
+  }
+
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='vista'] [data-slot='progress-indicator'] {
+    animation: none;
+
+    &::before {
+      display: none;
+    }
+  }
 }

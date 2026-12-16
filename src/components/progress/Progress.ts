@@ -43,3 +43,29 @@ export function progressValue(value: number | null | undefined, max = 100): stri
   }
   return `${Math.min(Math.max(value / max, 0), 1) * 100}%`;
 }
+
+/**
+ * Where a task stands, after the states of Windows' progress bar: running normally, paused, or
+ * stopped by an error. Only themes that colour the bar for it show the difference; every theme
+ * reads it out through the bar's accessible value text.
+ */
+export type ProgressStatus = 'normal' | 'paused' | 'error';
+
+/**
+ * The accessible value text of a paused or failed bar, such as "Paused, 40%", or `undefined` while
+ * it runs normally, which leaves the value to the bar's percentage label.
+ */
+export function progressStatusText(
+  status: ProgressStatus,
+  value: number | null | undefined,
+  max = 100,
+): string | undefined {
+  if (status === 'normal') {
+    return undefined;
+  }
+  const word = status === 'paused' ? 'Paused' : 'Error';
+  if (value === null || value === undefined || max <= 0) {
+    return word;
+  }
+  return `${word}, ${Math.round(Math.min(Math.max(value / max, 0), 1) * 100)}%`;
+}

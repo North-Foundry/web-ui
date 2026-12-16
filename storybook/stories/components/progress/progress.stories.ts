@@ -4,17 +4,18 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
-import { Button, Label, Progress } from '@north-foundry/web-ui';
+import { Button, Label, Progress, type ProgressStatus } from '@north-foundry/web-ui';
 
 interface ProgressStoryArgs {
   value: number;
   max: number;
   indeterminate: boolean;
+  status: ProgressStatus;
 }
 
 /**
- * One bar with its value, maximum and an unknown amount as controls, on the scheme picked in the
- * Backgrounds toolbar.
+ * One bar with its value, maximum, status and an unknown amount as controls, on the scheme picked
+ * in the Backgrounds toolbar.
  */
 const meta = {
   title: 'Components/Progress',
@@ -22,11 +23,13 @@ const meta = {
     value: 45,
     max: 100,
     indeterminate: false,
+    status: 'normal',
   },
   argTypes: {
     value: { control: { type: 'range', min: 0, max: 100, step: 1 } },
     max: { control: { type: 'number', min: 1 } },
     indeterminate: { control: 'boolean' },
+    status: { control: 'inline-radio', options: ['normal', 'paused', 'error'] },
   },
   /**
    * Labels the bar with its percentage, or with a waiting message while the amount is unknown.
@@ -48,6 +51,7 @@ const meta = {
           aria-labelledby="progress-label"
           :model-value="args.indeterminate ? null : Math.min(args.value, args.max)"
           :max="args.max"
+          :status="args.status"
         />
       </div>
     `,
@@ -58,16 +62,16 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** One bar with its value, maximum and indeterminate state as controls. */
+/** One bar with its value, maximum, status and indeterminate state as controls. */
 export const Playground: Story = {
   parameters: { layout: 'fullscreen' },
 };
 
-/** Empty, partly filled, complete and indeterminate bars on dark and paper. */
+/** Empty, partly filled, complete, paused, failed and indeterminate bars on dark and paper. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
-   * Repeats the four states in both schemes.
+   * Repeats the sample bars in both schemes.
    */
   render: () => ({
     components: { Label, Progress },
@@ -75,11 +79,13 @@ export const Overview: Story = {
      * Exposes the scheme names and the sample states to the template.
      */
     setup() {
-      const states = [
+      const states: { label: string; value: number | null; status?: ProgressStatus }[] = [
         { label: 'Empty', value: 0 },
         { label: 'A third', value: 33 },
         { label: 'Nearly done', value: 87 },
         { label: 'Complete', value: 100 },
+        { label: 'Paused', value: 60, status: 'paused' },
+        { label: 'Error', value: 60, status: 'error' },
         { label: 'Indeterminate', value: null },
       ];
       return { schemes: ['dark', 'paper'], states };
@@ -99,7 +105,11 @@ export const Overview: Story = {
             class="grid max-w-sm gap-2"
           >
             <Label :id="scheme + state.label">{{ state.label }}</Label>
-            <Progress :aria-labelledby="scheme + state.label" :model-value="state.value" />
+            <Progress
+              :aria-labelledby="scheme + state.label"
+              :model-value="state.value"
+              :status="state.status"
+            />
           </div>
         </section>
       </div>
