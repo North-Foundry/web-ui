@@ -51,6 +51,7 @@ const preview: Preview = {
         items: [
           { value: 'north-foundry', title: 'North Foundry' },
           { value: 'xp', title: 'XP', right: 'after XP.css' },
+          { value: 'vista', title: 'Vista', right: 'after 7.css' },
         ],
         dynamicTitle: true,
       },

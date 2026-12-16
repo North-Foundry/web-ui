@@ -1,11 +1,11 @@
 # Third-party notices
 
-`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its XP theme is a
-recreation built on the work of the project below, whose authors we thank. It is MIT licensed;
-its notice follows, as its licence requires.
+`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its XP and Vista themes are
+recreations built on the work of the projects below, whose authors we thank. Each is MIT
+licensed; its notice follows, as its licence requires.
 
-Windows and Windows XP are trademarks of Microsoft Corporation. This theme is an unofficial
-recreation and is not affiliated with or endorsed by Microsoft.
+Windows, Windows XP and Windows Vista are trademarks of Microsoft Corporation. These themes are
+unofficial recreations and are not affiliated with or endorsed by Microsoft.
 
 ## XP.css
 
@@ -30,3 +30,35 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
+## 7.css
+
+- Author: Khang Nguyen Duy ([khang-nd](https://github.com/khang-nd)), on top of XP.css and 98.css,
+  whose notice is above.
+- Project: [7.css](https://github.com/khang-nd/7.css) 0.21.1,
+  [khang-nd.github.io/7.css](https://khang-nd.github.io/7.css/).
+- Used in: `src/styles/themes/vista.css` and `src/styles/themes/vista-chrome.css`, whose push
+  buttons copy its values, and the Vista families and menu shadow in `src/styles/primitives.css`.
+
+```text
+MIT License
+
+Copyright (c) 2021 Khang Nguyen Duy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

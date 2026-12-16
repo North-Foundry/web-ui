@@ -124,6 +124,33 @@
   --nf-green-500: #2ed330;
   --nf-green-600: #21a121;
 
+  /*
+   * Vista theme families, used only by `themes/vista.css`, which takes its colours from 7.css. Its
+   * neutral greys lie within 2.5 ΔE of graphite and sand steps, its pale hover blues of blue steps
+   * and its focus blue of `--nf-luna-450`, so the theme reuses those.
+   */
+
+  /*
+   * Aero: the pressed blue and cyan glow of a push button, and the theme's signal, link and
+   * annotation blues.
+   */
+  --nf-aero-100: #d9f0fc;
+  --nf-aero-200: #34deff;
+  --nf-aero-350: #74b8fc;
+  --nf-aero-400: #68b3db;
+  --nf-aero-500: #5794bf;
+  --nf-aero-600: #3c7fb1;
+  --nf-aero-900: #003399;
+
+  /*
+   * Steel: the grey edge of a push button, its steel-blue edge when pressed or the default, and
+   * the blue-grey edge of a field.
+   */
+  --nf-steel-400: #abadb3;
+  --nf-steel-500: #8e8f8f;
+  --nf-steel-550: #6d91ab;
+  --nf-steel-600: #5586a3;
+
   /* Typography. */
   --nf-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   --nf-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -139,6 +166,15 @@
   --nf-font-dos-vga: 'Perfect DOS VGA 437', 'Lucida Console', 'Courier New', monospace;
   --nf-font-palatino: 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
   --nf-font-comic: 'Comic Sans MS', 'Comic Neue', cursive;
+
+  /*
+   * Vista typography: the system faces Vista introduced. None is bundled; Selawik, Microsoft's
+   * open metric match for Segoe UI, and common faces stand in where they are missing.
+   */
+  --nf-font-segoe-ui: 'Segoe UI', Selawik, 'Helvetica Neue', Arial, sans-serif;
+  --nf-font-consolas: Consolas, 'Lucida Console', Menlo, monospace;
+  --nf-font-cambria: Cambria, Constantia, Georgia, serif;
+  --nf-font-segoe-print: 'Segoe Print', 'Segoe Script', 'Bradley Hand', cursive;
 
   --nf-weight-book: 450;
   --nf-weight-medium: 500;
@@ -207,6 +243,9 @@
 
   /* XP menus and windows: a short, hard drop shadow to the lower right. */
   --nf-shadow-float-xp: 2px 2px 4px rgb(0 0 0 / 0.35);
+
+  /* After 7.css: Vista menus cast a short shadow to the lower right. */
+  --nf-shadow-float-vista: 4px 4px 3px -2px rgb(0 0 0 / 0.5);
 
   --nf-duration-fast: 120ms;
   --nf-duration-base: 220ms;
