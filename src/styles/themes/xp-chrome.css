@@ -213,13 +213,15 @@
  * Drop-downs, after XP.css's `select`: a white field, sized by the control scale, with the pale,
  * square-cornered arrow button set two pixels inside its right edge. The trigger's chevron
  * becomes that button, as tall as the field allows and as wide as XP.css's 15 by 17 proportion;
- * its glyph is XP.css's pixel chevron, drawn in `--nf-iris-850` at its original size.
+ * its glyph is XP.css's pixel chevron, drawn in `--nf-iris-850` at its original size. Like XP's
+ * buttons, the field changes state at once: its text and white inner margin never fade.
  */
 [data-theme='xp'] :is([data-slot='select-trigger'], [data-slot='combobox-trigger']) {
   align-items: stretch;
   gap: 0.25rem;
   padding: 2px 2px 2px 0.25rem;
   border-color: var(--field-edge);
+  transition: none;
 
   & > :first-child {
     align-self: center;
@@ -1028,6 +1030,52 @@
 
   &[data-side='top'] {
     margin-bottom: -1px;
+  }
+}
+
+/*
+ * The list slides open from the field, as XP's combo boxes did with their default visual effects,
+ * and vanishes at once when it closes, so the field keeps its focus colour throughout. It neither
+ * fades nor zooms.
+ */
+[data-theme='xp'] :is([data-slot='select-content'], [data-slot='combobox-content']) {
+  &[data-state='open'] {
+    animation: xp-list-slide-down 0.15s ease-out;
+  }
+
+  &[data-state='open'][data-side='top'] {
+    animation-name: xp-list-slide-up;
+  }
+
+  &[data-state='closed'] {
+    animation: none;
+  }
+}
+
+@keyframes xp-list-slide-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes xp-list-slide-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='xp']
+    :is([data-slot='select-content'], [data-slot='combobox-content'])[data-state][data-side] {
+    animation: none;
   }
 }
 
