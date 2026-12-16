@@ -1,7 +1,7 @@
 /*
  * Vista theme chrome: the shapes that colour tokens cannot carry, starting with the two-tone
  * glossy push buttons that light up blue, the sunken check boxes, the text fields with a darker
- * top edge and the glossy progress bars.
+ * top edge, the drop-down select and its list, and the glossy progress bars.
  *
  * Applies only inside `[data-theme='vista']` and finds components by their `data-slot` (and, for
  * buttons, `data-variant`). It reads the chrome tokens of `vista.css`, so it follows the scheme it
@@ -19,7 +19,7 @@
 /*
  * Buttons, after 7.css: the default, outline and secondary variants share the push button. A
  * button used as a menu trigger through `as-child` carries the trigger's `data-slot`, so any
- * `*-trigger` with a button variant counts too.
+ * `*-trigger` with a button variant counts too; the select's trigger is a push button as well.
  *
  * As in 7.css, the hover and pressed faces are layers over the resting face that fade in: the
  * hover face quickly under the pointer and slowly back out, the pressed face quickly both ways.
@@ -31,7 +31,8 @@
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot$='-trigger']
-  ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']) {
+  ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']),
+[data-theme='vista'] [data-slot='select-trigger'] {
   position: relative;
   z-index: 0;
   border: 1px solid var(--control-edge);
@@ -293,6 +294,42 @@
 }
 
 /*
+ * Drop-downs, after 7.css: the select's push button with 7.css's pixel triangle at its right edge,
+ * painted in `--dropdown-glyph` through a mask in place of the chevron. Focus draws a pale blue
+ * inner ring and the dotted rectangle.
+ */
+[data-theme='vista'] [data-slot='select-trigger'] {
+  padding-inline: 3px 0;
+
+  & > svg:last-child {
+    width: 16px;
+    height: 17px;
+    background: var(--dropdown-glyph);
+    opacity: 1;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 17'%3E%3Cpath d='M11 6H4v1h1v1h1v1h1v1h1V9h1V8h1V7h1V6Z'/%3E%3C/svg%3E")
+      center / 16px 17px no-repeat;
+
+    & * {
+      display: none;
+    }
+  }
+
+  &:focus-visible {
+    box-shadow: var(--control-rim-focus);
+    outline: 1px dotted currentColor;
+    outline-offset: -4px;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+
+  &:disabled > svg:last-child {
+    background: var(--dropdown-glyph-disabled);
+  }
+}
+
+/*
  * Check boxes, after 7.css: a square well drawn with inset shadows, easing to blue under the
  * pointer. Disabled boxes keep full opacity and turn flat.
  */
@@ -430,4 +467,80 @@
       display: none;
     }
   }
+}
+
+/*
+ * The open list of a select hangs straight off the button, as a native one does, after 7.css's
+ * list box: white, with a thin grey-blue edge, a short shadow, a pixel of padding, and rows
+ * highlighted in solid selection blue. Group headings read in Vista's main-instruction blue, and
+ * separators are etched: a shaded line over a lit one.
+ */
+[data-theme='vista'] [data-slot='select-content'] {
+  padding: 1px;
+  border: 1px solid var(--dropdown-list-edge);
+  border-radius: 0;
+  background: var(--popover);
+  box-shadow: var(--dropdown-list-shadow);
+  font-family: var(--font-family-sans);
+  translate: none;
+}
+
+[data-theme='vista'] [data-slot='select-viewport'] {
+  padding: 0;
+}
+
+[data-theme='vista'] [data-slot='select-item'] {
+  min-height: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: 0;
+
+  &[data-highlighted] {
+    --muted-foreground: var(--dropdown-highlight-foreground);
+    --faint-foreground: var(--dropdown-highlight-foreground);
+
+    background: var(--dropdown-highlight);
+    color: var(--dropdown-highlight-foreground);
+  }
+
+  &[data-disabled] {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+
+  /* The check mark of the item indicator: the highlight alone marks the choice. */
+  & > span.absolute {
+    display: none;
+  }
+}
+
+[data-theme='vista'] [data-slot='select-label'] {
+  padding-block: 0.25rem 0.125rem;
+  color: var(--menu-heading);
+  font-size: var(--control-text);
+  font-weight: 400;
+}
+
+[data-theme='vista'] [data-slot='select-separator'] {
+  height: 2px;
+  margin: 3px 0 2px;
+  background: linear-gradient(
+    180deg,
+    var(--menu-separator-shade) 0 1px,
+    var(--menu-separator-light) 1px 2px
+  );
+}
+
+/* A long list scrolls with a scroll bar instead of scroll arrows. */
+[data-theme='vista']
+  :is([data-slot='select-scroll-up-button'], [data-slot='select-scroll-down-button']) {
+  display: none;
+}
+
+[data-theme='vista'] [data-reka-select-viewport] {
+  scrollbar-width: auto;
+}
+
+[data-theme='vista'] [data-reka-select-viewport]::-webkit-scrollbar {
+  display: block;
 }
