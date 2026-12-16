@@ -17,8 +17,9 @@
  * `--menu-*` highlight edge, separator and heading that ghost buttons and lists share with menus,
  * the `--check-*` wells, edges and marks of check boxes, the `--radio-*` wells and bead of radio
  * buttons, the `--field-*` fill and edges of text fields, the `--dropdown-*` triangle and list of
- * selects, the `--progress-*` well, bar and tints of progress bars, and the `--tab-*` panel of
- * tabs) that only `vista-chrome.css` reads. This file only refers to primitives.
+ * selects, the `--progress-*` well, bar and tints of progress bars, the `--tab-*` panel of tabs,
+ * and the `--tree-*` lines and boxes of tree views) that only `vista-chrome.css` reads. This file
+ * only refers to primitives.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
@@ -293,6 +294,12 @@
   --tab-panel: var(--nf-graphite-850);
   --tab-panel-edge: var(--nf-graphite-600);
 
+  /* Tree views: grey dotted lines and a dark box with a light blue sign. */
+  --tree-line: var(--nf-graphite-500);
+  --tree-box: linear-gradient(var(--nf-graphite-800) 45%, var(--nf-graphite-850));
+  --tree-box-edge: var(--nf-graphite-600);
+  --tree-sign: var(--nf-aero-350);
+
   /*
    * Menus and lists: the light blue edge of a highlighted menu row, shared by a ghost button under
    * the pointer; the etched separator; and the heading of a group.
@@ -497,6 +504,15 @@
   /* Tabs, after 7.css: a white panel under the push button's grey edge. */
   --tab-panel: var(--nf-graphite-25);
   --tab-panel-edge: var(--nf-steel-500);
+
+  /*
+   * Tree views, after 7.css: black dotted lines, and a small box shaded like a push button with a
+   * blue plus or minus sign.
+   */
+  --tree-line: var(--nf-graphite-950);
+  --tree-box: linear-gradient(var(--nf-graphite-50) 45%, var(--nf-graphite-75));
+  --tree-box-edge: var(--nf-steel-500);
+  --tree-sign: var(--nf-indigo-700);
 
   /*
    * Menus and lists, after 7.css: the light blue edge of a highlighted menu row, shared by a ghost
