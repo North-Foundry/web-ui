@@ -18,9 +18,9 @@
  * the `--check-*` wells, edges and marks of check boxes, the `--radio-*` wells and bead of radio
  * buttons, the `--field-*` fill and edges of text fields, the `--dropdown-*` triangle and list of
  * selects, the `--progress-*` well, bar and tints of progress bars, the `--tab-*` panel of tabs,
- * the `--tree-*` lines and boxes of tree views, and the `--trackbar-*` groove of sliders) that
- * only `vista-chrome.css` reads. This file refers to primitives and to 7.css's artwork in
- * `images/vista/`.
+ * the `--tree-*` lines and boxes of tree views, the `--trackbar-*` groove of sliders, and the
+ * `--scrollbar-*` channel, thumb and arrows of scroll bars) that only `vista-chrome.css` reads.
+ * This file refers to primitives and to 7.css's artwork in `images/vista/`.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
@@ -324,6 +324,71 @@
   --dropdown-list-edge: var(--nf-graphite-500);
   --dropdown-list-shadow: var(--nf-shadow-float-vista);
   --dropdown-group-line: var(--nf-aero-800);
+
+  /* Scroll bars: a dark channel and a smoked glossy thumb. */
+  --scrollbar-track: linear-gradient(
+    90deg,
+    var(--nf-graphite-950),
+    var(--nf-graphite-900) 30%,
+    var(--nf-graphite-900) 70%,
+    var(--nf-graphite-950)
+  );
+  --scrollbar-track-horizontal: linear-gradient(
+    180deg,
+    var(--nf-graphite-950),
+    var(--nf-graphite-900) 30%,
+    var(--nf-graphite-900) 70%,
+    var(--nf-graphite-950)
+  );
+  --scrollbar-thumb: linear-gradient(
+    90deg,
+    var(--nf-graphite-600),
+    var(--nf-graphite-700) 49%,
+    var(--nf-graphite-850) 50%,
+    var(--nf-graphite-800)
+  );
+  --scrollbar-thumb-horizontal: var(--control-face);
+  --scrollbar-thumb-hover: linear-gradient(
+    90deg,
+    var(--nf-graphite-550),
+    var(--nf-graphite-700) 49%,
+    var(--nf-navy-800) 50%,
+    var(--nf-navy-500)
+  );
+  --scrollbar-thumb-hover-horizontal: linear-gradient(
+    180deg,
+    var(--nf-graphite-550),
+    var(--nf-graphite-700) 49%,
+    var(--nf-navy-800) 50%,
+    var(--nf-navy-500)
+  );
+  --scrollbar-thumb-pressed: linear-gradient(90deg, var(--nf-navy-800) 45%, var(--nf-navy-700) 45%);
+  --scrollbar-thumb-pressed-horizontal: linear-gradient(
+    180deg,
+    var(--nf-navy-800) 45%,
+    var(--nf-navy-700) 45%
+  );
+  --scrollbar-edge: var(--nf-graphite-950);
+  --scrollbar-grip: repeating-linear-gradient(
+      180deg,
+      var(--nf-graphite-950) 0 1px,
+      var(--nf-graphite-400) 1px 2px,
+      transparent 2px 3px
+    )
+    center / 7px 8px no-repeat;
+  --scrollbar-grip-horizontal: repeating-linear-gradient(
+      90deg,
+      var(--nf-graphite-950) 0 1px,
+      var(--nf-graphite-400) 1px 2px,
+      transparent 2px 3px
+    )
+    center / 8px 7px no-repeat;
+
+  /* The arrows are drawn in `--nf-graphite-100`. */
+  --scrollbar-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath fill='%23d9dee5' d='M5 10.5h7l-3.5-4z'/%3E%3C/svg%3E");
+  --scrollbar-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath fill='%23d9dee5' d='M5 6.5h7l-3.5 4z'/%3E%3C/svg%3E");
+  --scrollbar-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath fill='%23d9dee5' d='M10.5 5v7l-4-3.5z'/%3E%3C/svg%3E");
+  --scrollbar-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath fill='%23d9dee5' d='M6.5 5v7l4-3.5z'/%3E%3C/svg%3E");
 }
 
 /*
@@ -545,4 +610,48 @@
   --dropdown-list-shadow: 4px 4px 3px -2px var(--nf-sand-500);
   /* The line after a group's heading, after the group headers of Vista's Explorer. */
   --dropdown-group-line: var(--nf-steel-300);
+
+  /*
+   * Scroll bars, after 7.css: a pale channel shaded along its left or top edge, and a push-button
+   * thumb with 7.css's ribbed grip, two flat blues under the pointer and pressed. Arrow buttons
+   * show only their arrows at rest, the thumb's blues under the pointer and pressed. The grips and
+   * arrows are 7.css's artwork in `images/vista/`.
+   */
+  --scrollbar-track: linear-gradient(90deg, var(--nf-graphite-75), var(--nf-graphite-50) 20%);
+  --scrollbar-track-horizontal: linear-gradient(
+    180deg,
+    var(--nf-graphite-75),
+    var(--nf-graphite-50) 20%
+  );
+  --scrollbar-thumb: linear-gradient(
+    90deg,
+    var(--nf-graphite-50) 45%,
+    var(--nf-graphite-75) 45%,
+    var(--nf-graphite-150)
+  );
+  --scrollbar-thumb-horizontal: var(--control-face);
+  --scrollbar-thumb-hover: linear-gradient(
+    90deg,
+    var(--nf-graphite-50) 45%,
+    var(--nf-blue-200) 45%
+  );
+  --scrollbar-thumb-hover-horizontal: linear-gradient(
+    180deg,
+    var(--nf-graphite-50) 45%,
+    var(--nf-blue-200) 45%
+  );
+  --scrollbar-thumb-pressed: linear-gradient(90deg, var(--nf-blue-200) 45%, var(--nf-blue-350) 45%);
+  --scrollbar-thumb-pressed-horizontal: linear-gradient(
+    180deg,
+    var(--nf-blue-200) 45%,
+    var(--nf-blue-350) 45%
+  );
+  --scrollbar-edge: var(--nf-steel-500);
+  --scrollbar-grip: url('../images/vista/scroll-grip.png') center / 9px 10px no-repeat;
+  --scrollbar-grip-horizontal: url('../images/vista/scroll-grip-horizontal.png') center / 10px 9px
+    no-repeat;
+  --scrollbar-arrow-up: url('../images/vista/scroll-arrow-up.svg');
+  --scrollbar-arrow-down: url('../images/vista/scroll-arrow-down.svg');
+  --scrollbar-arrow-left: url('../images/vista/scroll-arrow-left.svg');
+  --scrollbar-arrow-right: url('../images/vista/scroll-arrow-right.svg');
 }

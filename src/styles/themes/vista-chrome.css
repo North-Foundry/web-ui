@@ -2,8 +2,8 @@
  * Vista theme chrome: the shapes that colour tokens cannot carry, starting with the two-tone
  * glossy push buttons that light up blue, the sunken check boxes, the text fields with a darker
  * top edge, the drop-down select, the combo box and their list, the dotted tree view, the jewel
- * radio buttons, the tabs standing on their panel, the glossy progress bars and the sliders with
- * 7.css's pointer thumbs.
+ * radio buttons, the tabs standing on their panel, the glossy progress bars, the sliders with
+ * 7.css's pointer thumbs and the scroll bars with their ribbed thumbs.
  *
  * Applies only inside `[data-theme='vista']` and finds components by their `data-slot` (and, for
  * buttons, `data-variant`). It reads the chrome tokens of `vista.css`, so it follows the scheme it
@@ -1103,4 +1103,186 @@
     width: 0.875rem;
     height: 0.875rem;
   }
+}
+
+/*
+ * Scroll bars, after 7.css: a pale channel shaded along one edge; a push-button thumb with a ribbed
+ * grip that turns blue under the pointer and deeper blue while dragged; and arrow buttons that show
+ * only their arrows at rest and become buttons under the pointer.
+ */
+[data-theme='vista']::-webkit-scrollbar,
+[data-theme='vista'] ::-webkit-scrollbar {
+  width: 16px;
+  height: 17px;
+}
+
+[data-theme='vista']::-webkit-scrollbar-track:vertical,
+[data-theme='vista'] ::-webkit-scrollbar-track:vertical {
+  background: var(--scrollbar-track);
+}
+
+[data-theme='vista']::-webkit-scrollbar-track:horizontal,
+[data-theme='vista'] ::-webkit-scrollbar-track:horizontal {
+  background: var(--scrollbar-track-horizontal);
+}
+
+[data-theme='vista']::-webkit-scrollbar-thumb,
+[data-theme='vista'] ::-webkit-scrollbar-thumb {
+  border: 1px solid var(--scrollbar-edge);
+  border-radius: 3px;
+  box-shadow: var(--control-rim);
+}
+
+[data-theme='vista']::-webkit-scrollbar-thumb:vertical,
+[data-theme='vista'] ::-webkit-scrollbar-thumb:vertical {
+  background: var(--scrollbar-grip), var(--scrollbar-thumb);
+}
+
+[data-theme='vista']::-webkit-scrollbar-thumb:vertical:hover,
+[data-theme='vista'] ::-webkit-scrollbar-thumb:vertical:hover {
+  border-color: var(--control-edge-hover);
+  background: var(--scrollbar-grip), var(--scrollbar-thumb-hover);
+}
+
+[data-theme='vista']::-webkit-scrollbar-thumb:vertical:active,
+[data-theme='vista'] ::-webkit-scrollbar-thumb:vertical:active {
+  border-color: var(--control-edge-pressed);
+  background: var(--scrollbar-grip), var(--scrollbar-thumb-pressed);
+}
+
+[data-theme='vista']::-webkit-scrollbar-thumb:horizontal,
+[data-theme='vista'] ::-webkit-scrollbar-thumb:horizontal {
+  background: var(--scrollbar-grip-horizontal), var(--scrollbar-thumb-horizontal);
+}
+
+[data-theme='vista']::-webkit-scrollbar-thumb:horizontal:hover,
+[data-theme='vista'] ::-webkit-scrollbar-thumb:horizontal:hover {
+  border-color: var(--control-edge-hover);
+  background: var(--scrollbar-grip-horizontal), var(--scrollbar-thumb-hover-horizontal);
+}
+
+[data-theme='vista']::-webkit-scrollbar-thumb:horizontal:active,
+[data-theme='vista'] ::-webkit-scrollbar-thumb:horizontal:active {
+  border-color: var(--control-edge-pressed);
+  background: var(--scrollbar-grip-horizontal), var(--scrollbar-thumb-pressed-horizontal);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button,
+[data-theme='vista'] ::-webkit-scrollbar-button {
+  display: none;
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='vista'] ::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='vista']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='vista'] ::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='vista']::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='vista']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:end:increment {
+  display: block;
+  width: 16px;
+  height: 17px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:hover,
+[data-theme='vista'] ::-webkit-scrollbar-button:hover {
+  border-color: var(--control-edge-hover);
+  box-shadow: var(--control-rim);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:active,
+[data-theme='vista'] ::-webkit-scrollbar-button:active {
+  border-color: var(--control-edge-pressed);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='vista'] ::-webkit-scrollbar-button:vertical:start:decrement {
+  background:
+    var(--scrollbar-arrow-up) center no-repeat,
+    var(--scrollbar-track);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:vertical:start:decrement:hover,
+[data-theme='vista'] ::-webkit-scrollbar-button:vertical:start:decrement:hover {
+  background:
+    var(--scrollbar-arrow-up) center no-repeat,
+    var(--scrollbar-thumb-hover);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:vertical:start:decrement:active,
+[data-theme='vista'] ::-webkit-scrollbar-button:vertical:start:decrement:active {
+  background:
+    var(--scrollbar-arrow-up) center no-repeat,
+    var(--scrollbar-thumb-pressed);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='vista'] ::-webkit-scrollbar-button:vertical:end:increment {
+  background:
+    var(--scrollbar-arrow-down) center no-repeat,
+    var(--scrollbar-track);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:vertical:end:increment:hover,
+[data-theme='vista'] ::-webkit-scrollbar-button:vertical:end:increment:hover {
+  background:
+    var(--scrollbar-arrow-down) center no-repeat,
+    var(--scrollbar-thumb-hover);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:vertical:end:increment:active,
+[data-theme='vista'] ::-webkit-scrollbar-button:vertical:end:increment:active {
+  background:
+    var(--scrollbar-arrow-down) center no-repeat,
+    var(--scrollbar-thumb-pressed);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:start:decrement {
+  background:
+    var(--scrollbar-arrow-left) center no-repeat,
+    var(--scrollbar-track-horizontal);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:horizontal:start:decrement:hover,
+[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:start:decrement:hover {
+  background:
+    var(--scrollbar-arrow-left) center no-repeat,
+    var(--scrollbar-thumb-hover-horizontal);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:horizontal:start:decrement:active,
+[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:start:decrement:active {
+  background:
+    var(--scrollbar-arrow-left) center no-repeat,
+    var(--scrollbar-thumb-pressed-horizontal);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:end:increment {
+  background:
+    var(--scrollbar-arrow-right) center no-repeat,
+    var(--scrollbar-track-horizontal);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:horizontal:end:increment:hover,
+[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:end:increment:hover {
+  background:
+    var(--scrollbar-arrow-right) center no-repeat,
+    var(--scrollbar-thumb-hover-horizontal);
+}
+
+[data-theme='vista']::-webkit-scrollbar-button:horizontal:end:increment:active,
+[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:end:increment:active {
+  background:
+    var(--scrollbar-arrow-right) center no-repeat,
+    var(--scrollbar-thumb-pressed-horizontal);
+}
+
+[data-theme='vista']::-webkit-scrollbar-corner,
+[data-theme='vista'] ::-webkit-scrollbar-corner {
+  background: var(--background);
 }
