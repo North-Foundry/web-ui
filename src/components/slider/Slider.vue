@@ -15,10 +15,22 @@ import {
   sliderTrackClasses,
 } from './Slider';
 
-const props = defineProps<SliderRootProps & { class?: HTMLAttributes['class'] }>();
+const props = withDefaults(
+  defineProps<
+    SliderRootProps & {
+      class?: HTMLAttributes['class'];
+      /**
+       * The thumb's shape where a theme draws one: `pointer` aims at the track, `box` is a plain
+       * rectangle, after XP.css's box indicator. The default theme's round thumb ignores it.
+       */
+      indicator?: 'pointer' | 'box';
+    }
+  >(),
+  { indicator: 'pointer' },
+);
 const emits = defineEmits<SliderRootEmits>();
 
-const delegatedProps = reactiveOmit(props, 'class');
+const delegatedProps = reactiveOmit(props, 'class', 'indicator');
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 </script>
 
@@ -26,6 +38,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
   <SliderRoot
     v-slot="{ modelValue }"
     data-slot="slider"
+    :data-indicator="props.indicator"
     v-bind="forwarded"
     :class="cn(sliderClasses, props.class)"
   >
@@ -37,6 +50,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
       v-for="(_, key) in modelValue"
       :key="key"
       data-slot="slider-thumb"
+      :data-indicator="props.indicator"
       :class="sliderThumbClasses"
     />
   </SliderRoot>

@@ -13,6 +13,7 @@ interface SliderStoryArgs {
   step: number;
   disabled: boolean;
   orientation: 'horizontal' | 'vertical';
+  indicator: 'pointer' | 'box';
 }
 
 /**
@@ -28,6 +29,7 @@ const meta = {
     step: 1,
     disabled: false,
     orientation: 'horizontal',
+    indicator: 'pointer',
   },
   argTypes: {
     value: { control: { type: 'number' } },
@@ -36,6 +38,7 @@ const meta = {
     step: { control: { type: 'number', min: 1 } },
     disabled: { control: 'boolean' },
     orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
+    indicator: { control: 'inline-radio', options: ['pointer', 'box'] },
   },
   /**
    * Frames the slider with a label and its live value.
@@ -64,6 +67,7 @@ const meta = {
             :step="args.step"
             :disabled="args.disabled"
             :orientation="args.orientation"
+            :indicator="args.indicator"
           />
           <p class="text-sm text-muted-foreground">Current value: {{ value[0] }}</p>
         </div>
@@ -76,7 +80,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** A single-value slider with bounds, step, orientation and disabled controls. */
+/** A single-value slider with bounds, step, orientation, indicator and disabled controls. */
 export const Playground: Story = {
   parameters: { layout: 'fullscreen' },
 };
@@ -133,6 +137,51 @@ export const Overview: Story = {
             </div>
           </div>
         </section>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * XP.css's cowbell: a short vertical slider with three settings and the box indicator, which the XP
+ * theme draws as a plain rectangle.
+ */
+export const Cowbell: Story = {
+  args: {
+    value: 2,
+    min: 1,
+    max: 3,
+    step: 1,
+    orientation: 'vertical',
+    indicator: 'box',
+  },
+  /**
+   * Labels the slider as XP.css's example does.
+   */
+  render: (args) => ({
+    components: { Label, Slider },
+    /**
+     * Provides a real v-model and syncs changes made through the Storybook controls.
+     */
+    setup() {
+      const value = ref([args.value]);
+      watch(() => args.value, (nextValue) => {
+        value.value = [nextValue];
+      });
+      return { args, value };
+    },
+    template: `
+      <div class="grid h-40 justify-items-start gap-3">
+        <Label id="slider-cowbell-label">Cowbell</Label>
+        <Slider
+          v-model="value"
+          aria-labelledby="slider-cowbell-label"
+          :min="args.min"
+          :max="args.max"
+          :step="args.step"
+          :orientation="args.orientation"
+          :indicator="args.indicator"
+        />
       </div>
     `,
   }),

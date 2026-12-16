@@ -656,8 +656,9 @@
 
 /*
  * Sliders, after XP.css's track bar: a two-pixel sunken groove with no fill, and XP.css's green-
- * capped thumb pointing down at it, or right on a vertical slider. The thumb's artwork lives in
- * `images/xp/` (MIT, from XP.css). Focus draws the dotted rectangle around the whole control.
+ * capped thumb pointing down at it, or right on a vertical slider; with `indicator="box"` the
+ * thumb is XP.css's box indicator instead. The thumb's artwork lives in `images/xp/` (MIT, from
+ * XP.css). Focus draws the dotted rectangle around the whole control.
  */
 [data-theme='xp'] [data-slot='slider'] {
   &:has([data-slot='slider-thumb']:focus) {
@@ -720,6 +721,19 @@
     width: 21px;
     height: 11px;
     background-image: url('../images/xp/slider-thumb-vertical.svg');
+  }
+
+  /* The box indicator: a plain rectangle capped in green at both ends, centred on the groove. */
+  &[data-indicator='box'] {
+    height: 22px;
+    background-image: url('../images/xp/slider-thumb-box.svg');
+  }
+
+  &[data-indicator='box'][data-orientation='vertical'],
+  [data-orientation='vertical'] > &[data-indicator='box'] {
+    width: 22px;
+    height: 11px;
+    background-image: url('../images/xp/slider-thumb-box-vertical.svg');
   }
 }
 
