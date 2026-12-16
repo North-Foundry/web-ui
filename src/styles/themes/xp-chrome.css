@@ -430,6 +430,73 @@
 }
 
 /*
+ * Switches: North Foundry's own design, not taken from XP.css or from Windows XP, neither of
+ * which has a switch. It is assembled from XP.css's parts: the check box's bevelled well with its
+ * amber hover glow, a small push button for a knob with an upright grip, and the progress bar's
+ * green filling the well when on. Like every XP control it changes state at once. Disabled
+ * switches keep full opacity, with the disabled check box's pale edge and white face.
+ */
+[data-theme='xp'] [data-slot='switch'] {
+  width: 30px;
+  height: 15px;
+  padding: 1px;
+  border: 1px solid var(--check-edge);
+  border-radius: 2px;
+  background: var(--check-face);
+  box-shadow: none;
+  transition: none;
+
+  &[data-state='checked'] {
+    background: var(--progress-fill);
+  }
+
+  &:not(:disabled):hover {
+    box-shadow: var(--check-hover-glow);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+
+  &:disabled {
+    border-color: var(--check-disabled-edge);
+    background: var(--field);
+    opacity: 1;
+  }
+}
+
+[data-theme='xp'] [data-slot='switch-thumb'] {
+  box-sizing: border-box;
+  width: 13px;
+  height: 11px;
+  border: 1px solid var(--control-edge);
+  border-radius: 2px;
+  background:
+    var(--switch-grip) center / 5px 5px no-repeat,
+    var(--control-face);
+  box-shadow: none;
+  transition: none;
+
+  &[data-state='checked'] {
+    translate: 13px 0;
+  }
+
+  &[data-state='checked']:dir(rtl) {
+    translate: -13px 0;
+  }
+
+  [data-slot='switch']:disabled > & {
+    border-color: var(--check-disabled-edge);
+    background: var(--field);
+  }
+}
+
+/*
  * Tree views, after XP.css's `tree-view`: a white field with a thin edge, no icons, rows joined by
  * grey dotted lines and branches opened with a plus or minus box. The rows' indent columns carry
  * the lines: `data-guide` says whether a column continues an ancestor's line, ends a row's own

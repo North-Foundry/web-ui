@@ -17,6 +17,8 @@ recreation and is not affiliated with or endorsed by Microsoft.
 - Used in: `src/styles/themes/xp.css` and `src/styles/themes/xp-chrome.css`, whose colours,
   measurements and shapes follow it; the pixel artwork in `src/styles/images/xp/`; the fonts in
   `src/styles/fonts/xp/`; the XP control scale and families in `src/styles/primitives.css`.
+- Not from XP.css: the XP switch, which neither XP.css nor Windows XP has, is North Foundry's own
+  design, assembled from XP.css's check box, push button and progress bar.
 
 ```text
 Copyright 2020 Adam Hammad, Jordan Scales

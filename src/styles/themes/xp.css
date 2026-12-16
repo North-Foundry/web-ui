@@ -14,8 +14,8 @@
  * and the scheme classes nest as they do there. Besides the shared contract, control scale
  * included, it adds chrome tokens (`--control-face*`, `--control-edge`, `--control-foreground`,
  * `--control-*-glow`, `--check-*`, `--field-*`, `--window-*`, `--menu-*`, `--dropdown-*`,
- * `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`, `--tab-*`) that
- * only `xp-chrome.css` reads. This file only refers to primitives.
+ * `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`, `--tab-*`,
+ * `--switch-grip`) that only `xp-chrome.css` reads. This file only refers to primitives.
  *
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
@@ -116,6 +116,16 @@
     var(--nf-green-300) 71%,
     var(--nf-green-200) 85%,
     var(--nf-graphite-25)
+  );
+
+  /*
+   * Switches, which XP never had, are our own design: the knob is a small push button with a grip
+   * of three raised ridges, like the scroll bar thumb's, turned upright.
+   */
+  --switch-grip: repeating-linear-gradient(
+    90deg,
+    var(--nf-iris-350) 0 1px,
+    var(--nf-graphite-25) 1px 2px
   );
 
   /* Tabs: the orange top edge and the yellow line under it on a hovered or chosen tab. */
