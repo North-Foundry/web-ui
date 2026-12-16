@@ -14,8 +14,12 @@
  * and the scheme classes nest as they do there. Besides the shared contract, control scale
  * included, it adds chrome tokens (`--control-face*`, `--control-edge`, `--control-foreground`,
  * `--control-*-glow`, `--check-*`, `--field-*`, `--window-*`, `--menu-*`, `--dropdown-*`,
- * `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`) that only
- * `xp-chrome.css` reads. This file only refers to primitives.
+ * `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`, `--tab-*`) that
+ * only `xp-chrome.css` reads. This file only refers to primitives.
+ *
+ * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
+ * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
+ * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`.
  */
 
 /* Shared by both schemes. */
@@ -113,6 +117,10 @@
     var(--nf-green-200) 85%,
     var(--nf-graphite-25)
   );
+
+  /* Tabs: the orange top edge and the yellow line under it on a hovered or chosen tab. */
+  --tab-hot: var(--nf-amber-600);
+  --tab-hot-glow: var(--nf-amber-300);
 }
 
 /* Dark scheme. */
@@ -231,6 +239,19 @@
   /* Progress bars: a dark well, its edge and the gaps between the bar's blocks. */
   --progress-well: var(--nf-graphite-950);
   --progress-edge: var(--nf-graphite-550);
+
+  /* Tabs: graphite tabs over a panel in the window body's colour. */
+  --tab-face: linear-gradient(
+    180deg,
+    var(--nf-graphite-700),
+    var(--nf-graphite-800) 86%,
+    var(--nf-graphite-850)
+  );
+  --tab-edge: var(--nf-graphite-500);
+  --tab-panel: linear-gradient(180deg, var(--nf-graphite-800), var(--nf-graphite-850));
+  --tab-panel-top: var(--nf-graphite-800);
+  --tab-panel-edge: var(--nf-graphite-500);
+  --tab-panel-shadow: 1px 2px 2px 0 color-mix(in oklab, var(--nf-graphite-950) 75%, transparent);
 }
 
 /*
@@ -350,4 +371,21 @@
   /* Progress bars: XP.css's white well, its grey edge and the gaps between the bar's blocks. */
   --progress-well: var(--nf-graphite-25);
   --progress-edge: var(--nf-sand-650);
+
+  /*
+   * Tabs, after XP.css: white tabs fading to the window face, with a blue-grey edge, over a white
+   * panel that fades to warm grey, edged in grey with a soft shadow.
+   */
+  --tab-face: linear-gradient(
+    180deg,
+    var(--nf-graphite-25),
+    var(--nf-graphite-25) 26%,
+    var(--nf-graphite-50) 95%,
+    var(--nf-sand-100)
+  );
+  --tab-edge: var(--nf-graphite-300);
+  --tab-panel: linear-gradient(180deg, var(--nf-graphite-25), var(--nf-graphite-50));
+  --tab-panel-top: var(--nf-graphite-25);
+  --tab-panel-edge: var(--nf-sand-500);
+  --tab-panel-shadow: 1px 2px 2px 0 color-mix(in oklab, var(--nf-sand-200) 75%, transparent);
 }

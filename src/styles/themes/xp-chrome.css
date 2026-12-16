@@ -7,6 +7,10 @@
  * buttons, `data-variant`). It reads the chrome tokens of `xp.css`, so it follows the scheme it is
  * placed in. The rules are deliberately outside any cascade layer: they must win over the
  * components' Tailwind utilities, which live in the `utilities` layer.
+ *
+ * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
+ * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
+ * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`.
  */
 
 /*
@@ -593,6 +597,82 @@
       linear-gradient(currentColor, currentColor) center / 5px 1px no-repeat,
       var(--field);
   }
+}
+
+/*
+ * Tabs, after XP.css: a row of tabs with rounded top corners standing on a panel. The panel
+ * covers the bottom of the tabs at rest; the chosen tab rises two pixels, widens over its
+ * neighbours and takes the panel's colour with no bottom edge, so it reads as the front sheet.
+ * A hovered or chosen tab gets an orange top edge with a yellow line under it. The list keeps no
+ * stacking context of its own, so the panel can sit between resting tabs and the chosen one.
+ */
+[data-theme='xp'] [data-slot='tabs'] {
+  gap: 0;
+}
+
+[data-theme='xp'] [data-slot='tabs-list'] {
+  position: relative;
+  align-items: flex-end;
+  height: auto;
+  margin-bottom: -2px;
+  padding: 0 0 0 2px;
+  border-radius: 0;
+  background: none;
+}
+
+[data-theme='xp'] [data-slot='tabs-trigger'] {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: auto;
+  margin: 0 1px 0 0;
+  padding: 1px 12px 4px;
+  border: 1px solid var(--tab-edge);
+  border-radius: 3px 3px 0 0;
+  background: var(--tab-face);
+  color: var(--foreground);
+  font-weight: 400;
+  line-height: var(--control-leading);
+  box-shadow: none;
+  transition: none;
+
+  &:not(:disabled):hover,
+  &[data-state='active'] {
+    border-top-color: var(--tab-hot);
+    box-shadow: inset 0 2px var(--tab-hot-glow);
+  }
+
+  &[data-state='active'] {
+    z-index: 3;
+    margin: 0 -1px 0 -2px;
+    padding-top: 3px;
+    border-color: var(--tab-panel-edge);
+    border-top-color: var(--tab-hot);
+    border-bottom-color: transparent;
+    background: var(--tab-panel-top);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -4px;
+  }
+
+  &:disabled {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+[data-theme='xp'] [data-slot='tabs-content'] {
+  position: relative;
+  z-index: 2;
+  border: 1px solid var(--tab-panel-edge);
+  border-radius: 0;
+  background: var(--tab-panel);
+  box-shadow:
+    inset 1px 1px var(--tab-panel-top),
+    inset -1px -1px var(--tab-panel-top),
+    var(--tab-panel-shadow);
 }
 
 /*

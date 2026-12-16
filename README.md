@@ -22,6 +22,7 @@ Shared UI components for North Foundry frontends.
 - [Select](src/components/select/) — A menu for choosing one option from a list.
 - [Slider](src/components/slider/) — Controls for picking a value or a range by dragging along a track.
 - [Switch](src/components/switch/) — Controls for turning settings on or off.
+- [Tabs](src/components/tabs/) — Panels shown one at a time, chosen from a row of tabs.
 - [Textarea](src/components/textarea/) — Multiline text entry.
 - [TreeView](src/components/tree-view/) — A tree of nested items with branches to open and close.
 

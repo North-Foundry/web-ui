@@ -1,0 +1,177 @@
+/**
+ * Stories for the shadcn-vue tabs.
+ */
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+
+import {
+  Button,
+  Checkbox,
+  Input,
+  Label,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@north-foundry/web-ui';
+
+interface TabsStoryArgs {
+  disabled: boolean;
+  activationMode: 'automatic' | 'manual';
+}
+
+/**
+ * shadcn-vue's account form in two tabs, with a disabled tab and the activation mode as controls,
+ * on the scheme picked in the Backgrounds toolbar.
+ */
+const meta = {
+  title: 'Components/Tabs',
+  args: {
+    disabled: false,
+    activationMode: 'automatic',
+  },
+  argTypes: {
+    disabled: { control: 'boolean' },
+    activationMode: { control: 'inline-radio', options: ['automatic', 'manual'] },
+  },
+  /**
+   * Puts the account and password forms in their own panels.
+   */
+  render: (args) => ({
+    components: { Button, Input, Label, Tabs, TabsContent, TabsList, TabsTrigger },
+    /**
+     * Exposes the controls to the template.
+     */
+    setup() {
+      return { args };
+    },
+    template: `
+      <div class="mx-auto grid min-h-96 w-full max-w-sm content-center p-6 sm:p-8">
+        <Tabs default-value="account" :activation-mode="args.activationMode">
+          <TabsList>
+            <TabsTrigger value="account">Account</TabsTrigger>
+            <TabsTrigger value="password">Password</TabsTrigger>
+            <TabsTrigger value="billing" :disabled="args.disabled">Billing</TabsTrigger>
+          </TabsList>
+          <TabsContent value="account" class="grid gap-4 rounded-lg border border-border p-4">
+            <p class="text-sm text-muted-foreground">
+              Make changes to your account here. Click save when you're done.
+            </p>
+            <div class="grid gap-2">
+              <Label for="tabs-name">Name</Label>
+              <Input id="tabs-name" default-value="Pedro Duarte" />
+            </div>
+            <div class="grid gap-2">
+              <Label for="tabs-username">Username</Label>
+              <Input id="tabs-username" default-value="@peduarte" />
+            </div>
+            <Button class="justify-self-start">Save changes</Button>
+          </TabsContent>
+          <TabsContent value="password" class="grid gap-4 rounded-lg border border-border p-4">
+            <p class="text-sm text-muted-foreground">
+              Change your password here. After saving, you'll be logged out.
+            </p>
+            <div class="grid gap-2">
+              <Label for="tabs-current">Current password</Label>
+              <Input id="tabs-current" type="password" />
+            </div>
+            <div class="grid gap-2">
+              <Label for="tabs-new">New password</Label>
+              <Input id="tabs-new" type="password" />
+            </div>
+            <Button class="justify-self-start">Save password</Button>
+          </TabsContent>
+          <TabsContent value="billing" class="rounded-lg border border-border p-4 text-sm">
+            No invoices yet.
+          </TabsContent>
+        </Tabs>
+      </div>
+    `,
+  }),
+} satisfies Meta<TabsStoryArgs>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+/** Two forms in tabs, with a disabled tab and the activation mode as controls. */
+export const Playground: Story = {
+  parameters: { layout: 'fullscreen' },
+};
+
+/**
+ * A property sheet after the classic Display Properties dialog: five tabs over one panel, the way
+ * the XP theme draws them.
+ */
+export const PropertySheet: Story = {
+  parameters: { controls: { disable: true } },
+  /**
+   * Fills each tab's panel with a few settings.
+   */
+  render: () => ({
+    components: { Checkbox, Label, Tabs, TabsContent, TabsList, TabsTrigger },
+    /**
+     * Exposes the tab names to the template.
+     */
+    setup() {
+      const sheets = ['Themes', 'Desktop', 'Screen Saver', 'Appearance', 'Settings'];
+      return { sheets };
+    },
+    template: `
+      <Tabs default-value="Desktop" class="w-md gap-0">
+        <TabsList>
+          <TabsTrigger v-for="sheet in sheets" :key="sheet" :value="sheet">{{ sheet }}</TabsTrigger>
+        </TabsList>
+        <TabsContent
+          v-for="sheet in sheets"
+          :key="sheet"
+          :value="sheet"
+          class="grid min-h-40 content-start gap-3 p-4 text-sm"
+        >
+          <p>{{ sheet }} settings for this display.</p>
+          <div class="flex items-center gap-2">
+            <Checkbox :id="'tabs-sheet-' + sheet" default-value />
+            <Label :for="'tabs-sheet-' + sheet">Apply to all users</Label>
+          </div>
+        </TabsContent>
+      </Tabs>
+    `,
+  }),
+};
+
+/** The same tabs on dark and paper. */
+export const Overview: Story = {
+  parameters: { layout: 'fullscreen', controls: { disable: true } },
+  /**
+   * Repeats a short tab set in both schemes.
+   */
+  render: () => ({
+    components: { Tabs, TabsContent, TabsList, TabsTrigger },
+    /**
+     * Exposes the scheme names to the comparison template.
+     */
+    setup() {
+      return { schemes: ['dark', 'paper'] };
+    },
+    template: `
+      <div class="grid min-h-dvh md:grid-cols-2">
+        <section
+          v-for="scheme in schemes"
+          :key="scheme"
+          :class="scheme"
+          class="flex flex-col gap-6 p-6 md:p-10"
+        >
+          <p class="label">.{{ scheme }}</p>
+          <Tabs default-value="general" class="max-w-sm gap-0">
+            <TabsList>
+              <TabsTrigger value="general">General</TabsTrigger>
+              <TabsTrigger value="sharing">Sharing</TabsTrigger>
+              <TabsTrigger value="security" disabled>Security</TabsTrigger>
+            </TabsList>
+            <TabsContent value="general" class="p-4 text-sm">General properties.</TabsContent>
+            <TabsContent value="sharing" class="p-4 text-sm">Sharing properties.</TabsContent>
+          </Tabs>
+        </section>
+      </div>
+    `,
+  }),
+};

@@ -50,7 +50,7 @@ const preview: Preview = {
         icon: 'paintbrush',
         items: [
           { value: 'north-foundry', title: 'North Foundry' },
-          { value: 'xp', title: 'XP' },
+          { value: 'xp', title: 'XP', right: 'after XP.css' },
         ],
         dynamicTitle: true,
       },

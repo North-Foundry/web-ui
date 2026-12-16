@@ -108,12 +108,13 @@
   --nf-iris-600: #838fda;
   --nf-iris-850: #4d6185;
 
-  /* Amber: the glow around a hovered control. */
+  /* Amber: the glow around a hovered control, and the hot top edge of a hovered or chosen tab. */
   --nf-amber-100: #fff0cf;
   --nf-amber-200: #fdd889;
   --nf-amber-300: #fbc761;
   --nf-amber-400: #f8b636;
   --nf-amber-500: #e5a01a;
+  --nf-amber-600: #e68b2c;
 
   /* Green: check marks, and the glossy fill of a progress bar. */
   --nf-green-100: #acedad;

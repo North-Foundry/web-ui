@@ -2,9 +2,9 @@
  * Font faces bundled with the package. North Foundry's own families are loaded by each app; these
  * are the ones no font service carries.
  *
- * The XP theme's faces come from XP.css 0.2.6 (MIT, see `fonts/xp/LICENSE`): the pixelated
- * MS Sans Serif it sets every control in, and Perfect DOS VGA 437 for code. A browser downloads a
- * face only when a page uses it, so other themes pay nothing for them.
+ * The XP theme's faces come from XP.css 0.2.6 by Adam Hammad (MIT, see `fonts/xp/LICENSE`): the
+ * pixelated MS Sans Serif it sets every control in, and Perfect DOS VGA 437 for code. A browser
+ * downloads a face only when a page uses it, so other themes pay nothing for them.
  */
 @font-face {
   font-family: 'Pixelated MS Sans Serif';
