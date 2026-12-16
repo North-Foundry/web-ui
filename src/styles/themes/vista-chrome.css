@@ -565,6 +565,35 @@
   );
 }
 
+/*
+ * A select's groups take the group headers of Vista's Explorer: the heading, flush with the rows
+ * below it, runs on into a thin line that fades out to the right. A heading already divides the
+ * groups, so a separator before a labelled group is dropped, and the heading keeps a little more
+ * room above than below.
+ */
+[data-theme='vista'] [data-slot='select-label'] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 2px 1px;
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--dropdown-group-line) 60%, transparent);
+  }
+}
+
+[data-theme='vista'] [data-slot='select-group']:not(:first-child) > [data-slot='select-label'] {
+  padding-top: 6px;
+}
+
+[data-theme='vista']
+  [data-slot='select-separator']:has(+ [data-slot='select-group'] > [data-slot='select-label']) {
+  display: none;
+}
+
 /* A long list scrolls with a scroll bar instead of scroll arrows. */
 [data-theme='vista']
   :is([data-slot='select-scroll-up-button'], [data-slot='select-scroll-down-button']) {
