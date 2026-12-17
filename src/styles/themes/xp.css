@@ -15,13 +15,13 @@
  * included, it adds chrome tokens (`--control-face*`, `--control-edge`, `--control-foreground`,
  * `--control-*-glow`, `--badge-*`, `--check-*`, `--field-*`, `--window-*`, `--menu-*`,
  * `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`,
- * `--spinner-*`, `--tab-*`, `--switch-grip`) that only `xp-chrome.css` reads. This file only
- * refers to primitives.
+ * `--spinner-*`, `--tab-*`, `--tooltip-*`, `--switch-grip`) that only `xp-chrome.css` reads. This
+ * file only refers to primitives.
  *
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
  * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The
- * switch, the badges and the spinner's hourglass are North Foundry's own designs.
+ * switch, the badges, the tooltip and the spinner's hourglass are North Foundry's own designs.
  */
 
 /* Shared by both schemes. */
@@ -153,6 +153,11 @@
   );
   --badge-alert-edge: var(--nf-graphite-25);
   --badge-alert-foreground: var(--nf-graphite-25);
+
+  /* Tooltips, after XP's: black text on pale yellow in a black edge, the same on either ground. */
+  --tooltip: var(--nf-amber-50);
+  --tooltip-edge: var(--nf-graphite-950);
+  --tooltip-foreground: var(--nf-graphite-950);
 }
 
 /* Dark scheme. */

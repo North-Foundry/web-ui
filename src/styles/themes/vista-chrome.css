@@ -979,8 +979,8 @@
  * Badges, which neither 7.css nor Windows Vista has: our own design from Aero's parts. The
  * default and destructive badges are glossy capsules, a glass top half over Aero blue or red,
  * with white text; the secondary one is a push-button face and the outline one a text field,
- * rounded like the others. As a link, a badge brightens under the pointer; focus draws a dotted rectangle, as on
- * buttons; an invalid one keeps its face and takes the destructive edge.
+ * rounded like the others. As a link, a badge brightens under the pointer; focus draws a dotted
+ * rectangle, as on buttons; an invalid one keeps its face and takes the destructive edge.
  */
 [data-theme='vista'] [data-slot='badge'] {
   padding: 1px 6px;
@@ -1026,6 +1026,33 @@
 
   :is(a&):hover {
     filter: brightness(1.08);
+  }
+}
+
+/*
+ * Tooltips, after Windows Vista's, drawn with 7.css's balloon: grey text on white fading to a pale
+ * blue-grey, in a translucent black edge with 3-pixel corners and a short shadow to the lower
+ * right. Vista's tooltips had no arrow and faded in without moving, so the arrow is hidden and the
+ * label only fades.
+ */
+[data-theme='vista'] [data-slot='tooltip-content'] {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+
+  padding: 2px 7px 3px;
+  border: 1px solid var(--tooltip-edge);
+  border-radius: 3px;
+  background: var(--tooltip);
+  color: var(--tooltip-foreground);
+  font-size: var(--control-text);
+  line-height: var(--control-leading);
+  box-shadow: var(--tooltip-shadow);
+
+  /* Reka sets the arrow's display inline, so it is hidden rather than removed. */
+  [data-slot='tooltip-arrow'] {
+    visibility: hidden;
   }
 }
 

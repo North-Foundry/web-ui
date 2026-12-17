@@ -20,8 +20,9 @@
  * the `--field-*` fill and edges of text fields, the
  * `--dropdown-*` triangle and list of selects, the `--progress-*` well, bar and tints of progress
  * bars, the `--spinner-*` ring and glint of spinners, the `--tab-*` panel of tabs, the `--tree-*`
- * lines and boxes of tree views, the `--trackbar-*` groove of sliders, and the `--scrollbar-*`
- * channel, thumb and arrows of scroll bars) that only `vista-chrome.css` reads.
+ * lines and boxes of tree views, the `--trackbar-*` groove of sliders, the `--scrollbar-*`
+ * channel, thumb and arrows of scroll bars, and the `--tooltip-*` face, edge and shadow of
+ * tooltips) that only `vista-chrome.css` reads.
  * This file refers to primitives and to 7.css's artwork in `images/vista/`.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
@@ -177,6 +178,15 @@
   --badge-rim: inset 0 0 0 1px color-mix(in oklab, var(--nf-graphite-25) 30%, transparent);
   --badge-foreground: var(--nf-graphite-25);
   --badge-text-shadow: 0 1px 1px color-mix(in oklab, var(--nf-graphite-950) 35%, transparent);
+
+  /*
+   * Tooltips, after 7.css's balloon: grey text on white fading to a pale blue-grey, in a
+   * translucent black edge with a short shadow to the lower right, the same on either ground.
+   */
+  --tooltip: linear-gradient(180deg, var(--nf-graphite-25), var(--nf-graphite-75));
+  --tooltip-edge: color-mix(in oklab, var(--nf-graphite-950) 40%, transparent);
+  --tooltip-foreground: var(--nf-graphite-550);
+  --tooltip-shadow: 5px 5px 3px -3px color-mix(in oklab, var(--nf-graphite-950) 40%, transparent);
 }
 
 /* Dark scheme. */

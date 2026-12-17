@@ -25,6 +25,7 @@ Shared UI components for North Foundry frontends.
 - [Switch](src/components/switch/) — Controls for turning settings on or off.
 - [Tabs](src/components/tabs/) — Panels shown one at a time, chosen from a row of tabs.
 - [Textarea](src/components/textarea/) — Multiline text entry.
+- [Tooltip](src/components/tooltip/) — A short label shown beside a control under the pointer or with focus.
 - [TreeView](src/components/tree-view/) — A tree of nested items with branches to open and close.
 
 ## Development
