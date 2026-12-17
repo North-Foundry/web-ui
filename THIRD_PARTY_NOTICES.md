@@ -15,10 +15,13 @@ unofficial recreations and are not affiliated with or endorsed by Microsoft.
   [botoxparty.github.io/XP.css](https://botoxparty.github.io/XP.css/); 98.css at
   [github.com/jdan/98.css](https://github.com/jdan/98.css).
 - Used in: `src/styles/themes/xp.css` and `src/styles/themes/xp-chrome.css`, whose colours,
-  measurements and shapes follow it; the pixel artwork in `src/styles/images/xp/`; the fonts in
-  `src/styles/fonts/xp/`; the XP control scale and families in `src/styles/primitives.css`.
+  measurements and shapes follow it; the pixel artwork in `src/styles/images/xp/`, but for the
+  hourglass; the fonts in `src/styles/fonts/xp/`; the XP control scale and families in
+  `src/styles/primitives.css`.
 - Not from XP.css: the XP switch, which neither XP.css nor Windows XP has, is North Foundry's own
-  design, assembled from XP.css's check box, push button and progress bar.
+  design, assembled from XP.css's check box, push button and progress bar. The XP spinner's
+  hourglass (`hourglass-glass.svg` and `hourglass-ink.svg` in `src/styles/images/xp/`) is North
+  Foundry's own pixel drawing after Windows XP's animated hourglass pointer.
 
 ```text
 Copyright 2020 Adam Hammad, Jordan Scales

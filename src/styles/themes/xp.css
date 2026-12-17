@@ -14,12 +14,14 @@
  * and the scheme classes nest as they do there. Besides the shared contract, control scale
  * included, it adds chrome tokens (`--control-face*`, `--control-edge`, `--control-foreground`,
  * `--control-*-glow`, `--check-*`, `--field-*`, `--window-*`, `--menu-*`, `--dropdown-*`,
- * `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`, `--tab-*`,
- * `--switch-grip`) that only `xp-chrome.css` reads. This file only refers to primitives.
+ * `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`, `--spinner-*`,
+ * `--tab-*`, `--switch-grip`) that only `xp-chrome.css` reads. This file only refers to
+ * primitives.
  *
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
- * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`.
+ * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The
+ * switch and the spinner's hourglass are North Foundry's own designs.
  */
 
 /* Shared by both schemes. */
@@ -131,6 +133,13 @@
   /* Tabs: the orange top edge and the yellow line under it on a hovered or chosen tab. */
   --tab-hot: var(--nf-amber-600);
   --tab-hot-glow: var(--nf-amber-300);
+
+  /*
+   * The spinner, after XP's hourglass pointer, the same on either ground: black edges and sand in
+   * white glass.
+   */
+  --spinner-glass: var(--nf-graphite-25);
+  --spinner-ink: var(--nf-graphite-950);
 }
 
 /* Dark scheme. */
