@@ -25,7 +25,8 @@ unofficial recreations and are not affiliated with or endorsed by Microsoft.
   neither has, are North Foundry's own design from XP's title bar, close button, push button and
   text box. The XP tooltip, which XP.css lacks, is North Foundry's own drawing of Windows XP's, and
   so are the XP toasts, after its notification balloons, and the XP date picker, after its date box
-  and month calendar.
+  and month calendar. The XP number field's step buttons are North Foundry's own drawing of
+  Windows XP's up-down control, built from XP.css's scroll-bar arrow buttons.
 
 ```text
 Copyright 2020 Adam Hammad, Jordan Scales
@@ -55,7 +56,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   sampled from 7.css's copy of the pointer, but none of its artwork is used. The Vista badges,
   which neither has, are North Foundry's own design from Aero's glossy bars, push button and text
   field. The Vista date picker, which 7.css lacks, is North Foundry's own drawing of Windows
-  Vista's date box and month calendar.
+  Vista's date box and month calendar, and its number field's step buttons of Windows Vista's
+  up-down control.
 
 ```text
 MIT License

@@ -11,8 +11,8 @@
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
  * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The
- * switch, the badges, the tooltip, the toasts, the date picker and the spinner's hourglass are
- * North Foundry's own designs.
+ * switch, the badges, the tooltip, the toasts, the date picker, the number field and the spinner's
+ * hourglass are North Foundry's own designs.
  */
 
 /*
@@ -162,6 +162,7 @@
 [data-theme='xp']
   :is(
     [data-slot='input'],
+    [data-slot='number-field-input'],
     [data-slot='textarea'],
     [data-slot='input-group'],
     [data-slot='select-trigger'],
@@ -186,7 +187,8 @@
  * Field padding follows XP.css's text box, three by four pixels; heights and text come from the
  * control scale.
  */
-[data-theme='xp'] :is([data-slot='input'], [data-slot='textarea']) {
+[data-theme='xp']
+  :is([data-slot='input'], [data-slot='number-field-input'], [data-slot='textarea']) {
   padding: 3px 4px;
 }
 
@@ -1310,6 +1312,70 @@
   &:focus-visible {
     outline: 1px dotted currentColor;
     box-shadow: none;
+  }
+}
+
+/*
+ * Number fields, after Windows XP's up-down control: the text box with its value at the left, and
+ * the two step buttons stacked inside its right edge, the upper one raising the value. Each is
+ * drawn as the Luna scroll bar's arrow buttons are: the pale drop-down face filling a rounded box
+ * with a white edge, and XP.css's pixel chevron in the same ink. Like XP's buttons, they change
+ * state at once.
+ */
+[data-theme='xp'] [data-slot='number-field-input'] {
+  padding-right: 1.25rem;
+  text-align: left;
+}
+
+[data-theme='xp'] :is([data-slot='number-field-increment'], [data-slot='number-field-decrement']) {
+  right: 2px;
+  left: auto;
+  width: 15px;
+  height: auto;
+  border: 1px solid var(--scrollbar-thumb-edge);
+  border-radius: 3px;
+  background-position: center;
+  background-size:
+    9px 6px,
+    100% 100%;
+  background-repeat: no-repeat;
+  translate: none;
+
+  & svg {
+    display: none;
+  }
+
+  &:disabled {
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+}
+
+[data-theme='xp'] [data-slot='number-field-increment'] {
+  top: 2px;
+  bottom: 50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 9 6' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M4 0h1M3 1h3M2 2h5M1 3h3m1 0h3M0 4h3m3 0h3M1 5h1m5 0h1'/%3E%3C/svg%3E"), var(--dropdown-arrow);
+
+  &:hover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 9 6' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M4 0h1M3 1h3M2 2h5M1 3h3m1 0h3M0 4h3m3 0h3M1 5h1m5 0h1'/%3E%3C/svg%3E"), var(--dropdown-arrow-hover);
+  }
+
+  &:active {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 9 6' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M4 0h1M3 1h3M2 2h5M1 3h3m1 0h3M0 4h3m3 0h3M1 5h1m5 0h1'/%3E%3C/svg%3E"), var(--dropdown-arrow-pressed);
+  }
+}
+
+[data-theme='xp'] [data-slot='number-field-decrement'] {
+  top: 50%;
+  bottom: 2px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 9 6' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M1 0h1m5 0h1M0 1h3m3 0h3M1 2h3m1 0h3M2 3h5M3 4h3M4 5h1'/%3E%3C/svg%3E"), var(--dropdown-arrow);
+
+  &:hover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 9 6' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M1 0h1m5 0h1M0 1h3m3 0h3M1 2h3m1 0h3M2 3h5M3 4h3M4 5h1'/%3E%3C/svg%3E"), var(--dropdown-arrow-hover);
+  }
+
+  &:active {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 9 6' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M1 0h1m5 0h1M0 1h3m3 0h3M1 2h3m1 0h3M2 3h5M3 4h3M4 5h1'/%3E%3C/svg%3E"), var(--dropdown-arrow-pressed);
   }
 }
 
