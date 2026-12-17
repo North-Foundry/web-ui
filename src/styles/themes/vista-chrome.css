@@ -15,8 +15,8 @@
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
  * (https://github.com/jdan/98.css). MIT licences, copyright 2021 Khang Nguyen Duy and 2020 Adam
- * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The switch and
- * the spinner are North Foundry's own designs.
+ * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The switch,
+ * the badges and the spinner are North Foundry's own designs.
  */
 
 /*
@@ -972,6 +972,60 @@
 @media (prefers-reduced-motion: reduce) {
   [data-theme='vista'] [data-slot='spinner']::before {
     animation: none;
+  }
+}
+
+/*
+ * Badges, which neither 7.css nor Windows Vista has: our own design from Aero's parts. The
+ * default and destructive badges are glossy capsules, a glass top half over Aero blue or red,
+ * with white text; the secondary one is a push-button face and the outline one a text field,
+ * rounded like the others. As a link, a badge brightens under the pointer; focus draws a dotted rectangle, as on
+ * buttons; an invalid one keeps its face and takes the destructive edge.
+ */
+[data-theme='vista'] [data-slot='badge'] {
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-weight: 400;
+  transition: none;
+
+  &:is([data-variant='default'], [data-variant='destructive']) {
+    border-color: var(--badge-edge);
+    background: var(--badge-gloss);
+    background-color: var(--badge-tint);
+    color: var(--badge-foreground);
+    text-shadow: var(--badge-text-shadow);
+    box-shadow: var(--badge-rim);
+  }
+
+  &[data-variant='destructive'] {
+    border-color: var(--badge-alert-edge);
+    background-color: var(--badge-alert-tint);
+  }
+
+  &[data-variant='secondary'] {
+    border-color: var(--control-edge);
+    background: var(--control-face);
+    color: var(--control-foreground);
+    box-shadow: var(--control-rim);
+  }
+
+  &[data-variant='outline'] {
+    border-color: var(--field-edges);
+    background: var(--field);
+    color: var(--foreground);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 1px;
+  }
+
+  :is(a&):hover {
+    filter: brightness(1.08);
   }
 }
 

@@ -120,6 +120,11 @@
   --nf-amber-500: #e5a01a;
   --nf-amber-600: #e68b2c;
 
+  /* Ember: the title bar's close button, lit at its upper left: the destructive badge. */
+  --nf-ember-300: #efa390;
+  --nf-ember-500: #e46142;
+  --nf-ember-600: #dc451f;
+
   /* Green: check marks, and the glossy fill of a progress bar. */
   --nf-green-100: #acedad;
   --nf-green-200: #8fe791;

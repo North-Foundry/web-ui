@@ -21,7 +21,9 @@ unofficial recreations and are not affiliated with or endorsed by Microsoft.
 - Not from XP.css: the XP switch, which neither XP.css nor Windows XP has, is North Foundry's own
   design, assembled from XP.css's check box, push button and progress bar. The XP spinner's
   hourglass (`hourglass-glass.svg` and `hourglass-ink.svg` in `src/styles/images/xp/`) is North
-  Foundry's own pixel drawing after Windows XP's animated hourglass pointer.
+  Foundry's own pixel drawing after Windows XP's animated hourglass pointer. The XP badges, which
+  neither has, are North Foundry's own design from XP's title bar, close button, push button and
+  text box.
 
 ```text
 Copyright 2020 Adam Hammad, Jordan Scales
@@ -47,7 +49,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - Not from 7.css: the Vista switch, which neither 7.css nor Windows Vista has, is North Foundry's
   own design, assembled from 7.css's progress bar well and push button. The Vista spinner is
   North Foundry's own drawing, in CSS gradients, of Windows 7's busy pointer: its colours are
-  sampled from 7.css's copy of the pointer, but none of its artwork is used.
+  sampled from 7.css's copy of the pointer, but none of its artwork is used. The Vista badges,
+  which neither has, are North Foundry's own design from Aero's glossy bars, push button and text
+  field.
 
 ```text
 MIT License

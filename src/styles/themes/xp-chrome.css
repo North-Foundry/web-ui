@@ -11,7 +11,7 @@
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
  * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The
- * switch and the spinner's hourglass are North Foundry's own designs.
+ * switch, the badges and the spinner's hourglass are North Foundry's own designs.
  */
 
 /*
@@ -873,6 +873,57 @@
     &::before {
       animation: none;
     }
+  }
+}
+
+/*
+ * Badges, which neither XP.css nor Windows XP has: our own design from XP's parts. The default
+ * badge is a strip of the blue title bar with its white text, the secondary one a push-button
+ * face, the destructive one the red of the title bar's close button, and the outline one a
+ * white text box, rounded like the others. As a link, a badge brightens under the pointer; focus draws XP's dotted
+ * rectangle; an invalid one keeps its face and takes the destructive edge.
+ */
+[data-theme='xp'] [data-slot='badge'] {
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-weight: 400;
+  transition: none;
+
+  &[data-variant='default'] {
+    border-color: var(--window-frame);
+    background: var(--window-title);
+    color: var(--window-title-foreground);
+  }
+
+  &[data-variant='secondary'] {
+    border-color: var(--control-edge);
+    background: var(--control-face);
+    color: var(--control-foreground);
+  }
+
+  &[data-variant='destructive'] {
+    border-color: var(--badge-alert-edge);
+    background: var(--badge-alert);
+    color: var(--badge-alert-foreground);
+  }
+
+  &[data-variant='outline'] {
+    border-color: var(--field-edge);
+    background: var(--field);
+    color: var(--foreground);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 1px;
+  }
+
+  :is(a&):hover {
+    filter: brightness(1.08);
   }
 }
 
