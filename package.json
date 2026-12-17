@@ -108,6 +108,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@internationalized/date": "^3.12.4",
     "@lucide/vue": "^1.66.0",
     "@vueuse/core": "^14.1.0",
     "class-variance-authority": "^0.7.1",

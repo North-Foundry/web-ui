@@ -11,12 +11,14 @@ Shared UI components for North Foundry frontends.
 - [Checkbox](src/components/checkbox/) — Controls for toggling individual options and showing partial selections.
 - [ChristmasTree](src/components/christmas-tree/) — A decorative animated Christmas tree.
 - [Combobox](src/components/combobox/) — A searchable select over a fixed list or a remote search, with custom option templates.
+- [DatePicker](src/components/date-picker/) — A field that opens a month calendar to pick a date.
 - [DitherUnderlay](src/components/dither-underlay/) — Decorative dithered textures and gradients.
 - [Icon](src/components/icon/) — Lucide glyphs at the theme's size steps.
 - [Input](src/components/input/) — Single-line text entry.
 - [InputGroup](src/components/input-group/) — A field that joins an input or textarea with icons, text and buttons.
 - [Label](src/components/label/) — Accessible labels for form controls.
 - [NorthArrow](src/components/north-arrow/) — The North Foundry brand mark.
+- [Popover](src/components/popover/) — A floating panel opened from a control, for content that needs room.
 - [Progress](src/components/progress/) — A bar showing how much of a task is done, and whether it is paused or has failed.
 - [RadioGroup](src/components/radio-group/) — Controls for choosing one option from a visible set.
 - [Select](src/components/select/) — A menu for choosing one option from a list.

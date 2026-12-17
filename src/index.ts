@@ -37,6 +37,8 @@ export * from './components/label';
 export * from './components/alert-dialog';
 export * from './components/avatar';
 export * from './components/icon';
+export * from './components/date-picker';
+export * from './components/popover';
 export * from './components/sonner';
 export * from './components/tooltip';
 export * from './components/tree-view';

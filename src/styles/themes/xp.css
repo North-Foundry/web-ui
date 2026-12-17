@@ -13,16 +13,16 @@
  * Every selector carries `[data-theme='xp']`, so each one outranks its North Foundry counterpart
  * and the scheme classes nest as they do there. Besides the shared contract, control scale
  * included, it adds chrome tokens (`--control-face*`, `--control-edge`, `--control-foreground`,
- * `--control-*-glow`, `--badge-*`, `--check-*`, `--field-*`, `--window-*`, `--menu-*`,
- * `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`,
- * `--spinner-*`, `--tab-*`, `--toast-*`, `--tooltip-*`, `--switch-grip`) that only `xp-chrome.css`
- * reads. This file only refers to primitives.
+ * `--control-*-glow`, `--badge-*`, `--calendar-*`, `--check-*`, `--field-*`, `--window-*`,
+ * `--menu-*`, `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`,
+ * `--progress-*`, `--spinner-*`, `--tab-*`, `--toast-*`, `--tooltip-*`, `--switch-grip`) that only
+ * `xp-chrome.css` reads. This file only refers to primitives.
  *
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
  * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The
- * switch, the badges, the tooltip, the toasts and the spinner's hourglass are North Foundry's own
- * designs.
+ * switch, the badges, the tooltip, the toasts, the date picker and the spinner's hourglass are
+ * North Foundry's own designs.
  */
 
 /* Shared by both schemes. */
@@ -168,6 +168,9 @@
   --toast-info: var(--nf-luna-550);
   --toast-warning: var(--nf-amber-600);
   --toast-error: var(--nf-ember-600);
+
+  /* The month calendar circles today in red, as Windows XP's does. */
+  --calendar-today: var(--nf-red-500);
 }
 
 /* Dark scheme. */

@@ -24,7 +24,8 @@ unofficial recreations and are not affiliated with or endorsed by Microsoft.
   Foundry's own pixel drawing after Windows XP's animated hourglass pointer. The XP badges, which
   neither has, are North Foundry's own design from XP's title bar, close button, push button and
   text box. The XP tooltip, which XP.css lacks, is North Foundry's own drawing of Windows XP's, and
-  so are the XP toasts, after its notification balloons.
+  so are the XP toasts, after its notification balloons, and the XP date picker, after its date box
+  and month calendar.
 
 ```text
 Copyright 2020 Adam Hammad, Jordan Scales
@@ -53,7 +54,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   North Foundry's own drawing, in CSS gradients, of Windows 7's busy pointer: its colours are
   sampled from 7.css's copy of the pointer, but none of its artwork is used. The Vista badges,
   which neither has, are North Foundry's own design from Aero's glossy bars, push button and text
-  field.
+  field. The Vista date picker, which 7.css lacks, is North Foundry's own drawing of Windows
+  Vista's date box and month calendar.
 
 ```text
 MIT License
