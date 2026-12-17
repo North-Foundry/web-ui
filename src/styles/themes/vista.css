@@ -18,16 +18,16 @@
  * the `--check-*` wells, edges and marks of check boxes, the `--radio-*` wells and bead of radio
  * buttons, the `--switch-on` fill of switches, the `--field-*` fill and edges of text fields, the
  * `--dropdown-*` triangle and list of selects, the `--progress-*` well, bar and tints of progress
- * bars, the `--tab-*` panel of tabs, the `--tree-*` lines and boxes of tree views, the
- * `--trackbar-*` groove of sliders, and the `--scrollbar-*` channel, thumb and arrows of scroll
- * bars) that only `vista-chrome.css` reads.
+ * bars, the `--spinner-*` ring and glint of spinners, the `--tab-*` panel of tabs, the `--tree-*`
+ * lines and boxes of tree views, the `--trackbar-*` groove of sliders, and the `--scrollbar-*`
+ * channel, thumb and arrows of scroll bars) that only `vista-chrome.css` reads.
  * This file refers to primitives and to 7.css's artwork in `images/vista/`.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
  * (https://github.com/jdan/98.css). MIT licences, copyright 2021 Khang Nguyen Duy and 2020 Adam
- * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The switch is
- * North Foundry's own design.
+ * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The switch and
+ * the spinner are North Foundry's own designs.
  */
 
 /* Shared by both schemes. */
@@ -110,6 +110,53 @@
   --progress-fill-rim: inset 0 0 0 1px color-mix(in oklab, var(--nf-graphite-25) 12%, transparent);
   --progress-marquee: var(--nf-green-500);
   --progress-shine: color-mix(in oklab, var(--nf-graphite-25) 50%, transparent);
+
+  /*
+   * The spinner, after Windows 7's busy pointer, the same on either ground: a glass ring, pale
+   * blue where it catches the sky, dark teal at its sides and aqua at its base; a glint with a
+   * white head and a long aqua tail, drawn at rest with its head at lower left; and the sheen
+   * over both, which darkens the ring's inner and outer edges and lights its top.
+   */
+  --spinner-glass: conic-gradient(
+    in oklab,
+    var(--nf-steel-300) 25deg,
+    var(--nf-teal-700) 90deg,
+    var(--nf-teal-600) 125deg,
+    var(--nf-teal-400) 160deg 200deg,
+    var(--nf-teal-600) 235deg,
+    var(--nf-teal-700) 270deg,
+    var(--nf-steel-300) 335deg
+  );
+  --spinner-glint:
+    radial-gradient(
+      circle at 22% 78%,
+      var(--nf-graphite-25),
+      color-mix(in oklab, var(--nf-teal-100) 70%, transparent) 6%,
+      transparent 13%
+    ),
+    conic-gradient(
+      from 90deg in oklab,
+      transparent 15deg,
+      color-mix(in oklab, var(--nf-teal-300) 70%, transparent) 60deg,
+      var(--nf-teal-200) 108deg,
+      var(--nf-teal-100) 128deg,
+      color-mix(in oklab, var(--nf-teal-100) 80%, transparent) 142deg,
+      color-mix(in oklab, var(--nf-teal-200) 30%, transparent) 155deg,
+      transparent 170deg
+    );
+  --spinner-sheen:
+    radial-gradient(
+      ellipse 62% 34% at 50% 14%,
+      color-mix(in oklab, var(--nf-graphite-25) 75%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--nf-teal-900) 60%, transparent) 58%,
+      transparent 68%,
+      transparent 84%,
+      color-mix(in oklab, var(--nf-teal-900) 55%, transparent)
+    );
 }
 
 /* Dark scheme. */

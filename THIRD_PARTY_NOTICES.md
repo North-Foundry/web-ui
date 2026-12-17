@@ -42,7 +42,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   `src/styles/primitives.css`; and its slider thumbs, scroll-bar grips and scroll-bar arrows in
   `src/styles/images/vista/`, copied or turned for vertical use, with its licence beside them.
 - Not from 7.css: the Vista switch, which neither 7.css nor Windows Vista has, is North Foundry's
-  own design, assembled from 7.css's progress bar well and push button.
+  own design, assembled from 7.css's progress bar well and push button. The Vista spinner is
+  North Foundry's own drawing, in CSS gradients, of Windows 7's busy pointer: its colours are
+  sampled from 7.css's copy of the pointer, but none of its artwork is used.
 
 ```text
 MIT License

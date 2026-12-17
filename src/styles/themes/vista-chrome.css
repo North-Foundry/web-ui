@@ -15,8 +15,8 @@
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
  * (https://github.com/jdan/98.css). MIT licences, copyright 2021 Khang Nguyen Duy and 2020 Adam
- * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The switch is
- * North Foundry's own design.
+ * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The switch and
+ * the spinner are North Foundry's own designs.
  */
 
 /*
@@ -917,6 +917,61 @@
     &::before {
       display: none;
     }
+  }
+}
+
+/*
+ * Spinners, after Windows 7's busy pointer: a glass ring whose hole is 58% of its width, around
+ * which a bright aqua glint runs clockwise once a second. North Foundry's own drawing, after the
+ * pointer as 7.css copies it in a 32-pixel GIF: painted in gradients, it stays sharp at any size
+ * and turns smoothly instead of in 18 steps. The glint is lit over the glass and the sheen lies
+ * over both; the ring's mask cuts all three. With reduced motion the glint rests at lower left,
+ * as in 7.css's still image.
+ */
+[data-theme='vista'] [data-slot='spinner'] {
+  position: relative;
+  isolation: isolate;
+  border-radius: 50%;
+  background: var(--spinner-glass);
+  mask: radial-gradient(
+    closest-side,
+    transparent calc(58% - 0.75px),
+    black 58%,
+    black calc(100% - 0.75px),
+    transparent
+  );
+
+  > svg {
+    display: none;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+
+  &::before {
+    background: var(--spinner-glint);
+    animation: vista-spinner-turn 1s linear infinite;
+  }
+
+  &::after {
+    background: var(--spinner-sheen);
+  }
+}
+
+@keyframes vista-spinner-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='vista'] [data-slot='spinner']::before {
+    animation: none;
   }
 }
 

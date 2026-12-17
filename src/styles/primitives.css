@@ -171,6 +171,18 @@
   /* Citron: the fill of a paused progress bar. */
   --nf-citron-200: #e6df1b;
 
+  /*
+   * Teal: the spinner, after Windows 7's busy pointer, sampled from 7.css's copy of it. The glint
+   * that runs round the ring and the teal glass it lights, from its dark sides to its aqua base.
+   */
+  --nf-teal-100: #a9f9f8;
+  --nf-teal-200: #50efe6;
+  --nf-teal-300: #11d7d0;
+  --nf-teal-400: #55cdbd;
+  --nf-teal-600: #35a099;
+  --nf-teal-700: #337c7c;
+  --nf-teal-900: #1e4d50;
+
   /* Typography. */
   --nf-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   --nf-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;

@@ -27,6 +27,7 @@ export * from './components/progress';
 export * from './components/radio-group';
 export * from './components/select';
 export * from './components/slider';
+export * from './components/spinner';
 export * from './components/switch';
 export * from './components/tabs';
 export * from './components/input';
