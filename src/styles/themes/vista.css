@@ -1,7 +1,7 @@
 /*
  * Vista theme — a nostalgic desktop skin after Windows Vista's Aero, starting with its two-tone
- * glossy push buttons that light up blue. The paper scheme copies 7.css's values as closely as
- * our components allow; the dark scheme carries them over to black glass.
+ * glossy push buttons that light up blue and its glass windows. The paper scheme copies 7.css's
+ * values as closely as our components allow; the dark scheme carries them over to black glass.
  *
  * Active on any element with `data-theme="vista"`, usually `<html>`. It defines the same semantic
  * contract as `north-foundry.css`, in the same two colour schemes:
@@ -17,8 +17,9 @@
  * `--badge-*` gloss, tints and edges of badges, the `--menu-*` highlight edge, separator and
  * heading that ghost buttons and lists share with menus, the `--check-*` wells, edges and marks of
  * check boxes, the `--radio-*` wells and bead of radio buttons, the `--switch-on` fill of switches,
- * the `--field-*` fill and edges of text fields, the
- * `--dropdown-*` triangle and list of selects, the `--progress-*` well, bar and tints of progress
+ * the `--field-*` fill and edges of text fields, the `--window-*` glass, body and close button
+ * of dialogs, the `--dropdown-*` triangle and list of selects, the `--progress-*` well, bar and
+ * tints of progress
  * bars, the `--spinner-*` ring and glint of spinners, the `--tab-*` panel of tabs, the `--tree-*`
  * lines and boxes of tree views, the `--trackbar-*` groove of sliders, the `--scrollbar-*`
  * channel, thumb and arrows of scroll bars, the `--tooltip-*` face, edge and shadow of tooltips,
@@ -29,7 +30,8 @@
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
  * (https://github.com/jdan/98.css). MIT licences, copyright 2021 Khang Nguyen Duy and 2020 Adam
  * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The switch,
- * the badges, the date picker, the number field and the spinner are North Foundry's own designs.
+ * the badges, the date picker, the number field, the dialog's close button and the spinner are
+ * North Foundry's own designs.
  */
 
 /* Shared by both schemes. */
@@ -55,6 +57,44 @@
   --font-family-mono: var(--nf-font-consolas);
   --font-family-serif: var(--nf-font-cambria);
   --font-family-hand: var(--nf-font-segoe-print);
+
+  /* Windows: the frame's shadow and the blur behind its glass. */
+  --window-shadow: var(--nf-shadow-window-vista);
+  --window-backdrop: var(--nf-backdrop-glass);
+  --window-title-font: var(--nf-font-segoe-ui);
+
+  /*
+   * The window's close button, the same on either ground: glossy red, pale above its middle and
+   * deep below, in a dark red edge. It glows orange under the pointer and darkens while pressed.
+   */
+  --window-close: linear-gradient(
+    var(--nf-ember-300),
+    var(--nf-red-400) 48%,
+    var(--nf-red-600) 50%,
+    var(--nf-red-600) 75%,
+    var(--nf-ember-500)
+  );
+  --window-close-hover: linear-gradient(
+    var(--nf-ember-300),
+    var(--nf-ember-500) 48%,
+    var(--nf-ember-600) 50%,
+    var(--nf-ember-600) 75%,
+    var(--nf-ember-300)
+  );
+  --window-close-pressed: linear-gradient(
+    var(--nf-red-400),
+    var(--nf-red-600) 48%,
+    var(--nf-red-800) 50%,
+    var(--nf-red-600)
+  );
+  --window-close-edge: var(--nf-red-800);
+  --window-close-rim: inset 0 0 0 1px color-mix(in oklab, var(--nf-graphite-25) 35%, transparent);
+  --window-close-rim-hover:
+    inset 0 0 0 1px color-mix(in oklab, var(--nf-graphite-25) 45%, transparent),
+    0 0 8px 1px color-mix(in oklab, var(--nf-ember-500) 70%, transparent);
+  --window-close-rim-pressed: inset 0 1px 3px
+    color-mix(in oklab, var(--nf-graphite-950) 50%, transparent);
+  --window-close-focus: var(--nf-graphite-25);
 
   /* The focus and selection blue of every list, on either ground. */
   --dropdown-highlight: var(--nf-luna-450);
@@ -405,6 +445,33 @@
   --tree-box-edge: var(--nf-graphite-600);
   --tree-sign: var(--nf-aero-350);
 
+  /* Windows: smoked glass around a dark body and a darker command bar. */
+  --window-glass:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--nf-graphite-25) 22%, transparent),
+      color-mix(in oklab, var(--nf-graphite-25) 4%, transparent) 1.75rem,
+      transparent 1.9rem
+    ),
+    linear-gradient(
+      115deg,
+      transparent 0 14%,
+      color-mix(in oklab, var(--nf-graphite-25) 10%, transparent) 14% 21%,
+      transparent 21% 26%,
+      color-mix(in oklab, var(--nf-graphite-25) 6%, transparent) 26% 29%,
+      transparent 29% 58%,
+      color-mix(in oklab, var(--nf-graphite-25) 8%, transparent) 58% 66%,
+      transparent 66%
+    ),
+    color-mix(in oklab, var(--nf-graphite-950) 68%, transparent);
+  --window-glass-rim: color-mix(in oklab, var(--nf-graphite-25) 22%, transparent);
+  --window-title-foreground: var(--nf-graphite-25);
+  --window-title-halo: color-mix(in oklab, var(--nf-graphite-950) 55%, transparent);
+  --window-body: var(--nf-graphite-850);
+  --window-body-edge: var(--nf-graphite-950);
+  --window-footer: var(--nf-graphite-900);
+  --window-footer-shade: inset 0 1px 3px var(--nf-graphite-950);
+
   /* The slider's groove: a dark channel, shaded along its top and right, lit below. */
   --trackbar-groove: var(--nf-graphite-950);
   --trackbar-shade: var(--nf-graphite-950);
@@ -700,6 +767,72 @@
   --tree-box: linear-gradient(var(--nf-graphite-50) 45%, var(--nf-graphite-75));
   --tree-box-edge: var(--nf-steel-500);
   --tree-sign: var(--nf-indigo-700);
+
+  /*
+   * Windows, after 7.css's glass window: Windows 7's default blue at 60%, with a sheen across the
+   * frame, over a slight blur; corner glare and diagonal reflections lie over the glass. The body
+   * is white and the command bar light grey, shaded along its top.
+   */
+  --window-glass:
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--nf-graphite-25) 33%, transparent) 70px,
+      transparent 100px
+    ),
+    linear-gradient(
+      225deg,
+      color-mix(in oklab, var(--nf-graphite-25) 33%, transparent) 70px,
+      transparent 100px
+    ),
+    linear-gradient(
+        54deg,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 0 4%,
+        color-mix(in oklab, var(--nf-sand-650) 7%, transparent) 6% 6%,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 8% 10%,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 15% 16%,
+        color-mix(in oklab, var(--nf-steel-400) 7%, transparent) 17% 18%,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 23% 24%,
+        color-mix(in oklab, var(--nf-graphite-250) 13%, transparent) 25% 26%,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 31% 33%,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 34% 34.5%,
+        color-mix(in oklab, var(--nf-graphite-250) 13%, transparent) 36% 40%,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 41% 41.5%,
+        color-mix(in oklab, var(--nf-graphite-250) 13%, transparent) 44% 45%,
+        color-mix(in oklab, var(--nf-graphite-250) 13%, transparent) 46% 47%,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 48% 49%,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 50% 50.5%,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 56% 56.5%,
+        color-mix(in oklab, var(--nf-graphite-250) 13%, transparent) 57% 63%,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 67% 69%,
+        color-mix(in oklab, var(--nf-graphite-250) 13%, transparent) 69.5% 70%,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 73.5% 74%,
+        color-mix(in oklab, var(--nf-graphite-250) 13%, transparent) 74.5% 79%,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 80% 84%,
+        color-mix(in oklab, var(--nf-steel-400) 13%, transparent) 85% 86%,
+        color-mix(in oklab, var(--nf-graphite-950) 13%, transparent) 87%,
+        color-mix(in oklab, var(--nf-graphite-250) 7%, transparent) 90%
+      )
+      left top / 100vw 100vh no-repeat,
+    linear-gradient(
+      180deg,
+      transparent 20%,
+      color-mix(in oklab, var(--nf-graphite-25) 42%, transparent) 40%,
+      transparent 41%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--nf-graphite-25) 24%, transparent),
+      color-mix(in oklab, var(--nf-graphite-950) 6%, transparent),
+      color-mix(in oklab, var(--nf-graphite-25) 12%, transparent)
+    ),
+    color-mix(in oklab, var(--nf-aero-525) 60%, transparent);
+  --window-glass-rim: color-mix(in oklab, var(--nf-graphite-25) 67%, transparent);
+  --window-title-foreground: var(--nf-graphite-950);
+  --window-title-halo: color-mix(in oklab, var(--nf-graphite-25) 85%, transparent);
+  --window-body: var(--nf-graphite-25);
+  --window-body-edge: color-mix(in oklab, var(--nf-graphite-950) 70%, transparent);
+  --window-footer: var(--nf-graphite-50);
+  --window-footer-shade: inset 0 1px 3px var(--nf-graphite-100);
 
   /* The slider's groove, after 7.css: a three-pixel channel shaded along its top and right. */
   --trackbar-groove: var(--nf-graphite-50);

@@ -36,6 +36,7 @@ export * from './components/input-group';
 export * from './components/label';
 export * from './components/alert-dialog';
 export * from './components/avatar';
+export * from './components/dialog';
 export * from './components/icon';
 export * from './components/date-picker';
 export * from './components/number-field';

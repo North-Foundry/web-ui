@@ -12,6 +12,7 @@ Shared UI components for North Foundry frontends.
 - [ChristmasTree](src/components/christmas-tree/) — A decorative animated Christmas tree.
 - [Combobox](src/components/combobox/) — A searchable select over a fixed list or a remote search, with custom option templates.
 - [DatePicker](src/components/date-picker/) — A field that opens a month calendar to pick a date.
+- [Dialog](src/components/dialog/) — A modal window for a task or details, closed with its X, Escape or a click outside.
 - [DitherUnderlay](src/components/dither-underlay/) — Decorative dithered textures and gradients.
 - [Icon](src/components/icon/) — Lucide glyphs at the theme's size steps.
 - [Input](src/components/input/) — Single-line text entry.

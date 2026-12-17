@@ -21,8 +21,8 @@
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
  * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The
- * switch, the badges, the tooltip, the toasts, the date picker, the number field and the spinner's
- * hourglass are North Foundry's own designs.
+ * switch, the badges, the tooltip, the toasts, the date picker, the number field, the dialog's
+ * close button and the spinner's hourglass are North Foundry's own designs.
  */
 
 /* Shared by both schemes. */
@@ -90,6 +90,33 @@
   --dropdown-arrow-pressed: linear-gradient(160deg, var(--nf-iris-500), var(--nf-luna-300));
   --dropdown-arrow-pressed-edge: var(--nf-iris-600);
   --dropdown-arrow-glyph: var(--nf-iris-850);
+
+  /*
+   * The window's close button: red-orange, lit from its top left corner and deepening to the
+   * bottom right, inside a white edge. It brightens under the pointer and darkens while pressed.
+   */
+  --window-close: radial-gradient(
+    circle at 90% 90%,
+    var(--nf-ember-800) 0,
+    var(--nf-ember-600) 55%,
+    var(--nf-ember-500) 70%,
+    var(--nf-ember-300) 90%,
+    var(--nf-graphite-25) 100%
+  );
+  --window-close-hover: radial-gradient(
+    circle at 90% 90%,
+    var(--nf-ember-600) 0,
+    var(--nf-ember-500) 55%,
+    var(--nf-ember-300) 80%,
+    var(--nf-graphite-25) 100%
+  );
+  --window-close-pressed: radial-gradient(
+    circle at 10% 10%,
+    var(--nf-ember-800) 0,
+    var(--nf-ember-600) 70%,
+    var(--nf-ember-500) 100%
+  );
+  --window-close-edge: var(--nf-graphite-25);
 
   /* The Luna scroll bar: a warm track and a periwinkle thumb with a ribbed grip. */
   --scrollbar-track: linear-gradient(

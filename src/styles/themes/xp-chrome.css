@@ -11,8 +11,8 @@
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
  * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The
- * switch, the badges, the tooltip, the toasts, the date picker, the number field and the spinner's
- * hourglass are North Foundry's own designs.
+ * switch, the badges, the tooltip, the toasts, the date picker, the number field, the dialog's
+ * close button and the spinner's hourglass are North Foundry's own designs.
  */
 
 /*
@@ -1742,9 +1742,16 @@
   }
 }
 
-/* Dialogs are windows: a blue frame, a glossy title bar and the window face below. */
-[data-theme='xp'] [data-slot='alert-dialog-content'] {
+/*
+ * Dialogs are windows: a blue frame, a glossy title bar and the window face below. The face keeps
+ * Windows XP's dialog margin of seven dialog units, eleven pixels in Tahoma 8pt, so the buttons
+ * sit that far from the frame and the text lines up under the caption.
+ */
+[data-theme='xp'] :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
+  --xp-dialog-margin: 0.6875rem;
+
   overflow: hidden;
+  padding: var(--xp-dialog-margin);
   border: 3px solid var(--window-frame);
   border-top: 0;
   border-radius: 8px 8px 0 0;
@@ -1752,8 +1759,8 @@
   box-shadow: var(--float-shadow);
 }
 
-[data-theme='xp'] [data-slot='alert-dialog-title'] {
-  margin: -1.5rem -1.5rem 0.25rem;
+[data-theme='xp'] :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
+  margin: calc(0px - var(--xp-dialog-margin)) calc(0px - var(--xp-dialog-margin)) 0.25rem;
   padding: 0.375rem 0.625rem;
   background: var(--window-title);
   color: var(--window-title-foreground);
@@ -1762,6 +1769,46 @@
   font-weight: 700;
   text-align: left;
   text-shadow: 1px 1px var(--window-frame);
+}
+
+/*
+ * A dialog's close button is the window's, after Windows XP's: a red-orange square with rounded
+ * corners and a white edge at the right of the title bar, holding a white pixel X. It changes
+ * state at once, as XP's caption buttons did.
+ */
+[data-theme='xp'] [data-slot='dialog-close-button'] {
+  top: 6px;
+  right: 3px;
+  width: 21px;
+  height: 21px;
+  border: 1px solid var(--window-close-edge);
+  border-radius: 3px;
+  background-position: center;
+  background-size:
+    8px 7px,
+    100% 100%;
+  background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 8 7' shape-rendering='crispEdges'%3E%3Cpath stroke='%23fff' d='M0 0h2m4 0h2M1 1h2m2 0h2M2 2h4M3 3h2M2 4h4M1 5h2m2 0h2M0 6h2m4 0h2'/%3E%3C/svg%3E"), var(--window-close);
+  opacity: 1;
+  transition: none;
+
+  & svg {
+    display: none;
+  }
+
+  &:hover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 8 7' shape-rendering='crispEdges'%3E%3Cpath stroke='%23fff' d='M0 0h2m4 0h2M1 1h2m2 0h2M2 2h4M3 3h2M2 4h4M1 5h2m2 0h2M0 6h2m4 0h2'/%3E%3C/svg%3E"), var(--window-close-hover);
+  }
+
+  &:active {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 8 7' shape-rendering='crispEdges'%3E%3Cpath stroke='%23fff' d='M0 0h2m4 0h2M1 1h2m2 0h2M2 2h4M3 3h2M2 4h4M1 5h2m2 0h2M0 6h2m4 0h2'/%3E%3C/svg%3E"), var(--window-close-pressed);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--window-close-edge);
+    outline-offset: -4px;
+    box-shadow: none;
+  }
 }
 
 /*

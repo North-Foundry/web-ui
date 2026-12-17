@@ -69,6 +69,7 @@
   --nf-red-400: #e8877d;
   --nf-red-500: #ef0000;
   --nf-red-600: #ba3533;
+  --nf-red-800: #6f1d13;
 
   /*
    * XP theme families, used only by `themes/xp.css`. Where an XP colour lies within 2.5 ΔE of a
@@ -128,6 +129,7 @@
   --nf-ember-300: #efa390;
   --nf-ember-500: #e46142;
   --nf-ember-600: #dc451f;
+  --nf-ember-800: #a92e0d;
 
   /* Green: check marks, and the glossy fill of a progress bar. */
   --nf-green-100: #acedad;
@@ -144,9 +146,9 @@
    */
 
   /*
-   * Aero: the pressed blue and cyan glow of a push button, a check box's pale face and dark blue
-   * well under the pointer, the radio button's bead, and the theme's signal, link and annotation
-   * blues.
+   * Aero: the glass tint, the pressed blue and cyan glow of a push button, a check box's pale face
+   * and dark blue well under the pointer, the radio button's bead, and the theme's signal, link and
+   * annotation blues.
    */
   --nf-aero-50: #def9fa;
   --nf-aero-100: #d9f0fc;
@@ -155,6 +157,7 @@
   --nf-aero-350: #74b8fc;
   --nf-aero-400: #68b3db;
   --nf-aero-500: #5794bf;
+  --nf-aero-525: #4580c4;
   --nf-aero-550: #1985c0;
   --nf-aero-600: #3c7fb1;
   --nf-aero-700: #16638f;
@@ -285,8 +288,15 @@
   /* XP menus and windows: a short, hard drop shadow to the lower right. */
   --nf-shadow-float-xp: 2px 2px 4px rgb(0 0 0 / 0.35);
 
-  /* After 7.css: Vista menus cast a short shadow to the lower right. */
+  /*
+   * After 7.css: Vista menus cast a short shadow to the lower right; Aero windows a dark hairline
+   * and a shadow that spreads to the lower right.
+   */
   --nf-shadow-float-vista: 4px 4px 3px -2px rgb(0 0 0 / 0.5);
+  --nf-shadow-window-vista: 0 0 0 1px rgb(0 0 0 / 0.7), 2px 2px 10px 1px rgb(0 0 0 / 0.7);
+
+  /* Aero glass, after 7.css: what lies behind it, slightly blurred. */
+  --nf-backdrop-glass: blur(4px);
 
   --nf-duration-fast: 120ms;
   --nf-duration-base: 220ms;

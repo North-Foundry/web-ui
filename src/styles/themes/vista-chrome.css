@@ -1,10 +1,10 @@
 /*
  * Vista theme chrome: the shapes that colour tokens cannot carry, starting with the two-tone
- * glossy push buttons that light up blue, the sunken check boxes, the text fields with a darker
- * top edge, the drop-down select, the combo box and their list, the dotted tree view, the jewel
- * radio buttons, the round switch with its push-button knob, the tabs standing on their panel, the
- * glossy progress bars, the sliders with 7.css's pointer thumbs and the scroll bars with their
- * ribbed thumbs.
+ * glossy push buttons that light up blue, the glass windows with their wide shadow, the sunken
+ * check boxes, the text fields with a darker top edge, the drop-down select, the combo box and
+ * their list, the dotted tree view, the jewel radio buttons, the round switch with its push-button
+ * knob, the tabs standing on their panel, the glossy progress bars, the sliders with 7.css's
+ * pointer thumbs and the scroll bars with their ribbed thumbs.
  *
  * Applies only inside `[data-theme='vista']` and finds components by their `data-slot` (and, for
  * buttons, `data-variant`). It reads the chrome tokens of `vista.css`, so it follows the scheme it
@@ -16,7 +16,8 @@
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
  * (https://github.com/jdan/98.css). MIT licences, copyright 2021 Khang Nguyen Duy and 2020 Adam
  * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The switch,
- * the badges, the date picker, the number field and the spinner are North Foundry's own designs.
+ * the badges, the date picker, the number field, the dialog's close button and the spinner are
+ * North Foundry's own designs.
  */
 
 /*
@@ -1727,6 +1728,120 @@
   & svg {
     width: 0.875rem;
     height: 0.875rem;
+  }
+}
+
+/*
+ * Dialogs are Aero windows: a frame of blurred, tinted glass with diagonal reflections, its
+ * caption in the top band with glowing text, a white body edged by a dark hairline, a grey command
+ * bar for the buttons, and a wide shadow all round. The glass is painted under the frame's
+ * borders, the body in the padding box.
+ */
+[data-theme='vista'] :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
+  --vista-frame: 0.4375rem;
+  --vista-caption: 1.875rem;
+
+  border: var(--vista-frame) solid transparent;
+  border-top-width: var(--vista-caption);
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--window-body), var(--window-body)) padding-box,
+    var(--window-glass);
+  background-origin: border-box;
+  box-shadow:
+    var(--window-shadow),
+    inset 0 0 0 1px var(--window-body-edge);
+  outline: 1px solid var(--window-glass-rim);
+  outline-offset: -2px;
+  backdrop-filter: var(--window-backdrop);
+}
+
+/*
+ * Vista lifts the caption off the glass with one soft glow behind the whole line, a blurred
+ * capsule rather than a halo around each letter. The title shrinks to its text, padded by the
+ * glow's reach and pulled back by as much, and the capsule is blurred inside that padding.
+ */
+[data-theme='vista'] :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
+  --vista-glow-reach: 10px;
+
+  position: relative;
+  isolation: isolate;
+  align-self: flex-start;
+  max-width: calc(100% + 2 * var(--vista-glow-reach));
+  height: var(--vista-caption);
+  margin: calc(-1.5rem - var(--vista-caption)) calc(0px - var(--vista-glow-reach)) 0.75rem
+    calc(0.375rem - 1.5rem - var(--vista-glow-reach));
+  padding-inline: var(--vista-glow-reach);
+  overflow: hidden;
+  color: var(--window-title-foreground);
+  font-family: var(--window-title-font);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: var(--vista-caption);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 8px 5px;
+    z-index: -1;
+    border-radius: 999px;
+    background: var(--window-title-halo);
+    filter: blur(4px);
+  }
+}
+
+[data-theme='vista'] :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
+  margin: 0.5rem calc(1px - 1.5rem) calc(1px - 1.5rem);
+  padding: 0.75rem calc(1.5rem - 1px);
+  background: var(--window-footer);
+  box-shadow: var(--window-footer-shade);
+}
+
+/*
+ * A dialog's close button is the window's, after Windows Vista's: a wide glossy red button that
+ * hangs from the top of the frame at its right, with rounded lower corners and a white X traced in
+ * dark red. It glows under the pointer, fading as Vista's caption buttons did, and darkens while
+ * pressed.
+ */
+[data-theme='vista'] [data-slot='dialog-close-button'] {
+  top: calc(0px - var(--vista-caption));
+  right: calc(5px - var(--vista-frame));
+  width: 43px;
+  height: 18px;
+  border: 1px solid var(--window-close-edge);
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  background-position: center;
+  background-size:
+    11px 10px,
+    100% 100%;
+  background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10'%3E%3Cpath d='M2 2l7 6M9 2L2 8' stroke='%236f1d13' stroke-width='3.4' stroke-linecap='square'/%3E%3Cpath d='M2 2l7 6M9 2L2 8' stroke='%23fff' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E"), var(--window-close);
+  box-shadow: var(--window-close-rim);
+  opacity: 1;
+  transition: box-shadow 0.6s;
+
+  & svg {
+    display: none;
+  }
+
+  &:hover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10'%3E%3Cpath d='M2 2l7 6M9 2L2 8' stroke='%236f1d13' stroke-width='3.4' stroke-linecap='square'/%3E%3Cpath d='M2 2l7 6M9 2L2 8' stroke='%23fff' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E"), var(--window-close-hover);
+    box-shadow: var(--window-close-rim-hover);
+    transition-duration: 0.2s;
+  }
+
+  &:active {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10'%3E%3Cpath d='M2 2l7 6M9 2L2 8' stroke='%236f1d13' stroke-width='3.4' stroke-linecap='square'/%3E%3Cpath d='M2 2l7 6M9 2L2 8' stroke='%23fff' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E"), var(--window-close-pressed);
+    box-shadow: var(--window-close-rim-pressed);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--window-close-focus);
+    outline-offset: -4px;
   }
 }
 
