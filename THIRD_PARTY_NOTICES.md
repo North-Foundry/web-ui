@@ -23,7 +23,8 @@ unofficial recreations and are not affiliated with or endorsed by Microsoft.
   hourglass (`hourglass-glass.svg` and `hourglass-ink.svg` in `src/styles/images/xp/`) is North
   Foundry's own pixel drawing after Windows XP's animated hourglass pointer. The XP badges, which
   neither has, are North Foundry's own design from XP's title bar, close button, push button and
-  text box. The XP tooltip, which XP.css lacks, is North Foundry's own drawing of Windows XP's.
+  text box. The XP tooltip, which XP.css lacks, is North Foundry's own drawing of Windows XP's, and
+  so are the XP toasts, after its notification balloons.
 
 ```text
 Copyright 2020 Adam Hammad, Jordan Scales
@@ -43,8 +44,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   [khang-nd.github.io/7.css](https://khang-nd.github.io/7.css/).
 - Used in: `src/styles/themes/vista.css` and `src/styles/themes/vista-chrome.css`, whose push
   buttons, check boxes, radio buttons, text fields, selects, combo boxes, progress bars, tabs, tree
-  views, sliders and scroll bars copy its values, as tooltips copy its balloon's; the Vista
-  families and menu shadow in
+  views, sliders and scroll bars copy its values, as tooltips and toasts copy its balloon's; the
+  Vista families and menu shadow in
   `src/styles/primitives.css`; and its slider thumbs, scroll-bar grips and scroll-bar arrows in
   `src/styles/images/vista/`, copied or turned for vertical use, with its licence beside them.
 - Not from 7.css: the Vista switch, which neither 7.css nor Windows Vista has, is North Foundry's

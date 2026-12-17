@@ -21,8 +21,8 @@
  * `--dropdown-*` triangle and list of selects, the `--progress-*` well, bar and tints of progress
  * bars, the `--spinner-*` ring and glint of spinners, the `--tab-*` panel of tabs, the `--tree-*`
  * lines and boxes of tree views, the `--trackbar-*` groove of sliders, the `--scrollbar-*`
- * channel, thumb and arrows of scroll bars, and the `--tooltip-*` face, edge and shadow of
- * tooltips) that only `vista-chrome.css` reads.
+ * channel, thumb and arrows of scroll bars, the `--tooltip-*` face, edge and shadow of tooltips,
+ * and the `--toast-*` title, tail and icon colours of toasts) that only `vista-chrome.css` reads.
  * This file refers to primitives and to 7.css's artwork in `images/vista/`.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
@@ -187,6 +187,17 @@
   --tooltip-edge: color-mix(in oklab, var(--nf-graphite-950) 40%, transparent);
   --tooltip-foreground: var(--nf-graphite-550);
   --tooltip-shadow: 5px 5px 3px -3px color-mix(in oklab, var(--nf-graphite-950) 40%, transparent);
+
+  /*
+   * Toasts are notification balloons in the tooltip's colours, with a darker title, a tail filled
+   * with the face's lower colour and icons in green, Aero blue, amber and red.
+   */
+  --toast-title: var(--nf-graphite-950);
+  --toast-tail: var(--nf-graphite-75);
+  --toast-success: var(--nf-green-500);
+  --toast-info: var(--nf-aero-600);
+  --toast-warning: var(--nf-amber-600);
+  --toast-error: var(--nf-red-600);
 }
 
 /* Dark scheme. */

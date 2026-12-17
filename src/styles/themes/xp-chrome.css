@@ -11,7 +11,8 @@
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
  * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The
- * switch, the badges, the tooltip and the spinner's hourglass are North Foundry's own designs.
+ * switch, the badges, the tooltip, the toasts and the spinner's hourglass are North Foundry's own
+ * designs.
  */
 
 /*
@@ -950,6 +951,162 @@
   /* Reka sets the arrow's display inline, so it is hidden rather than removed. */
   [data-slot='tooltip-arrow'] {
     visibility: hidden;
+  }
+}
+
+/*
+ * Toasts, after Windows XP's notification balloons, which XP.css lacks: the tooltip's pale yellow
+ * with a thin black edge and rounded corners, a bold title, the icon in its colour, a flat close
+ * box that takes the push button's face under the pointer, and push buttons for actions. The
+ * toast nearest the screen's edge points its tail there, as a balloon points at the tray; the
+ * tail is a right triangle drawn by two gradients, its long side towards the corner. vue-sonner's
+ * parts carry its own attributes rather than `data-slot`.
+ */
+[data-theme='xp'] [data-sonner-toast] {
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem 0.625rem;
+  border: 1px solid var(--tooltip-edge);
+  border-radius: 6px;
+  background: var(--tooltip);
+  color: var(--tooltip-foreground);
+  font-size: var(--control-text);
+  line-height: var(--control-leading);
+  box-shadow: var(--float-shadow);
+
+  &:has([data-close-button]) {
+    padding-right: 1.75rem;
+  }
+
+  & [data-title] {
+    font-weight: 700;
+  }
+
+  & [data-description] {
+    color: inherit;
+    line-height: var(--control-leading);
+  }
+
+  & [data-icon] {
+    margin-top: 0;
+    color: var(--tooltip-foreground);
+  }
+
+  &[data-type='success'] [data-icon] {
+    color: var(--toast-success);
+  }
+
+  &[data-type='info'] [data-icon] {
+    color: var(--toast-info);
+  }
+
+  &[data-type='warning'] [data-icon] {
+    color: var(--toast-warning);
+  }
+
+  &[data-type='error'] [data-icon] {
+    color: var(--toast-error);
+  }
+
+  & :is([data-button], [data-cancel]) {
+    height: auto;
+    min-width: 4.5rem;
+    padding: 2px 8px;
+    border: 1px solid var(--control-edge);
+    border-radius: 3px;
+    background: var(--control-face);
+    color: var(--control-foreground);
+    font-size: var(--control-text);
+    font-weight: 400;
+    justify-content: center;
+
+    &:hover {
+      box-shadow: var(--control-hover-glow);
+    }
+
+    &:active {
+      background: var(--control-face-pressed);
+      box-shadow: none;
+    }
+
+    &:focus-visible {
+      outline: 1px dotted currentColor;
+      outline-offset: -4px;
+      box-shadow: var(--control-focus-glow);
+    }
+  }
+
+  & [data-close-button] {
+    top: 0.375rem;
+    right: 0.375rem;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: var(--tooltip-foreground);
+
+    &:hover {
+      border-color: var(--control-edge);
+      background: var(--control-face);
+      color: var(--control-foreground);
+    }
+  }
+
+  /*
+   * The tail, a sixteen-pixel triangle whose top row covers the edge it leaves from. Every toast
+   * draws it clipped away at that edge; once the front toast has slid into place, it grows out
+   * of the balloon, and it draws back into the one that leaves the front. While the toast is
+   * pressed or swiped it draws back too, and grows again once the toast is let go; it takes the
+   * place of the wider pseudo-element vue-sonner lays under a toast then.
+   */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: auto 1.5rem -1rem auto;
+    width: 1rem;
+    height: 1rem;
+    background:
+      linear-gradient(var(--tooltip-edge), var(--tooltip-edge)) right / 1px 100% no-repeat,
+      linear-gradient(
+        to top right,
+        transparent 50%,
+        var(--tooltip-edge) 50% calc(50% + 1px),
+        var(--tooltip) calc(50% + 1px)
+      );
+    z-index: auto;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 120ms ease-in;
+  }
+
+  &[data-front='true'][data-mounted='true']::before {
+    clip-path: inset(0);
+    transition: clip-path 180ms ease-out 300ms;
+  }
+
+  &[data-front='true'][data-mounted='true'][data-swiping='true']::before {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 200ms ease-out;
+  }
+
+  &[data-x-position='left']::before {
+    inset: auto auto -1rem 1.5rem;
+    transform: scaleX(-1);
+  }
+
+  &[data-y-position='top']::before {
+    inset: -1rem 1.5rem auto auto;
+    transform: scaleY(-1);
+  }
+
+  &[data-y-position='top'][data-x-position='left']::before {
+    inset: -1rem auto auto 1.5rem;
+    transform: scale(-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='xp'] [data-sonner-toast]::before {
+    transition: none;
   }
 }
 

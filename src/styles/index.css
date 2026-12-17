@@ -10,6 +10,8 @@
  */
 @import './tokens.css';
 @import './tailwind.css';
+/* vue-sonner's toasts, under the utilities so the Toaster's classes and the chrome restyle them. */
+@import 'vue-sonner/style.css' layer(components);
 @import './base.css';
 @import './utilities.css';
 @import './themes/xp-chrome.css';
