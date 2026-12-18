@@ -1,6 +1,7 @@
 /*
- * Vista theme — a nostalgic desktop skin after Windows Vista's Aero, starting with its two-tone
- * glossy push buttons that light up blue and its glass windows. The paper scheme copies 7.css's
+ * Vista theme — a nostalgic desktop skin after Windows Vista's Aero: translucent, blurred glass
+ * frames with diagonal reflections, two-tone glossy buttons that light up blue, sunken fields with
+ * a darker top edge, soft menu shadows and wide window shadows. The paper scheme copies 7.css's
  * values as closely as our components allow; the dark scheme carries them over to black glass.
  *
  * Active on any element with `data-theme="vista"`, usually `<html>`. It defines the same semantic
@@ -13,19 +14,12 @@
  *
  * Every selector carries `[data-theme='vista']`, so each one outranks its North Foundry counterpart
  * and the scheme classes nest as they do there. Besides the shared contract, control scale
- * included, it adds chrome tokens (the `--control-*` faces, edges and rims of push buttons, the
- * `--badge-*` gloss, tints and edges of badges, the `--menu-*` face, highlight, check cell, radio
- * jewel, separator and heading of menus, whose highlight edge ghost buttons and lists share, the
- * `--check-*` wells, edges and marks of
- * check boxes, the `--radio-*` wells and bead of radio buttons, the `--switch-on` fill of switches,
- * the `--field-*` fill and edges of text fields, the `--window-*` glass, body and close button
- * of dialogs, the `--dropdown-*` triangle and list of selects, the `--progress-*` well, bar and
- * tints of progress
- * bars, the `--spinner-*` ring and glint of spinners, the `--tab-*` panel of tabs, the `--tree-*`
- * lines and boxes of tree views, the `--trackbar-*` groove of sliders, the `--scrollbar-*`
- * channel, thumb and arrows of scroll bars, the `--tooltip-*` face, edge and shadow of tooltips,
- * and the `--toast-*` title, tail and icon colours of toasts) that only `vista-chrome.css` reads.
- * This file refers to primitives and to 7.css's artwork in `images/vista/`.
+ * included, it adds chrome tokens (`--control-*` faces, edges and rims, `--badge-*`,
+ * `--check-*`, `--radio-*`, `--switch-on`, `--field-*`, `--window-*`, `--menu-*` (check cell and
+ * radio jewel included), `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--tree-*`,
+ * `--progress-*`, `--spinner-*`, `--tab-*`, `--toast-*`, `--tooltip-*`) that only
+ * `vista-chrome.css` reads. This file only refers to primitives and to 7.css's artwork in
+ * `images/vista/`.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
@@ -110,6 +104,9 @@
   --radio-dot-shade:
     inset -1px -1px 0 0.5px var(--nf-aero-700), inset -1px -1px 0 1px var(--nf-aero-550);
 
+  /* The slider thumb's shadow, after 7.css. */
+  --trackbar-thumb-shadow: color-mix(in oklab, var(--nf-graphite-950) 13%, transparent);
+
   /*
    * Progress bars, after 7.css: a bar with a glassy top half, darkened at both ends, over a tint
    * that is green while the task runs, yellow while it is paused and red when it has failed, and
@@ -147,9 +144,6 @@
   --progress-tint: var(--nf-green-500);
   --progress-tint-paused: var(--nf-citron-200);
   --progress-tint-error: var(--nf-red-500);
-
-  /* The slider thumb's shadow, after 7.css. */
-  --trackbar-thumb-shadow: color-mix(in oklab, var(--nf-graphite-950) 13%, transparent);
   --progress-fill-rim: inset 0 0 0 1px color-mix(in oklab, var(--nf-graphite-25) 12%, transparent);
   --progress-marquee: var(--nf-green-500);
   --progress-shine: color-mix(in oklab, var(--nf-graphite-25) 50%, transparent);
@@ -410,6 +404,12 @@
     var(--nf-graphite-700);
   --field-edges-hover: var(--nf-aero-500) var(--nf-navy-500) var(--nf-navy-500) var(--nf-navy-500);
   --field-edges-focus: var(--nf-aero-350) var(--nf-aero-600) var(--nf-aero-600) var(--nf-aero-600);
+  --field-inset: inset 0 1px 2px color-mix(in oklab, var(--nf-graphite-950) 60%, transparent);
+
+  /* The slider's groove: a dark channel, shaded along its top and right, lit below. */
+  --trackbar-groove: var(--nf-graphite-950);
+  --trackbar-shade: var(--nf-graphite-950);
+  --trackbar-light: var(--nf-graphite-700);
 
   /* Progress bars: a smoked glass well, shaded at both ends. */
   --progress-well:
@@ -474,11 +474,6 @@
   --window-footer: var(--nf-graphite-900);
   --window-footer-shade: inset 0 1px 3px var(--nf-graphite-950);
 
-  /* The slider's groove: a dark channel, shaded along its top and right, lit below. */
-  --trackbar-groove: var(--nf-graphite-950);
-  --trackbar-shade: var(--nf-graphite-950);
-  --trackbar-light: var(--nf-graphite-700);
-
   /* Menus: the Start menu's black glass, with a translucent blue highlight. */
   --menu-face: color-mix(in oklab, var(--nf-graphite-900) 84%, transparent);
   --menu-backdrop: var(--nf-backdrop-glass);
@@ -499,7 +494,6 @@
   --menu-separator-light: var(--nf-graphite-700);
   --menu-heading: var(--nf-aero-350);
 
-  /* Drop-downs: the select's triangle, and its open list's edge and shadow. */
   --dropdown-glyph: var(--nf-graphite-100);
   --dropdown-glyph-disabled: var(--nf-graphite-500);
   --dropdown-list-edge: var(--nf-graphite-500);
@@ -741,6 +735,12 @@
     var(--nf-graphite-75);
   --field-edges-hover: var(--nf-aero-500) var(--nf-steel-200) var(--nf-blue-200) var(--nf-steel-150);
   --field-edges-focus: var(--nf-aero-600) var(--nf-steel-300) var(--nf-blue-300) var(--nf-steel-250);
+  --field-inset: inset 0 1px 2px color-mix(in oklab, var(--nf-graphite-950) 20%, transparent);
+
+  /* The slider's groove, after 7.css: a three-pixel channel shaded along its top and right. */
+  --trackbar-groove: var(--nf-graphite-50);
+  --trackbar-shade: var(--nf-sand-500);
+  --trackbar-light: var(--nf-graphite-25);
 
   /* Progress bars: 7.css's glossy grey well, shaded at both ends, with a pale inner rim. */
   --progress-well:
@@ -847,11 +847,6 @@
   --window-body-edge: color-mix(in oklab, var(--nf-graphite-950) 70%, transparent);
   --window-footer: var(--nf-graphite-50);
   --window-footer-shade: inset 0 1px 3px var(--nf-graphite-100);
-
-  /* The slider's groove, after 7.css: a three-pixel channel shaded along its top and right. */
-  --trackbar-groove: var(--nf-graphite-50);
-  --trackbar-shade: var(--nf-sand-500);
-  --trackbar-light: var(--nf-graphite-25);
 
   /*
    * Menus, after 7.css: a light grey panel with a dark translucent edge and an etched line beside

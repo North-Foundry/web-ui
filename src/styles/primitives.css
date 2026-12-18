@@ -142,13 +142,12 @@
   /*
    * Vista theme families, used only by `themes/vista.css`, which takes its colours from 7.css. Its
    * neutral greys lie within 2.5 ΔE of graphite and sand steps, its pale hover blues of blue steps
-   * and its focus blue of `--nf-luna-450`, so the theme reuses those.
+   * and its list selection blue of `--nf-luna-450`, so the theme reuses those.
    */
 
   /*
-   * Aero: the glass tint, the pressed blue and cyan glow of a push button, a check box's pale face
-   * and dark blue well under the pointer, the radio button's bead, and the theme's signal, link and
-   * annotation blues.
+   * Aero: the glass tint, the hover and pressed blues of buttons and fields, the cyan glow of a
+   * default button, the radio button's bead, and the deep blue of a dialog's main instruction.
    */
   --nf-aero-50: #def9fa;
   --nf-aero-100: #d9f0fc;
@@ -165,8 +164,8 @@
   --nf-aero-900: #003399;
 
   /*
-   * Steel: the grey edge of a push button and a check box, its steel-blue edge when pressed or the
-   * default, and the blue-grey edges of a text field at rest, under the pointer and with focus.
+   * Steel: the blue-grey edges of a sunken text field at rest, under the pointer and with focus;
+   * the edge of a push button and a check box; and the edge of a pressed or default push button.
    */
   --nf-steel-150: #c5daed;
   --nf-steel-200: #b7d5ea;

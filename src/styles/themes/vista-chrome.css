@@ -1,10 +1,7 @@
 /*
- * Vista theme chrome: the shapes that colour tokens cannot carry, starting with the two-tone
- * glossy push buttons that light up blue, the glass windows with their wide shadow, the sunken
- * check boxes, the text fields with a darker top edge, the drop-down select, the combo box and
- * their list, the dotted tree view, the jewel radio buttons, the round switch with its push-button
- * knob, the tabs standing on their panel, the glossy progress bars, the sliders with 7.css's
- * pointer thumbs and the scroll bars with their ribbed thumbs.
+ * Vista theme chrome: the shapes that colour tokens cannot carry — two-tone glossy buttons that
+ * light up blue, sunken fields with a darker top edge, glass windows with a wide shadow, soft-
+ * shadowed menus with pill highlights, jewel radio buttons and glossy scroll bars.
  *
  * Applies only inside `[data-theme='vista']` and finds components by their `data-slot` (and, for
  * buttons, `data-variant`). It reads the chrome tokens of `vista.css`, so it follows the scheme it
