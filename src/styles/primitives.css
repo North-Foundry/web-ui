@@ -64,11 +64,12 @@
 
   /*
    * Red: error states only. 400 on dark grounds, 600 on paper; 500 is the Vista theme's failed
-   * progress bar, after 7.css.
+   * progress bar, after 7.css, and 750 the foot of the Windows 7 theme's pressed close button.
    */
   --nf-red-400: #e8877d;
   --nf-red-500: #ef0000;
   --nf-red-600: #ba3533;
+  --nf-red-750: #7d0d01;
   --nf-red-800: #6f1d13;
 
   /*
@@ -125,10 +126,20 @@
   --nf-amber-500: #e5a01a;
   --nf-amber-600: #e68b2c;
 
-  /* Ember: the title bar's close button, lit at its upper left: the destructive badge. */
+  /*
+   * Ember: the title bar's close button, lit at its upper left: the destructive badge. The 350,
+   * 375, 425, 450, 550 and 700 steps are the Windows 7 theme's close button, after 7.css: resting,
+   * pressed and under the pointer.
+   */
   --nf-ember-300: #efa390;
+  --nf-ember-350: #e0a197;
+  --nf-ember-375: #d1a894;
+  --nf-ember-425: #ee6d56;
+  --nf-ember-450: #cf796a;
   --nf-ember-500: #e46142;
+  --nf-ember-550: #b67562;
   --nf-ember-600: #dc451f;
+  --nf-ember-700: #d42809;
   --nf-ember-800: #a92e0d;
 
   /* Green: check marks, and the glossy fill of a progress bar. */
@@ -181,8 +192,13 @@
   --nf-indigo-800: #333583;
   --nf-indigo-900: #1a1490;
 
-  /* Citron: the fill of a paused progress bar. */
+  /*
+   * Citron: the fill of a paused progress bar; 100 and 300 are the glow at the foot of the
+   * Windows 7 theme's close button, under the pointer and pressed.
+   */
+  --nf-citron-100: #f4e676;
   --nf-citron-200: #e6df1b;
+  --nf-citron-300: #dcc03f;
 
   /*
    * Teal: the spinner, after Windows 7's busy pointer, sampled from 7.css's copy of it. The glint

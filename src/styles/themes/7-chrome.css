@@ -1,0 +1,24 @@
+/*
+ * Windows 7 theme chrome: the few shapes in which Windows 7 differs from Vista. Everything else
+ * comes from `vista-chrome.css`, which applies to `data-theme="7"` as well; this file must come
+ * after it. Like it, the rules stay outside any cascade layer and read the theme's tokens.
+ *
+ * Credits: after 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), MIT licence,
+ * copyright 2021 Khang Nguyen Duy; the notice is in the package's `THIRD_PARTY_NOTICES.md`.
+ */
+
+/*
+ * A dialog's close button takes the size of 7.css's, wider and a pixel taller than Vista's. Its
+ * face has up to five layers under the X, each stretched over the whole button.
+ */
+[data-theme='7'] [data-slot='dialog-close-button'] {
+  width: 48px;
+  height: 19px;
+  background-size:
+    11px 10px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+}

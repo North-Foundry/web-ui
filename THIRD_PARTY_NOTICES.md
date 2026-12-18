@@ -1,13 +1,13 @@
 # Third-party notices
 
-`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its XP, Vista, 98 and
-System 6 themes are recreations built on the work of the projects below, whose authors we thank.
+`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its XP, Vista, Windows 7, 98
+and System 6 themes are recreations built on the work of the projects below, whose authors we thank.
 Each project is MIT licensed and its notice follows, as its licence requires; the fonts the System 6
 theme bundles are under Creative Commons Attribution and are credited in its section.
 
-Windows, Windows 98, Windows XP and Windows Vista are trademarks of Microsoft Corporation. Apple,
-Macintosh, Chicago and Geneva are trademarks of Apple Inc. These themes are unofficial recreations
-and are not affiliated with or endorsed by Microsoft or Apple.
+Windows, Windows 98, Windows XP, Windows Vista and Windows 7 are trademarks of Microsoft
+Corporation. Apple, Macintosh, Chicago and Geneva are trademarks of Apple Inc. These themes are
+unofficial recreations and are not affiliated with or endorsed by Microsoft or Apple.
 
 ## XP.css
 
@@ -53,7 +53,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   scroll bars, tabs, progress bars and dialogs copy its values, as tooltips and toasts copy its
   balloon's; the Vista families and shadows in `src/styles/primitives.css`; and its slider thumbs,
   scroll-bar grips and scroll-bar arrows in `src/styles/images/vista/`, copied or turned for
-  vertical use, with its licence beside them.
+  vertical use, with its licence beside them. The Windows 7 theme shares all of this, and
+  `src/styles/themes/7.css` and `src/styles/themes/7-chrome.css` copy the values of its caption
+  close button and its Sky glass blue; the reds and yellows of that button are the `ember`,
+  `citron` and `red-750` steps in `src/styles/primitives.css`.
 - Not from 7.css: the Vista switch, which neither 7.css nor Windows Vista has, is North Foundry's
   own design. The Vista spinner is North Foundry's own drawing, in CSS gradients, of Windows 7's
   busy pointer: its colours are sampled from 7.css's copy of the pointer, but none of its artwork
@@ -62,7 +65,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   drawing of Windows Vista's date box and month calendar, and its number field's step buttons of
   Windows Vista's up-down control. The Vista dialog's close button is North Foundry's own drawing
   of Windows Vista's, and the menus' tick and submenu arrow are its own pixel drawings of the
-  Windows menu glyphs.
+  Windows menu glyphs. The Windows 7 theme's blue glass on the dark scheme is North Foundry's own
+  variation on that blue.
 
 ```text
 MIT License

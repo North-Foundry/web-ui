@@ -13,12 +13,13 @@
  *   element itself.
  *
  * Every selector carries `[data-theme='vista']`, so each one outranks its North Foundry counterpart
- * and the scheme classes nest as they do there. Besides the shared contract, control scale
- * included, it adds chrome tokens (`--control-*` faces, edges and rims, `--badge-*`,
- * `--check-*`, `--radio-*`, `--switch-on`, `--field-*`, `--window-*`, `--menu-*` (check cell and
- * radio jewel included), `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--tree-*`,
- * `--progress-*`, `--spinner-*`, `--tab-*`, `--toast-*`, `--tooltip-*`) that only
- * `vista-chrome.css` reads. This file only refers to primitives and to 7.css's artwork in
+ * and the scheme classes nest as they do there. Every selector also matches `[data-theme='7']`: the
+ * Windows 7 theme shares these tokens, and `7.css` changes the few in which it differs. Besides the
+ * shared contract, control scale included, it adds chrome tokens (`--control-*` faces, edges and
+ * rims, `--badge-*`, `--check-*`, `--radio-*`, `--switch-on`, `--field-*`, `--window-*`, `--menu-*`
+ * (check cell and radio jewel included), `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`,
+ * `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`, `--groupbox-*`, `--toast-*`, `--tooltip-*`)
+ * that only `vista-chrome.css` reads. This file only refers to primitives and to 7.css's artwork in
  * `images/vista/`.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
@@ -30,7 +31,7 @@
  */
 
 /* Shared by both schemes. */
-[data-theme='vista'] {
+:is([data-theme='vista'], [data-theme='7']) {
   --radius: var(--nf-radius-md);
 
   /*
@@ -236,9 +237,9 @@
 }
 
 /* Dark scheme. */
-[data-theme='vista'],
-[data-theme='vista'].dark,
-[data-theme='vista'] .dark {
+:is([data-theme='vista'], [data-theme='7']),
+:is([data-theme='vista'], [data-theme='7']).dark,
+:is([data-theme='vista'], [data-theme='7']) .dark {
   color-scheme: dark;
 
   /* Surfaces and text. */
@@ -440,6 +441,10 @@
   --tab-panel: var(--nf-graphite-850);
   --tab-panel-edge: var(--nf-graphite-600);
 
+  /* Group boxes: a thin grey edge with a faint light rim inside it. */
+  --groupbox-edge: var(--nf-graphite-600);
+  --groupbox-rim: inset 0 0 0 1px color-mix(in oklab, var(--nf-graphite-25) 8%, transparent);
+
   /* Tree views: grey dotted lines and a dark box with a light blue sign. */
   --tree-line: var(--nf-graphite-500);
   --tree-box: linear-gradient(var(--nf-graphite-800) 45%, var(--nf-graphite-850));
@@ -570,8 +575,8 @@
  * Paper scheme: the Aero window in daylight. The page takes Vista's light grey dialog face; fields,
  * cards and dialog bodies are white.
  */
-[data-theme='vista'].paper,
-[data-theme='vista'] .paper {
+:is([data-theme='vista'], [data-theme='7']).paper,
+:is([data-theme='vista'], [data-theme='7']) .paper {
   color-scheme: light;
 
   /* Surfaces and text. */
@@ -771,6 +776,10 @@
   /* Tabs, after 7.css: a white panel under the push button's grey edge. */
   --tab-panel: var(--nf-graphite-25);
   --tab-panel-edge: var(--nf-steel-500);
+
+  /* Group boxes, after 7.css's `fieldset`: a pale grey-blue edge with a white rim inside it. */
+  --groupbox-edge: var(--nf-graphite-150);
+  --groupbox-rim: inset 0 0 0 1px var(--nf-graphite-25);
 
   /*
    * Tree views, after 7.css: black dotted lines, and a small box shaded like a push button with a

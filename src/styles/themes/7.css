@@ -1,0 +1,123 @@
+/*
+ * Windows 7 theme — Aero as Windows 7 shipped it, after 7.css. The Vista theme is already built
+ * on 7.css, so this theme shares its tokens and chrome: `vista.css` and `vista-chrome.css` apply
+ * to `data-theme="7"` too, and this file only changes what Windows 7 changed from Vista:
+ *
+ * - the dark scheme's window and menu glass takes Windows 7's default Sky blue, as its taskbar and
+ *   Start menu did, in place of Vista's smoked black;
+ * - the caption close button is 7.css's: wider, red with shaded ends under a white gloss, with a
+ *   yellow glow at its foot and an orange halo under the pointer, and deep red while pressed.
+ *
+ * Active on any element with `data-theme="7"`, usually `<html>`, in the Vista theme's two colour
+ * schemes. It must come after `vista.css`, whose rules it overrides at the same specificity. Like
+ * it, this file only refers to primitives.
+ *
+ * Credits: the close button and the Sky blue are 7.css's, by Khang Nguyen Duy
+ * (https://github.com/khang-nd/7.css), MIT licence, copyright 2021 Khang Nguyen Duy; the notice
+ * is in the package's `THIRD_PARTY_NOTICES.md`. The dark scheme's blue glass is North Foundry's.
+ */
+
+/* Shared by both schemes. */
+[data-theme='7'] {
+  /*
+   * The caption close button, the same on either ground: a white gloss, pale above the middle
+   * and shaded below, over red that darkens at both ends. Under the pointer it brightens, gains a
+   * yellow glow at its foot and an orange halo; pressed, the red deepens and the glow dims.
+   */
+  --window-close:
+    linear-gradient(
+      color-mix(in oklab, var(--nf-graphite-25) 50%, transparent),
+      color-mix(in oklab, var(--nf-graphite-25) 30%, transparent) 45%,
+      color-mix(in oklab, var(--nf-graphite-950) 10%, transparent) 50% 75%,
+      color-mix(in oklab, var(--nf-graphite-25) 50%, transparent)
+    ),
+    radial-gradient(
+      circle at -60% 50%,
+      color-mix(in oklab, var(--nf-graphite-950) 45%, transparent) 5% 10%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 160% 50%,
+      color-mix(in oklab, var(--nf-graphite-950) 45%, transparent) 5% 10%,
+      transparent 50%
+    ),
+    linear-gradient(
+      color-mix(in oklab, var(--nf-ember-350) 90%, transparent),
+      var(--nf-ember-450) 25% 50%,
+      var(--nf-ember-600) 50%
+    );
+  --window-close-hover:
+    linear-gradient(
+      color-mix(in oklab, var(--nf-graphite-25) 50%, transparent),
+      color-mix(in oklab, var(--nf-graphite-25) 30%, transparent) 45%,
+      color-mix(in oklab, var(--nf-graphite-950) 10%, transparent) 50% 75%,
+      color-mix(in oklab, var(--nf-graphite-25) 50%, transparent)
+    ),
+    radial-gradient(circle at 50% 170%, var(--nf-citron-100) 10% 20%, transparent 60%),
+    radial-gradient(
+      circle at -60% 50%,
+      color-mix(in oklab, var(--nf-graphite-950) 67%, transparent) 5% 10%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 160% 50%,
+      color-mix(in oklab, var(--nf-graphite-950) 67%, transparent) 5% 10%,
+      transparent 50%
+    ),
+    linear-gradient(var(--nf-ember-300), var(--nf-ember-425) 25% 50%, var(--nf-ember-700) 50%);
+  --window-close-pressed:
+    linear-gradient(
+      color-mix(in oklab, var(--nf-graphite-25) 50%, transparent),
+      color-mix(in oklab, var(--nf-graphite-25) 30%, transparent) 45%,
+      color-mix(in oklab, var(--nf-graphite-950) 10%, transparent) 50% 75%,
+      color-mix(in oklab, var(--nf-graphite-25) 50%, transparent)
+    ),
+    radial-gradient(circle at 50% 170%, var(--nf-citron-300) 10% 20%, transparent 60%),
+    radial-gradient(circle at -60% 50%, var(--nf-graphite-950) 5% 10%, transparent 50%),
+    radial-gradient(circle at 160% 50%, var(--nf-graphite-950) 5% 10%, transparent 50%),
+    linear-gradient(var(--nf-ember-375), var(--nf-ember-550) 25% 50%, var(--nf-red-750) 50%);
+  --window-close-edge: color-mix(in oklab, var(--nf-graphite-950) 70%, transparent);
+  --window-close-rim: inset 0 0 0 1px color-mix(in oklab, var(--nf-graphite-25) 67%, transparent);
+  --window-close-rim-hover:
+    inset 0 0 0 1px color-mix(in oklab, var(--nf-graphite-25) 67%, transparent),
+    0 0 7px 3px var(--nf-red-400);
+  --window-close-rim-pressed: inset 0 0 0 1px
+    color-mix(in oklab, var(--nf-graphite-25) 67%, transparent);
+}
+
+/* Dark: the Sky-blue glass of Windows 7's taskbar and Start menu, on windows and menus. */
+[data-theme='7'],
+[data-theme='7'].dark,
+[data-theme='7'] .dark {
+  --window-glass:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--nf-graphite-25) 22%, transparent),
+      color-mix(in oklab, var(--nf-graphite-25) 4%, transparent) 1.75rem,
+      transparent 1.9rem
+    ),
+    linear-gradient(
+      115deg,
+      transparent 0 14%,
+      color-mix(in oklab, var(--nf-graphite-25) 10%, transparent) 14% 21%,
+      transparent 21% 26%,
+      color-mix(in oklab, var(--nf-graphite-25) 6%, transparent) 26% 29%,
+      transparent 29% 58%,
+      color-mix(in oklab, var(--nf-graphite-25) 8%, transparent) 58% 66%,
+      transparent 66%
+    ),
+    color-mix(
+      in oklab,
+      color-mix(in oklab, var(--nf-aero-525) 45%, var(--nf-graphite-950)) 72%,
+      transparent
+    );
+  --window-glass-rim: color-mix(in oklab, var(--nf-aero-250) 30%, transparent);
+
+  /* Menus: the Start menu's glass in the same Sky blue, edged in a darker blue. */
+  --menu-face: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--nf-aero-525) 30%, var(--nf-graphite-900)) 84%,
+    transparent
+  );
+  --menu-edge: var(--nf-aero-800);
+}

@@ -54,6 +54,7 @@ const preview: Preview = {
           { value: '98', title: '98', right: 'after 98.css' },
           { value: 'xp', title: 'XP', right: 'after XP.css' },
           { value: 'vista', title: 'Vista', right: 'after 7.css' },
+          { value: '7', title: '7', right: 'after 7.css' },
         ],
         dynamicTitle: true,
       },
