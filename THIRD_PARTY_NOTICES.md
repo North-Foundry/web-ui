@@ -27,7 +27,8 @@ unofficial recreations and are not affiliated with or endorsed by Microsoft.
   so are the XP toasts, after its notification balloons, and the XP date picker, after its date box
   and month calendar. The XP number field's step buttons are North Foundry's own drawing of
   Windows XP's up-down control, built from XP.css's scroll-bar arrow buttons. The XP dialog's close
-  button is North Foundry's own drawing of Windows XP's.
+  button is North Foundry's own drawing of Windows XP's, and the menus' tick and submenu arrow are
+  its own pixel drawings of the Windows menu glyphs.
 
 ```text
 Copyright 2020 Adam Hammad, Jordan Scales
@@ -46,9 +47,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - Project: [7.css](https://github.com/khang-nd/7.css) 0.21.1,
   [khang-nd.github.io/7.css](https://khang-nd.github.io/7.css/).
 - Used in: `src/styles/themes/vista.css` and `src/styles/themes/vista-chrome.css`, whose push
-  buttons, check boxes, radio buttons, text fields, selects, combo boxes, progress bars, tabs, tree
-  views, sliders, scroll bars and dialogs copy its values, as tooltips and toasts copy its
-  balloon's; the Vista families and shadows in
+  buttons, check boxes, radio buttons, text fields, selects, combo boxes, menus, progress bars,
+  tabs, tree views, sliders, scroll bars and dialogs copy its values, as tooltips and toasts copy
+  its balloon's; the Vista families and shadows in
   `src/styles/primitives.css`; and its slider thumbs, scroll-bar grips and scroll-bar arrows in
   `src/styles/images/vista/`, copied or turned for vertical use, with its licence beside them.
 - Not from 7.css: the Vista switch, which neither 7.css nor Windows Vista has, is North Foundry's
@@ -59,7 +60,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   field. The Vista date picker, which 7.css lacks, is North Foundry's own drawing of Windows
   Vista's date box and month calendar, and its number field's step buttons of Windows Vista's
   up-down control. The Vista dialog's close button is North Foundry's own drawing of Windows
-  Vista's.
+  Vista's, and the menus' tick and submenu arrow are its own pixel drawings of the Windows menu
+  glyphs.
 
 ```text
 MIT License

@@ -21,8 +21,12 @@ export function useScheme(
 ): ComputedRef<Scheme | undefined> {
   const classChanges = ref(0);
 
+  /*
+   * Only a browser has a document to watch: content rendered open on the server, such as a menu
+   * or dialog open from the start, skips the observer there and gets it once it mounts.
+   */
   useMutationObserver(
-    () => (toValue(open) ? document.documentElement : undefined),
+    () => (toValue(open) && typeof document !== 'undefined' ? document.documentElement : undefined),
     () => {
       classChanges.value++;
     },

@@ -4,7 +4,7 @@
  * The panel is teleported to `body`, so these stories also check that it keeps the scheme of the
  * band its trigger sits in.
  */
-import { LogOut, Monitor, Moon, Settings, Sun, Trash2, User } from '@lucide/vue';
+import { Copy, LogOut, Monitor, Moon, RefreshCw, Settings, Sun, Trash2, User } from '@lucide/vue';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { ref } from 'vue';
 
@@ -12,6 +12,7 @@ import {
   Avatar,
   Button,
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
@@ -19,6 +20,10 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   Icon,
 } from '@north-foundry/web-ui';
@@ -32,6 +37,7 @@ const components = {
   Avatar,
   Button,
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
@@ -39,11 +45,15 @@ const components = {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   Icon,
 };
 
-const icons = { LogOut, Monitor, Moon, Settings, Sun, Trash2, User };
+const icons = { Copy, LogOut, Monitor, Moon, RefreshCw, Settings, Sun, Trash2, User };
 
 /**
  * The theme choices of the account menu example, shown as segments.
@@ -176,6 +186,110 @@ export const AccountMenu: Story = {
               </DropdownMenuRadioGroup>
               <DropdownMenuSeparator />
               <DropdownMenuItem><Icon :icon="LogOut" size="sm" />Sign out</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </section>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * An application's View menu with every kind of row: options that turn on and off, a radio group
+ * of layouts, submenus, an icon, shortcuts and a disabled item, on the dark scheme and on paper
+ * side by side. Checks and the layout keep the menu open, as they do in a desktop app.
+ */
+export const ViewMenu: Story = {
+  parameters: { layout: 'fullscreen', controls: { disable: true } },
+  /**
+   * Repeats the same menu in both schemes, so the two panels can be compared.
+   */
+  render: () => ({
+    components,
+    /**
+     * Exposes the options, the chosen layout and sort order, and the icons to the template.
+     */
+    setup() {
+      const toolbar = ref(true);
+      const statusBar = ref(true);
+      const preview = ref(false);
+      const layout = ref('details');
+      const sort = ref('name');
+      return {
+        toolbar,
+        statusBar,
+        preview,
+        layout,
+        sort,
+        schemes: ['dark', 'paper'],
+        ...icons,
+      };
+    },
+    template: `
+      <div class="grid min-h-screen md:grid-cols-2">
+        <section
+          v-for="scheme in schemes"
+          :key="scheme"
+          :class="scheme"
+          class="flex flex-col gap-6 bg-background p-10 text-foreground"
+        >
+          <p class="label">.{{ scheme }}</p>
+          <DropdownMenu>
+            <DropdownMenuTrigger as-child>
+              <Button variant="outline" class="self-start">View</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" class="w-60">
+              <DropdownMenuCheckboxItem v-model="toolbar" @select.prevent>
+                Toolbar
+              </DropdownMenuCheckboxItem>
+              <DropdownMenuCheckboxItem v-model="statusBar" @select.prevent>
+                Status bar
+              </DropdownMenuCheckboxItem>
+              <DropdownMenuCheckboxItem v-model="preview" @select.prevent>
+                Preview pane
+              </DropdownMenuCheckboxItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuRadioGroup v-model="layout">
+                <DropdownMenuRadioItem value="icons" @select.prevent>Icons</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="list" @select.prevent>List</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="details" @select.prevent>
+                  Details
+                </DropdownMenuRadioItem>
+              </DropdownMenuRadioGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger inset>Sort by</DropdownMenuSubTrigger>
+                <DropdownMenuSubContent class="w-44">
+                  <DropdownMenuRadioGroup v-model="sort">
+                    <DropdownMenuRadioItem value="name">Name</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="date">Date modified</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="size">Size</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="type">Type</DropdownMenuRadioItem>
+                  </DropdownMenuRadioGroup>
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger inset>Go to</DropdownMenuSubTrigger>
+                <DropdownMenuSubContent class="w-48">
+                  <DropdownMenuItem inset>
+                    Back<DropdownMenuShortcut>Alt+Left</DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem inset disabled>
+                    Forward<DropdownMenuShortcut>Alt+Right</DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem inset>Up one level</DropdownMenuItem>
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>
+                <Icon :icon="Copy" size="sm" />Copy path
+                <DropdownMenuShortcut>Ctrl+Shift+C</DropdownMenuShortcut>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Icon :icon="RefreshCw" size="sm" />Refresh
+                <DropdownMenuShortcut>F5</DropdownMenuShortcut>
+              </DropdownMenuItem>
+              <DropdownMenuItem inset disabled>Customize this folder…</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </section>

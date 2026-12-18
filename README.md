@@ -14,6 +14,7 @@ Shared UI components for North Foundry frontends.
 - [DatePicker](src/components/date-picker/) — A field that opens a month calendar to pick a date.
 - [Dialog](src/components/dialog/) — A modal window for a task or details, closed with its X, Escape or a click outside.
 - [DitherUnderlay](src/components/dither-underlay/) — Decorative dithered textures and gradients.
+- [DropdownMenu](src/components/dropdown-menu/) — A menu of actions, options and submenus opened from a trigger.
 - [Icon](src/components/icon/) — Lucide glyphs at the theme's size steps.
 - [Input](src/components/input/) — Single-line text entry.
 - [InputGroup](src/components/input-group/) — A field that joins an input or textarea with icons, text and buttons.

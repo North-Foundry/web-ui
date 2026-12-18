@@ -16,14 +16,14 @@
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
  * (https://github.com/jdan/98.css). MIT licences, copyright 2021 Khang Nguyen Duy and 2020 Adam
  * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The switch,
- * the badges, the date picker, the number field, the dialog's close button and the spinner are
- * North Foundry's own designs.
+ * the badges, the date picker, the number field, the dialog's close button, the menus' tick and
+ * submenu arrow and the spinner are North Foundry's own designs.
  */
 
 /*
  * Buttons, after 7.css: the default, outline and secondary variants share the push button. A
  * button used as a menu trigger through `as-child` carries the trigger's `data-slot`, so any
- * `*-trigger` with a button variant counts too; the select's trigger is a push button as well.
+ * `*-trigger` with a button variant counts too; drop-down triggers are push buttons as well.
  *
  * As in 7.css, the hover and pressed faces are layers over the resting face that fade in: the
  * hover face quickly under the pointer and slowly back out, the pressed face quickly both ways.
@@ -36,6 +36,7 @@
     [data-slot='alert-dialog-cancel'],
     [data-slot$='-trigger']
   ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']),
+[data-theme='vista'] [data-slot='dropdown-menu-trigger']:not([data-variant]),
 [data-theme='vista'] [data-slot='select-trigger'] {
   position: relative;
   z-index: 0;
@@ -101,7 +102,7 @@
 /*
  * The default variant is the dialog's default button, after 7.css: it shows the pale blue face
  * and pulses with a cyan inner glow, with a steel-blue edge at rest. A push button with focus does
- * the same.
+ * the same; drop-down triggers, which are fields in 7.css, keep their resting look.
  */
 [data-theme='vista']
   :is([data-slot='button'], [data-slot='alert-dialog-action'])[data-variant='default']:not(
@@ -112,7 +113,7 @@
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
-    [data-slot$='-trigger']
+    [data-slot$='-trigger']:not([data-slot='select-trigger'], [data-slot='combobox-trigger'])
   ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):focus:not(
     :disabled
   ) {
@@ -201,7 +202,8 @@
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot$='-trigger'][data-variant]
-  ):focus-visible {
+  ):focus-visible,
+[data-theme='vista'] [data-slot='dropdown-menu-trigger']:not([data-variant]):focus-visible {
   box-shadow: var(--control-rim-focus);
   outline: 1px dotted currentColor;
   outline-offset: -4px;
@@ -1585,23 +1587,315 @@
 }
 
 /*
- * The open list of a select or a combobox hangs straight off its field, as a native one does,
- * after 7.css's list box: white, with a thin grey-blue edge, a short shadow, a pixel of padding,
- * and rows highlighted in solid selection blue. Group headings read in Vista's main-instruction
- * blue, and separators are etched: a shaded line over a lit one.
+ * Menus, after 7.css: a square light panel with a dark translucent edge, two pixels of padding and
+ * a short shadow, frosted black glass on the dark scheme. An etched line runs beside the icon
+ * column, and every row's text starts after it; an item's leading icon sits in the column.
+ * Highlighted rows are rounded glassy pills with the text keeping its colour.
  */
-[data-theme='vista'] :is([data-slot='select-content'], [data-slot='combobox-content']) {
-  padding: 1px;
-  border: 1px solid var(--dropdown-list-edge);
+[data-theme='vista']
+  :is(
+    [data-slot='select-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='combobox-content']
+  ) {
+  position: relative;
+  padding: 2px;
+  border: 1px solid var(--menu-edge);
   border-radius: 0;
-  background: var(--popover);
-  box-shadow: var(--dropdown-list-shadow);
+  background: var(--menu-face);
+  box-shadow: var(--float-shadow);
   font-family: var(--font-family-sans);
-  translate: none;
+  backdrop-filter: var(--menu-backdrop);
+}
+
+[data-theme='vista']
+  :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'])::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 28px;
+  width: 2px;
+  box-shadow:
+    inset 1px 0 var(--menu-separator-shade),
+    inset -1px 0 var(--menu-separator-light);
+  pointer-events: none;
 }
 
 [data-theme='vista'] :is([data-slot='select-viewport'], [data-slot='combobox-viewport']) {
   padding: 0;
+}
+
+/*
+ * Vista's menus fade in and out where they open, without growing or sliding. A submenu opens over
+ * the edge of its menu, its first row level with the row that opened it, as Windows places one.
+ */
+[data-theme='vista']
+  :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content']) {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+  --tw-exit-translate-x: 0;
+  --tw-exit-translate-y: 0;
+}
+
+[data-theme='vista'] [data-slot='dropdown-menu-sub-content'] {
+  &[data-side='right'] {
+    translate: -3px -3px;
+  }
+
+  &[data-side='left'] {
+    translate: 3px -3px;
+  }
+}
+
+/*
+ * Rows keep room on the right for a submenu arrow, so all labels end in line. A row whose submenu
+ * is open stays highlighted while the pointer moves into the submenu.
+ */
+[data-theme='vista']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
+    [data-slot='dropdown-menu-sub-trigger']
+  ) {
+  position: relative;
+  min-height: 1.375rem;
+  padding: 0.1875rem 22px 0.1875rem 32px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+
+  &[data-highlighted],
+  &[data-state='open'] {
+    --muted-foreground: var(--menu-highlight-foreground);
+
+    border-color: var(--menu-highlight-edge);
+    background: var(--menu-highlight);
+    color: var(--menu-highlight-foreground);
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+  }
+}
+
+/* An item's leading icon sits centred in the icon column. */
+[data-theme='vista']
+  :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'])
+  > svg:first-child {
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  translate: 0 -50%;
+}
+
+/* Headings and the consumer's own rows also start after the icon column. */
+[data-theme='vista'] [data-slot='dropdown-menu-label'],
+[data-theme='vista'] [data-slot='dropdown-menu-content'] > :not([data-slot]) {
+  padding-left: 33px;
+}
+
+/*
+ * The chosen radio row, after 7.css: a framed glass cell fills the icon column's square with an
+ * indigo jewel at its centre. A checked option takes the same cell around a tick.
+ */
+[data-theme='vista']
+  :is(
+    [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
+    [data-slot='dropdown-menu-checkbox-item']
+  )[data-state='checked']::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--menu-check-cell);
+  box-shadow: 0 0 0 1px var(--menu-check-cell-edge);
+  translate: 0 -50%;
+}
+
+[data-theme='vista']
+  :is([data-slot='dropdown-menu-radio-indicator'], [data-slot='dropdown-menu-checkbox-indicator']) {
+  left: 0;
+  width: 22px;
+}
+
+/*
+ * The tick is Windows' menu check, seven pixels square, and a submenu's arrow is Windows' small
+ * solid triangle. Both are masks in the row's text colour.
+ */
+[data-theme='vista'] [data-slot='dropdown-menu-check'] {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 7 7' shape-rendering='crispEdges'%3E%3Cpath stroke='%23000' d='M6 0h1M5 1h2M0 2h1M4 2h3M0 3h2M3 3h3M0 4h5M1 5h3M2 6h1'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+
+  & * {
+    display: none;
+  }
+}
+
+[data-theme='vista'] [data-slot='dropdown-menu-sub-arrow'] {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 4px;
+  height: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 4 7' shape-rendering='crispEdges'%3E%3Cpath stroke='%23000' d='M0 0h1M0 1h2M0 2h3M0 3h4M0 4h3M0 5h2M0 6h1'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  translate: 0 -50%;
+
+  & * {
+    display: none;
+  }
+}
+
+/* Shortcuts are plain text in the row's colour, in their own column after the label. */
+[data-theme='vista'] [data-slot='dropdown-menu-shortcut'] {
+  padding-left: 2rem;
+  color: inherit;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+
+[data-theme='vista'] [data-slot='dropdown-menu-radio-dot'] {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--menu-radio-dot-edge);
+  border-radius: 50%;
+  background: var(--menu-radio-dot);
+}
+
+/* Group headings read as Vista's main-instruction blue. */
+[data-theme='vista'] :is([data-slot='dropdown-menu-label'], [data-slot='select-label']) {
+  padding-block: 0.25rem 0.125rem;
+  color: var(--menu-heading);
+  font-size: var(--control-text);
+  font-weight: 400;
+}
+
+/*
+ * A heading that carries an avatar is the account the menu belongs to: it becomes a glass band,
+ * like the top of the Start menu, with glowing text and a framed picture.
+ */
+[data-theme='vista'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
+  position: relative;
+  margin: -2px -2px 2px;
+  padding: 0.5rem 0.625rem;
+  background: var(--window-glass);
+  color: var(--window-title-foreground);
+  font-family: var(--window-title-font);
+  text-shadow: var(--window-title-glow);
+
+  & * {
+    color: inherit;
+  }
+
+  & :first-child:is(span) {
+    font-weight: 600;
+  }
+
+  & [data-slot='avatar'] {
+    border: 1px solid var(--window-glass-rim);
+    border-radius: 3px;
+    box-shadow: var(--float-shadow);
+    text-shadow: none;
+  }
+}
+
+[data-theme='vista']
+  [data-slot='dropdown-menu-label']:has([data-slot='avatar'])
+  + [data-slot='dropdown-menu-separator'] {
+  display: none;
+}
+
+/*
+ * Separators are etched, after 7.css: a shaded line over a lit one, starting after the icon
+ * column.
+ */
+[data-theme='vista'] :is([data-slot='dropdown-menu-separator'], [data-slot='select-separator']) {
+  height: 2px;
+  margin: 3px 0 2px 28px;
+  background: linear-gradient(
+    180deg,
+    var(--menu-separator-shade) 0 1px,
+    var(--menu-separator-light) 1px 2px
+  );
+}
+
+[data-theme='vista'] [data-slot='select-separator'] {
+  margin-left: 0;
+}
+
+/*
+ * A select's groups take the group headers of Vista's Explorer: the heading, flush with the rows
+ * below it, runs on into a thin line that fades out to the right. A heading already divides the
+ * groups, so a separator before a labelled group is dropped, and the heading keeps a little more
+ * room above than below.
+ */
+[data-theme='vista'] [data-slot='select-label'] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 2px 1px;
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--dropdown-group-line) 60%, transparent);
+  }
+}
+
+[data-theme='vista'] [data-slot='select-group']:not(:first-child) > [data-slot='select-label'] {
+  padding-top: 6px;
+}
+
+[data-theme='vista']
+  [data-slot='select-separator']:has(+ [data-slot='select-group'] > [data-slot='select-label']) {
+  display: none;
+}
+
+/* Segments are toolbar buttons: flat at rest, a blue pill on hover, pressed when chosen. */
+[data-theme='vista'] [data-slot='dropdown-menu-radio-item'][data-appearance='segment'] {
+  border: 1px solid transparent;
+  border-radius: 3px;
+  box-shadow: none;
+  color: var(--foreground);
+
+  &[data-highlighted] {
+    border-color: var(--menu-highlight-edge);
+    background: var(--menu-highlight);
+    color: var(--menu-highlight-foreground);
+  }
+
+  &[data-state='checked'] {
+    border-color: var(--control-edge-pressed);
+    background: var(--control-face-pressed);
+    box-shadow: var(--control-rim-pressed);
+    color: var(--control-foreground);
+  }
+}
+
+/*
+ * The open list of a drop-down hangs straight off the button, as a native one does, after 7.css's
+ * list box: white, with a thin grey-blue edge, a short shadow, no padding, and rows highlighted in
+ * solid selection blue.
+ */
+[data-theme='vista'] :is([data-slot='select-content'], [data-slot='combobox-content']) {
+  padding: 1px;
+  border-color: var(--dropdown-list-edge);
+  background: var(--popover);
+  box-shadow: var(--dropdown-list-shadow);
+  backdrop-filter: none;
+  translate: none;
 }
 
 /*
@@ -1637,59 +1931,13 @@
     opacity: 1;
   }
 
-  /* The check mark of the item indicator: the highlight alone marks the choice. */
+  /* The check mark of the select's item indicator: the highlight alone marks the choice. */
   & > span.absolute {
     display: none;
   }
 }
 
-[data-theme='vista'] [data-slot='select-label'] {
-  padding-block: 0.25rem 0.125rem;
-  color: var(--menu-heading);
-  font-size: var(--control-text);
-  font-weight: 400;
-}
-
-[data-theme='vista'] [data-slot='select-separator'] {
-  height: 2px;
-  margin: 3px 0 2px;
-  background: linear-gradient(
-    180deg,
-    var(--menu-separator-shade) 0 1px,
-    var(--menu-separator-light) 1px 2px
-  );
-}
-
-/*
- * A select's groups take the group headers of Vista's Explorer: the heading, flush with the rows
- * below it, runs on into a thin line that fades out to the right. A heading already divides the
- * groups, so a separator before a labelled group is dropped, and the heading keeps a little more
- * room above than below.
- */
-[data-theme='vista'] [data-slot='select-label'] {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 2px 1px;
-
-  &::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--dropdown-group-line) 60%, transparent);
-  }
-}
-
-[data-theme='vista'] [data-slot='select-group']:not(:first-child) > [data-slot='select-label'] {
-  padding-top: 6px;
-}
-
-[data-theme='vista']
-  [data-slot='select-separator']:has(+ [data-slot='select-group'] > [data-slot='select-label']) {
-  display: none;
-}
-
-/* A long list scrolls with a scroll bar instead of scroll arrows. */
+/* A long list scrolls with the Vista scroll bar instead of scroll arrows. */
 [data-theme='vista']
   :is([data-slot='select-scroll-up-button'], [data-slot='select-scroll-down-button']) {
   display: none;

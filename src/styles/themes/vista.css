@@ -14,8 +14,9 @@
  * Every selector carries `[data-theme='vista']`, so each one outranks its North Foundry counterpart
  * and the scheme classes nest as they do there. Besides the shared contract, control scale
  * included, it adds chrome tokens (the `--control-*` faces, edges and rims of push buttons, the
- * `--badge-*` gloss, tints and edges of badges, the `--menu-*` highlight edge, separator and
- * heading that ghost buttons and lists share with menus, the `--check-*` wells, edges and marks of
+ * `--badge-*` gloss, tints and edges of badges, the `--menu-*` face, highlight, check cell, radio
+ * jewel, separator and heading of menus, whose highlight edge ghost buttons and lists share, the
+ * `--check-*` wells, edges and marks of
  * check boxes, the `--radio-*` wells and bead of radio buttons, the `--switch-on` fill of switches,
  * the `--field-*` fill and edges of text fields, the `--window-*` glass, body and close button
  * of dialogs, the `--dropdown-*` triangle and list of selects, the `--progress-*` well, bar and
@@ -30,8 +31,8 @@
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
  * (https://github.com/jdan/98.css). MIT licences, copyright 2021 Khang Nguyen Duy and 2020 Adam
  * Hammad, Jordan Scales; the notices are in the package's `THIRD_PARTY_NOTICES.md`. The switch,
- * the badges, the date picker, the number field, the dialog's close button and the spinner are
- * North Foundry's own designs.
+ * the badges, the date picker, the number field, the dialog's close button, the menus' tick and
+ * submenu arrow and the spinner are North Foundry's own designs.
  */
 
 /* Shared by both schemes. */
@@ -466,6 +467,7 @@
     color-mix(in oklab, var(--nf-graphite-950) 68%, transparent);
   --window-glass-rim: color-mix(in oklab, var(--nf-graphite-25) 22%, transparent);
   --window-title-foreground: var(--nf-graphite-25);
+  --window-title-glow: var(--nf-glow-dark-vista);
   --window-title-halo: color-mix(in oklab, var(--nf-graphite-950) 55%, transparent);
   --window-body: var(--nf-graphite-850);
   --window-body-edge: var(--nf-graphite-950);
@@ -477,11 +479,22 @@
   --trackbar-shade: var(--nf-graphite-950);
   --trackbar-light: var(--nf-graphite-700);
 
-  /*
-   * Menus and lists: the light blue edge of a highlighted menu row, shared by a ghost button under
-   * the pointer; the etched separator; and the heading of a group.
-   */
+  /* Menus: the Start menu's black glass, with a translucent blue highlight. */
+  --menu-face: color-mix(in oklab, var(--nf-graphite-900) 84%, transparent);
+  --menu-backdrop: var(--nf-backdrop-glass);
+  --menu-edge: var(--nf-graphite-600);
+  --menu-highlight: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--nf-aero-350) 34%, transparent),
+    color-mix(in oklab, var(--nf-aero-600) 30%, transparent) 50%,
+    color-mix(in oklab, var(--nf-aero-600) 48%, transparent)
+  );
   --menu-highlight-edge: color-mix(in oklab, var(--nf-aero-350) 60%, transparent);
+  --menu-highlight-foreground: var(--nf-graphite-25);
+  --menu-check-cell: color-mix(in oklab, var(--nf-aero-350) 20%, transparent);
+  --menu-check-cell-edge: color-mix(in oklab, var(--nf-aero-350) 45%, transparent);
+  --menu-radio-dot: var(--radio-dot);
+  --menu-radio-dot-edge: var(--radio-dot-edge);
   --menu-separator-shade: var(--nf-graphite-950);
   --menu-separator-light: var(--nf-graphite-700);
   --menu-heading: var(--nf-aero-350);
@@ -828,6 +841,7 @@
     color-mix(in oklab, var(--nf-aero-525) 60%, transparent);
   --window-glass-rim: color-mix(in oklab, var(--nf-graphite-25) 67%, transparent);
   --window-title-foreground: var(--nf-graphite-950);
+  --window-title-glow: var(--nf-glow-light-vista);
   --window-title-halo: color-mix(in oklab, var(--nf-graphite-25) 85%, transparent);
   --window-body: var(--nf-graphite-25);
   --window-body-edge: color-mix(in oklab, var(--nf-graphite-950) 70%, transparent);
@@ -840,11 +854,27 @@
   --trackbar-light: var(--nf-graphite-25);
 
   /*
-   * Menus and lists, after 7.css: the light blue edge of a highlighted menu row, shared by a ghost
-   * button under the pointer; the etched separator; and the main-instruction blue of a group's
-   * heading.
+   * Menus, after 7.css: a light grey panel with a dark translucent edge and an etched line beside
+   * the icon column; a highlighted row is a pale glassy pill with a light blue edge.
    */
+  --menu-face: var(--nf-graphite-50);
+  --menu-backdrop: none;
+  --menu-edge: color-mix(in oklab, var(--nf-graphite-950) 40%, transparent);
+  --menu-highlight: linear-gradient(
+    color-mix(in oklab, var(--nf-graphite-25) 60%, transparent),
+    color-mix(in oklab, var(--nf-graphite-75) 80%, transparent) 90%,
+    color-mix(in oklab, var(--nf-graphite-25) 80%, transparent)
+  );
   --menu-highlight-edge: var(--nf-blue-300);
+  --menu-highlight-foreground: var(--nf-graphite-950);
+  --menu-check-cell: var(--menu-highlight);
+  --menu-check-cell-edge: var(--nf-iris-300);
+  --menu-radio-dot: radial-gradient(
+    circle at 75% 25%,
+    var(--nf-graphite-150),
+    var(--nf-indigo-800)
+  );
+  --menu-radio-dot-edge: var(--nf-indigo-900);
   --menu-separator-shade: color-mix(in oklab, var(--nf-graphite-950) 15%, transparent);
   --menu-separator-light: var(--nf-graphite-25);
   --menu-heading: var(--nf-aero-900);

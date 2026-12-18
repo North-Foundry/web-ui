@@ -12,7 +12,8 @@
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
  * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The
  * switch, the badges, the tooltip, the toasts, the date picker, the number field, the dialog's
- * close button and the spinner's hourglass are North Foundry's own designs.
+ * close button, the menus' tick and submenu arrow and the spinner's hourglass are North Foundry's
+ * own designs.
  */
 
 /*
@@ -1468,7 +1469,12 @@
  * with white text. Drop-down lists start from the same panel and are tightened further below.
  */
 [data-theme='xp']
-  :is([data-slot='select-content'], [data-slot='dropdown-menu-content'], [data-slot='combobox-content']) {
+  :is(
+    [data-slot='select-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='combobox-content']
+  ) {
   padding: 2px;
   border: 1px solid var(--menu-edge);
   border-radius: 0;
@@ -1481,23 +1487,83 @@
   padding: 0;
 }
 
+/*
+ * XP menus fade in and out where they open, without growing or sliding. A submenu opens over the
+ * edge of its menu, its first row level with the row that opened it, as Windows places one.
+ */
+[data-theme='xp'] :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content']) {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+  --tw-exit-translate-x: 0;
+  --tw-exit-translate-y: 0;
+}
+
+[data-theme='xp'] [data-slot='dropdown-menu-sub-content'] {
+  &[data-side='right'] {
+    translate: -3px -3px;
+  }
+
+  &[data-side='left'] {
+    translate: 3px -3px;
+  }
+}
+
+/*
+ * Every row shares the check column on the left, where marks and icons sit, and keeps room on the
+ * right for a submenu arrow, so all labels start and end in line, as in a Windows menu.
+ */
 [data-theme='xp']
-  :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-radio-item'][data-appearance='row']) {
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
+    [data-slot='dropdown-menu-sub-trigger']
+  ) {
+  position: relative;
   min-height: 1.375rem;
-  padding-block: 0.1875rem;
+  padding: 0.1875rem 1.25rem 0.1875rem 1.625rem;
   border-radius: 0;
 
   /*
    * XP menus have no destructive colour and no secondary text on a highlight: a highlighted row
-   * is always white on blue, captions and shortcuts included.
+   * is always white on blue, captions and shortcuts included. A row whose submenu is open stays
+   * highlighted while the pointer moves into the submenu.
    */
-  &[data-highlighted] {
+  &[data-highlighted],
+  &[data-state='open'] {
     --muted-foreground: var(--accent-foreground);
     --faint-foreground: var(--accent-foreground);
 
     background: var(--accent);
     color: var(--accent-foreground);
   }
+
+  /* A disabled row is greyed text, not a faded one, and its icon greys with it. */
+  &[data-disabled] {
+    --muted-foreground: var(--faint-foreground);
+
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+/* An item's leading icon sits centred in the check column. */
+[data-theme='xp']
+  :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'])
+  > svg:first-child {
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  translate: 0 -50%;
+}
+
+/* Marks fill the check column, centred in it. */
+[data-theme='xp']
+  :is([data-slot='dropdown-menu-radio-indicator'], [data-slot='dropdown-menu-checkbox-indicator']) {
+  left: 0;
+  width: 1.625rem;
 }
 
 /*
@@ -1515,14 +1581,55 @@
   }
 }
 
-/* Plain items leave a gutter for icons and marks, as XP menus do. */
-[data-theme='xp'] [data-slot='dropdown-menu-item'] {
-  padding-inline: 0.5rem 1.25rem;
+/*
+ * A checked option shows the menu tick of Windows, seven pixels square, and a submenu's arrow is
+ * Windows' small solid triangle. Both are masks in the row's text colour.
+ */
+[data-theme='xp'] [data-slot='dropdown-menu-check'] {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 7 7' shape-rendering='crispEdges'%3E%3Cpath stroke='%23000' d='M6 0h1M5 1h2M0 2h1M4 2h3M0 3h2M3 3h3M0 4h5M1 5h3M2 6h1'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+
+  & * {
+    display: none;
+  }
 }
 
-/* Group headings read as bold captions in the title blue. */
+[data-theme='xp'] [data-slot='dropdown-menu-sub-arrow'] {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  width: 4px;
+  height: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 4 7' shape-rendering='crispEdges'%3E%3Cpath stroke='%23000' d='M0 0h1M0 1h2M0 2h3M0 3h4M0 4h3M0 5h2M0 6h1'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  translate: 0 -50%;
+
+  & * {
+    display: none;
+  }
+}
+
+/* Shortcuts are plain text in the row's colour, in their own column after the label. */
+[data-theme='xp'] [data-slot='dropdown-menu-shortcut'] {
+  padding-left: 2rem;
+  color: inherit;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+
+/* The consumer's own rows also start after the check column. */
+[data-theme='xp'] [data-slot='dropdown-menu-content'] > :not([data-slot]) {
+  padding-left: 1.625rem;
+}
+
+/* Group headings read as bold captions in the title blue, in line with the rows' labels. */
 [data-theme='xp'] [data-slot='dropdown-menu-label'] {
   padding-block: 0.25rem 0.125rem;
+  padding-left: 1.625rem;
   color: var(--menu-heading);
   font-size: var(--control-text);
   font-weight: 700;
