@@ -1319,9 +1319,10 @@
 /*
  * Number fields, after Windows XP's up-down control: the text box with its value at the left, and
  * the two step buttons stacked inside its right edge, the upper one raising the value. Each is
- * drawn as the Luna scroll bar's arrow buttons are: the pale drop-down face filling a rounded box
- * with a white edge, and XP.css's pixel chevron in the same ink. Like XP's buttons, they change
- * state at once.
+ * drawn as the Luna scroll bar's arrow buttons are: the pale drop-down face filling a rounded box,
+ * and XP.css's pixel chevron in the same ink. The box's one-pixel edge shows the field through it,
+ * white on paper as in XP and dark on the dark scheme, so the two buttons always stand apart. Like
+ * XP's buttons, they change state at once.
  */
 [data-theme='xp'] [data-slot='number-field-input'] {
   padding-right: 1.25rem;
@@ -1333,8 +1334,9 @@
   left: auto;
   width: 15px;
   height: auto;
-  border: 1px solid var(--scrollbar-thumb-edge);
+  border: 1px solid transparent;
   border-radius: 3px;
+  background-clip: padding-box;
   background-position: center;
   background-size:
     9px 6px,
