@@ -1,11 +1,13 @@
 # Third-party notices
 
-`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its XP, Vista and 98 themes
-are recreations built on the work of the projects below, whose authors we thank. Each is MIT
-licensed; its notice follows, as its licence requires.
+`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its XP, Vista, 98 and
+System 6 themes are recreations built on the work of the projects below, whose authors we thank.
+Each project is MIT licensed and its notice follows, as its licence requires; the fonts the System 6
+theme bundles are under Creative Commons Attribution and are credited in its section.
 
-Windows, Windows 98, Windows XP and Windows Vista are trademarks of Microsoft Corporation. These
-themes are unofficial recreations and are not affiliated with or endorsed by Microsoft.
+Windows, Windows 98, Windows XP and Windows Vista are trademarks of Microsoft Corporation. Apple,
+Macintosh, Chicago and Geneva are trademarks of Apple Inc. These themes are unofficial recreations
+and are not affiliated with or endorsed by Microsoft or Apple.
 
 ## XP.css
 
@@ -106,4 +108,52 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+## system.css
+
+- Author: Sakun Acharige ([sakofchit](https://github.com/sakofchit)).
+- Project: [system.css](https://github.com/sakofchit/system.css) 0.1.11,
+  [sakofchit.github.io/system.css](https://sakofchit.github.io/system.css/).
+- Used in: `src/styles/themes/system-6.css` and `src/styles/themes/system-6-chrome.css`, whose
+  colours, one-pixel frames, push buttons and default button, text fields, pop-up menus, check
+  boxes, radio buttons, menus, windows, modal dialogs, title bars and scroll bars follow its
+  values; the System 6 primitives in `src/styles/primitives.css`; and the two fonts in
+  `src/styles/fonts/system-6/`, copied from it. Its radio button rings and scroll arrows are redrawn
+  pixel for pixel from its icons, and its buttons' corners and default ring from its button
+  artwork; the other pixel glyphs are North Foundry's own drawings after the Mac's.
+- Not from system.css: the System 6 dark scheme, switch, tabs, badges, toasts, date picker,
+  number field, slider, tree view and spinner, which neither system.css nor System 6 has in this
+  form, are North Foundry's own designs from its frames, menus and title bars. The progress bar,
+  which system.css lacks, follows the dithered bars of the Finder's About box.
+- Fonts: ChiKareGo2 and FindersKeepers by Giles Booth ([blogmywiki](https://github.com/blogmywiki)),
+  recreations of the Chicago 12 and Geneva 9 system fonts, published on BitFontMaker2
+  ([ChiKareGo2](https://www.pentacom.jp/pentacom/bitfontmaker2/gallery/?id=3780),
+  [FindersKeepers](https://www.pentacom.jp/pentacom/bitfontmaker2/gallery/?id=3809)) under the
+  Creative Commons Attribution licence and bundled unmodified, renamed only, as
+  `chikarego2.woff2` and `finders-keepers.woff2`. Their credit is in
+  `src/styles/fonts/system-6/LICENSE`. system.css's other fonts, ChicagoFLF and a Monaco
+  recreation, are not bundled: the first reserves all rights and the second is share-alike.
+
+```text
+Copyright (c) 2022 Sakun Acharige
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```

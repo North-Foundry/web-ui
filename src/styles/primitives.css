@@ -209,6 +209,15 @@
 
   /* Silver: the face of windows and push buttons. */
   --nf-silver-200: #c0c0c0;
+  --nf-silver-300: #b5b5b5;
+
+  /*
+   * System 6 theme colours, used only by `themes/system-6.css`, which takes them from system.css.
+   * Its white, its two greys and its dithered mid grey lie within 2.5 ΔE of `--nf-graphite-25`,
+   * `--nf-silver-300`, `--nf-sand-400` and `--nf-sand-550`, so the theme reuses those; only its
+   * pure black has no neighbour.
+   */
+  --nf-black: #000000;
 
   /* Typography. */
   --nf-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
@@ -225,6 +234,16 @@
   --nf-font-dos-vga: 'Perfect DOS VGA 437', 'Lucida Console', 'Courier New', monospace;
   --nf-font-palatino: 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
   --nf-font-comic: 'Comic Sans MS', 'Comic Neue', cursive;
+
+  /*
+   * System 6 typography, after system.css: Giles Booth's recreations of Chicago 12 and Geneva 9,
+   * bundled in `fonts.css`, then the Mac's own faces where a system still has them. Monaco and
+   * New York are not bundled.
+   */
+  --nf-font-chicago: ChiKareGo2, Chicago, Charcoal, 'Geneva', sans-serif;
+  --nf-font-geneva: FindersKeepers, Geneva, 'Helvetica Neue', Arial, sans-serif;
+  --nf-font-monaco: Monaco, Menlo, 'Courier New', monospace;
+  --nf-font-new-york: 'New York', 'Times New Roman', Times, serif;
 
   /*
    * Vista typography: the system faces Vista introduced. None is bundled; Selawik, Microsoft's
@@ -305,6 +324,13 @@
 
   /* 98 menus and windows cast no shadow: their bevel alone lifts them. */
   --nf-shadow-float-none: 0 0 0 transparent;
+
+  /*
+   * After system.css: System 6 menus and windows cast a hard ink shadow two pixels to the lower
+   * right, black on the white screen and white on the inverted one.
+   */
+  --nf-shadow-float-system-6: 2px 2px 0 #000000;
+  --nf-shadow-float-system-6-dark: 2px 2px 0 #f9fafc;
 
   /*
    * After 7.css: Vista menus cast a short shadow to the lower right; Aero windows a dark hairline

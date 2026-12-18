@@ -1,0 +1,1849 @@
+/*
+ * System 6 theme chrome: the shapes that colour tokens cannot carry — push buttons with stepped
+ * round corners and a heavy ring around the default one, one-pixel frames, striped title bars,
+ * menus with a hard shadow and the dithered grey of a one-bit screen.
+ *
+ * Applies only inside `[data-theme='system-6']` and finds components by their `data-slot` (and,
+ * for buttons, `data-variant`). It reads the chrome tokens of `system-6.css`, so it follows the
+ * scheme it is placed in. The rules are deliberately outside any cascade layer: they must win over
+ * the components' Tailwind utilities, which live in the `utilities` layer.
+ *
+ * Pixel glyphs are masks in the text colour, so both schemes share them; the rounded corners are
+ * masks too, built from stacked rectangles so every step lands on a whole pixel at any size.
+ *
+ * Credits: built on system.css by Sakun Acharige (https://github.com/sakofchit/system.css). MIT
+ * licence, copyright 2022 Sakun Acharige; the notice is in the package's `THIRD_PARTY_NOTICES.md`.
+ * The radio rings, scroll arrows, button corners and default ring are redrawn from system.css's
+ * icons on whole pixels; the other glyphs are North Foundry's own drawings after the Mac's. The
+ * switch, the tabs, the badges, the toasts, the date picker, the number field, the slider, the
+ * tree view and the spinner's watch are North Foundry's own designs.
+ */
+
+/*
+ * The Chicago recreation has one weight, which already reads as bold: the browser must not thicken
+ * it again. The stepped corners are shared as mask lists: `--s6-round` fills a push button's
+ * outline, `--s6-round-inner` the face inside its one-pixel frame.
+ */
+[data-theme='system-6'] {
+  --s6-px: linear-gradient(#000 0 0);
+  --s6-round:
+    var(--s6-px) center / calc(100% - 8px) 100% no-repeat,
+    var(--s6-px) center / calc(100% - 2px) calc(100% - 2px) no-repeat,
+    var(--s6-px) center / 100% calc(100% - 8px) no-repeat;
+  --s6-round-inner:
+    var(--s6-px) center / calc(100% - 8px) calc(100% - 2px) no-repeat,
+    var(--s6-px) center / calc(100% - 4px) calc(100% - 4px) no-repeat,
+    var(--s6-px) center / calc(100% - 2px) calc(100% - 8px) no-repeat;
+
+  font-synthesis: none;
+}
+
+/*
+ * Push buttons, after system.css's `btn`: a white face in a one-pixel ink frame with stepped round
+ * corners, set in Chicago. Pressed, or open as a menu trigger, the whole button inverts. The frame
+ * is the button's own background cut to the rounded outline, and the face a pseudo-element cut to
+ * the outline one pixel in, both under the label. A button used as a menu trigger through
+ * `as-child` carries the trigger's `data-slot`, so any `*-trigger` with a button variant counts
+ * too, and toast actions take the same face.
+ */
+[data-theme='system-6']
+  :is(
+    :is(
+      [data-slot='button'],
+      [data-slot='alert-dialog-action'],
+      [data-slot='alert-dialog-cancel'],
+      [data-slot$='-trigger']
+    ):is(
+      [data-variant='default'],
+      [data-variant='outline'],
+      [data-variant='secondary'],
+      [data-variant='destructive']
+    ),
+    [data-slot='dropdown-menu-trigger']:not([data-variant]),
+    [data-sonner-toast] :is([data-button], [data-cancel])
+  ) {
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--control-foreground);
+  font-family: var(--font-family-sans);
+  font-weight: 400;
+  box-shadow: none;
+  transition: none;
+
+  &:not(.absolute, .fixed) {
+    position: relative;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  &::before {
+    background: var(--control-edge);
+    mask: var(--s6-round);
+  }
+
+  &::after {
+    background: var(--control-face);
+    mask: var(--s6-round-inner);
+  }
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    color: var(--control-face);
+
+    &::after {
+      background: var(--control-edge);
+    }
+  }
+
+  &:hover {
+    background: none;
+  }
+
+  &:disabled {
+    color: var(--faint-foreground);
+    opacity: 1;
+
+    &::before {
+      background: var(--control-edge-disabled);
+    }
+  }
+}
+
+/*
+ * The default button wears system.css's heavy ring: four pixels of ink two pixels outside its
+ * frame, with square steps at the corners. The frame's pseudo-element grows to cover the ring.
+ * Mask layers composite from the bottom up: the ring's filled outline, then the gap toggled out of
+ * it in columns that never overlap, then the button's own outline added back inside.
+ */
+[data-theme='system-6']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action']
+  )[data-variant='default']::before {
+  inset: -6px;
+  mask:
+    var(--s6-px) center / calc(100% - 20px) calc(100% - 12px) no-repeat,
+    var(--s6-px) center / calc(100% - 14px) calc(100% - 14px) no-repeat,
+    var(--s6-px) center / calc(100% - 12px) calc(100% - 20px) no-repeat,
+    var(--s6-px) center / calc(100% - 16px) calc(100% - 8px) no-repeat exclude,
+    var(--s6-px) left 6px center / 2px calc(100% - 10px) no-repeat exclude,
+    var(--s6-px) right 6px center / 2px calc(100% - 10px) no-repeat exclude,
+    var(--s6-px) left 5px center / 1px calc(100% - 12px) no-repeat exclude,
+    var(--s6-px) right 5px center / 1px calc(100% - 12px) no-repeat exclude,
+    var(--s6-px) left 4px center / 1px calc(100% - 16px) no-repeat exclude,
+    var(--s6-px) right 4px center / 1px calc(100% - 16px) no-repeat exclude,
+    var(--s6-px) center / calc(100% - 10px) 100% no-repeat,
+    var(--s6-px) center / calc(100% - 4px) calc(100% - 2px) no-repeat,
+    var(--s6-px) center / 100% calc(100% - 10px) no-repeat;
+}
+
+/*
+ * Ghost buttons are the Mac's bare clickable text and icons: nothing at rest, inverted in a square
+ * while pressed. Links are underlined ink.
+ */
+[data-theme='system-6'] [data-slot='button'][data-variant='ghost'] {
+  border-radius: 0;
+  font-weight: 400;
+  transition: none;
+
+  &:not(:disabled):hover {
+    background: transparent;
+    color: var(--foreground);
+  }
+
+  &:not(:disabled):active {
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  &:disabled {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+[data-theme='system-6'] [data-slot='button'][data-variant='link'] {
+  color: var(--link);
+  font-weight: 400;
+  text-decoration: underline;
+  transition: none;
+}
+
+/*
+ * The Mac drew no focus on a button; keyboard focus here is a dotted rectangle inside the frame,
+ * in the label's colour, and just outside a link's text.
+ */
+[data-theme='system-6']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant],
+    [data-slot='dropdown-menu-trigger']:not([data-variant])
+  ):focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: -5px;
+  box-shadow: none;
+}
+
+[data-theme='system-6'] [data-slot='button'][data-variant='link']:focus-visible {
+  outline-offset: 1px;
+}
+
+/*
+ * Button proportions after system.css: a push button is at least 59 pixels wide for a 20-pixel
+ * height, kept in step with the control scale, with room for the rounded ends.
+ */
+[data-theme='system-6']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  ) {
+  &:is([data-size='default'], [data-size='lg']) {
+    min-width: calc(var(--control-size) * 59 / 20);
+    padding-inline: 1.25rem;
+  }
+
+  &[data-size='sm'] {
+    padding-inline: 0.75rem;
+  }
+
+  &[data-size='xs'] {
+    padding-inline: 0.5rem;
+  }
+
+  & svg:not([class*='size-']) {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+[data-theme='system-6'] [data-slot='input-group'] [data-slot='button'] {
+  min-width: 0;
+}
+
+/*
+ * Fields, after system.css's text box: square and white in a one-pixel ink frame. The Mac showed
+ * focus by the caret alone; here focus thickens the frame to two pixels. A disabled field greys
+ * its frame and text; an invalid one doubles its frame one pixel outside.
+ */
+[data-theme='system-6']
+  :is(
+    [data-slot='input'],
+    [data-slot='number-field-input'],
+    [data-slot='textarea'],
+    [data-slot='input-group'],
+    [data-slot='select-trigger'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  ) {
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--foreground);
+  box-shadow: none;
+  transition: none;
+
+  &:is(:focus-visible, :has(:focus-visible)),
+  &:focus {
+    border-color: var(--control-edge);
+    box-shadow: inset 0 0 0 1px var(--control-edge);
+  }
+
+  &:is([aria-invalid='true'], :has([aria-invalid='true'])) {
+    border-color: var(--control-edge);
+    outline: 1px solid var(--destructive);
+    outline-offset: 1px;
+  }
+
+  &:is(:disabled, :has(:disabled)) {
+    border-color: var(--control-edge-disabled);
+    background: var(--field-disabled);
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+/* A chat input is a large text field: the same white face, frame and focus. */
+[data-theme='system-6'] [data-slot='chat-input'] {
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--field);
+  box-shadow: none;
+
+  &:has(:focus-visible) {
+    box-shadow: inset 0 0 0 1px var(--control-edge);
+  }
+}
+
+/* The selection inside a field is the ink inverted, as on the Mac. */
+[data-theme='system-6']
+  :is([data-slot='input'], [data-slot='textarea'], [data-slot='number-field-input'])::selection,
+[data-theme='system-6'] [data-slot='input-group-control']::selection {
+  background: var(--selection);
+  color: var(--selection-foreground);
+}
+
+[data-theme='system-6']
+  :is(
+    [data-slot='input'],
+    [data-slot='number-field-input'],
+    [data-slot='textarea']
+  ) {
+  padding: 2px 5px;
+}
+
+[data-theme='system-6'] [data-slot='input-group'] {
+  & [data-slot='input-group-control'] {
+    padding: 2px 5px;
+    border: 0;
+    box-shadow: none;
+  }
+
+  & [data-slot='input-group-addon'] {
+    padding-inline: 5px;
+  }
+
+  /* An addon holding a button keeps it inside the field's frame. */
+  & [data-slot='input-group-addon']:has(> [data-slot='button']) {
+    margin-inline: 0;
+    padding-inline-end: 2px;
+  }
+
+  & [data-slot='input-group-addon'] svg:not([class*='size-']) {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/*
+ * Pop-up menus, after system.css's `select`: the field's frame with a one-pixel ink shadow to the
+ * lower right, and the Mac's solid triangle in place of the chevron. Keyboard focus inverts the
+ * value, as system.css's focused fields do; an open list is drawn over the field like a menu.
+ */
+[data-theme='system-6']
+  :is(
+    [data-slot='select-trigger'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  ) {
+  gap: 0.375rem;
+  padding: 2px 6px 2px 5px;
+  box-shadow: 1px 1px 0 var(--control-edge);
+
+  &:is(:focus-visible, :focus, [data-state='open']) {
+    box-shadow: 1px 1px 0 var(--control-edge);
+  }
+
+  & > [data-slot$='-value'] {
+    flex: 1;
+    text-align: start;
+  }
+
+  & > svg:last-child {
+    width: 11px;
+    height: 6px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h11v1h-11zM1 1h9v1h-9zM2 2h7v1h-7zM3 3h5v1h-5zM4 4h3v1h-3zM5 5h1v1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    opacity: 1;
+
+    & * {
+      display: none;
+    }
+  }
+
+  &:focus-visible > [data-slot$='-value'] {
+    --muted-foreground: var(--selection-foreground);
+    --faint-foreground: var(--selection-foreground);
+
+    margin-inline: -2px;
+    padding-inline: 2px;
+    background: var(--selection);
+    color: var(--selection-foreground);
+  }
+}
+
+/*
+ * Field sets with a legend are the Mac's group boxes: a one-pixel frame with the legend set into
+ * its top line. Labels sit just above their controls.
+ */
+[data-theme='system-6'] [data-slot='field-set']:has(> [data-slot='field-legend']) {
+  padding: 0.5rem 0.75rem 0.75rem;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+}
+
+[data-theme='system-6'] [data-slot='field-legend'] {
+  margin-bottom: 0.375rem;
+  padding-inline: 4px;
+  color: var(--foreground);
+  font-size: var(--control-text);
+  font-weight: 400;
+  line-height: var(--control-leading);
+}
+
+/* Descriptions and small print are set in Geneva, as the Mac set its secondary text. */
+[data-theme='system-6'] :is([data-slot='field-description'], [data-slot='field-error']) {
+  font-family: var(--caption-font);
+}
+
+/* Rules between fields are dotted, the Mac's grey line. */
+[data-theme='system-6'] [data-slot='field-separator-line'] {
+  background: repeating-linear-gradient(90deg, var(--control-edge) 0 1px, transparent 1px 2px);
+}
+
+/* A choice card is a framed box whose frame thickens once its control is checked. */
+[data-theme='system-6'] [data-slot='field-label']:has(> [data-slot='field']) {
+  border-color: var(--control-edge);
+  border-radius: 0;
+
+  &:has([data-state='checked']) {
+    border-color: var(--control-edge);
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--control-edge);
+  }
+}
+
+/*
+ * Check boxes, after system.css's: a 12-pixel white square in an ink frame, checked with the Mac's
+ * X from corner to corner; the mixed state, which System 6 lacks, is a short bar. Hovered, focused
+ * or pressed, the frame doubles. Radio buttons are the Mac's 12-pixel circle with a six-pixel dot,
+ * its ring thickening at the same moments, as in system.css. Both grey out when disabled.
+ */
+[data-theme='system-6'] [data-slot='checkbox'] {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--control-edge);
+  box-shadow: none;
+
+  &[data-state='checked'],
+  &[data-state='indeterminate'] {
+    border-color: var(--control-edge);
+    background: var(--field);
+    color: var(--control-edge);
+  }
+
+  &:not(:disabled):is(:hover, :focus-visible, :active) {
+    outline: 1px solid var(--control-edge);
+    outline-offset: 0;
+  }
+
+  &:disabled {
+    border-color: var(--control-edge-disabled);
+    color: var(--control-edge-disabled);
+    opacity: 1;
+  }
+}
+
+[data-theme='system-6'] [data-slot='radio-group-item'] {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--control-edge);
+  box-shadow: none;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &::before {
+    background: var(--field);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M4 0h4v1h-4zM2 1h8v1h-8zM1 2h10v1h-10zM1 3h10v1h-10zM0 4h12v1h-12zM0 5h12v1h-12zM0 6h12v1h-12zM0 7h12v1h-12zM1 8h10v1h-10zM1 9h10v1h-10zM2 10h8v1h-8zM4 11h4v1h-4z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  }
+
+  &::after {
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M4 0h4v1h-4zM2 1h2v1h-2zM8 1h2v1h-2zM1 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM2 10h2v1h-2zM8 10h2v1h-2zM4 11h4v1h-4z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:not(:disabled):is(:hover, :focus-visible, :active)::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M4 0h4v1h-4zM2 1h8v1h-8zM1 2h3v1h-3zM8 2h3v1h-3zM1 3h2v1h-2zM9 3h2v1h-2zM0 4h2v1h-2zM10 4h2v1h-2zM0 5h2v1h-2zM10 5h2v1h-2zM0 6h2v1h-2zM10 6h2v1h-2zM0 7h2v1h-2zM10 7h2v1h-2zM1 8h2v1h-2zM9 8h2v1h-2zM1 9h3v1h-3zM8 9h3v1h-3zM2 10h8v1h-8zM4 11h4v1h-4z'/%3E%3C/svg%3E");
+  }
+
+  &:disabled {
+    color: var(--control-edge-disabled);
+    opacity: 1;
+  }
+}
+
+[data-theme='system-6'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
+  &[aria-invalid='true'] {
+    outline: 1px solid var(--destructive);
+    outline-offset: 1px;
+    box-shadow: none;
+  }
+}
+
+/* A radio button's invalid outline follows its circle. */
+[data-theme='system-6'] [data-slot='radio-group-item'][aria-invalid='true'] {
+  border-radius: 50%;
+}
+
+[data-theme='system-6']
+  :is(
+    [data-slot='checkbox-check-mark'],
+    [data-slot='checkbox-mixed-mark'],
+    [data-slot='radio-group-dot']
+  ) {
+  position: relative;
+  z-index: 1;
+  background: currentColor;
+  color: inherit;
+
+  & * {
+    display: none;
+  }
+}
+
+[data-theme='system-6'] [data-slot='checkbox-check-mark'] {
+  width: 10px;
+  height: 10px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h1v1h-1zM9 0h1v1h-1zM1 1h1v1h-1zM8 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM3 3h1v1h-1zM6 3h1v1h-1zM4 4h2v1h-2zM4 5h2v1h-2zM3 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM7 7h1v1h-1zM1 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+[data-theme='system-6'] [data-slot='checkbox-mixed-mark'] {
+  width: 6px;
+  height: 2px;
+}
+
+[data-theme='system-6'] [data-slot='radio-group-dot'] {
+  width: 6px;
+  height: 6px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M1 0h4v1h-4zM0 1h6v1h-6zM0 2h6v1h-6zM0 3h6v1h-6zM0 4h6v1h-6zM1 5h4v1h-4z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/*
+ * Switches, which System 6 lacks: our own design from its parts, a framed white track and a framed
+ * white knob the size of a scroll box. Switched on, the track fills with ink. It changes state at
+ * once, like every control of the period.
+ */
+[data-theme='system-6'] [data-slot='switch'] {
+  width: 30px;
+  height: 16px;
+  padding: 1px;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--field);
+  box-shadow: none;
+  transition: none;
+
+  &[data-state='checked'] {
+    background: var(--control-edge);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  &[aria-invalid='true'] {
+    outline: 1px solid var(--destructive);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    border-color: var(--control-edge-disabled);
+    opacity: 1;
+
+    &[data-state='checked'] {
+      background: var(--control-edge-disabled);
+    }
+  }
+}
+
+[data-theme='system-6'] [data-slot='switch-thumb'] {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--control-face);
+  box-shadow: none;
+  transition: none;
+
+  [data-state='unchecked'] > & {
+    translate: 0 0;
+  }
+
+  &[data-state='checked'] {
+    translate: 14px 0;
+  }
+
+  &[data-state='checked']:dir(rtl) {
+    translate: -14px 0;
+  }
+}
+
+/*
+ * Tree views: our own design after the Finder's list view, a white framed field whose branches
+ * open with the Mac's solid disclosure triangle, pointing right when closed and down when open.
+ * Rows carry no icons or connector lines, and the selected row's label inverts.
+ */
+[data-theme='system-6'] [data-slot='tree-view'] {
+  gap: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--foreground);
+  box-shadow: none;
+}
+
+[data-theme='system-6'] [data-slot='tree-view-item'] {
+  height: calc(var(--control-leading) + 2px);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-weight: 400;
+  box-shadow: none;
+
+  &:hover {
+    background: none;
+    color: inherit;
+  }
+
+  &:focus-visible [data-slot='tree-view-label'] {
+    outline: 1px dotted currentColor;
+  }
+
+  &[data-selected] [data-slot='tree-view-label'] {
+    background: var(--selection);
+    color: var(--selection-foreground);
+  }
+
+  &[data-disabled] {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+[data-theme='system-6'] [data-slot='tree-view-label'] {
+  padding-inline: 2px;
+}
+
+[data-theme='system-6'] [data-slot='tree-view-icon'] {
+  display: none;
+}
+
+[data-theme='system-6'] [data-slot='tree-view-chevron'] {
+  width: 5px;
+  height: 9px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h1v1h-1zM0 1h2v1h-2zM0 2h3v1h-3zM0 3h4v1h-4zM0 4h5v1h-5zM0 5h4v1h-4zM0 6h3v1h-3zM0 7h2v1h-2zM0 8h1v1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  transition: none;
+
+  & * {
+    display: none;
+  }
+
+  [data-expanded] > * > & {
+    rotate: 90deg;
+  }
+}
+
+/*
+ * Tabs, which System 6 lacks: our own design from its frames, a row of framed white tabs standing
+ * on a framed panel. The chosen tab is taller and open at its foot, so it joins the panel.
+ */
+[data-theme='system-6'] [data-slot='tabs'] {
+  gap: 0;
+}
+
+[data-theme='system-6'] [data-slot='tabs-list'] {
+  position: relative;
+  align-items: flex-end;
+  gap: 0;
+  height: auto;
+  margin-bottom: -1px;
+  padding: 0 0 0 6px;
+  border-radius: 0;
+  background: none;
+}
+
+[data-theme='system-6'] [data-slot='tabs-trigger'] {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: auto;
+  margin: 0 0 0 -1px;
+  padding: 2px 10px 1px;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--control-face);
+  color: var(--foreground);
+  font-weight: 400;
+  line-height: var(--control-leading);
+  box-shadow: none;
+  transition: none;
+
+  &[data-state='active'] {
+    z-index: 3;
+    padding: 4px 12px 3px;
+    border-bottom-color: var(--window-body);
+    background: var(--window-body);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -4px;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+[data-theme='system-6'] [data-slot='tabs-content'] {
+  position: relative;
+  z-index: 2;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--window-body);
+  box-shadow: var(--float-shadow);
+}
+
+/*
+ * Progress bars, after the bars of the Finder's About box: a framed white bar filling from the left
+ * with the Mac's dithered grey, ended by a one-pixel ink line. Without a value it is the Mac's
+ * barber pole, diagonal ink stripes marching along.
+ */
+[data-theme='system-6'] [data-slot='progress'] {
+  overflow: hidden;
+  height: 12px;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--field);
+}
+
+[data-theme='system-6'] [data-slot='progress-indicator'] {
+  width: var(--progress-value);
+  translate: none;
+  border-radius: 0;
+  background: var(--dither);
+  box-shadow: 1px 0 0 var(--control-edge);
+  transition: none;
+
+  &[data-state='indeterminate'] {
+    width: calc(100% + 16px);
+    box-shadow: none;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--control-edge) 0 4px,
+      var(--field) 4px 8px
+    );
+    animation: s6-barber-pole 0.8s steps(8) infinite;
+  }
+}
+
+@keyframes s6-barber-pole {
+  from {
+    transform: translateX(-11.3137px);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='system-6'] [data-slot='progress-indicator'] {
+    animation: none;
+  }
+}
+
+/*
+ * Spinners: our own drawing of the Mac's wristwatch pointer, a white face in an ink case and
+ * strap, whose hand sweeps round in eight steps. With reduced motion the hand rests at twelve.
+ */
+[data-theme='system-6'] [data-slot='spinner'] {
+  position: relative;
+  aspect-ratio: 14 / 16;
+  height: auto;
+  background: var(--control-face);
+  color: var(--control-edge);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M4 0h6v1h-6zM4 1h6v1h-6zM4 2h6v1h-6zM3 3h8v1h-8zM2 4h10v1h-10zM1 5h12v1h-12zM1 6h12v1h-12zM1 7h13v1h-13zM1 8h13v1h-13zM1 9h12v1h-12zM1 10h12v1h-12zM2 11h10v1h-10zM3 12h8v1h-8zM4 13h6v1h-6zM4 14h6v1h-6zM4 15h6v1h-6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: none;
+
+  > svg {
+    display: none;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+  }
+
+  &::before {
+    inset: 0;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M4 0h6v1h-6zM4 1h1v1h-1zM9 1h1v1h-1zM4 2h6v1h-6zM3 3h1v1h-1zM10 3h1v1h-1zM2 4h1v1h-1zM11 4h1v1h-1zM1 5h1v1h-1zM12 5h1v1h-1zM1 6h1v1h-1zM12 6h1v1h-1zM1 7h1v1h-1zM12 7h2v1h-2zM1 8h1v1h-1zM12 8h2v1h-2zM1 9h1v1h-1zM12 9h1v1h-1zM1 10h1v1h-1zM12 10h1v1h-1zM2 11h1v1h-1zM11 11h1v1h-1zM3 12h1v1h-1zM10 12h1v1h-1zM4 13h6v1h-6zM4 14h1v1h-1zM9 14h1v1h-1zM4 15h6v1h-6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  &::after {
+    top: 25%;
+    left: calc(50% - 4%);
+    width: max(1px, 7%);
+    height: 25%;
+    background: currentColor;
+    transform-origin: 50% 100%;
+    animation: s6-watch-hand 1.6s steps(8) infinite;
+  }
+}
+
+@keyframes s6-watch-hand {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='system-6'] [data-slot='spinner']::after {
+    animation: none;
+  }
+}
+
+/*
+ * Badges, which System 6 lacks: our own design, small square labels in Geneva. The default and
+ * destructive badges are inverted ink, the secondary one a framed white label and the outline one
+ * a dotted frame. As a link, a badge inverts while pressed.
+ */
+[data-theme='system-6'] [data-slot='badge'] {
+  padding: 0 5px;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  font-family: var(--caption-font);
+  font-weight: 400;
+  transition: none;
+
+  &:is([data-variant='default'], [data-variant='destructive']) {
+    background: var(--control-edge);
+    color: var(--control-face);
+  }
+
+  &[data-variant='secondary'] {
+    background: var(--control-face);
+    color: var(--control-foreground);
+  }
+
+  &[data-variant='outline'] {
+    border-style: dotted;
+    background: none;
+    color: var(--foreground);
+  }
+
+  &[aria-invalid='true'] {
+    outline: 1px solid var(--destructive);
+    outline-offset: 1px;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  :is(a&):active {
+    background: var(--control-edge);
+    color: var(--control-face);
+  }
+}
+
+/*
+ * Tooltips, after the Mac's help balloons: a white label in an ink frame with the hard shadow of a
+ * menu, set in Geneva. They appear and vanish at once and have no tail.
+ */
+[data-theme='system-6'] [data-slot='tooltip-content'] {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+
+  padding: 2px 6px 3px;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-family: var(--caption-font);
+  font-size: var(--control-text);
+  line-height: var(--control-leading);
+  box-shadow: var(--float-shadow);
+  animation: none;
+
+  [data-slot='tooltip-arrow'] {
+    visibility: hidden;
+  }
+}
+
+/*
+ * Toasts, which System 6 had no counterpart for: our own design, a small window in an ink frame
+ * with a hard shadow. The title is set in Chicago, the message in Geneva, icons are ink, actions
+ * are push buttons and the close box is a title bar's. vue-sonner's parts carry its own attributes
+ * rather than `data-slot`.
+ */
+[data-theme='system-6'] [data-sonner-toast] {
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem 0.625rem;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--window-body);
+  color: var(--foreground);
+  font-size: var(--control-text);
+  line-height: var(--control-leading);
+  box-shadow: var(--float-shadow);
+
+  &:has([data-close-button]) {
+    padding-left: 2rem;
+  }
+
+  & [data-title] {
+    font-family: var(--window-title-font);
+    font-weight: 400;
+  }
+
+  & [data-description] {
+    color: inherit;
+    font-family: var(--caption-font);
+    line-height: var(--control-leading);
+  }
+
+  & [data-icon],
+  &[data-type] [data-icon] {
+    margin-top: 2px;
+    color: var(--foreground);
+  }
+
+  & :is([data-button], [data-cancel]) {
+    height: auto;
+    min-width: 4.5rem;
+    padding: 3px 12px;
+    font-size: var(--control-text);
+    justify-content: center;
+  }
+
+  & [data-close-button] {
+    top: 0.5rem;
+    right: auto;
+    left: 0.5rem;
+    transform: none;
+  }
+}
+
+/*
+ * The close box of a System 6 title bar: an eleven-pixel ink square on a white ground, which shows
+ * the Mac's starburst while pressed. Dialogs set it at the left end of their title bar; toasts at
+ * their top left.
+ */
+[data-theme='system-6']
+  :is(
+    [data-slot='dialog-close-button'],
+    [data-sonner-toast] [data-close-button]
+  ) {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--control-edge), var(--control-edge)) center / 11px 11px no-repeat,
+    var(--window-body);
+  color: var(--control-edge);
+  opacity: 1;
+  box-shadow: none;
+  transition: none;
+
+  & svg {
+    display: none;
+  }
+
+  &::before {
+    content: '';
+    display: block;
+    width: 9px;
+    height: 9px;
+    margin: 2px;
+    background: var(--window-body);
+  }
+
+  &:hover {
+    background:
+      linear-gradient(var(--control-edge), var(--control-edge)) center / 11px 11px no-repeat,
+      var(--window-body);
+    opacity: 1;
+  }
+
+  &:active::before {
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h1v1h-1zM4 0h1v1h-1zM8 0h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM3 3h3v1h-3zM0 4h9v1h-9zM3 5h3v1h-3zM2 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 1px;
+    box-shadow: none;
+  }
+}
+
+/*
+ * Date pickers: our own design from System 6's parts. The field is a pop-up menu without the
+ * calendar icon. The calendar hangs from it as a menu: a striped title bar with the month set in
+ * its white gap between small framed arrow boxes, then the weekday initials over a dotted rule
+ * and square days, the chosen one inverted and today framed. The months and years the heading
+ * zooms out to are drawn like the days. Nothing zooms or slides: the panel and the views appear.
+ */
+[data-theme='system-6'] [data-slot='date-picker-icon'] {
+  display: none;
+}
+
+[data-theme='system-6'] [data-slot='date-picker-value'] {
+  align-self: center;
+}
+
+[data-theme='system-6'] [data-slot='date-picker-content'] {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-y: 0;
+
+  padding: 0;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--window-body);
+  box-shadow: var(--float-shadow);
+  font-size: var(--control-text);
+  animation: none;
+}
+
+[data-theme='system-6'] [data-slot='date-picker-calendar'] {
+  padding: 0 0 0.5rem;
+  background: var(--window-body);
+}
+
+[data-theme='system-6'] [data-slot='date-picker-header'] {
+  margin: 0 0 2px;
+  padding: 3px 4px;
+  border-bottom: 1px solid var(--control-edge);
+  background:
+    repeating-linear-gradient(var(--control-edge) 0 1px, transparent 1px 2px) center / 100%
+      11px no-repeat content-box,
+    var(--window-body);
+  color: var(--foreground);
+
+  & [data-slot='date-picker-heading'] {
+    padding: 0 0.5rem;
+    border-radius: 0;
+    background: var(--window-body);
+    font-family: var(--window-title-font);
+    font-size: var(--control-text);
+    font-weight: 400;
+
+    &:hover {
+      background: var(--window-body);
+      color: inherit;
+    }
+
+    &:not(:disabled):active {
+      background: var(--foreground);
+      color: var(--background);
+    }
+
+    &:disabled {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 1px dotted currentColor;
+      box-shadow: none;
+    }
+  }
+
+  & [data-slot='button'] {
+    width: 15px;
+    height: 13px;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid var(--control-edge);
+    border-radius: 0;
+    background: var(--window-body);
+    box-shadow: 0 0 0 1px var(--window-body);
+    color: var(--control-edge);
+
+    &::before,
+    &::after {
+      content: none;
+    }
+
+    &:not(:disabled):active {
+      background: var(--control-edge);
+      color: var(--window-body);
+    }
+
+    &:disabled {
+      color: var(--control-edge-disabled);
+    }
+
+    & svg {
+      width: 0.75rem;
+      height: 0.75rem;
+      stroke-width: 3;
+    }
+  }
+}
+
+[data-theme='system-6'] [data-slot='date-picker-body'] {
+  margin: 0.25rem 0.5rem 0;
+}
+
+[data-theme='system-6'] [data-slot='date-picker-grid'] {
+  width: auto;
+}
+
+[data-theme='system-6'] [data-slot='date-picker-periods'] {
+  --tw-enter-scale: 1;
+
+  gap: 2px;
+  animation-duration: 0s;
+}
+
+[data-theme='system-6'] [data-slot='date-picker-weekday'] {
+  width: auto;
+  padding: 0 0 2px;
+  background: repeating-linear-gradient(90deg, var(--control-edge) 0 1px, transparent 1px 2px)
+    bottom / 100% 1px no-repeat;
+  color: var(--foreground);
+  font-size: var(--control-text);
+}
+
+[data-theme='system-6'] [data-slot='date-picker-cell'] {
+  padding: 0;
+}
+
+[data-theme='system-6']
+  :is([data-slot='date-picker-day'], [data-slot='date-picker-period']) {
+  width: 1.75rem;
+  height: 1.375rem;
+  margin-top: 1px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: var(--foreground);
+  font-size: var(--control-text);
+  font-weight: 400;
+  transition: none;
+
+  &:hover {
+    background: none;
+    color: var(--foreground);
+  }
+
+  &[data-outside-view] {
+    color: var(--faint-foreground);
+  }
+
+  &[data-today] {
+    border-color: var(--control-edge);
+    background: none;
+    color: var(--foreground);
+  }
+
+  &[data-selected] {
+    background: var(--selection);
+    color: var(--selection-foreground);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -3px;
+    box-shadow: none;
+  }
+}
+
+[data-theme='system-6'] [data-slot='date-picker-period'] {
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+[data-theme='system-6'] [data-slot='date-picker-footer'] {
+  justify-content: flex-start;
+  margin: 0.375rem 0.5rem 0;
+  padding: 0;
+  border: 0;
+}
+
+[data-theme='system-6'] [data-slot='date-picker-today'] {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 1px 2px;
+  border-radius: 0;
+  color: var(--foreground);
+  font-size: var(--control-text);
+  font-weight: 400;
+
+  &::before {
+    content: '';
+    width: 1rem;
+    height: 0.75rem;
+    border: 1px solid var(--control-edge);
+  }
+
+  &:hover {
+    color: var(--foreground);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    box-shadow: none;
+  }
+}
+
+/*
+ * Number fields: our own design after the Mac's little arrows, two framed boxes stacked inside the
+ * field's right edge, each with a small solid triangle. Pressed, a box inverts; at its limit, its
+ * triangle greys.
+ */
+[data-theme='system-6'] [data-slot='number-field-input'] {
+  padding-right: 1.25rem;
+  text-align: left;
+}
+
+[data-theme='system-6']
+  :is(
+    [data-slot='number-field-increment'],
+    [data-slot='number-field-decrement']
+  ) {
+  right: 1px;
+  left: auto;
+  width: 15px;
+  height: auto;
+  border: 0 solid var(--control-edge);
+  border-left-width: 1px;
+  border-radius: 0;
+  background: var(--control-face);
+  color: var(--control-edge);
+  translate: none;
+
+  & svg {
+    display: none;
+  }
+
+  &::before {
+    content: '';
+    width: 7px;
+    height: 4px;
+    margin: auto;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M3 0h1v1h-1zM2 1h3v1h-3zM1 2h5v1h-5zM0 3h7v1h-7z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+
+  &:not(:disabled):active {
+    background: var(--control-edge);
+    color: var(--control-face);
+  }
+
+  &:disabled {
+    color: var(--control-edge-disabled);
+    opacity: 1;
+  }
+}
+
+[data-theme='system-6'] [data-slot='number-field-increment'] {
+  top: 1px;
+  bottom: 50%;
+  border-bottom-width: 1px;
+}
+
+[data-theme='system-6'] [data-slot='number-field-decrement'] {
+  top: 50%;
+  bottom: 1px;
+
+  &::before {
+    rotate: 180deg;
+  }
+}
+
+/*
+ * Sliders, which System 6 lacks: our own design, a framed white groove filling with ink up to a
+ * framed white thumb the shape of a scroll box. Pressed, the thumb inverts.
+ */
+[data-theme='system-6'] [data-slot='slider-track'] {
+  box-sizing: border-box;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--field);
+
+  &[data-orientation='horizontal'] {
+    height: 6px;
+  }
+
+  &[data-orientation='vertical'] {
+    width: 6px;
+  }
+}
+
+[data-theme='system-6'] [data-slot='slider-range'] {
+  border-radius: 0;
+  background: var(--control-edge);
+}
+
+[data-theme='system-6'] [data-slot='slider-thumb'] {
+  width: 12px;
+  height: 16px;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--control-face);
+  box-shadow: none;
+  transition: none;
+
+  &[data-orientation='vertical'],
+  [data-orientation='vertical'] > & {
+    width: 16px;
+    height: 12px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+  }
+
+  &:active {
+    background: var(--control-edge);
+  }
+}
+
+/*
+ * Menus, after system.css's: a white panel in a one-pixel ink frame with a hard shadow to the lower
+ * right, rows set in Chicago and inverted when highlighted. Drop-down lists are the Mac's pop-up
+ * menus, drawn the same way. Like every panel of the period, they appear and vanish at once.
+ */
+[data-theme='system-6']
+  :is(
+    [data-slot='select-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='combobox-content'],
+    [data-slot='popover-content']
+  ) {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+  --tw-exit-translate-x: 0;
+  --tw-exit-translate-y: 0;
+
+  padding: 0;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: var(--float-shadow);
+  font-family: var(--font-family-sans);
+  animation: none;
+}
+
+[data-theme='system-6'] [data-slot='popover-content'] {
+  padding: 0.75rem;
+}
+
+[data-theme='system-6']
+  :is([data-slot='select-viewport'], [data-slot='combobox-viewport']) {
+  padding: 0;
+}
+
+/* A submenu opens over the edge of its menu, its first row level with the row that opened it. */
+[data-theme='system-6'] [data-slot='dropdown-menu-sub-content'] {
+  &[data-side='right'] {
+    translate: -2px -1px;
+  }
+
+  &[data-side='left'] {
+    translate: 2px -1px;
+  }
+}
+
+/*
+ * Every row keeps a column on the left for its mark, as the Mac's menus do, and room on the right
+ * for a submenu arrow. A highlighted row, or one whose submenu is open, is inverted throughout.
+ */
+[data-theme='system-6']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='select-item'],
+    [data-slot='combobox-item']
+  ) {
+  position: relative;
+  min-height: 1.375rem;
+  padding: 1px 1.25rem 1px 1.375rem;
+  border-radius: 0;
+  font-weight: 400;
+
+  &[data-highlighted],
+  &[data-state='open'] {
+    --muted-foreground: var(--accent-foreground);
+    --faint-foreground: var(--accent-foreground);
+
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* System 6 dims a disabled row to grey and never highlights it. */
+  &[data-disabled] {
+    --muted-foreground: var(--faint-foreground);
+
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+
+  &[data-disabled][data-highlighted] {
+    background: none;
+    color: var(--faint-foreground);
+  }
+}
+
+[data-theme='system-6']
+  :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'])
+  > svg:first-child {
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  translate: 0 -50%;
+}
+
+[data-theme='system-6']
+  :is(
+    [data-slot='dropdown-menu-radio-indicator'],
+    [data-slot='dropdown-menu-checkbox-indicator']
+  ) {
+  left: 0;
+  width: 1.375rem;
+}
+
+/* A chosen radio row shows a small round dot in the mark column. */
+[data-theme='system-6'] [data-slot='dropdown-menu-radio-dot'] {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M1 0h4v1h-4zM0 1h6v1h-6zM0 2h6v1h-6zM0 3h6v1h-6zM0 4h6v1h-6zM1 5h4v1h-4z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+
+  & * {
+    display: none;
+  }
+}
+
+/*
+ * A checked row, and the chosen row of a pop-up menu, shows the Mac's check mark; a submenu's
+ * arrow is its small solid triangle. Both are masks in the row's text colour.
+ */
+[data-theme='system-6'] [data-slot='dropdown-menu-check'] {
+  width: 7px;
+  height: 6px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M6 0h1v1h-1zM5 1h2v1h-2zM0 2h1v1h-1zM4 2h2v1h-2zM0 3h2v1h-2zM3 3h2v1h-2zM1 4h3v1h-3zM2 5h1v1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+
+  & * {
+    display: none;
+  }
+}
+
+[data-theme='system-6'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
+  & > span.absolute {
+    left: 0;
+    width: 1.375rem;
+    justify-content: center;
+
+    & svg {
+      width: 7px;
+      height: 6px;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M6 0h1v1h-1zM5 1h2v1h-2zM0 2h1v1h-1zM4 2h2v1h-2zM0 3h2v1h-2zM3 3h2v1h-2zM1 4h3v1h-3zM2 5h1v1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+
+      & * {
+        display: none;
+      }
+    }
+  }
+}
+
+[data-theme='system-6'] [data-slot='dropdown-menu-sub-arrow'] {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 4px;
+  height: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h1v1h-1zM0 1h2v1h-2zM0 2h3v1h-3zM0 3h4v1h-4zM0 4h3v1h-3zM0 5h2v1h-2zM0 6h1v1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  translate: 0 -50%;
+
+  & * {
+    display: none;
+  }
+}
+
+/* Shortcuts are plain text in the row's colour, in their own column after the label. */
+[data-theme='system-6'] [data-slot='dropdown-menu-shortcut'] {
+  padding-left: 2rem;
+  color: inherit;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+
+[data-theme='system-6'] [data-slot='dropdown-menu-content'] > :not([data-slot]) {
+  padding-left: 1.375rem;
+}
+
+/* Group headings, which the Mac's menus lack, are dimmed captions in Geneva. */
+[data-theme='system-6'] :is([data-slot='dropdown-menu-label'], [data-slot='select-label']) {
+  padding: 2px 0.5rem 1px 1.375rem;
+  color: var(--muted-foreground);
+  font-family: var(--caption-font);
+  font-size: var(--control-text);
+  font-weight: 400;
+}
+
+/* A heading that carries an avatar is the account the menu belongs to: an inverted band. */
+[data-theme='system-6'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
+  margin: 0 0 1px;
+  padding: 0.5rem 0.625rem;
+  background: var(--control-edge);
+  color: var(--control-face);
+  font-family: var(--font-family-sans);
+
+  & * {
+    color: inherit;
+  }
+
+  & [data-slot='avatar'] {
+    border-radius: 0;
+    box-shadow: 0 0 0 1px var(--control-face);
+  }
+}
+
+[data-theme='system-6']
+  [data-slot='dropdown-menu-label']:has([data-slot='avatar'])
+  + [data-slot='dropdown-menu-separator'] {
+  display: none;
+}
+
+/* Separators are the Mac's dotted grey line. */
+[data-theme='system-6']
+  :is([data-slot='dropdown-menu-separator'], [data-slot='select-separator']) {
+  height: 1px;
+  margin: 2px 0;
+  background: repeating-linear-gradient(90deg, var(--control-edge) 0 1px, transparent 1px 2px);
+}
+
+/* Segments are framed boxes in a row; the chosen one is inverted. */
+[data-theme='system-6']
+  [data-slot='dropdown-menu-radio-item'][data-appearance='segment'] {
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  color: var(--foreground);
+  box-shadow: none;
+
+  &[data-highlighted] {
+    background: transparent;
+    color: var(--foreground);
+    outline: 1px dotted currentColor;
+    outline-offset: -3px;
+  }
+
+  &[data-state='checked'] {
+    background: var(--control-edge);
+    color: var(--control-face);
+  }
+}
+
+/*
+ * A pop-up menu opens over its field rather than below it, as the Mac's did; here it lines up with
+ * the field's edges. Long lists scroll with the Mac's scroll bar instead of scroll arrows.
+ */
+[data-theme='system-6']
+  :is([data-slot='select-content'], [data-slot='combobox-content']) {
+  translate: none;
+
+  &[data-side='bottom'] {
+    margin-top: -1px;
+  }
+
+  &[data-side='top'] {
+    margin-bottom: -1px;
+  }
+}
+
+[data-theme='system-6']
+  :is(
+    [data-slot='select-scroll-up-button'],
+    [data-slot='select-scroll-down-button']
+  ) {
+  display: none;
+}
+
+[data-theme='system-6'] [data-reka-select-viewport] {
+  scrollbar-width: auto;
+}
+
+[data-theme='system-6'] [data-reka-select-viewport]::-webkit-scrollbar {
+  display: block;
+}
+
+[data-theme='system-6'] [data-slot='combobox-search'] {
+  margin: 0 0 1px;
+  border: 0;
+  border-bottom: 1px solid var(--control-edge);
+  box-shadow: none;
+
+  & svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/*
+ * Dialogs are document windows, after system.css's `window`: a white body in a one-pixel ink frame
+ * with a hard shadow, under a title bar of six thin stripes with the title centred in a white gap
+ * and the close box at its left end. Alert dialogs are the Mac's modal dialogs instead, after
+ * system.css's `modal-dialog`: no title bar, and a three-pixel frame inside the one-pixel edge.
+ * Windows appear where they open, without zooming.
+ */
+[data-theme='system-6']
+  :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
+  --s6-dialog-margin: 1rem;
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+
+  padding: var(--s6-dialog-margin);
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--window-body);
+  box-shadow: var(--float-shadow);
+}
+
+[data-theme='system-6'] [data-slot='alert-dialog-content'] {
+  padding: calc(5px + var(--s6-dialog-margin));
+  box-shadow:
+    inset 0 0 0 2px var(--window-body),
+    inset 0 0 0 5px var(--control-edge),
+    var(--float-shadow);
+}
+
+[data-theme='system-6'] [data-slot='alert-dialog-title'] {
+  font-family: var(--window-title-font);
+  font-weight: 400;
+}
+
+[data-theme='system-6'] [data-slot='dialog-content'] {
+  padding-top: 0;
+}
+
+/*
+ * The title bar spans the window's width: the stripes are pseudo-elements on either side of the
+ * title, which keeps a white gap of its own, and run to a pixel from the frame.
+ */
+[data-theme='system-6'] [data-slot='dialog-title'] {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 calc(0px - var(--s6-dialog-margin)) 0.5rem;
+  padding: 4px 1px;
+  border-bottom: 1px solid var(--control-edge);
+  color: var(--foreground);
+  font-family: var(--window-title-font);
+  font-size: var(--control-text);
+  font-weight: 400;
+  line-height: var(--control-leading);
+  text-align: center;
+
+  /* Measured from the top rather than centred, so the stripes and the close box round alike. */
+  &::before,
+  &::after {
+    content: '';
+    align-self: start;
+    height: 11px;
+    margin-top: 4px;
+    background: repeating-linear-gradient(var(--control-edge) 0 1px, transparent 1px 2px);
+  }
+}
+
+[data-theme='system-6'] [data-slot='dialog-header'] {
+  gap: 0.375rem;
+}
+
+/*
+ * The close box sits on the stripes near their left end, in a one-pixel white gap of its own: a
+ * pixel above the stripes, which start eight pixels down the title bar.
+ */
+[data-theme='system-6'] [data-slot='dialog-close-button'] {
+  top: 7px;
+  right: auto;
+  left: 8px;
+}
+
+/*
+ * Scroll bars, after system.css's: a 22-pixel track of the Mac's two-pixel checkerboard behind a
+ * three-pixel ink line on its content side, a white scroll box framed in two pixels of ink open to
+ * the window's edge, and white arrow boxes in a one-pixel frame, heavier towards the track, holding
+ * the hollow arrows, which fill with ink while pressed.
+ */
+[data-theme='system-6']::-webkit-scrollbar,
+[data-theme='system-6'] ::-webkit-scrollbar {
+  width: 22px;
+  height: 22px;
+  background: var(--control-face);
+}
+
+[data-theme='system-6']::-webkit-scrollbar-track,
+[data-theme='system-6'] ::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(var(--control-edge) 0 25%, var(--control-face) 0 50%) 0 0 /
+    4px 4px;
+}
+
+[data-theme='system-6']::-webkit-scrollbar-track:vertical,
+[data-theme='system-6'] ::-webkit-scrollbar-track:vertical {
+  border-left: 3px solid var(--control-edge);
+}
+
+[data-theme='system-6']::-webkit-scrollbar-track:horizontal,
+[data-theme='system-6'] ::-webkit-scrollbar-track:horizontal {
+  border-top: 3px solid var(--control-edge);
+}
+
+[data-theme='system-6']::-webkit-scrollbar-thumb,
+[data-theme='system-6'] ::-webkit-scrollbar-thumb {
+  border: 2px solid var(--control-edge);
+  background: var(--control-face);
+}
+
+[data-theme='system-6']::-webkit-scrollbar-thumb:vertical,
+[data-theme='system-6'] ::-webkit-scrollbar-thumb:vertical {
+  border-right: 0;
+}
+
+[data-theme='system-6']::-webkit-scrollbar-thumb:horizontal,
+[data-theme='system-6'] ::-webkit-scrollbar-thumb:horizontal {
+  border-bottom: 0;
+}
+
+[data-theme='system-6']::-webkit-scrollbar-button,
+[data-theme='system-6'] ::-webkit-scrollbar-button {
+  display: none;
+}
+
+[data-theme='system-6']::-webkit-scrollbar-button:start:decrement,
+[data-theme='system-6'] ::-webkit-scrollbar-button:start:decrement,
+[data-theme='system-6']::-webkit-scrollbar-button:end:increment,
+[data-theme='system-6'] ::-webkit-scrollbar-button:end:increment {
+  display: block;
+  background-color: var(--control-face);
+  background-repeat: no-repeat;
+}
+
+/* The arrow box's frame thickens to three pixels on the side that meets the track. */
+[data-theme='system-6']::-webkit-scrollbar-button:vertical,
+[data-theme='system-6'] ::-webkit-scrollbar-button:vertical {
+  width: 22px;
+  height: 24px;
+  background-size: 13px 11px;
+}
+
+[data-theme='system-6']::-webkit-scrollbar-button:horizontal,
+[data-theme='system-6'] ::-webkit-scrollbar-button:horizontal {
+  width: 24px;
+  height: 22px;
+  background-size: 11px 13px;
+}
+
+[data-theme='system-6']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='system-6'] ::-webkit-scrollbar-button:vertical:start:decrement {
+  background-image: var(--scroll-arrow-up);
+  background-position: center 5px;
+  box-shadow:
+    inset 0 0 0 1px var(--control-edge),
+    inset 0 -3px 0 var(--control-edge);
+}
+
+[data-theme='system-6']::-webkit-scrollbar-button:vertical:start:decrement:active,
+[data-theme='system-6'] ::-webkit-scrollbar-button:vertical:start:decrement:active {
+  background-image: var(--scroll-arrow-up-active);
+}
+
+[data-theme='system-6']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='system-6'] ::-webkit-scrollbar-button:vertical:end:increment {
+  background-image: var(--scroll-arrow-down);
+  background-position: center 8px;
+  box-shadow:
+    inset 0 0 0 1px var(--control-edge),
+    inset 0 3px 0 var(--control-edge);
+}
+
+[data-theme='system-6']::-webkit-scrollbar-button:vertical:end:increment:active,
+[data-theme='system-6'] ::-webkit-scrollbar-button:vertical:end:increment:active {
+  background-image: var(--scroll-arrow-down-active);
+}
+
+[data-theme='system-6']::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='system-6'] ::-webkit-scrollbar-button:horizontal:start:decrement {
+  background-image: var(--scroll-arrow-left);
+  background-position: 5px center;
+  box-shadow:
+    inset 0 0 0 1px var(--control-edge),
+    inset -3px 0 0 var(--control-edge);
+}
+
+[data-theme='system-6']::-webkit-scrollbar-button:horizontal:start:decrement:active,
+[data-theme='system-6'] ::-webkit-scrollbar-button:horizontal:start:decrement:active {
+  background-image: var(--scroll-arrow-left-active);
+}
+
+[data-theme='system-6']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='system-6'] ::-webkit-scrollbar-button:horizontal:end:increment {
+  background-image: var(--scroll-arrow-right);
+  background-position: 8px center;
+  box-shadow:
+    inset 0 0 0 1px var(--control-edge),
+    inset 3px 0 0 var(--control-edge);
+}
+
+[data-theme='system-6']::-webkit-scrollbar-button:horizontal:end:increment:active,
+[data-theme='system-6'] ::-webkit-scrollbar-button:horizontal:end:increment:active {
+  background-image: var(--scroll-arrow-right-active);
+}
+
+[data-theme='system-6']::-webkit-scrollbar-corner,
+[data-theme='system-6'] ::-webkit-scrollbar-corner {
+  background: var(--control-face);
+}

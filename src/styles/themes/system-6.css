@@ -1,0 +1,257 @@
+/*
+ * System 6 theme — the classic Mac desktop after system.css: black ink on white, one-pixel
+ * frames, round-cornered push buttons, striped title bars and a dithered grey where the screen had
+ * no grey.
+ *
+ * Active on any element with `data-theme="system-6"`, usually `<html>`. It defines the same
+ * semantic contract as `north-foundry.css`, in the same two colour schemes:
+ *
+ * - dark, the same screen inverted, white ink on black, on the themed element and on any `.dark`
+ *   element inside it;
+ * - paper, the classic black-and-white screen, on any `.paper` element inside it or on the themed
+ *   element itself.
+ *
+ * Every selector carries `[data-theme='system-6']`, so each one outranks its North Foundry
+ * counterpart and the scheme classes nest as they do there. Besides the shared contract, control
+ * scale included, it adds chrome tokens (`--control-face`, `--control-foreground`,
+ * `--control-edge`, `--control-edge-disabled`, `--field`, `--field-disabled`, `--dither`,
+ * `--window-body`, `--window-title-font`, `--caption-font`, `--scroll-arrow-*`) that only
+ * `system-6-chrome.css` reads. This file only refers to primitives.
+ *
+ * The screen of System 6 is one bit deep: every colour here is the ink or the paper, and the
+ * greys system.css uses for disabled text and inactive titles. Where the Mac drew grey, the chrome
+ * lays `--dither`, a checkerboard of single ink and paper pixels.
+ *
+ * Credits: built on system.css by Sakun Acharige (https://github.com/sakofchit/system.css). MIT
+ * licence, copyright 2022 Sakun Acharige; the notice is in the package's `THIRD_PARTY_NOTICES.md`.
+ * The text is set in Giles Booth's ChiKareGo2 and FindersKeepers (Creative Commons Attribution, see
+ * `fonts/system-6/LICENSE`). The dark scheme, the switch, the tabs, the badges, the toasts, the
+ * date picker, the number field, the slider, the tree view and the spinner are North Foundry's own
+ * designs.
+ */
+
+/* Shared by both schemes. */
+[data-theme='system-6'] {
+  /* System 6 draws windows, fields and menus square; only push buttons round their corners. */
+  --radius: 0;
+
+  /*
+   * Control scale: the XP theme's heights, with the 16-pixel text the Chicago recreation is drawn
+   * for, so its pixels land on the screen's.
+   */
+  --control-size-xs: var(--nf-control-xp-xs);
+  --control-size-sm: var(--nf-control-xp-sm);
+  --control-size: var(--nf-control-xp-md);
+  --control-size-lg: var(--nf-control-xp-lg);
+  --control-text: var(--nf-text-control-touch);
+  --control-leading: var(--nf-leading-control);
+  --control-text-touch: var(--nf-text-control-touch);
+  --control-leading-touch: var(--nf-leading-control);
+
+  /* Chicago for the interface, Monaco for code and New York for text, as on the Mac. */
+  --font-family-sans: var(--nf-font-chicago);
+  --font-family-mono: var(--nf-font-monaco);
+  --font-family-serif: var(--nf-font-new-york);
+  --font-family-hand: var(--nf-font-geneva);
+
+  /* Title bars set their name in Chicago; help balloons and small print in Geneva. */
+  --window-title-font: var(--nf-font-chicago);
+  --caption-font: var(--nf-font-geneva);
+}
+
+/* Dark scheme: the paper scheme inverted. */
+[data-theme='system-6'],
+[data-theme='system-6'].dark,
+[data-theme='system-6'] .dark {
+  color-scheme: dark;
+
+  /* Surfaces and text. */
+  --background: var(--nf-black);
+  --foreground: var(--nf-graphite-25);
+
+  --card: var(--nf-black);
+  --card-foreground: var(--nf-graphite-25);
+
+  --popover: var(--nf-black);
+  --popover-foreground: var(--nf-graphite-25);
+
+  --muted: var(--nf-graphite-900);
+  --muted-foreground: var(--nf-sand-400);
+
+  --faint-foreground: var(--nf-sand-550);
+
+  /* Actions: every action is ink, and a highlight inverts it. */
+  --primary: var(--nf-graphite-25);
+  --primary-foreground: var(--nf-black);
+
+  --secondary: var(--nf-black);
+  --secondary-foreground: var(--nf-graphite-25);
+
+  --accent: var(--nf-graphite-25);
+  --accent-foreground: var(--nf-black);
+
+  --destructive: var(--nf-graphite-25);
+  --destructive-foreground: var(--nf-black);
+
+  /* Lines and focus. */
+  --border: var(--nf-graphite-25);
+  --input: var(--nf-graphite-25);
+  --ring: var(--nf-graphite-25);
+
+  --rule: var(--nf-graphite-25);
+  --rule-strong: var(--nf-graphite-25);
+
+  /* Editorial. */
+  --signal: var(--nf-graphite-25);
+  --signal-soft: color-mix(in oklab, var(--nf-graphite-25) 14%, transparent);
+
+  --link: var(--nf-graphite-25);
+  --link-decoration: var(--nf-graphite-25);
+
+  --selection: var(--nf-graphite-25);
+  --selection-foreground: var(--nf-black);
+
+  --annotation: var(--nf-graphite-25);
+  --float-shadow: var(--nf-shadow-float-system-6-dark);
+
+  --scrim: color-mix(in oklab, var(--nf-black) 60%, transparent);
+
+  /* Tones: greys from the ground up to the ink. */
+  --tone-ink-1: var(--nf-graphite-900);
+  --tone-ink-2: var(--nf-sand-550);
+  --tone-ink-3: var(--nf-sand-400);
+  --tone-ink-4: var(--nf-silver-300);
+  --tone-ink-5: var(--nf-graphite-25);
+
+  --tone-signal-1: var(--nf-graphite-900);
+  --tone-signal-2: var(--nf-sand-550);
+  --tone-signal-3: var(--nf-sand-400);
+  --tone-signal-4: var(--nf-silver-300);
+  --tone-signal-5: var(--nf-graphite-25);
+
+  /* Chrome. */
+  --control-face: var(--nf-black);
+  --control-foreground: var(--nf-graphite-25);
+  --control-edge: var(--nf-graphite-25);
+  --control-edge-disabled: var(--nf-sand-550);
+
+  --field: var(--nf-black);
+  --field-disabled: var(--nf-black);
+
+  --window-body: var(--nf-black);
+
+  /* The Mac's grey: single pixels of ink and paper in a checkerboard. */
+  --dither: repeating-conic-gradient(var(--nf-graphite-25) 0 25%, var(--nf-black) 0 50%) 0 0 /
+    2px 2px;
+
+  /*
+   * Scroll arrows, the Mac's hollow arrows drawn pixel by pixel in `--nf-graphite-25` on
+   * `--nf-black`, and filled solid while pressed.
+   */
+  --scroll-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 11' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M6 1h1v1h-1zM5 2h3v1h-3zM4 3h5v1h-5zM3 4h7v1h-7zM2 5h9v1h-9zM4 6h5v1h-5zM4 7h5v1h-5zM4 8h5v1h-5zM4 9h5v1h-5z'/%3E%3Cpath fill='%23f9fafc' d='M6 0h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM4 2h1v1h-1zM8 2h1v1h-1zM3 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM11 5h1v1h-1zM0 6h4v1h-4zM9 6h4v1h-4zM3 7h1v1h-1zM9 7h1v1h-1zM3 8h1v1h-1zM9 8h1v1h-1zM3 9h1v1h-1zM9 9h1v1h-1zM3 10h7v1h-7z'/%3E%3C/svg%3E");
+  --scroll-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 11' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M4 1h5v1h-5zM4 2h5v1h-5zM4 3h5v1h-5zM4 4h5v1h-5zM2 5h9v1h-9zM3 6h7v1h-7zM4 7h5v1h-5zM5 8h3v1h-3zM6 9h1v1h-1z'/%3E%3Cpath fill='%23f9fafc' d='M3 0h7v1h-7zM3 1h1v1h-1zM9 1h1v1h-1zM3 2h1v1h-1zM9 2h1v1h-1zM3 3h1v1h-1zM9 3h1v1h-1zM0 4h4v1h-4zM9 4h4v1h-4zM1 5h1v1h-1zM11 5h1v1h-1zM2 6h1v1h-1zM10 6h1v1h-1zM3 7h1v1h-1zM9 7h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM6 10h1v1h-1z'/%3E%3C/svg%3E");
+  --scroll-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M5 2h1v1h-1zM4 3h2v1h-2zM3 4h7v1h-7zM2 5h8v1h-8zM1 6h9v1h-9zM2 7h8v1h-8zM3 8h7v1h-7zM4 9h2v1h-2zM5 10h1v1h-1z'/%3E%3Cpath fill='%23f9fafc' d='M6 0h1v1h-1zM5 1h2v1h-2zM4 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM6 3h5v1h-5zM2 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM10 5h1v1h-1zM0 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM2 8h1v1h-1zM10 8h1v1h-1zM3 9h1v1h-1zM6 9h5v1h-5zM4 10h1v1h-1zM6 10h1v1h-1zM5 11h2v1h-2zM6 12h1v1h-1z'/%3E%3C/svg%3E");
+  --scroll-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M5 2h1v1h-1zM5 3h2v1h-2zM1 4h7v1h-7zM1 5h8v1h-8zM1 6h9v1h-9zM1 7h8v1h-8zM1 8h7v1h-7zM5 9h2v1h-2zM5 10h1v1h-1z'/%3E%3Cpath fill='%23f9fafc' d='M4 0h1v1h-1zM4 1h2v1h-2zM4 2h1v1h-1zM6 2h1v1h-1zM0 3h5v1h-5zM7 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM9 5h1v1h-1zM0 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM9 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h5v1h-5zM7 9h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM4 11h2v1h-2zM4 12h1v1h-1z'/%3E%3C/svg%3E");
+  --scroll-arrow-up-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 11' shape-rendering='crispEdges'%3E%3Cpath fill='%23f9fafc' d='M6 0h1v1h-1zM5 1h3v1h-3zM4 2h5v1h-5zM3 3h7v1h-7zM2 4h9v1h-9zM1 5h11v1h-11zM0 6h13v1h-13zM3 7h7v1h-7zM3 8h7v1h-7zM3 9h7v1h-7zM3 10h7v1h-7z'/%3E%3C/svg%3E");
+  --scroll-arrow-down-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 11' shape-rendering='crispEdges'%3E%3Cpath fill='%23f9fafc' d='M3 0h7v1h-7zM3 1h7v1h-7zM3 2h7v1h-7zM3 3h7v1h-7zM0 4h13v1h-13zM1 5h11v1h-11zM2 6h9v1h-9zM3 7h7v1h-7zM4 8h5v1h-5zM5 9h3v1h-3zM6 10h1v1h-1z'/%3E%3C/svg%3E");
+  --scroll-arrow-left-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23f9fafc' d='M6 0h1v1h-1zM5 1h2v1h-2zM4 2h3v1h-3zM3 3h8v1h-8zM2 4h9v1h-9zM1 5h10v1h-10zM0 6h11v1h-11zM1 7h10v1h-10zM2 8h9v1h-9zM3 9h8v1h-8zM4 10h3v1h-3zM5 11h2v1h-2zM6 12h1v1h-1z'/%3E%3C/svg%3E");
+  --scroll-arrow-right-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23f9fafc' d='M4 0h1v1h-1zM4 1h2v1h-2zM4 2h3v1h-3zM0 3h8v1h-8zM0 4h9v1h-9zM0 5h10v1h-10zM0 6h11v1h-11zM0 7h10v1h-10zM0 8h9v1h-9zM0 9h8v1h-8zM4 10h3v1h-3zM4 11h2v1h-2zM4 12h1v1h-1z'/%3E%3C/svg%3E");
+}
+
+/* Paper scheme: the classic black-and-white screen. */
+[data-theme='system-6'].paper,
+[data-theme='system-6'] .paper {
+  color-scheme: light;
+
+  /* Surfaces and text. */
+  --background: var(--nf-graphite-25);
+  --foreground: var(--nf-black);
+
+  --card: var(--nf-graphite-25);
+  --card-foreground: var(--nf-black);
+
+  --popover: var(--nf-graphite-25);
+  --popover-foreground: var(--nf-black);
+
+  --muted: var(--nf-graphite-50);
+  --muted-foreground: var(--nf-sand-550);
+
+  --faint-foreground: var(--nf-silver-300);
+
+  /* Actions: every action is ink, and a highlight inverts it. */
+  --primary: var(--nf-black);
+  --primary-foreground: var(--nf-graphite-25);
+
+  --secondary: var(--nf-graphite-25);
+  --secondary-foreground: var(--nf-black);
+
+  --accent: var(--nf-black);
+  --accent-foreground: var(--nf-graphite-25);
+
+  --destructive: var(--nf-black);
+  --destructive-foreground: var(--nf-graphite-25);
+
+  /* Lines and focus. */
+  --border: var(--nf-black);
+  --input: var(--nf-black);
+  --ring: var(--nf-black);
+
+  --rule: var(--nf-black);
+  --rule-strong: var(--nf-black);
+
+  /* Editorial. */
+  --signal: var(--nf-black);
+  --signal-soft: color-mix(in oklab, var(--nf-black) 8%, transparent);
+
+  --link: var(--nf-black);
+  --link-decoration: var(--nf-black);
+
+  --selection: var(--nf-black);
+  --selection-foreground: var(--nf-graphite-25);
+
+  --annotation: var(--nf-black);
+  --float-shadow: var(--nf-shadow-float-system-6);
+
+  --scrim: color-mix(in oklab, var(--nf-black) 30%, transparent);
+
+  /* Tones: greys from the ground up to the ink. */
+  --tone-ink-1: var(--nf-graphite-50);
+  --tone-ink-2: var(--nf-silver-300);
+  --tone-ink-3: var(--nf-sand-400);
+  --tone-ink-4: var(--nf-sand-550);
+  --tone-ink-5: var(--nf-black);
+
+  --tone-signal-1: var(--nf-graphite-50);
+  --tone-signal-2: var(--nf-silver-300);
+  --tone-signal-3: var(--nf-sand-400);
+  --tone-signal-4: var(--nf-sand-550);
+  --tone-signal-5: var(--nf-black);
+
+  /* Chrome. */
+  --control-face: var(--nf-graphite-25);
+  --control-foreground: var(--nf-black);
+  --control-edge: var(--nf-black);
+  --control-edge-disabled: var(--nf-silver-300);
+
+  --field: var(--nf-graphite-25);
+  --field-disabled: var(--nf-graphite-25);
+
+  --window-body: var(--nf-graphite-25);
+
+  /* The Mac's grey: single pixels of ink and paper in a checkerboard. */
+  --dither: repeating-conic-gradient(var(--nf-black) 0 25%, var(--nf-graphite-25) 0 50%) 0 0 /
+    2px 2px;
+
+  /*
+   * Scroll arrows, the Mac's hollow arrows drawn pixel by pixel in `--nf-black` on
+   * `--nf-graphite-25`, and filled solid while pressed.
+   */
+  --scroll-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 11' shape-rendering='crispEdges'%3E%3Cpath fill='%23f9fafc' d='M6 1h1v1h-1zM5 2h3v1h-3zM4 3h5v1h-5zM3 4h7v1h-7zM2 5h9v1h-9zM4 6h5v1h-5zM4 7h5v1h-5zM4 8h5v1h-5zM4 9h5v1h-5z'/%3E%3Cpath fill='%23000000' d='M6 0h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM4 2h1v1h-1zM8 2h1v1h-1zM3 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM11 5h1v1h-1zM0 6h4v1h-4zM9 6h4v1h-4zM3 7h1v1h-1zM9 7h1v1h-1zM3 8h1v1h-1zM9 8h1v1h-1zM3 9h1v1h-1zM9 9h1v1h-1zM3 10h7v1h-7z'/%3E%3C/svg%3E");
+  --scroll-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 11' shape-rendering='crispEdges'%3E%3Cpath fill='%23f9fafc' d='M4 1h5v1h-5zM4 2h5v1h-5zM4 3h5v1h-5zM4 4h5v1h-5zM2 5h9v1h-9zM3 6h7v1h-7zM4 7h5v1h-5zM5 8h3v1h-3zM6 9h1v1h-1z'/%3E%3Cpath fill='%23000000' d='M3 0h7v1h-7zM3 1h1v1h-1zM9 1h1v1h-1zM3 2h1v1h-1zM9 2h1v1h-1zM3 3h1v1h-1zM9 3h1v1h-1zM0 4h4v1h-4zM9 4h4v1h-4zM1 5h1v1h-1zM11 5h1v1h-1zM2 6h1v1h-1zM10 6h1v1h-1zM3 7h1v1h-1zM9 7h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM6 10h1v1h-1z'/%3E%3C/svg%3E");
+  --scroll-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23f9fafc' d='M5 2h1v1h-1zM4 3h2v1h-2zM3 4h7v1h-7zM2 5h8v1h-8zM1 6h9v1h-9zM2 7h8v1h-8zM3 8h7v1h-7zM4 9h2v1h-2zM5 10h1v1h-1z'/%3E%3Cpath fill='%23000000' d='M6 0h1v1h-1zM5 1h2v1h-2zM4 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM6 3h5v1h-5zM2 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM10 5h1v1h-1zM0 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM2 8h1v1h-1zM10 8h1v1h-1zM3 9h1v1h-1zM6 9h5v1h-5zM4 10h1v1h-1zM6 10h1v1h-1zM5 11h2v1h-2zM6 12h1v1h-1z'/%3E%3C/svg%3E");
+  --scroll-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23f9fafc' d='M5 2h1v1h-1zM5 3h2v1h-2zM1 4h7v1h-7zM1 5h8v1h-8zM1 6h9v1h-9zM1 7h8v1h-8zM1 8h7v1h-7zM5 9h2v1h-2zM5 10h1v1h-1z'/%3E%3Cpath fill='%23000000' d='M4 0h1v1h-1zM4 1h2v1h-2zM4 2h1v1h-1zM6 2h1v1h-1zM0 3h5v1h-5zM7 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM9 5h1v1h-1zM0 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM9 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h5v1h-5zM7 9h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM4 11h2v1h-2zM4 12h1v1h-1z'/%3E%3C/svg%3E");
+  --scroll-arrow-up-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 11' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M6 0h1v1h-1zM5 1h3v1h-3zM4 2h5v1h-5zM3 3h7v1h-7zM2 4h9v1h-9zM1 5h11v1h-11zM0 6h13v1h-13zM3 7h7v1h-7zM3 8h7v1h-7zM3 9h7v1h-7zM3 10h7v1h-7z'/%3E%3C/svg%3E");
+  --scroll-arrow-down-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 11' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M3 0h7v1h-7zM3 1h7v1h-7zM3 2h7v1h-7zM3 3h7v1h-7zM0 4h13v1h-13zM1 5h11v1h-11zM2 6h9v1h-9zM3 7h7v1h-7zM4 8h5v1h-5zM5 9h3v1h-3zM6 10h1v1h-1z'/%3E%3C/svg%3E");
+  --scroll-arrow-left-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M6 0h1v1h-1zM5 1h2v1h-2zM4 2h3v1h-3zM3 3h8v1h-8zM2 4h9v1h-9zM1 5h10v1h-10zM0 6h11v1h-11zM1 7h10v1h-10zM2 8h9v1h-9zM3 9h8v1h-8zM4 10h3v1h-3zM5 11h2v1h-2zM6 12h1v1h-1z'/%3E%3C/svg%3E");
+  --scroll-arrow-right-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M4 0h1v1h-1zM4 1h2v1h-2zM4 2h3v1h-3zM0 3h8v1h-8zM0 4h9v1h-9zM0 5h10v1h-10zM0 6h11v1h-11zM0 7h10v1h-10zM0 8h9v1h-9zM0 9h8v1h-8zM4 10h3v1h-3zM4 11h2v1h-2zM4 12h1v1h-1z'/%3E%3C/svg%3E");
+}

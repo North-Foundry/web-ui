@@ -1,0 +1,21 @@
+ChiKareGo2 and FindersKeepers
+Copyright Giles Booth
+
+ChiKareGo2 (chikarego2.woff2) and FindersKeepers (finders-keepers.woff2) are bitmap-style
+recreations of the Chicago 12 and Geneva 9 system fonts of the classic Mac OS, drawn by
+Giles Booth (https://github.com/blogmywiki) in BitFontMaker2 and published under the
+Creative Commons Attribution licence:
+
+- ChiKareGo2: https://www.pentacom.jp/pentacom/bitfontmaker2/gallery/?id=3780
+- FindersKeepers: https://www.pentacom.jp/pentacom/bitfontmaker2/gallery/?id=3809
+
+The gallery pages name the Creative Commons Attribution licence without a version; the
+licence family is described at https://creativecommons.org/licenses/by/4.0/.
+
+The files are copied unmodified, apart from their file names, from system.css 0.1.11 by
+Sakun Acharige (https://github.com/sakofchit/system.css), which bundles them as Chicago_12
+and Geneva_9. system.css is MIT licensed; its notice is in the package's
+THIRD_PARTY_NOTICES.md.
+
+Chicago and Geneva are trademarks of Apple Inc. These fonts are independent recreations
+and are not affiliated with or endorsed by Apple.
