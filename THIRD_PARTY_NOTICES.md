@@ -1,11 +1,11 @@
 # Third-party notices
 
-`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its XP and Vista themes are
-recreations built on the work of the projects below, whose authors we thank. Each is MIT
+`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its XP, Vista and 98 themes
+are recreations built on the work of the projects below, whose authors we thank. Each is MIT
 licensed; its notice follows, as its licence requires.
 
-Windows, Windows XP and Windows Vista are trademarks of Microsoft Corporation. These themes are
-unofficial recreations and are not affiliated with or endorsed by Microsoft.
+Windows, Windows 98, Windows XP and Windows Vista are trademarks of Microsoft Corporation. These
+themes are unofficial recreations and are not affiliated with or endorsed by Microsoft.
 
 ## XP.css
 
@@ -84,4 +84,26 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```
+
+## 98.css
+
+- Author: Jordan Scales ([jdan](https://github.com/jdan)).
+- Project: [98.css](https://github.com/jdan/98.css) 0.1.21,
+  [jdan.github.io/98.css](https://jdan.github.io/98.css/).
+- Used in: `src/styles/themes/98.css` and `src/styles/themes/98-chrome.css`, whose bevels and
+  push buttons copy its values, and the 98 families in `src/styles/primitives.css`. The theme sets
+  its text in the pixelated MS Sans Serif and Perfect DOS VGA 437 that the XP theme bundles from
+  XP.css, whose notice is above.
+- Not from 98.css: the 98 dark scheme, which neither 98.css nor Windows 98 has, is North
+  Foundry's own design from 98.css's bevels.
+
+```text
+Copyright 2020 Jordan Scales
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```

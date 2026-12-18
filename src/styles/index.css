@@ -4,9 +4,10 @@
  *   @import 'tailwindcss';
  *   @import '@north-foundry/web-ui/styles.css';
  *
- * Primitives, semantic tokens, the Tailwind bridge and the XP and Vista themes' chrome. It has to
- * come after `tailwindcss` so the theme's utilities are part of the same build. Set
- * `data-theme="xp"` or `data-theme="vista"` on `<html>` to switch to the XP or Vista theme.
+ * Primitives, semantic tokens, the Tailwind bridge and the XP, Vista and 98 themes' chrome. It has
+ * to come after `tailwindcss` so the theme's utilities are part of the same build. Set
+ * `data-theme="xp"`, `data-theme="vista"` or `data-theme="98"` on `<html>` to switch to the XP,
+ * Vista or 98 theme.
  */
 @import './tokens.css';
 @import './tailwind.css';
@@ -16,3 +17,4 @@
 @import './utilities.css';
 @import './themes/xp-chrome.css';
 @import './themes/vista-chrome.css';
+@import './themes/98-chrome.css';

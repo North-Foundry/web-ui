@@ -196,6 +196,20 @@
   --nf-teal-700: #337c7c;
   --nf-teal-900: #1e4d50;
 
+  /*
+   * 98 theme families, used only by `themes/98.css`, which takes its colours from 98.css. Its
+   * bevel greys lie within 2.5 ΔE of graphite and sand steps and its link blue is `--nf-luna-700`,
+   * so the theme reuses those. Its silver face does not: at 2.4 ΔE from `--nf-graphite-200`, that
+   * step's blue tint shows across a whole window, so the face has a neutral step of its own.
+   */
+
+  /* Marine: the navy and sky blue of the title bar, which actions and the selection take. */
+  --nf-marine-500: #1084d0;
+  --nf-marine-900: #000080;
+
+  /* Silver: the face of windows and push buttons. */
+  --nf-silver-200: #c0c0c0;
+
   /* Typography. */
   --nf-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   --nf-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -288,6 +302,9 @@
 
   /* XP menus and windows: a short, hard drop shadow to the lower right. */
   --nf-shadow-float-xp: 2px 2px 4px rgb(0 0 0 / 0.35);
+
+  /* 98 menus and windows cast no shadow: their bevel alone lifts them. */
+  --nf-shadow-float-none: 0 0 0 transparent;
 
   /*
    * After 7.css: Vista menus cast a short shadow to the lower right; Aero windows a dark hairline

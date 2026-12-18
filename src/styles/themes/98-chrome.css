@@ -1,0 +1,210 @@
+/*
+ * 98 theme chrome: the shapes that colour tokens cannot carry, so far the square push buttons
+ * raised by a two-pixel bevel.
+ *
+ * Applies only inside `[data-theme='98']` and finds components by their `data-slot` (and, for
+ * buttons, `data-variant`). It reads the chrome tokens of `98.css`, so it follows the scheme it is
+ * placed in. The rules are deliberately outside any cascade layer: they must win over the
+ * components' Tailwind utilities, which live in the `utilities` layer.
+ *
+ * Credits: built on 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence,
+ * copyright 2020 Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`.
+ */
+
+/*
+ * Buttons, after 98.css: the default, outline and secondary variants share the push button, a
+ * silver face raised by the bevel, which sinks while pressed and shifts its content one pixel down
+ * and to the right. The default variant is the dialog's default button, framed in black. A button
+ * used as a menu trigger through `as-child` carries the trigger's `data-slot`, so any `*-trigger`
+ * with a button variant counts too.
+ */
+[data-theme='98']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger']
+  ):is(
+    [data-variant='default'],
+    [data-variant='outline'],
+    [data-variant='secondary']
+  ),
+[data-theme='98'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
+  border: 0;
+  border-radius: 0;
+  background: var(--control-face);
+  color: var(--control-foreground);
+  box-shadow: var(--bevel-raised);
+  font-weight: 400;
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    box-shadow: var(--bevel-pressed);
+  }
+}
+
+[data-theme='98']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action']
+  )[data-variant='default'] {
+  box-shadow: var(--bevel-default);
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    box-shadow: var(--bevel-default-pressed);
+  }
+}
+
+/* Destructive keeps its fill but takes the bevel. */
+[data-theme='98']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel']
+  )[data-variant='destructive'] {
+  border: 0;
+  border-radius: 0;
+  box-shadow: var(--bevel-raised);
+
+  &:not(:disabled):active {
+    box-shadow: var(--bevel-pressed);
+  }
+}
+
+/*
+ * Ghost buttons are 98's flat toolbar buttons: a one-pixel raised edge under the pointer, sunken
+ * while pressed.
+ */
+[data-theme='98'] [data-slot='button'][data-variant='ghost'] {
+  border-radius: 0;
+
+  &:not(:disabled):hover {
+    background: transparent;
+    color: var(--foreground);
+    box-shadow:
+      inset -1px -1px var(--bevel-shadow),
+      inset 1px 1px var(--bevel-highlight);
+  }
+
+  &:not(:disabled):active {
+    box-shadow:
+      inset -1px -1px var(--bevel-highlight),
+      inset 1px 1px var(--bevel-shadow);
+  }
+}
+
+/* Links are the classic underlined blue. */
+[data-theme='98'] [data-slot='button'][data-variant='link'] {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+/*
+ * 98 changes a button's state at once, and a disabled one keeps full opacity: its text turns grey
+ * and is embossed with the highlight one pixel below and to the right.
+ */
+[data-theme='98']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  ),
+[data-theme='98'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
+  transition: none;
+
+  &:disabled {
+    color: var(--faint-foreground);
+    text-shadow: 1px 1px var(--bevel-highlight);
+    opacity: 1;
+  }
+}
+
+/*
+ * Focus, by keyboard or by mouse, draws 98.css's dotted rectangle four pixels inside every button,
+ * in the button's own text colour; a link takes it just outside its text.
+ */
+[data-theme='98']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  ):focus,
+[data-theme='98']
+  [data-slot='dropdown-menu-trigger']:not([data-variant]):focus {
+  outline: 1px dotted currentColor;
+  outline-offset: -4px;
+}
+
+[data-theme='98'] [data-slot='button'][data-variant='link']:focus {
+  outline-offset: 1px;
+}
+
+/*
+ * Button proportions after 98.css. Heights and text come from the theme's control scale; the
+ * chrome adds the push button's minimum width, 75 pixels for a 23-pixel button, following the
+ * button's height, its padding and smaller glyphs. The padding lives in `--button-padding`, so a
+ * pressed button can move its content one pixel right and down without changing its size.
+ */
+[data-theme='98']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  ) {
+  &:is([data-size='default'], [data-size='lg']) {
+    --button-padding: 0.75rem;
+
+    min-width: calc(var(--control-size) * 75 / 23);
+  }
+
+  &[data-size='sm'] {
+    --button-padding: 0.5rem;
+  }
+
+  &[data-size='xs'] {
+    --button-padding: 0.375rem;
+  }
+
+  &:is(
+    [data-size='default'],
+    [data-size='lg'],
+    [data-size='sm'],
+    [data-size='xs']
+  ) {
+    padding-inline: var(--button-padding);
+
+    &:not(:disabled):is(:active, [data-state='open']) {
+      padding-inline: calc(var(--button-padding) + 1px)
+        calc(var(--button-padding) - 1px);
+      padding-block: 1px 0;
+    }
+  }
+
+  &[data-size^='icon']:not(:disabled):is(:active, [data-state='open']) {
+    padding: 1px 0 0 1px;
+  }
+
+  & svg:not([class*='size-']) {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+/* Links and flat buttons keep still when pressed. */
+[data-theme='98']
+  [data-slot='button']:is([data-variant='link'], [data-variant='ghost']) {
+  &:not(:disabled):active {
+    padding-block: 0;
+    padding-inline: var(--button-padding, 0);
+  }
+}
+
+[data-theme='98'] [data-slot='input-group'] [data-slot='button'] {
+  min-width: 0;
+
+  &:is([data-size='xs'], [data-size='sm']) {
+    --button-padding: 0.375rem;
+  }
+}
