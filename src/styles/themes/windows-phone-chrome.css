@@ -1,7 +1,7 @@
 /*
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push
- * buttons — square frames in the text colour that fill with the accent while pressed — and its
- * square grey text boxes.
+ * buttons — square frames in the text colour that fill with the accent while pressed — its
+ * square grey text boxes and its number fields.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -190,10 +190,15 @@
  * one, with dark text. Focused, the box turns white, framed in white on the dark theme and in the
  * text colour on the light one, as the phone's edit border was; invalid, the frame is red;
  * disabled, it empties to a grey frame. A field's own colours apply to whatever it holds, so the
- * text and control tokens are remapped inside it.
+ * text and control tokens are remapped inside it and around a number field.
  */
 [data-theme='windows-phone']
-  :is([data-slot='input'], [data-slot='textarea'], [data-slot='input-group']) {
+  :is(
+    [data-slot='input'],
+    [data-slot='number-field-content'],
+    [data-slot='textarea'],
+    [data-slot='input-group']
+  ) {
   --background: var(--field-focus);
   --foreground: var(--field-foreground);
   --muted-foreground: var(--field-placeholder);
@@ -203,7 +208,15 @@
   --control-hover: color-mix(in oklab, var(--field-foreground) 12%, transparent);
   --accent: color-mix(in oklab, var(--field-foreground) 12%, transparent);
   --accent-foreground: var(--field-foreground);
+}
 
+[data-theme='windows-phone']
+  :is(
+    [data-slot='input'],
+    [data-slot='number-field-input'],
+    [data-slot='textarea'],
+    [data-slot='input-group']
+  ) {
   border: 2px solid var(--field);
   border-radius: 0;
   background: var(--field);
@@ -230,7 +243,13 @@
   }
 }
 
-[data-theme='windows-phone'] :is([data-slot='input'], [data-slot='textarea'])::selection,
+/* A number field's own input takes the field's colours, which the wrapper has not remapped. */
+[data-theme='windows-phone'] [data-slot='number-field-input'] {
+  --muted-foreground: var(--field-placeholder);
+}
+
+[data-theme='windows-phone']
+  :is([data-slot='input'], [data-slot='textarea'], [data-slot='number-field-input'])::selection,
 [data-theme='windows-phone'] [data-slot='input-group-control']::selection {
   background: var(--selection);
   color: var(--selection-foreground);
@@ -240,4 +259,21 @@
   border: 0;
   background: transparent;
   box-shadow: none;
+}
+
+/* Number fields keep their minus and plus inside the box, as square ghost buttons. */
+[data-theme='windows-phone']
+  :is([data-slot='number-field-increment'], [data-slot='number-field-decrement']) {
+  border-radius: 0;
+  color: var(--field-foreground);
+  transition: none;
+
+  &:not(:disabled):active {
+    background: var(--control-pressed);
+    color: var(--control-pressed-foreground);
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='number-field-content']:has(input:disabled) {
+  --field-foreground: var(--control-disabled);
 }
