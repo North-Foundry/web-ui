@@ -1,7 +1,8 @@
 /*
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push
  * buttons — square frames in the text colour that fill with the accent while pressed — its
- * square grey text boxes, its number fields, its radio buttons and its progress bars.
+ * square grey text boxes, its number fields, its check boxes and radio buttons, its progress bars
+ * and its sliders.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -302,23 +303,23 @@
 }
 
 /*
- * Radio buttons, after the phone's: a circle filled with the text box's grey, checked with a dot
- * in its dark text colour. The phone had no pointer, so hovering only frames the circle in the
- * text colour; pressed, it turns white inside that frame. Disabled, it empties to a grey frame.
- * Invalid, the frame is red.
+ * Check boxes and radio buttons, after the phone's: a square, or a circle, filled with the text
+ * box's grey, checked with a heavy mark or a dot in its dark text colour. The phone had no pointer,
+ * so hovering only frames the box in the text colour; pressed, it turns white inside that frame.
+ * Disabled, it empties to a grey frame. Invalid, the frame is red.
  */
-[data-theme='windows-phone'] [data-slot='radio-group-item'] {
+[data-theme='windows-phone'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
   position: relative;
   width: 20px;
   height: 20px;
   border: 2px solid var(--field);
-  border-radius: 50%;
   background: var(--field);
   color: var(--field-foreground);
   box-shadow: none;
   transition: none;
 
-  &[data-state='checked'] {
+  &[data-state='checked'],
+  &[data-state='indeterminate'] {
     border-color: var(--field);
     background: var(--field);
     color: var(--field-foreground);
@@ -352,16 +353,43 @@
   }
 }
 
-[data-theme='windows-phone'] [data-slot='radio-group-dot'] {
-  width: 8px;
-  height: 8px;
+[data-theme='windows-phone'] [data-slot='checkbox'] {
+  border-radius: 0;
+}
+
+[data-theme='windows-phone'] [data-slot='radio-group-item'] {
   border-radius: 50%;
+}
+
+[data-theme='windows-phone']
+  :is(
+    [data-slot='checkbox-check-mark'],
+    [data-slot='checkbox-mixed-mark'],
+    [data-slot='radio-group-dot']
+  ) {
   background: currentColor;
   color: inherit;
 
   & * {
     display: none;
   }
+}
+
+[data-theme='windows-phone'] [data-slot='checkbox-check-mark'] {
+  width: 14px;
+  height: 14px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1.5 7.5l3.5 3.5 7.5-8' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+[data-theme='windows-phone'] [data-slot='checkbox-mixed-mark'] {
+  width: 10px;
+  height: 3px;
+}
+
+[data-theme='windows-phone'] [data-slot='radio-group-dot'] {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
 }
 
 /*
@@ -429,5 +457,61 @@
   75%,
   100% {
     left: 100%;
+  }
+}
+
+/*
+ * Sliders, after Windows 8's: a thin groove filling with the accent up to a solid bar in the text
+ * colour, taller than the groove.
+ */
+[data-theme='windows-phone'] [data-slot='slider-track'] {
+  border-radius: 0;
+  background: var(--track);
+
+  &[data-orientation='horizontal'] {
+    height: 4px;
+  }
+
+  &[data-orientation='vertical'] {
+    width: 4px;
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='slider-range'] {
+  border-radius: 0;
+  background: var(--primary);
+}
+
+[data-theme='windows-phone'] [data-slot='slider-thumb'] {
+  width: 10px;
+  height: 22px;
+  border: 0;
+  border-radius: 0;
+  background: var(--control-edge);
+  box-shadow: none;
+  transition: none;
+
+  &[data-orientation='vertical'],
+  [data-orientation='vertical'] > & {
+    width: 22px;
+    height: 10px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+  }
+
+  &:active {
+    background: var(--primary);
+  }
+
+  [data-disabled] > & {
+    background: var(--control-disabled);
   }
 }
