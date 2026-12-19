@@ -1,8 +1,8 @@
 /*
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push
  * buttons — square frames in the text colour that fill with the accent while pressed — its
- * square grey text boxes, its number fields, its check boxes and radio buttons, its progress bars
- * and its sliders.
+ * square grey text boxes, its number fields, its check boxes, radio buttons and switches, its
+ * progress bars and its sliders.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -390,6 +390,87 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
+}
+
+/*
+ * Switches, after the phone's toggle switch, scaled from its 88 by 32 track: a frame two pixels
+ * wide in the text colour and, inside a gap of the ground, a well that fills with the accent once
+ * on, the fill following the thumb. The thumb is a solid bar in the text colour, a little taller
+ * than the frame and set off by the ground on both sides, covering the frame's end that is on.
+ */
+[data-theme='windows-phone'] [data-slot='switch'] {
+  width: 56px;
+  height: 20px;
+  padding: 3px;
+  border: 2px solid var(--control-edge);
+  border-radius: 0;
+  background: linear-gradient(var(--primary), var(--primary)) content-box no-repeat;
+  background-position: left center;
+  background-size: 0 100%;
+  box-shadow: none;
+  transition: background-size 0.1s ease-out;
+
+  &:dir(rtl) {
+    background-position: right center;
+  }
+
+  &[data-state='checked'] {
+    background-size: 100% 100%;
+  }
+
+  &:focus-visible {
+    border-color: var(--control-edge);
+    outline: 1px dotted var(--foreground);
+    outline-offset: 3px;
+    box-shadow: none;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+    box-shadow: none;
+  }
+
+  &:disabled {
+    border-color: var(--control-disabled);
+    background-image: linear-gradient(var(--control-disabled), var(--control-disabled));
+    opacity: 1;
+  }
+}
+
+/*
+ * The thumb, eighteen pixels wide with its two sides of ground, starts three pixels before the
+ * track so its bar covers the frame's end: eight pixels back from the content box when off, and
+ * thirty-six along when on.
+ */
+[data-theme='windows-phone'] [data-slot='switch-thumb'] {
+  width: 18px;
+  height: 22px;
+  border: solid var(--background);
+  border-width: 0 3px;
+  border-radius: 0;
+  background: var(--control-edge);
+  box-shadow: none;
+  transition: translate 0.1s ease-out;
+
+  &[data-state='unchecked'] {
+    translate: -8px 0;
+  }
+
+  &[data-state='checked'] {
+    translate: 36px 0;
+  }
+
+  &[data-state='unchecked']:dir(rtl) {
+    translate: 8px 0;
+  }
+
+  &[data-state='checked']:dir(rtl) {
+    translate: -36px 0;
+  }
+
+  [data-slot='switch']:disabled > & {
+    background: var(--control-disabled);
+  }
 }
 
 /*
