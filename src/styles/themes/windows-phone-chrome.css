@@ -1,7 +1,7 @@
 /*
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push
  * buttons — square frames in the text colour that fill with the accent while pressed — its
- * square grey text boxes and its number fields.
+ * square grey text boxes, its number fields, its radio buttons and its progress bars.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -299,4 +299,135 @@
 
 [data-theme='windows-phone'] [data-slot='number-field-content']:has(input:disabled) {
   --field-foreground: var(--control-disabled);
+}
+
+/*
+ * Radio buttons, after the phone's: a circle filled with the text box's grey, checked with a dot
+ * in its dark text colour. The phone had no pointer, so hovering only frames the circle in the
+ * text colour; pressed, it turns white inside that frame. Disabled, it empties to a grey frame.
+ * Invalid, the frame is red.
+ */
+[data-theme='windows-phone'] [data-slot='radio-group-item'] {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--field);
+  border-radius: 50%;
+  background: var(--field);
+  color: var(--field-foreground);
+  box-shadow: none;
+  transition: none;
+
+  &[data-state='checked'] {
+    border-color: var(--field);
+    background: var(--field);
+    color: var(--field-foreground);
+  }
+
+  &:not(:disabled):hover {
+    border-color: var(--control-edge);
+  }
+
+  &:not(:disabled):active {
+    border-color: var(--control-edge);
+    background: var(--field-focus);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+    box-shadow: none;
+  }
+
+  &:disabled {
+    border-color: var(--control-disabled);
+    background: transparent;
+    color: var(--control-disabled);
+    opacity: 1;
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='radio-group-dot'] {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  color: inherit;
+
+  & * {
+    display: none;
+  }
+}
+
+/*
+ * Progress bars, after the phone's: a groove four pixels high filling with the accent, amber when
+ * paused and red on an error. Without a value, five accent dots run across it, slowing in the
+ * middle and speeding off, as the phone's busy bar does.
+ */
+[data-theme='windows-phone'] [data-slot='progress'] {
+  position: relative;
+  overflow: hidden;
+  height: 4px;
+  border: 0;
+  border-radius: 0;
+  background: var(--track);
+  box-shadow: none;
+}
+
+[data-theme='windows-phone'] [data-slot='progress-indicator'] {
+  width: var(--progress-value);
+  translate: none;
+  border-radius: 0;
+  background: var(--primary);
+  box-shadow: none;
+  transition: none;
+
+  [data-status='paused'] > & {
+    background: var(--progress-paused);
+  }
+
+  [data-status='error'] > & {
+    background: var(--progress-error);
+  }
+
+  &[data-state='indeterminate'] {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    background: none;
+    transform: none;
+    animation: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -44px;
+      width: 44px;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, var(--primary) 0 4px, transparent 4px 10px);
+      animation: wp-dots 3s infinite;
+    }
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='progress']:has([data-state='indeterminate']) {
+  background: none;
+}
+
+@keyframes wp-dots {
+  0% {
+    left: -44px;
+    animation-timing-function: cubic-bezier(0.1, 0.9, 0.9, 0.1);
+  }
+
+  75%,
+  100% {
+    left: 100%;
+  }
 }
