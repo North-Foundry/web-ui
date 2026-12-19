@@ -223,9 +223,14 @@
   --nf-marine-500: #1084d0;
   --nf-marine-900: #000080;
 
-  /* Silver: the face of windows and push buttons. */
+  /*
+   * Silver: the face of windows and push buttons. The 900 step is the Windows Phone theme's chrome
+   * grey. That theme's other greys, cobalt accent and red lie within 2.5 ΔE of graphite, sand,
+   * silver, luna and red steps, which it reuses.
+   */
   --nf-silver-200: #c0c0c0;
   --nf-silver-300: #b5b5b5;
+  --nf-silver-900: #1f1f1f;
 
   /*
    * System 6 theme colours, used only by `themes/system-6.css`, which takes them from system.css.
@@ -269,6 +274,12 @@
   --nf-font-consolas: Consolas, 'Lucida Console', Menlo, monospace;
   --nf-font-cambria: Cambria, Constantia, Georgia, serif;
   --nf-font-segoe-print: 'Segoe Print', 'Segoe Script', 'Bradley Hand', cursive;
+
+  /*
+   * Windows Phone typography: Segoe WP, the phone's face, which is not bundled; Segoe UI and
+   * Selawik stand in for it, then common faces.
+   */
+  --nf-font-segoe-wp: 'Segoe WP', 'Segoe UI', Selawik, 'Helvetica Neue', Arial, sans-serif;
 
   --nf-weight-book: 450;
   --nf-weight-medium: 500;

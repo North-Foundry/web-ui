@@ -1,0 +1,256 @@
+/*
+ * Windows Phone theme — Metro, after Windows Phone 8: flat, square and typographic, black or
+ * white with one accent colour, light grey text boxes and tooltips in the inverse of the page.
+ *
+ * Active on any element with `data-theme="windows-phone"`, usually `<html>`. It defines the same
+ * semantic contract as `north-foundry.css`, in the same two colour schemes, which are the phone's
+ * own two themes:
+ *
+ * - dark, white text on black, on the themed element and on any `.dark` element inside it;
+ * - paper, the light theme, near-black text on white, on any `.paper` element inside it or on the
+ *   themed element itself.
+ *
+ * Every selector carries `[data-theme='windows-phone']`, so each one outranks its North Foundry
+ * counterpart and the scheme classes nest as they do there. Besides the shared contract, control
+ * scale included, it adds chrome tokens (`--control-*`, `--field-*`, `--menu-*`, `--track`,
+ * `--scrollbar-*`, `--toast-*`, `--window-body`) that only `windows-phone-chrome.css` reads. This
+ * file only refers to primitives.
+ *
+ * The values follow the Windows Phone 8 theme resources, whose greys are white or black at a set
+ * opacity: here they are mixed onto the ground in sRGB, which gives the same solid colour. The
+ * accent is the phone's cobalt. The light theme's secondary text is darkened from 40% to 60% black
+ * so it stays legible.
+ */
+
+/* Shared by both schemes. */
+[data-theme='windows-phone'] {
+  /* Metro draws every edge square. */
+  --radius: 0;
+
+  /* Control scale: the default scale; the phone's controls were sized for a finger. */
+  --control-size-xs: var(--nf-control-xs);
+  --control-size-sm: var(--nf-control-sm);
+  --control-size: var(--nf-control-md);
+  --control-size-lg: var(--nf-control-lg);
+  --control-text: var(--nf-text-control);
+  --control-leading: var(--nf-leading-control);
+  --control-text-touch: var(--nf-text-control-touch);
+  --control-leading-touch: var(--nf-leading-control-touch);
+
+  --font-family-sans: var(--nf-font-segoe-wp);
+  --font-family-mono: var(--nf-font-consolas);
+  --font-family-serif: var(--nf-font-cambria);
+  --font-family-hand: var(--nf-font-segoe-print);
+
+  --control-pressed: var(--nf-luna-550);
+  --control-pressed-foreground: var(--nf-graphite-25);
+
+  /* A paused bar takes the phone's amber, a failed one its red. */
+  --progress-paused: var(--nf-amber-500);
+  --progress-error: var(--nf-red-500);
+
+  /* Toasts are a band in the accent colour, white text on it. */
+  --toast-face: var(--nf-luna-550);
+  --toast-foreground: var(--nf-graphite-25);
+}
+
+/* Dark scheme: the phone's dark theme, white on black. */
+[data-theme='windows-phone'],
+[data-theme='windows-phone'].dark,
+[data-theme='windows-phone'] .dark {
+  color-scheme: dark;
+
+  /* Surfaces and text. */
+  --background: var(--nf-black);
+  --foreground: var(--nf-graphite-25);
+
+  --card: var(--nf-silver-900);
+  --card-foreground: var(--nf-graphite-25);
+
+  /* Menus, lists and other floating panels open in the page's own colours. */
+  --popover: var(--nf-black);
+  --popover-foreground: var(--nf-graphite-25);
+
+  --muted: var(--nf-silver-900);
+  --muted-foreground: color-mix(in srgb, var(--nf-graphite-25) 60%, var(--nf-black));
+
+  --faint-foreground: color-mix(in srgb, var(--nf-graphite-25) 40%, var(--nf-black));
+
+  /* Actions: the accent, and the text set on it, are the same in both themes. */
+  --primary: var(--nf-luna-550);
+  --primary-foreground: var(--nf-graphite-25);
+
+  --secondary: color-mix(in srgb, var(--nf-graphite-25) 20%, var(--nf-black));
+  --secondary-foreground: var(--nf-graphite-25);
+
+  --accent: color-mix(in srgb, var(--nf-graphite-25) 20%, var(--nf-black));
+  --accent-foreground: var(--nf-graphite-25);
+
+  --destructive: var(--nf-red-500);
+  --destructive-foreground: var(--nf-graphite-25);
+
+  /* Lines and focus. */
+  --border: color-mix(in srgb, var(--nf-graphite-25) 30%, var(--nf-black));
+  --input: var(--nf-silver-200);
+  --ring: var(--nf-luna-550);
+
+  --rule: color-mix(in srgb, var(--nf-graphite-25) 25%, var(--nf-black));
+  --rule-strong: color-mix(in srgb, var(--nf-graphite-25) 60%, var(--nf-black));
+
+  /* Editorial. */
+  --signal: var(--nf-luna-550);
+  --signal-soft: color-mix(in oklab, var(--nf-luna-550) 20%, transparent);
+
+  --link: var(--nf-graphite-25);
+  --link-decoration: var(--nf-luna-550);
+
+  --selection: var(--nf-luna-550);
+  --selection-foreground: var(--nf-graphite-25);
+
+  --annotation: var(--nf-luna-550);
+
+  /* Metro casts no shadows. */
+  --float-shadow: none;
+
+  --scrim: color-mix(in oklab, var(--nf-black) 67%, transparent);
+
+  /* Tones: white at rising opacity over black, and the accent rising from black. */
+  --tone-ink-1: color-mix(in srgb, var(--nf-graphite-25) 20%, var(--nf-black));
+  --tone-ink-2: color-mix(in srgb, var(--nf-graphite-25) 40%, var(--nf-black));
+  --tone-ink-3: color-mix(in srgb, var(--nf-graphite-25) 60%, var(--nf-black));
+  --tone-ink-4: color-mix(in srgb, var(--nf-graphite-25) 80%, var(--nf-black));
+  --tone-ink-5: var(--nf-graphite-25);
+
+  --tone-signal-1: color-mix(in srgb, var(--nf-luna-550) 25%, var(--nf-black));
+  --tone-signal-2: color-mix(in srgb, var(--nf-luna-550) 50%, var(--nf-black));
+  --tone-signal-3: color-mix(in srgb, var(--nf-luna-550) 75%, var(--nf-black));
+  --tone-signal-4: var(--nf-luna-550);
+  --tone-signal-5: color-mix(in srgb, var(--nf-luna-550) 50%, var(--nf-graphite-25));
+
+  /* Chrome: buttons are framed in the text colour and fill with the accent while pressed. */
+  --control-edge: var(--nf-graphite-25);
+  --control-foreground: var(--nf-graphite-25);
+  --control-hover: color-mix(in oklab, var(--nf-graphite-25) 13%, transparent);
+  --control-disabled: color-mix(in srgb, var(--nf-graphite-25) 40%, var(--nf-black));
+
+  /* Text boxes are light grey with black text, and turn white while focused. */
+  --field: var(--nf-silver-200);
+  --field-focus: var(--nf-graphite-25);
+  --field-foreground: var(--nf-black);
+  --field-placeholder: var(--nf-sand-650);
+
+  /* Tooltips are the inverse of the page: light grey, black text. */
+  --menu-face: var(--nf-graphite-100);
+  --menu-foreground: var(--nf-black);
+  --menu-subtle: var(--nf-sand-650);
+  --menu-rule: color-mix(in srgb, var(--nf-black) 20%, var(--nf-graphite-100));
+
+  /* The groove of a progress bar or slider. */
+  --track: color-mix(in srgb, var(--nf-graphite-25) 20%, var(--nf-black));
+
+  --scrollbar-thumb: color-mix(in oklab, var(--nf-graphite-25) 40%, transparent);
+  --scrollbar-thumb-hover: color-mix(in oklab, var(--nf-graphite-25) 60%, transparent);
+
+  /* Dialogs are a band of the phone's chrome grey across the screen. */
+  --window-body: var(--nf-silver-900);
+}
+
+/* Paper scheme: the phone's light theme, near-black on white. */
+[data-theme='windows-phone'].paper,
+[data-theme='windows-phone'] .paper {
+  color-scheme: light;
+
+  /* Surfaces and text. */
+  --background: var(--nf-graphite-25);
+  --foreground: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
+
+  --card: var(--nf-graphite-100);
+  --card-foreground: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
+
+  /* Menus, lists and other floating panels open in the page's own colours. */
+  --popover: var(--nf-graphite-25);
+  --popover-foreground: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
+
+  --muted: color-mix(in srgb, var(--nf-black) 8%, var(--nf-graphite-25));
+  --muted-foreground: color-mix(in srgb, var(--nf-black) 60%, var(--nf-graphite-25));
+
+  --faint-foreground: color-mix(in srgb, var(--nf-black) 30%, var(--nf-graphite-25));
+
+  /* Actions: the accent, and the text set on it, are the same in both themes. */
+  --primary: var(--nf-luna-550);
+  --primary-foreground: var(--nf-graphite-25);
+
+  --secondary: color-mix(in srgb, var(--nf-black) 15%, var(--nf-graphite-25));
+  --secondary-foreground: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
+
+  --accent: color-mix(in srgb, var(--nf-black) 10%, var(--nf-graphite-25));
+  --accent-foreground: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
+
+  --destructive: var(--nf-red-500);
+  --destructive-foreground: var(--nf-graphite-25);
+
+  /* Lines and focus. */
+  --border: color-mix(in srgb, var(--nf-black) 25%, var(--nf-graphite-25));
+  --input: color-mix(in srgb, var(--nf-black) 15%, var(--nf-graphite-25));
+  --ring: var(--nf-luna-550);
+
+  --rule: color-mix(in srgb, var(--nf-black) 15%, var(--nf-graphite-25));
+  --rule-strong: color-mix(in srgb, var(--nf-black) 50%, var(--nf-graphite-25));
+
+  /* Editorial. */
+  --signal: var(--nf-luna-550);
+  --signal-soft: color-mix(in oklab, var(--nf-luna-550) 20%, transparent);
+
+  --link: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
+  --link-decoration: var(--nf-luna-550);
+
+  --selection: var(--nf-luna-550);
+  --selection-foreground: var(--nf-graphite-25);
+
+  --annotation: var(--nf-luna-550);
+
+  /* Metro casts no shadows. */
+  --float-shadow: none;
+
+  --scrim: color-mix(in oklab, var(--nf-graphite-25) 67%, transparent);
+
+  /* Tones: black at rising opacity over white, and the accent rising from white. */
+  --tone-ink-1: color-mix(in srgb, var(--nf-black) 15%, var(--nf-graphite-25));
+  --tone-ink-2: color-mix(in srgb, var(--nf-black) 35%, var(--nf-graphite-25));
+  --tone-ink-3: color-mix(in srgb, var(--nf-black) 55%, var(--nf-graphite-25));
+  --tone-ink-4: color-mix(in srgb, var(--nf-black) 75%, var(--nf-graphite-25));
+  --tone-ink-5: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
+
+  --tone-signal-1: color-mix(in srgb, var(--nf-luna-550) 20%, var(--nf-graphite-25));
+  --tone-signal-2: color-mix(in srgb, var(--nf-luna-550) 45%, var(--nf-graphite-25));
+  --tone-signal-3: color-mix(in srgb, var(--nf-luna-550) 70%, var(--nf-graphite-25));
+  --tone-signal-4: var(--nf-luna-550);
+  --tone-signal-5: color-mix(in srgb, var(--nf-luna-550) 60%, var(--nf-black));
+
+  /* Chrome: buttons are framed in the text colour and fill with the accent while pressed. */
+  --control-edge: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
+  --control-foreground: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
+  --control-hover: color-mix(in oklab, var(--nf-black) 8%, transparent);
+  --control-disabled: color-mix(in srgb, var(--nf-black) 30%, var(--nf-graphite-25));
+
+  /* Text boxes are a pale grey and turn white while focused. */
+  --field: color-mix(in srgb, var(--nf-black) 15%, var(--nf-graphite-25));
+  --field-focus: var(--nf-graphite-25);
+  --field-foreground: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
+  --field-placeholder: var(--nf-sand-650);
+
+  /* Tooltips are the inverse of the page: the chrome grey, white text. */
+  --menu-face: var(--nf-silver-900);
+  --menu-foreground: var(--nf-graphite-25);
+  --menu-subtle: color-mix(in srgb, var(--nf-graphite-25) 60%, var(--nf-silver-900));
+  --menu-rule: color-mix(in srgb, var(--nf-graphite-25) 20%, var(--nf-silver-900));
+
+  /* The groove of a progress bar or slider. */
+  --track: color-mix(in srgb, var(--nf-black) 15%, var(--nf-graphite-25));
+
+  --scrollbar-thumb: color-mix(in oklab, var(--nf-black) 35%, transparent);
+  --scrollbar-thumb-hover: color-mix(in oklab, var(--nf-black) 55%, transparent);
+
+  /* Dialogs are a band of the light theme's chrome grey across the screen. */
+  --window-body: var(--nf-graphite-100);
+}

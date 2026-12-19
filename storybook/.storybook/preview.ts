@@ -55,6 +55,7 @@ const preview: Preview = {
           { value: 'xp', title: 'XP', right: 'after XP.css' },
           { value: 'vista', title: 'Vista', right: 'after 7.css' },
           { value: '7', title: '7', right: 'after 7.css' },
+          { value: 'windows-phone', title: 'Windows Phone', right: 'Metro' },
         ],
         dynamicTitle: true,
       },

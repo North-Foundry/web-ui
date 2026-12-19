@@ -3,11 +3,14 @@
 `@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its XP, Vista, Windows 7, 98
 and System 6 themes are recreations built on the work of the projects below, whose authors we thank.
 Each project is MIT licensed and its notice follows, as its licence requires; the fonts the System 6
-theme bundles are under Creative Commons Attribution and are credited in its section.
+theme bundles are under Creative Commons Attribution and are credited in its section. The Windows
+Phone theme is North Foundry's own recreation, drawn after Windows Phone 8's published theme
+resources, and contains no third-party code or artwork; it bundles no font and names Segoe WP only
+as a font an app may already have.
 
-Windows, Windows 98, Windows XP, Windows Vista and Windows 7 are trademarks of Microsoft
-Corporation. Apple, Macintosh, Chicago and Geneva are trademarks of Apple Inc. These themes are
-unofficial recreations and are not affiliated with or endorsed by Microsoft or Apple.
+Windows, Windows 98, Windows XP, Windows Vista, Windows 7 and Windows Phone are trademarks of
+Microsoft Corporation. Apple, Macintosh, Chicago and Geneva are trademarks of Apple Inc. These
+themes are unofficial recreations and are not affiliated with or endorsed by Microsoft or Apple.
 
 ## XP.css
 

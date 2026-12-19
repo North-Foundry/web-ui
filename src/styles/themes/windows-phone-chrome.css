@@ -1,0 +1,184 @@
+/*
+ * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push
+ * buttons — square frames in the text colour that fill with the accent while pressed.
+ *
+ * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
+ * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
+ * follows the scheme it is placed in. The rules are deliberately outside any cascade layer: they
+ * must win over the components' Tailwind utilities, which live in the `utilities` layer.
+ *
+ * Metro has no shadows, gradients or rounded corners; keyboard focus is a dotted rectangle in the
+ * text colour, as on Windows 8.
+ */
+
+/*
+ * Push buttons, after the phone's: a square frame two pixels wide in the text colour, transparent
+ * inside, the label in semibold. Under the pointer the face tints; pressed, or open as a menu
+ * trigger, it fills with the accent. A button used as a menu trigger through `as-child` carries
+ * the trigger's `data-slot`, so any `*-trigger` with a button variant counts too, and toast
+ * actions take the same frame.
+ */
+[data-theme='windows-phone']
+  :is(
+    :is(
+      [data-slot='button'],
+      [data-slot='alert-dialog-action'],
+      [data-slot='alert-dialog-cancel'],
+      [data-slot$='-trigger']
+    ):is(
+      [data-variant='default'],
+      [data-variant='outline'],
+      [data-variant='secondary'],
+      [data-variant='destructive']
+    ),
+    [data-slot='dropdown-menu-trigger']:not([data-variant]),
+    [data-sonner-toast] :is([data-button], [data-cancel])
+  ) {
+  border: 2px solid var(--control-edge);
+  border-radius: 0;
+  background: transparent;
+  color: var(--control-foreground);
+  font-family: var(--font-family-sans);
+  font-weight: 600;
+  box-shadow: none;
+  transition: none;
+
+  &:not(:disabled):hover {
+    background: var(--control-hover);
+    color: var(--control-foreground);
+  }
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    --muted-foreground: var(--control-pressed-foreground);
+    --faint-foreground: var(--control-pressed-foreground);
+
+    border-color: var(--control-pressed);
+    background: var(--control-pressed);
+    color: var(--control-pressed-foreground);
+  }
+
+  &:disabled {
+    border-color: var(--control-disabled);
+    background: transparent;
+    color: var(--control-disabled);
+    opacity: 1;
+  }
+}
+
+/*
+ * The default and destructive buttons are filled: the accent, or the phone's red, with white text.
+ * Pressed, they fill with the text colour instead, the label taking the ground's.
+ */
+[data-theme='windows-phone']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel']
+  ):is([data-variant='default'], [data-variant='destructive']) {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+
+  &[data-variant='destructive'] {
+    border-color: var(--destructive);
+    background: var(--destructive);
+    color: var(--destructive-foreground);
+  }
+
+  &:not(:disabled):hover {
+    border-color: color-mix(in oklab, var(--primary) 85%, var(--primary-foreground));
+    background: color-mix(in oklab, var(--primary) 85%, var(--primary-foreground));
+    color: var(--primary-foreground);
+  }
+
+  &[data-variant='destructive']:not(:disabled):hover {
+    border-color: color-mix(in oklab, var(--destructive) 85%, var(--destructive-foreground));
+    background: color-mix(in oklab, var(--destructive) 85%, var(--destructive-foreground));
+    color: var(--destructive-foreground);
+  }
+
+  &:not(:disabled):active {
+    border-color: var(--control-edge);
+    background: var(--control-edge);
+    color: var(--background);
+  }
+}
+
+/*
+ * The secondary button is a grey tile, as the phone's light-weight commands were: filled with the
+ * secondary grey and framed in it, so it keeps the outline button's size without its frame.
+ */
+[data-theme='windows-phone'] [data-slot='button'][data-variant='secondary'] {
+  border-color: var(--secondary);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+
+  &:not(:disabled):hover {
+    border-color: color-mix(in oklab, var(--secondary), var(--control-edge) 12%);
+    background: color-mix(in oklab, var(--secondary), var(--control-edge) 12%);
+    color: var(--secondary-foreground);
+  }
+
+  &:disabled {
+    border-color: transparent;
+    background: color-mix(in oklab, var(--secondary) 50%, transparent);
+  }
+}
+
+/* Ghost buttons are bare labels and icons that tint under the pointer and fill while pressed. */
+[data-theme='windows-phone'] [data-slot='button'][data-variant='ghost'] {
+  border-radius: 0;
+  font-weight: 600;
+  transition: none;
+
+  &:not(:disabled):hover {
+    background: var(--control-hover);
+    color: var(--foreground);
+  }
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    background: var(--control-pressed);
+    color: var(--control-pressed-foreground);
+  }
+
+  &:disabled {
+    color: var(--control-disabled);
+    opacity: 1;
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='button'][data-variant='link'] {
+  color: var(--link);
+  text-decoration-color: var(--link-decoration);
+  transition: none;
+}
+
+/* Keyboard focus is Windows 8's dotted rectangle in the text colour, just outside the frame. */
+[data-theme='windows-phone']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant],
+    [data-slot='dropdown-menu-trigger']:not([data-variant])
+  ):focus-visible {
+  outline: 1px dotted var(--foreground);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+[data-theme='windows-phone']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  ):is([data-size='default'], [data-size='lg']) {
+  min-width: 6rem;
+  padding-inline: 1rem;
+}
+
+/* An icon button in a field keeps to the field's height. */
+[data-theme='windows-phone'] [data-slot='input-group'] [data-slot='button'] {
+  min-width: 0;
+}
