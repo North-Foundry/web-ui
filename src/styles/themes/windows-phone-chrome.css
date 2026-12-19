@@ -26,6 +26,7 @@
       [data-slot='button'],
       [data-slot='alert-dialog-action'],
       [data-slot='alert-dialog-cancel'],
+      [data-slot='message-scroller-button'],
       [data-slot$='-trigger']
     ):is(
       [data-variant='default'],
@@ -161,6 +162,7 @@
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
     [data-slot$='-trigger'][data-variant],
     [data-slot='dropdown-menu-trigger']:not([data-variant])
   ):focus-visible {
@@ -183,6 +185,27 @@
 /* An icon button in a field keeps to the field's height. */
 [data-theme='windows-phone'] [data-slot='input-group'] [data-slot='button'] {
   min-width: 0;
+}
+
+/*
+ * The jump button floats over the thread, so it is a solid grey tile like the secondary button,
+ * never see-through: under the pointer the grey deepens and, pressed, it fills with the accent.
+ */
+[data-theme='windows-phone'] [data-slot='message-scroller-button'][data-variant] {
+  border-color: var(--secondary);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+
+  &:not(:disabled):hover {
+    border-color: color-mix(in oklab, var(--secondary), var(--control-edge) 12%);
+    background: color-mix(in oklab, var(--secondary), var(--control-edge) 12%);
+    color: var(--secondary-foreground);
+  }
+
+  &:disabled {
+    border-color: var(--secondary);
+    background: var(--secondary);
+  }
 }
 
 /*

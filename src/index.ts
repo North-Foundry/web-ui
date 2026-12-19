@@ -33,6 +33,7 @@ export * from './components/tabs';
 export * from './components/input';
 export * from './components/textarea';
 export * from './components/input-group';
+export * from './components/message-scroller';
 export * from './components/label';
 export * from './components/alert-dialog';
 export * from './components/avatar';

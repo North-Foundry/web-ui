@@ -32,6 +32,7 @@
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
     [data-slot$='-trigger']
   ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']),
 :is([data-theme='vista'], [data-theme='7']) [data-slot='dropdown-menu-trigger']:not([data-variant]),
@@ -111,6 +112,7 @@
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
     [data-slot$='-trigger']:not([data-slot='select-trigger'], [data-slot='combobox-trigger'])
   ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):focus:not(
     :disabled
@@ -145,7 +147,8 @@
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
-    [data-slot='alert-dialog-cancel']
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button']
   )[data-variant='destructive'] {
   border: 1px solid var(--control-edge);
   border-radius: 3px;
@@ -199,6 +202,7 @@
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
     [data-slot$='-trigger'][data-variant]
   ):focus-visible,
 :is([data-theme='vista'], [data-theme='7'])
@@ -222,6 +226,7 @@
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
     [data-slot$='-trigger'][data-variant]
   ) {
   &:is([data-size='default'], [data-size='lg']) {
@@ -2387,3 +2392,28 @@
   background: var(--background);
 }
 
+/*
+ * The message scroller's jump button is one of this theme's push buttons, holding the scroll bar's
+ * arrow in place of Lucide's arrow: the icon's strokes turn transparent over the glyph, which turns
+ * with it for a jump to the first message.
+ */
+/* It keeps floating over the thread, which the push buttons' own positioning would undo. */
+:is([data-theme='vista'], [data-theme='7']) [data-slot='message-scroller-button'][data-direction] {
+  position: absolute;
+}
+
+:is([data-theme='vista'], [data-theme='7']) [data-slot='message-scroller-button'] svg {
+  width: 17px;
+  height: 17px;
+  background: var(--scrollbar-arrow-down) center / 17px 17px no-repeat;
+  stroke: transparent;
+}
+
+/*
+ * The message scroller scrolls with Vista's scroll bars too: the browser's bar comes back in
+ * place of the message scroller's thin one.
+ */
+:is([data-theme='vista'], [data-theme='7']) [data-slot='message-scroller-viewport'] {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}

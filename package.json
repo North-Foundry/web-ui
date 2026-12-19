@@ -71,6 +71,10 @@
       "types": "./src/components/input-group/index.ts",
       "default": "./src/components/input-group/index.ts"
     },
+    "./message-scroller": {
+      "types": "./src/components/message-scroller/index.ts",
+      "default": "./src/components/message-scroller/index.ts"
+    },
     "./tree-view": {
       "types": "./src/components/tree-view/index.ts",
       "default": "./src/components/tree-view/index.ts"

@@ -52,6 +52,7 @@
       [data-slot='button'],
       [data-slot='alert-dialog-action'],
       [data-slot='alert-dialog-cancel'],
+      [data-slot='message-scroller-button'],
       [data-slot$='-trigger']
     ):is(
       [data-variant='default'],
@@ -186,6 +187,7 @@
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
     [data-slot$='-trigger'][data-variant],
     [data-slot='dropdown-menu-trigger']:not([data-variant])
   ):focus-visible {
@@ -207,6 +209,7 @@
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
     [data-slot$='-trigger'][data-variant]
   ) {
   &:is([data-size='default'], [data-size='lg']) {
@@ -1846,4 +1849,30 @@
 [data-theme='system']::-webkit-scrollbar-corner,
 [data-theme='system'] ::-webkit-scrollbar-corner {
   background: var(--control-face);
+}
+
+/*
+ * The message scroller's jump button is one of this theme's push buttons, holding the scroll bar's
+ * hollow arrow in place of Lucide's arrow: the icon's strokes turn transparent over the glyph,
+ * which turns with it for a jump to the first message.
+ */
+/* It keeps floating over the thread, which the push buttons' own positioning would undo. */
+[data-theme='system'] [data-slot='message-scroller-button'][data-direction] {
+  position: absolute;
+}
+
+[data-theme='system'] [data-slot='message-scroller-button'] svg {
+  width: 17px;
+  height: 15px;
+  background: var(--scroll-arrow-down) center / 17px 15px no-repeat;
+  stroke: transparent;
+}
+
+/*
+ * The message scroller scrolls with the Mac's scroll bars too: the browser's bar comes back in
+ * place of the message scroller's thin one.
+ */
+[data-theme='system'] [data-slot='message-scroller-viewport'] {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
 }

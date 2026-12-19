@@ -19,6 +19,7 @@ Shared UI components for North Foundry frontends.
 - [Input](src/components/input/) — Single-line text entry.
 - [InputGroup](src/components/input-group/) — A field that joins an input or textarea with icons, text and buttons.
 - [Label](src/components/label/) — Accessible labels for form controls.
+- [MessageScroller](src/components/message-scroller/) — A chat thread that follows new messages and keeps the reading position.
 - [NorthArrow](src/components/north-arrow/) — The North Foundry brand mark.
 - [NumberField](src/components/number-field/) — A text box for a number, stepped with buttons, the keyboard or the wheel.
 - [Popover](src/components/popover/) — A floating panel opened from a control, for content that needs room.
