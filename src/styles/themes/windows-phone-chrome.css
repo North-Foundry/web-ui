@@ -1,14 +1,16 @@
 /*
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push
- * buttons — square frames in the text colour that fill with the accent while pressed.
+ * buttons — square frames in the text colour that fill with the accent while pressed — and its
+ * square grey text boxes.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
  * follows the scheme it is placed in. The rules are deliberately outside any cascade layer: they
  * must win over the components' Tailwind utilities, which live in the `utilities` layer.
  *
- * Metro has no shadows, gradients or rounded corners; keyboard focus is a dotted rectangle in the
- * text colour, as on Windows 8.
+ * Text boxes carry their own colours inside a page of the other one, so they remap the text and
+ * control tokens for what they hold. Metro has no shadows, gradients or rounded corners; keyboard
+ * focus is a dotted rectangle in the text colour, as on Windows 8.
  */
 
 /*
@@ -181,4 +183,61 @@
 /* An icon button in a field keeps to the field's height. */
 [data-theme='windows-phone'] [data-slot='input-group'] [data-slot='button'] {
   min-width: 0;
+}
+
+/*
+ * Text boxes, after the phone's: square and light grey on the dark theme, pale grey on the light
+ * one, with dark text. Focused, the box turns white, framed in white on the dark theme and in the
+ * text colour on the light one, as the phone's edit border was; invalid, the frame is red;
+ * disabled, it empties to a grey frame. A field's own colours apply to whatever it holds, so the
+ * text and control tokens are remapped inside it.
+ */
+[data-theme='windows-phone']
+  :is([data-slot='input'], [data-slot='textarea'], [data-slot='input-group']) {
+  --background: var(--field-focus);
+  --foreground: var(--field-foreground);
+  --muted-foreground: var(--field-placeholder);
+  --faint-foreground: var(--field-placeholder);
+  --control-edge: var(--field-foreground);
+  --control-foreground: var(--field-foreground);
+  --control-hover: color-mix(in oklab, var(--field-foreground) 12%, transparent);
+  --accent: color-mix(in oklab, var(--field-foreground) 12%, transparent);
+  --accent-foreground: var(--field-foreground);
+
+  border: 2px solid var(--field);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--field-foreground);
+  box-shadow: none;
+  transition: none;
+
+  &:is(:focus-visible, :has(:focus-visible), :focus) {
+    border-color: var(--field-focus-edge);
+    background: var(--field-focus);
+    box-shadow: none;
+  }
+
+  &:is([aria-invalid='true'], :has([aria-invalid='true'])) {
+    border-color: var(--destructive);
+    box-shadow: none;
+  }
+
+  &:is(:disabled, :has(:is(input, textarea):disabled)) {
+    border-color: var(--control-disabled);
+    background: transparent;
+    color: var(--control-disabled);
+    opacity: 1;
+  }
+}
+
+[data-theme='windows-phone'] :is([data-slot='input'], [data-slot='textarea'])::selection,
+[data-theme='windows-phone'] [data-slot='input-group-control']::selection {
+  background: var(--selection);
+  color: var(--selection-foreground);
+}
+
+[data-theme='windows-phone'] [data-slot='input-group'] [data-slot='input-group-control'] {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }

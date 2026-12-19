@@ -133,9 +133,10 @@
   --control-hover: color-mix(in oklab, var(--nf-graphite-25) 13%, transparent);
   --control-disabled: color-mix(in srgb, var(--nf-graphite-25) 40%, var(--nf-black));
 
-  /* Text boxes are light grey with black text, and turn white while focused. */
+  /* Text boxes are light grey with black text, and turn white, frame included, while focused. */
   --field: var(--nf-silver-200);
   --field-focus: var(--nf-graphite-25);
+  --field-focus-edge: var(--nf-graphite-25);
   --field-foreground: var(--nf-black);
   --field-placeholder: var(--nf-sand-650);
 
@@ -233,9 +234,10 @@
   --control-hover: color-mix(in oklab, var(--nf-black) 8%, transparent);
   --control-disabled: color-mix(in srgb, var(--nf-black) 30%, var(--nf-graphite-25));
 
-  /* Text boxes are a pale grey and turn white while focused. */
+  /* Text boxes are a pale grey and turn white inside a frame in the text colour while focused. */
   --field: color-mix(in srgb, var(--nf-black) 15%, var(--nf-graphite-25));
   --field-focus: var(--nf-graphite-25);
+  --field-focus-edge: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
   --field-foreground: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
   --field-placeholder: var(--nf-sand-650);
 
