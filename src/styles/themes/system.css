@@ -1,9 +1,9 @@
 /*
- * System 6 theme — the classic Mac desktop after system.css: black ink on white, one-pixel
+ * System theme — the classic Mac desktop after system.css: black ink on white, one-pixel
  * frames, round-cornered push buttons, striped title bars and a dithered grey where the screen had
  * no grey.
  *
- * Active on any element with `data-theme="system-6"`, usually `<html>`. It defines the same
+ * Active on any element with `data-theme="system"`, usually `<html>`. It defines the same
  * semantic contract as `north-foundry.css`, in the same two colour schemes:
  *
  * - dark, the same screen inverted, white ink on black, on the themed element and on any `.dark`
@@ -11,12 +11,12 @@
  * - paper, the classic black-and-white screen, on any `.paper` element inside it or on the themed
  *   element itself.
  *
- * Every selector carries `[data-theme='system-6']`, so each one outranks its North Foundry
+ * Every selector carries `[data-theme='system']`, so each one outranks its North Foundry
  * counterpart and the scheme classes nest as they do there. Besides the shared contract, control
  * scale included, it adds chrome tokens (`--control-face`, `--control-foreground`,
  * `--control-edge`, `--control-edge-disabled`, `--field`, `--field-disabled`, `--dither`,
  * `--window-body`, `--window-title-font`, `--caption-font`, `--scroll-arrow-*`) that only
- * `system-6-chrome.css` reads. This file only refers to primitives.
+ * `system-chrome.css` reads. This file only refers to primitives.
  *
  * The screen of System 6 is one bit deep: every colour here is the ink or the paper, and the
  * greys system.css uses for disabled text and inactive titles. Where the Mac drew grey, the chrome
@@ -25,13 +25,13 @@
  * Credits: built on system.css by Sakun Acharige (https://github.com/sakofchit/system.css). MIT
  * licence, copyright 2022 Sakun Acharige; the notice is in the package's `THIRD_PARTY_NOTICES.md`.
  * The text is set in Giles Booth's ChiKareGo2 and FindersKeepers (Creative Commons Attribution, see
- * `fonts/system-6/LICENSE`). The dark scheme, the switch, the tabs, the badges, the toasts, the
+ * `fonts/system/LICENSE`). The dark scheme, the switch, the tabs, the badges, the toasts, the
  * date picker, the number field, the slider, the tree view and the spinner are North Foundry's own
  * designs.
  */
 
 /* Shared by both schemes. */
-[data-theme='system-6'] {
+[data-theme='system'] {
   /* System 6 draws windows, fields and menus square; only push buttons round their corners. */
   --radius: 0;
 
@@ -60,9 +60,9 @@
 }
 
 /* Dark scheme: the paper scheme inverted. */
-[data-theme='system-6'],
-[data-theme='system-6'].dark,
-[data-theme='system-6'] .dark {
+[data-theme='system'],
+[data-theme='system'].dark,
+[data-theme='system'] .dark {
   color-scheme: dark;
 
   /* Surfaces and text. */
@@ -112,7 +112,7 @@
   --selection-foreground: var(--nf-black);
 
   --annotation: var(--nf-graphite-25);
-  --float-shadow: var(--nf-shadow-float-system-6-dark);
+  --float-shadow: var(--nf-shadow-float-system-dark);
 
   --scrim: color-mix(in oklab, var(--nf-black) 60%, transparent);
 
@@ -159,8 +159,8 @@
 }
 
 /* Paper scheme: the classic black-and-white screen. */
-[data-theme='system-6'].paper,
-[data-theme='system-6'] .paper {
+[data-theme='system'].paper,
+[data-theme='system'] .paper {
   color-scheme: light;
 
   /* Surfaces and text. */
@@ -210,7 +210,7 @@
   --selection-foreground: var(--nf-graphite-25);
 
   --annotation: var(--nf-black);
-  --float-shadow: var(--nf-shadow-float-system-6);
+  --float-shadow: var(--nf-shadow-float-system);
 
   --scrim: color-mix(in oklab, var(--nf-black) 30%, transparent);
 

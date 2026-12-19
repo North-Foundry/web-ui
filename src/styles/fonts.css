@@ -5,9 +5,9 @@
  * The XP theme's faces come from XP.css 0.2.6 by Adam Hammad (MIT, see `fonts/xp/LICENSE`): the
  * pixelated MS Sans Serif it sets every control in, and Perfect DOS VGA 437 for code.
  *
- * The System 6 theme's faces are Giles Booth's recreations of the classic Mac OS system fonts,
+ * The System theme's faces are Giles Booth's recreations of the classic Mac OS system fonts,
  * ChiKareGo2 after Chicago 12 and FindersKeepers after Geneva 9 (Creative Commons Attribution, see
- * `fonts/system-6/LICENSE`), as system.css 0.1.11 by Sakun Acharige bundles them.
+ * `fonts/system/LICENSE`), as system.css 0.1.11 by Sakun Acharige bundles them.
  *
  * A browser downloads a face only when a page uses it, so other themes pay nothing for them.
  */
@@ -37,7 +37,7 @@
 
 @font-face {
   font-family: ChiKareGo2;
-  src: url('./fonts/system-6/chikarego2.woff2') format('woff2');
+  src: url('./fonts/system/chikarego2.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -45,7 +45,7 @@
 
 @font-face {
   font-family: FindersKeepers;
-  src: url('./fonts/system-6/finders-keepers.woff2') format('woff2');
+  src: url('./fonts/system/finders-keepers.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;

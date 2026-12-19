@@ -1,10 +1,10 @@
 /*
- * System 6 theme chrome: the shapes that colour tokens cannot carry — push buttons with stepped
+ * System theme chrome: the shapes that colour tokens cannot carry — push buttons with stepped
  * round corners and a heavy ring around the default one, one-pixel frames, striped title bars,
  * menus with a hard shadow and the dithered grey of a one-bit screen.
  *
- * Applies only inside `[data-theme='system-6']` and finds components by their `data-slot` (and,
- * for buttons, `data-variant`). It reads the chrome tokens of `system-6.css`, so it follows the
+ * Applies only inside `[data-theme='system']` and finds components by their `data-slot` (and,
+ * for buttons, `data-variant`). It reads the chrome tokens of `system.css`, so it follows the
  * scheme it is placed in. The rules are deliberately outside any cascade layer: they must win over
  * the components' Tailwind utilities, which live in the `utilities` layer.
  *
@@ -24,7 +24,7 @@
  * it again. The stepped corners are shared as mask lists: `--s6-round` fills a push button's
  * outline, `--s6-round-inner` the face inside its one-pixel frame.
  */
-[data-theme='system-6'] {
+[data-theme='system'] {
   --s6-px: linear-gradient(#000 0 0);
   --s6-round:
     var(--s6-px) center / calc(100% - 8px) 100% no-repeat,
@@ -46,7 +46,7 @@
  * `as-child` carries the trigger's `data-slot`, so any `*-trigger` with a button variant counts
  * too, and toast actions take the same face.
  */
-[data-theme='system-6']
+[data-theme='system']
   :is(
     :is(
       [data-slot='button'],
@@ -123,7 +123,7 @@
  * Mask layers composite from the bottom up: the ring's filled outline, then the gap toggled out of
  * it in columns that never overlap, then the button's own outline added back inside.
  */
-[data-theme='system-6']
+[data-theme='system']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action']
@@ -149,7 +149,7 @@
  * Ghost buttons are the Mac's bare clickable text and icons: nothing at rest, inverted in a square
  * while pressed. Links are underlined ink.
  */
-[data-theme='system-6'] [data-slot='button'][data-variant='ghost'] {
+[data-theme='system'] [data-slot='button'][data-variant='ghost'] {
   border-radius: 0;
   font-weight: 400;
   transition: none;
@@ -170,7 +170,7 @@
   }
 }
 
-[data-theme='system-6'] [data-slot='button'][data-variant='link'] {
+[data-theme='system'] [data-slot='button'][data-variant='link'] {
   color: var(--link);
   font-weight: 400;
   text-decoration: underline;
@@ -181,7 +181,7 @@
  * The Mac drew no focus on a button; keyboard focus here is a dotted rectangle inside the frame,
  * in the label's colour, and just outside a link's text.
  */
-[data-theme='system-6']
+[data-theme='system']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -194,7 +194,7 @@
   box-shadow: none;
 }
 
-[data-theme='system-6'] [data-slot='button'][data-variant='link']:focus-visible {
+[data-theme='system'] [data-slot='button'][data-variant='link']:focus-visible {
   outline-offset: 1px;
 }
 
@@ -202,7 +202,7 @@
  * Button proportions after system.css: a push button is at least 59 pixels wide for a 20-pixel
  * height, kept in step with the control scale, with room for the rounded ends.
  */
-[data-theme='system-6']
+[data-theme='system']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -228,7 +228,7 @@
   }
 }
 
-[data-theme='system-6'] [data-slot='input-group'] [data-slot='button'] {
+[data-theme='system'] [data-slot='input-group'] [data-slot='button'] {
   min-width: 0;
 }
 
@@ -237,7 +237,7 @@
  * focus by the caret alone; here focus thickens the frame to two pixels. A disabled field greys
  * its frame and text; an invalid one doubles its frame one pixel outside.
  */
-[data-theme='system-6']
+[data-theme='system']
   :is(
     [data-slot='input'],
     [data-slot='number-field-input'],
@@ -275,7 +275,7 @@
 }
 
 /* A chat input is a large text field: the same white face, frame and focus. */
-[data-theme='system-6'] [data-slot='chat-input'] {
+[data-theme='system'] [data-slot='chat-input'] {
   border: 1px solid var(--control-edge);
   border-radius: 0;
   background: var(--field);
@@ -287,14 +287,14 @@
 }
 
 /* The selection inside a field is the ink inverted, as on the Mac. */
-[data-theme='system-6']
+[data-theme='system']
   :is([data-slot='input'], [data-slot='textarea'], [data-slot='number-field-input'])::selection,
-[data-theme='system-6'] [data-slot='input-group-control']::selection {
+[data-theme='system'] [data-slot='input-group-control']::selection {
   background: var(--selection);
   color: var(--selection-foreground);
 }
 
-[data-theme='system-6']
+[data-theme='system']
   :is(
     [data-slot='input'],
     [data-slot='number-field-input'],
@@ -303,7 +303,7 @@
   padding: 2px 5px;
 }
 
-[data-theme='system-6'] [data-slot='input-group'] {
+[data-theme='system'] [data-slot='input-group'] {
   & [data-slot='input-group-control'] {
     padding: 2px 5px;
     border: 0;
@@ -331,7 +331,7 @@
  * lower right, and the Mac's solid triangle in place of the chevron. Keyboard focus inverts the
  * value, as system.css's focused fields do; an open list is drawn over the field like a menu.
  */
-[data-theme='system-6']
+[data-theme='system']
   :is(
     [data-slot='select-trigger'],
     [data-slot='combobox-trigger'],
@@ -377,13 +377,13 @@
  * Field sets with a legend are the Mac's group boxes: a one-pixel frame with the legend set into
  * its top line. Labels sit just above their controls.
  */
-[data-theme='system-6'] [data-slot='field-set']:has(> [data-slot='field-legend']) {
+[data-theme='system'] [data-slot='field-set']:has(> [data-slot='field-legend']) {
   padding: 0.5rem 0.75rem 0.75rem;
   border: 1px solid var(--control-edge);
   border-radius: 0;
 }
 
-[data-theme='system-6'] [data-slot='field-legend'] {
+[data-theme='system'] [data-slot='field-legend'] {
   margin-bottom: 0.375rem;
   padding-inline: 4px;
   color: var(--foreground);
@@ -393,17 +393,17 @@
 }
 
 /* Descriptions and small print are set in Geneva, as the Mac set its secondary text. */
-[data-theme='system-6'] :is([data-slot='field-description'], [data-slot='field-error']) {
+[data-theme='system'] :is([data-slot='field-description'], [data-slot='field-error']) {
   font-family: var(--caption-font);
 }
 
 /* Rules between fields are dotted, the Mac's grey line. */
-[data-theme='system-6'] [data-slot='field-separator-line'] {
+[data-theme='system'] [data-slot='field-separator-line'] {
   background: repeating-linear-gradient(90deg, var(--control-edge) 0 1px, transparent 1px 2px);
 }
 
 /* A choice card is a framed box whose frame thickens once its control is checked. */
-[data-theme='system-6'] [data-slot='field-label']:has(> [data-slot='field']) {
+[data-theme='system'] [data-slot='field-label']:has(> [data-slot='field']) {
   border-color: var(--control-edge);
   border-radius: 0;
 
@@ -420,7 +420,7 @@
  * or pressed, the frame doubles. Radio buttons are the Mac's 12-pixel circle with a six-pixel dot,
  * its ring thickening at the same moments, as in system.css. Both grey out when disabled.
  */
-[data-theme='system-6'] [data-slot='checkbox'] {
+[data-theme='system'] [data-slot='checkbox'] {
   width: 12px;
   height: 12px;
   border: 1px solid var(--control-edge);
@@ -448,7 +448,7 @@
   }
 }
 
-[data-theme='system-6'] [data-slot='radio-group-item'] {
+[data-theme='system'] [data-slot='radio-group-item'] {
   position: relative;
   width: 12px;
   height: 12px;
@@ -490,7 +490,7 @@
   }
 }
 
-[data-theme='system-6'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
+[data-theme='system'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
   &[aria-invalid='true'] {
     outline: 1px solid var(--destructive);
     outline-offset: 1px;
@@ -499,11 +499,11 @@
 }
 
 /* A radio button's invalid outline follows its circle. */
-[data-theme='system-6'] [data-slot='radio-group-item'][aria-invalid='true'] {
+[data-theme='system'] [data-slot='radio-group-item'][aria-invalid='true'] {
   border-radius: 50%;
 }
 
-[data-theme='system-6']
+[data-theme='system']
   :is(
     [data-slot='checkbox-check-mark'],
     [data-slot='checkbox-mixed-mark'],
@@ -519,18 +519,18 @@
   }
 }
 
-[data-theme='system-6'] [data-slot='checkbox-check-mark'] {
+[data-theme='system'] [data-slot='checkbox-check-mark'] {
   width: 10px;
   height: 10px;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h1v1h-1zM9 0h1v1h-1zM1 1h1v1h-1zM8 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM3 3h1v1h-1zM6 3h1v1h-1zM4 4h2v1h-2zM4 5h2v1h-2zM3 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM7 7h1v1h-1zM1 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
-[data-theme='system-6'] [data-slot='checkbox-mixed-mark'] {
+[data-theme='system'] [data-slot='checkbox-mixed-mark'] {
   width: 6px;
   height: 2px;
 }
 
-[data-theme='system-6'] [data-slot='radio-group-dot'] {
+[data-theme='system'] [data-slot='radio-group-dot'] {
   width: 6px;
   height: 6px;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M1 0h4v1h-4zM0 1h6v1h-6zM0 2h6v1h-6zM0 3h6v1h-6zM0 4h6v1h-6zM1 5h4v1h-4z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
@@ -541,7 +541,7 @@
  * white knob the size of a scroll box. Switched on, the track fills with ink. It changes state at
  * once, like every control of the period.
  */
-[data-theme='system-6'] [data-slot='switch'] {
+[data-theme='system'] [data-slot='switch'] {
   width: 30px;
   height: 16px;
   padding: 1px;
@@ -576,7 +576,7 @@
   }
 }
 
-[data-theme='system-6'] [data-slot='switch-thumb'] {
+[data-theme='system'] [data-slot='switch-thumb'] {
   width: 12px;
   height: 12px;
   border: 1px solid var(--control-edge);
@@ -603,7 +603,7 @@
  * open with the Mac's solid disclosure triangle, pointing right when closed and down when open.
  * Rows carry no icons or connector lines, and the selected row's label inverts.
  */
-[data-theme='system-6'] [data-slot='tree-view'] {
+[data-theme='system'] [data-slot='tree-view'] {
   gap: 0;
   padding: 4px 6px;
   border: 1px solid var(--control-edge);
@@ -613,7 +613,7 @@
   box-shadow: none;
 }
 
-[data-theme='system-6'] [data-slot='tree-view-item'] {
+[data-theme='system'] [data-slot='tree-view-item'] {
   height: calc(var(--control-leading) + 2px);
   border-radius: 0;
   background: none;
@@ -641,15 +641,15 @@
   }
 }
 
-[data-theme='system-6'] [data-slot='tree-view-label'] {
+[data-theme='system'] [data-slot='tree-view-label'] {
   padding-inline: 2px;
 }
 
-[data-theme='system-6'] [data-slot='tree-view-icon'] {
+[data-theme='system'] [data-slot='tree-view-icon'] {
   display: none;
 }
 
-[data-theme='system-6'] [data-slot='tree-view-chevron'] {
+[data-theme='system'] [data-slot='tree-view-chevron'] {
   width: 5px;
   height: 9px;
   background: currentColor;
@@ -669,11 +669,11 @@
  * Tabs, which System 6 lacks: our own design from its frames, a row of framed white tabs standing
  * on a framed panel. The chosen tab is taller and open at its foot, so it joins the panel.
  */
-[data-theme='system-6'] [data-slot='tabs'] {
+[data-theme='system'] [data-slot='tabs'] {
   gap: 0;
 }
 
-[data-theme='system-6'] [data-slot='tabs-list'] {
+[data-theme='system'] [data-slot='tabs-list'] {
   position: relative;
   align-items: flex-end;
   gap: 0;
@@ -684,7 +684,7 @@
   background: none;
 }
 
-[data-theme='system-6'] [data-slot='tabs-trigger'] {
+[data-theme='system'] [data-slot='tabs-trigger'] {
   position: relative;
   z-index: 1;
   flex: none;
@@ -720,7 +720,7 @@
   }
 }
 
-[data-theme='system-6'] [data-slot='tabs-content'] {
+[data-theme='system'] [data-slot='tabs-content'] {
   position: relative;
   z-index: 2;
   border: 1px solid var(--control-edge);
@@ -734,7 +734,7 @@
  * with the Mac's dithered grey, ended by a one-pixel ink line. Without a value it is the Mac's
  * barber pole, diagonal ink stripes marching along.
  */
-[data-theme='system-6'] [data-slot='progress'] {
+[data-theme='system'] [data-slot='progress'] {
   overflow: hidden;
   height: 12px;
   border: 1px solid var(--control-edge);
@@ -742,7 +742,7 @@
   background: var(--field);
 }
 
-[data-theme='system-6'] [data-slot='progress-indicator'] {
+[data-theme='system'] [data-slot='progress-indicator'] {
   width: var(--progress-value);
   translate: none;
   border-radius: 0;
@@ -773,7 +773,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-theme='system-6'] [data-slot='progress-indicator'] {
+  [data-theme='system'] [data-slot='progress-indicator'] {
     animation: none;
   }
 }
@@ -782,7 +782,7 @@
  * Spinners: our own drawing of the Mac's wristwatch pointer, a white face in an ink case and
  * strap, whose hand sweeps round in eight steps. With reduced motion the hand rests at twelve.
  */
-[data-theme='system-6'] [data-slot='spinner'] {
+[data-theme='system'] [data-slot='spinner'] {
   position: relative;
   aspect-ratio: 14 / 16;
   height: auto;
@@ -825,7 +825,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-theme='system-6'] [data-slot='spinner']::after {
+  [data-theme='system'] [data-slot='spinner']::after {
     animation: none;
   }
 }
@@ -835,7 +835,7 @@
  * destructive badges are inverted ink, the secondary one a framed white label and the outline one
  * a dotted frame. As a link, a badge inverts while pressed.
  */
-[data-theme='system-6'] [data-slot='badge'] {
+[data-theme='system'] [data-slot='badge'] {
   padding: 0 5px;
   border: 1px solid var(--control-edge);
   border-radius: 0;
@@ -880,7 +880,7 @@
  * Tooltips, after the Mac's help balloons: a white label in an ink frame with the hard shadow of a
  * menu, set in Geneva. They appear and vanish at once and have no tail.
  */
-[data-theme='system-6'] [data-slot='tooltip-content'] {
+[data-theme='system'] [data-slot='tooltip-content'] {
   --tw-enter-scale: 1;
   --tw-exit-scale: 1;
   --tw-enter-translate-x: 0;
@@ -908,7 +908,7 @@
  * are push buttons and the close box is a title bar's. vue-sonner's parts carry its own attributes
  * rather than `data-slot`.
  */
-[data-theme='system-6'] [data-sonner-toast] {
+[data-theme='system'] [data-sonner-toast] {
   gap: 0.5rem;
   padding: 0.5rem 0.75rem 0.625rem;
   border: 1px solid var(--control-edge);
@@ -961,7 +961,7 @@
  * the Mac's starburst while pressed. Dialogs set it at the left end of their title bar; toasts at
  * their top left.
  */
-[data-theme='system-6']
+[data-theme='system']
   :is(
     [data-slot='dialog-close-button'],
     [data-sonner-toast] [data-close-button]
@@ -1018,15 +1018,15 @@
  * and square days, the chosen one inverted and today framed. The months and years the heading
  * zooms out to are drawn like the days. Nothing zooms or slides: the panel and the views appear.
  */
-[data-theme='system-6'] [data-slot='date-picker-icon'] {
+[data-theme='system'] [data-slot='date-picker-icon'] {
   display: none;
 }
 
-[data-theme='system-6'] [data-slot='date-picker-value'] {
+[data-theme='system'] [data-slot='date-picker-value'] {
   align-self: center;
 }
 
-[data-theme='system-6'] [data-slot='date-picker-content'] {
+[data-theme='system'] [data-slot='date-picker-content'] {
   --tw-enter-scale: 1;
   --tw-exit-scale: 1;
   --tw-enter-translate-y: 0;
@@ -1040,12 +1040,12 @@
   animation: none;
 }
 
-[data-theme='system-6'] [data-slot='date-picker-calendar'] {
+[data-theme='system'] [data-slot='date-picker-calendar'] {
   padding: 0 0 0.5rem;
   background: var(--window-body);
 }
 
-[data-theme='system-6'] [data-slot='date-picker-header'] {
+[data-theme='system'] [data-slot='date-picker-header'] {
   margin: 0 0 2px;
   padding: 3px 4px;
   border-bottom: 1px solid var(--control-edge);
@@ -1116,22 +1116,22 @@
   }
 }
 
-[data-theme='system-6'] [data-slot='date-picker-body'] {
+[data-theme='system'] [data-slot='date-picker-body'] {
   margin: 0.25rem 0.5rem 0;
 }
 
-[data-theme='system-6'] [data-slot='date-picker-grid'] {
+[data-theme='system'] [data-slot='date-picker-grid'] {
   width: auto;
 }
 
-[data-theme='system-6'] [data-slot='date-picker-periods'] {
+[data-theme='system'] [data-slot='date-picker-periods'] {
   --tw-enter-scale: 1;
 
   gap: 2px;
   animation-duration: 0s;
 }
 
-[data-theme='system-6'] [data-slot='date-picker-weekday'] {
+[data-theme='system'] [data-slot='date-picker-weekday'] {
   width: auto;
   padding: 0 0 2px;
   background: repeating-linear-gradient(90deg, var(--control-edge) 0 1px, transparent 1px 2px)
@@ -1140,11 +1140,11 @@
   font-size: var(--control-text);
 }
 
-[data-theme='system-6'] [data-slot='date-picker-cell'] {
+[data-theme='system'] [data-slot='date-picker-cell'] {
   padding: 0;
 }
 
-[data-theme='system-6']
+[data-theme='system']
   :is([data-slot='date-picker-day'], [data-slot='date-picker-period']) {
   width: 1.75rem;
   height: 1.375rem;
@@ -1183,20 +1183,20 @@
   }
 }
 
-[data-theme='system-6'] [data-slot='date-picker-period'] {
+[data-theme='system'] [data-slot='date-picker-period'] {
   width: auto;
   height: auto;
   margin: 0;
 }
 
-[data-theme='system-6'] [data-slot='date-picker-footer'] {
+[data-theme='system'] [data-slot='date-picker-footer'] {
   justify-content: flex-start;
   margin: 0.375rem 0.5rem 0;
   padding: 0;
   border: 0;
 }
 
-[data-theme='system-6'] [data-slot='date-picker-today'] {
+[data-theme='system'] [data-slot='date-picker-today'] {
   display: flex;
   align-items: center;
   gap: 0.375rem;
@@ -1228,12 +1228,12 @@
  * field's right edge, each with a small solid triangle. Pressed, a box inverts; at its limit, its
  * triangle greys.
  */
-[data-theme='system-6'] [data-slot='number-field-input'] {
+[data-theme='system'] [data-slot='number-field-input'] {
   padding-right: 1.25rem;
   text-align: left;
 }
 
-[data-theme='system-6']
+[data-theme='system']
   :is(
     [data-slot='number-field-increment'],
     [data-slot='number-field-decrement']
@@ -1273,13 +1273,13 @@
   }
 }
 
-[data-theme='system-6'] [data-slot='number-field-increment'] {
+[data-theme='system'] [data-slot='number-field-increment'] {
   top: 1px;
   bottom: 50%;
   border-bottom-width: 1px;
 }
 
-[data-theme='system-6'] [data-slot='number-field-decrement'] {
+[data-theme='system'] [data-slot='number-field-decrement'] {
   top: 50%;
   bottom: 1px;
 
@@ -1292,7 +1292,7 @@
  * Sliders, which System 6 lacks: our own design, a framed white groove filling with ink up to a
  * framed white thumb the shape of a scroll box. Pressed, the thumb inverts.
  */
-[data-theme='system-6'] [data-slot='slider-track'] {
+[data-theme='system'] [data-slot='slider-track'] {
   box-sizing: border-box;
   border: 1px solid var(--control-edge);
   border-radius: 0;
@@ -1307,12 +1307,12 @@
   }
 }
 
-[data-theme='system-6'] [data-slot='slider-range'] {
+[data-theme='system'] [data-slot='slider-range'] {
   border-radius: 0;
   background: var(--control-edge);
 }
 
-[data-theme='system-6'] [data-slot='slider-thumb'] {
+[data-theme='system'] [data-slot='slider-thumb'] {
   width: 12px;
   height: 16px;
   border: 1px solid var(--control-edge);
@@ -1347,7 +1347,7 @@
  * right, rows set in Chicago and inverted when highlighted. Drop-down lists are the Mac's pop-up
  * menus, drawn the same way. Like every panel of the period, they appear and vanish at once.
  */
-[data-theme='system-6']
+[data-theme='system']
   :is(
     [data-slot='select-content'],
     [data-slot='dropdown-menu-content'],
@@ -1372,17 +1372,17 @@
   animation: none;
 }
 
-[data-theme='system-6'] [data-slot='popover-content'] {
+[data-theme='system'] [data-slot='popover-content'] {
   padding: 0.75rem;
 }
 
-[data-theme='system-6']
+[data-theme='system']
   :is([data-slot='select-viewport'], [data-slot='combobox-viewport']) {
   padding: 0;
 }
 
 /* A submenu opens over the edge of its menu, its first row level with the row that opened it. */
-[data-theme='system-6'] [data-slot='dropdown-menu-sub-content'] {
+[data-theme='system'] [data-slot='dropdown-menu-sub-content'] {
   &[data-side='right'] {
     translate: -2px -1px;
   }
@@ -1396,7 +1396,7 @@
  * Every row keeps a column on the left for its mark, as the Mac's menus do, and room on the right
  * for a submenu arrow. A highlighted row, or one whose submenu is open, is inverted throughout.
  */
-[data-theme='system-6']
+[data-theme='system']
   :is(
     [data-slot='dropdown-menu-item'],
     [data-slot='dropdown-menu-checkbox-item'],
@@ -1434,7 +1434,7 @@
   }
 }
 
-[data-theme='system-6']
+[data-theme='system']
   :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'])
   > svg:first-child {
   position: absolute;
@@ -1443,7 +1443,7 @@
   translate: 0 -50%;
 }
 
-[data-theme='system-6']
+[data-theme='system']
   :is(
     [data-slot='dropdown-menu-radio-indicator'],
     [data-slot='dropdown-menu-checkbox-indicator']
@@ -1453,7 +1453,7 @@
 }
 
 /* A chosen radio row shows a small round dot in the mark column. */
-[data-theme='system-6'] [data-slot='dropdown-menu-radio-dot'] {
+[data-theme='system'] [data-slot='dropdown-menu-radio-dot'] {
   width: 6px;
   height: 6px;
   background: currentColor;
@@ -1468,7 +1468,7 @@
  * A checked row, and the chosen row of a pop-up menu, shows the Mac's check mark; a submenu's
  * arrow is its small solid triangle. Both are masks in the row's text colour.
  */
-[data-theme='system-6'] [data-slot='dropdown-menu-check'] {
+[data-theme='system'] [data-slot='dropdown-menu-check'] {
   width: 7px;
   height: 6px;
   background: currentColor;
@@ -1479,7 +1479,7 @@
   }
 }
 
-[data-theme='system-6'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
+[data-theme='system'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
   & > span.absolute {
     left: 0;
     width: 1.375rem;
@@ -1498,7 +1498,7 @@
   }
 }
 
-[data-theme='system-6'] [data-slot='dropdown-menu-sub-arrow'] {
+[data-theme='system'] [data-slot='dropdown-menu-sub-arrow'] {
   position: absolute;
   top: 50%;
   right: 6px;
@@ -1514,19 +1514,19 @@
 }
 
 /* Shortcuts are plain text in the row's colour, in their own column after the label. */
-[data-theme='system-6'] [data-slot='dropdown-menu-shortcut'] {
+[data-theme='system'] [data-slot='dropdown-menu-shortcut'] {
   padding-left: 2rem;
   color: inherit;
   font-size: inherit;
   letter-spacing: normal;
 }
 
-[data-theme='system-6'] [data-slot='dropdown-menu-content'] > :not([data-slot]) {
+[data-theme='system'] [data-slot='dropdown-menu-content'] > :not([data-slot]) {
   padding-left: 1.375rem;
 }
 
 /* Group headings, which the Mac's menus lack, are dimmed captions in Geneva. */
-[data-theme='system-6'] :is([data-slot='dropdown-menu-label'], [data-slot='select-label']) {
+[data-theme='system'] :is([data-slot='dropdown-menu-label'], [data-slot='select-label']) {
   padding: 2px 0.5rem 1px 1.375rem;
   color: var(--muted-foreground);
   font-family: var(--caption-font);
@@ -1535,7 +1535,7 @@
 }
 
 /* A heading that carries an avatar is the account the menu belongs to: an inverted band. */
-[data-theme='system-6'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
+[data-theme='system'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
   margin: 0 0 1px;
   padding: 0.5rem 0.625rem;
   background: var(--control-edge);
@@ -1552,14 +1552,14 @@
   }
 }
 
-[data-theme='system-6']
+[data-theme='system']
   [data-slot='dropdown-menu-label']:has([data-slot='avatar'])
   + [data-slot='dropdown-menu-separator'] {
   display: none;
 }
 
 /* Separators are the Mac's dotted grey line. */
-[data-theme='system-6']
+[data-theme='system']
   :is([data-slot='dropdown-menu-separator'], [data-slot='select-separator']) {
   height: 1px;
   margin: 2px 0;
@@ -1567,7 +1567,7 @@
 }
 
 /* Segments are framed boxes in a row; the chosen one is inverted. */
-[data-theme='system-6']
+[data-theme='system']
   [data-slot='dropdown-menu-radio-item'][data-appearance='segment'] {
   border: 1px solid var(--control-edge);
   border-radius: 0;
@@ -1591,7 +1591,7 @@
  * A pop-up menu opens over its field rather than below it, as the Mac's did; here it lines up with
  * the field's edges. Long lists scroll with the Mac's scroll bar instead of scroll arrows.
  */
-[data-theme='system-6']
+[data-theme='system']
   :is([data-slot='select-content'], [data-slot='combobox-content']) {
   translate: none;
 
@@ -1604,7 +1604,7 @@
   }
 }
 
-[data-theme='system-6']
+[data-theme='system']
   :is(
     [data-slot='select-scroll-up-button'],
     [data-slot='select-scroll-down-button']
@@ -1612,15 +1612,15 @@
   display: none;
 }
 
-[data-theme='system-6'] [data-reka-select-viewport] {
+[data-theme='system'] [data-reka-select-viewport] {
   scrollbar-width: auto;
 }
 
-[data-theme='system-6'] [data-reka-select-viewport]::-webkit-scrollbar {
+[data-theme='system'] [data-reka-select-viewport]::-webkit-scrollbar {
   display: block;
 }
 
-[data-theme='system-6'] [data-slot='combobox-search'] {
+[data-theme='system'] [data-slot='combobox-search'] {
   margin: 0 0 1px;
   border: 0;
   border-bottom: 1px solid var(--control-edge);
@@ -1639,7 +1639,7 @@
  * system.css's `modal-dialog`: no title bar, and a three-pixel frame inside the one-pixel edge.
  * Windows appear where they open, without zooming.
  */
-[data-theme='system-6']
+[data-theme='system']
   :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
   --s6-dialog-margin: 1rem;
   --tw-enter-scale: 1;
@@ -1652,7 +1652,7 @@
   box-shadow: var(--float-shadow);
 }
 
-[data-theme='system-6'] [data-slot='alert-dialog-content'] {
+[data-theme='system'] [data-slot='alert-dialog-content'] {
   padding: calc(5px + var(--s6-dialog-margin));
   box-shadow:
     inset 0 0 0 2px var(--window-body),
@@ -1660,12 +1660,12 @@
     var(--float-shadow);
 }
 
-[data-theme='system-6'] [data-slot='alert-dialog-title'] {
+[data-theme='system'] [data-slot='alert-dialog-title'] {
   font-family: var(--window-title-font);
   font-weight: 400;
 }
 
-[data-theme='system-6'] [data-slot='dialog-content'] {
+[data-theme='system'] [data-slot='dialog-content'] {
   padding-top: 0;
 }
 
@@ -1673,7 +1673,7 @@
  * The title bar spans the window's width: the stripes are pseudo-elements on either side of the
  * title, which keeps a white gap of its own, and run to a pixel from the frame.
  */
-[data-theme='system-6'] [data-slot='dialog-title'] {
+[data-theme='system'] [data-slot='dialog-title'] {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -1699,7 +1699,7 @@
   }
 }
 
-[data-theme='system-6'] [data-slot='dialog-header'] {
+[data-theme='system'] [data-slot='dialog-header'] {
   gap: 0.375rem;
 }
 
@@ -1707,7 +1707,7 @@
  * The close box sits on the stripes near their left end, in a one-pixel white gap of its own: a
  * pixel above the stripes, which start eight pixels down the title bar.
  */
-[data-theme='system-6'] [data-slot='dialog-close-button'] {
+[data-theme='system'] [data-slot='dialog-close-button'] {
   top: 7px;
   right: auto;
   left: 8px;
@@ -1719,76 +1719,76 @@
  * the window's edge, and white arrow boxes in a one-pixel frame, heavier towards the track, holding
  * the hollow arrows, which fill with ink while pressed.
  */
-[data-theme='system-6']::-webkit-scrollbar,
-[data-theme='system-6'] ::-webkit-scrollbar {
+[data-theme='system']::-webkit-scrollbar,
+[data-theme='system'] ::-webkit-scrollbar {
   width: 22px;
   height: 22px;
   background: var(--control-face);
 }
 
-[data-theme='system-6']::-webkit-scrollbar-track,
-[data-theme='system-6'] ::-webkit-scrollbar-track {
+[data-theme='system']::-webkit-scrollbar-track,
+[data-theme='system'] ::-webkit-scrollbar-track {
   background: repeating-conic-gradient(var(--control-edge) 0 25%, var(--control-face) 0 50%) 0 0 /
     4px 4px;
 }
 
-[data-theme='system-6']::-webkit-scrollbar-track:vertical,
-[data-theme='system-6'] ::-webkit-scrollbar-track:vertical {
+[data-theme='system']::-webkit-scrollbar-track:vertical,
+[data-theme='system'] ::-webkit-scrollbar-track:vertical {
   border-left: 3px solid var(--control-edge);
 }
 
-[data-theme='system-6']::-webkit-scrollbar-track:horizontal,
-[data-theme='system-6'] ::-webkit-scrollbar-track:horizontal {
+[data-theme='system']::-webkit-scrollbar-track:horizontal,
+[data-theme='system'] ::-webkit-scrollbar-track:horizontal {
   border-top: 3px solid var(--control-edge);
 }
 
-[data-theme='system-6']::-webkit-scrollbar-thumb,
-[data-theme='system-6'] ::-webkit-scrollbar-thumb {
+[data-theme='system']::-webkit-scrollbar-thumb,
+[data-theme='system'] ::-webkit-scrollbar-thumb {
   border: 2px solid var(--control-edge);
   background: var(--control-face);
 }
 
-[data-theme='system-6']::-webkit-scrollbar-thumb:vertical,
-[data-theme='system-6'] ::-webkit-scrollbar-thumb:vertical {
+[data-theme='system']::-webkit-scrollbar-thumb:vertical,
+[data-theme='system'] ::-webkit-scrollbar-thumb:vertical {
   border-right: 0;
 }
 
-[data-theme='system-6']::-webkit-scrollbar-thumb:horizontal,
-[data-theme='system-6'] ::-webkit-scrollbar-thumb:horizontal {
+[data-theme='system']::-webkit-scrollbar-thumb:horizontal,
+[data-theme='system'] ::-webkit-scrollbar-thumb:horizontal {
   border-bottom: 0;
 }
 
-[data-theme='system-6']::-webkit-scrollbar-button,
-[data-theme='system-6'] ::-webkit-scrollbar-button {
+[data-theme='system']::-webkit-scrollbar-button,
+[data-theme='system'] ::-webkit-scrollbar-button {
   display: none;
 }
 
-[data-theme='system-6']::-webkit-scrollbar-button:start:decrement,
-[data-theme='system-6'] ::-webkit-scrollbar-button:start:decrement,
-[data-theme='system-6']::-webkit-scrollbar-button:end:increment,
-[data-theme='system-6'] ::-webkit-scrollbar-button:end:increment {
+[data-theme='system']::-webkit-scrollbar-button:start:decrement,
+[data-theme='system'] ::-webkit-scrollbar-button:start:decrement,
+[data-theme='system']::-webkit-scrollbar-button:end:increment,
+[data-theme='system'] ::-webkit-scrollbar-button:end:increment {
   display: block;
   background-color: var(--control-face);
   background-repeat: no-repeat;
 }
 
 /* The arrow box's frame thickens to three pixels on the side that meets the track. */
-[data-theme='system-6']::-webkit-scrollbar-button:vertical,
-[data-theme='system-6'] ::-webkit-scrollbar-button:vertical {
+[data-theme='system']::-webkit-scrollbar-button:vertical,
+[data-theme='system'] ::-webkit-scrollbar-button:vertical {
   width: 22px;
   height: 24px;
   background-size: 13px 11px;
 }
 
-[data-theme='system-6']::-webkit-scrollbar-button:horizontal,
-[data-theme='system-6'] ::-webkit-scrollbar-button:horizontal {
+[data-theme='system']::-webkit-scrollbar-button:horizontal,
+[data-theme='system'] ::-webkit-scrollbar-button:horizontal {
   width: 24px;
   height: 22px;
   background-size: 11px 13px;
 }
 
-[data-theme='system-6']::-webkit-scrollbar-button:vertical:start:decrement,
-[data-theme='system-6'] ::-webkit-scrollbar-button:vertical:start:decrement {
+[data-theme='system']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='system'] ::-webkit-scrollbar-button:vertical:start:decrement {
   background-image: var(--scroll-arrow-up);
   background-position: center 5px;
   box-shadow:
@@ -1796,13 +1796,13 @@
     inset 0 -3px 0 var(--control-edge);
 }
 
-[data-theme='system-6']::-webkit-scrollbar-button:vertical:start:decrement:active,
-[data-theme='system-6'] ::-webkit-scrollbar-button:vertical:start:decrement:active {
+[data-theme='system']::-webkit-scrollbar-button:vertical:start:decrement:active,
+[data-theme='system'] ::-webkit-scrollbar-button:vertical:start:decrement:active {
   background-image: var(--scroll-arrow-up-active);
 }
 
-[data-theme='system-6']::-webkit-scrollbar-button:vertical:end:increment,
-[data-theme='system-6'] ::-webkit-scrollbar-button:vertical:end:increment {
+[data-theme='system']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='system'] ::-webkit-scrollbar-button:vertical:end:increment {
   background-image: var(--scroll-arrow-down);
   background-position: center 8px;
   box-shadow:
@@ -1810,13 +1810,13 @@
     inset 0 3px 0 var(--control-edge);
 }
 
-[data-theme='system-6']::-webkit-scrollbar-button:vertical:end:increment:active,
-[data-theme='system-6'] ::-webkit-scrollbar-button:vertical:end:increment:active {
+[data-theme='system']::-webkit-scrollbar-button:vertical:end:increment:active,
+[data-theme='system'] ::-webkit-scrollbar-button:vertical:end:increment:active {
   background-image: var(--scroll-arrow-down-active);
 }
 
-[data-theme='system-6']::-webkit-scrollbar-button:horizontal:start:decrement,
-[data-theme='system-6'] ::-webkit-scrollbar-button:horizontal:start:decrement {
+[data-theme='system']::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='system'] ::-webkit-scrollbar-button:horizontal:start:decrement {
   background-image: var(--scroll-arrow-left);
   background-position: 5px center;
   box-shadow:
@@ -1824,13 +1824,13 @@
     inset -3px 0 0 var(--control-edge);
 }
 
-[data-theme='system-6']::-webkit-scrollbar-button:horizontal:start:decrement:active,
-[data-theme='system-6'] ::-webkit-scrollbar-button:horizontal:start:decrement:active {
+[data-theme='system']::-webkit-scrollbar-button:horizontal:start:decrement:active,
+[data-theme='system'] ::-webkit-scrollbar-button:horizontal:start:decrement:active {
   background-image: var(--scroll-arrow-left-active);
 }
 
-[data-theme='system-6']::-webkit-scrollbar-button:horizontal:end:increment,
-[data-theme='system-6'] ::-webkit-scrollbar-button:horizontal:end:increment {
+[data-theme='system']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='system'] ::-webkit-scrollbar-button:horizontal:end:increment {
   background-image: var(--scroll-arrow-right);
   background-position: 8px center;
   box-shadow:
@@ -1838,12 +1838,12 @@
     inset 3px 0 0 var(--control-edge);
 }
 
-[data-theme='system-6']::-webkit-scrollbar-button:horizontal:end:increment:active,
-[data-theme='system-6'] ::-webkit-scrollbar-button:horizontal:end:increment:active {
+[data-theme='system']::-webkit-scrollbar-button:horizontal:end:increment:active,
+[data-theme='system'] ::-webkit-scrollbar-button:horizontal:end:increment:active {
   background-image: var(--scroll-arrow-right-active);
 }
 
-[data-theme='system-6']::-webkit-scrollbar-corner,
-[data-theme='system-6'] ::-webkit-scrollbar-corner {
+[data-theme='system']::-webkit-scrollbar-corner,
+[data-theme='system'] ::-webkit-scrollbar-corner {
   background: var(--control-face);
 }

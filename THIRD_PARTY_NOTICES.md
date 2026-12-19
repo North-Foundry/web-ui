@@ -1,8 +1,8 @@
 # Third-party notices
 
 `@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its XP, Vista, Windows 7, 98
-and System 6 themes are recreations built on the work of the projects below, whose authors we thank.
-Each project is MIT licensed and its notice follows, as its licence requires; the fonts the System 6
+and System themes are recreations built on the work of the projects below, whose authors we thank.
+Each project is MIT licensed and its notice follows, as its licence requires; the fonts the System
 theme bundles are under Creative Commons Attribution and are credited in its section. The Windows
 Phone theme is North Foundry's own recreation, drawn after Windows Phone 8's published theme
 resources, and contains no third-party code or artwork; it bundles no font and names Segoe WP only
@@ -122,14 +122,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - Author: Sakun Acharige ([sakofchit](https://github.com/sakofchit)).
 - Project: [system.css](https://github.com/sakofchit/system.css) 0.1.11,
   [sakofchit.github.io/system.css](https://sakofchit.github.io/system.css/).
-- Used in: `src/styles/themes/system-6.css` and `src/styles/themes/system-6-chrome.css`, whose
+- Used in: `src/styles/themes/system.css` and `src/styles/themes/system-chrome.css`, whose
   colours, one-pixel frames, push buttons and default button, text fields, pop-up menus, check
   boxes, radio buttons, menus, windows, modal dialogs, title bars and scroll bars follow its
-  values; the System 6 primitives in `src/styles/primitives.css`; and the two fonts in
-  `src/styles/fonts/system-6/`, copied from it. Its radio button rings and scroll arrows are redrawn
+  values; the System primitives in `src/styles/primitives.css`; and the two fonts in
+  `src/styles/fonts/system/`, copied from it. Its radio button rings and scroll arrows are redrawn
   pixel for pixel from its icons, and its buttons' corners and default ring from its button
   artwork; the other pixel glyphs are North Foundry's own drawings after the Mac's.
-- Not from system.css: the System 6 dark scheme, switch, tabs, badges, toasts, date picker,
+- Not from system.css: the System dark scheme, switch, tabs, badges, toasts, date picker,
   number field, slider, tree view and spinner, which neither system.css nor System 6 has in this
   form, are North Foundry's own designs from its frames, menus and title bars. The progress bar,
   which system.css lacks, follows the dithered bars of the Finder's About box.
@@ -139,7 +139,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   [FindersKeepers](https://www.pentacom.jp/pentacom/bitfontmaker2/gallery/?id=3809)) under the
   Creative Commons Attribution licence and bundled unmodified, renamed only, as
   `chikarego2.woff2` and `finders-keepers.woff2`. Their credit is in
-  `src/styles/fonts/system-6/LICENSE`. system.css's other fonts, ChicagoFLF and a Monaco
+  `src/styles/fonts/system/LICENSE`. system.css's other fonts, ChicagoFLF and a Monaco
   recreation, are not bundled: the first reserves all rights and the second is share-alike.
 
 ```text

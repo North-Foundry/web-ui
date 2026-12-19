@@ -233,7 +233,7 @@
   --nf-silver-900: #1f1f1f;
 
   /*
-   * System 6 theme colours, used only by `themes/system-6.css`, which takes them from system.css.
+   * System theme colours, used only by `themes/system.css`, which takes them from system.css.
    * Its white, its two greys and its dithered mid grey lie within 2.5 ΔE of `--nf-graphite-25`,
    * `--nf-silver-300`, `--nf-sand-400` and `--nf-sand-550`, so the theme reuses those; only its
    * pure black has no neighbour.
@@ -257,7 +257,7 @@
   --nf-font-comic: 'Comic Sans MS', 'Comic Neue', cursive;
 
   /*
-   * System 6 typography, after system.css: Giles Booth's recreations of Chicago 12 and Geneva 9,
+   * System typography, after system.css: Giles Booth's recreations of Chicago 12 and Geneva 9,
    * bundled in `fonts.css`, then the Mac's own faces where a system still has them. Monaco and
    * New York are not bundled.
    */
@@ -356,8 +356,8 @@
    * After system.css: System 6 menus and windows cast a hard ink shadow two pixels to the lower
    * right, black on the white screen and white on the inverted one.
    */
-  --nf-shadow-float-system-6: 2px 2px 0 #000000;
-  --nf-shadow-float-system-6-dark: 2px 2px 0 #f9fafc;
+  --nf-shadow-float-system: 2px 2px 0 #000000;
+  --nf-shadow-float-system-dark: 2px 2px 0 #f9fafc;
 
   /*
    * After 7.css: Vista menus cast a short shadow to the lower right; Aero windows a dark hairline

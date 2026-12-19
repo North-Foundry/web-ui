@@ -50,7 +50,7 @@ const preview: Preview = {
         icon: 'paintbrush',
         items: [
           { value: 'north-foundry', title: 'North Foundry' },
-          { value: 'system-6', title: 'System 6', right: 'after system.css' },
+          { value: 'system', title: 'System', right: 'after system.css' },
           { value: '98', title: '98', right: 'after 98.css' },
           { value: 'xp', title: 'XP', right: 'after XP.css' },
           { value: 'vista', title: 'Vista', right: 'after 7.css' },
