@@ -2,7 +2,7 @@
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push
  * buttons — square frames in the text colour that fill with the accent while pressed — its
  * square grey text boxes, its number fields, its check boxes, radio buttons and switches, its
- * progress bars and its sliders.
+ * progress bars, its spinners and its sliders.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -538,6 +538,74 @@
   75%,
   100% {
     left: 100%;
+  }
+}
+
+/*
+ * Spinners, after Windows 8's progress ring: three accent dots chasing one another round a circle,
+ * each easing through its turn a moment behind the one before. The glyph becomes the first dot.
+ * With reduced motion the dots rest in a short arc.
+ */
+[data-theme='windows-phone'] [data-slot='spinner'] {
+  position: relative;
+  color: var(--primary);
+
+  & > svg,
+  &::before,
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle closest-side at 50% 9%,
+      currentColor 0 90%,
+      transparent 100%
+    );
+    animation: wp-ring 2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  }
+
+  & > svg {
+    stroke: transparent;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+  }
+
+  &::before {
+    animation-delay: 0.2s;
+  }
+
+  &::after {
+    animation-delay: 0.4s;
+  }
+}
+
+@keyframes wp-ring {
+  from {
+    rotate: 0deg;
+  }
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='windows-phone'] [data-slot='spinner'] {
+    & > svg,
+    &::before,
+    &::after {
+      animation: none;
+    }
+
+    &::before {
+      rotate: -30deg;
+    }
+
+    &::after {
+      rotate: -60deg;
+    }
   }
 }
 
