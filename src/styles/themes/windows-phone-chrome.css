@@ -2,8 +2,8 @@
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push buttons
  * — square frames in the text colour that fill with the accent while pressed — its square grey
  * text boxes, its number fields, its selects, comboboxes and date pickers, its dropdown menus, its
- * tooltips, its avatars, its check boxes, radio buttons and switches, its progress bars, its
- * spinners and its sliders.
+ * tooltips, its avatars, its toasts, its check boxes, radio buttons and switches, its progress
+ * bars, its spinners and its sliders.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -865,6 +865,56 @@
 [data-theme='windows-phone']
   :is([data-slot='select-viewport'], [data-slot='combobox-viewport'], [data-reka-select-viewport]) {
   padding-inline: 0;
+}
+
+/*
+ * Toasts, after the phone's notifications: an accent band, white text with the title in semibold,
+ * no frame or shadow. A failed one is red. Icons are white, actions are framed in white and the
+ * close button is a bare white cross.
+ */
+[data-theme='windows-phone'] [data-sonner-toast] {
+  --foreground: var(--toast-foreground);
+  --control-edge: var(--toast-foreground);
+  --control-foreground: var(--toast-foreground);
+  --control-hover: color-mix(in oklab, var(--toast-foreground) 15%, transparent);
+  --control-pressed: var(--toast-foreground);
+  --control-pressed-foreground: var(--toast-face);
+
+  border: 0;
+  border-radius: 0;
+  background: var(--toast-face);
+  color: var(--toast-foreground);
+  box-shadow: none;
+
+  &[data-type='error'] {
+    --toast-face: var(--destructive);
+  }
+
+  & [data-title] {
+    font-weight: 600;
+  }
+
+  & [data-description] {
+    color: inherit;
+    opacity: 0.85;
+  }
+
+  & [data-icon],
+  & [data-icon] svg {
+    color: var(--toast-foreground);
+  }
+
+  & [data-close-button] {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--toast-foreground);
+    box-shadow: none;
+
+    &:hover {
+      background: var(--control-hover);
+    }
+  }
 }
 
 /*
