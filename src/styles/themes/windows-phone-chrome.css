@@ -1,8 +1,8 @@
 /*
- * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push
- * buttons — square frames in the text colour that fill with the accent while pressed — its
- * square grey text boxes, its number fields, its selects, comboboxes and date pickers, its
- * dropdown menus, its tooltips, its check boxes, radio buttons and switches, its progress bars, its
+ * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push buttons
+ * — square frames in the text colour that fill with the accent while pressed — its square grey
+ * text boxes, its number fields, its selects, comboboxes and date pickers, its dropdown menus, its
+ * tooltips, its avatars, its check boxes, radio buttons and switches, its progress bars, its
  * spinners and its sliders.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
@@ -630,6 +630,21 @@
       rotate: -60deg;
     }
   }
+}
+
+/* Avatars are square tiles, as the phone's people hub showed them, on the accent. */
+[data-theme='windows-phone'] [data-slot='avatar'] {
+  border-radius: 0;
+
+  & * {
+    border-radius: 0;
+  }
+}
+
+/* The fallback, which carries no slot of its own, is everything in the avatar but its image. */
+[data-theme='windows-phone'] [data-slot='avatar'] > :not(img) {
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
 /*
