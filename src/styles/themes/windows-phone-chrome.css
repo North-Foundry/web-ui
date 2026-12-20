@@ -1,17 +1,21 @@
 /*
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push
  * buttons — square frames in the text colour that fill with the accent while pressed — its
- * square grey text boxes, its number fields, its selects, comboboxes and date pickers, its check
- * boxes, radio buttons and switches, its progress bars, its spinners and its sliders.
+ * square grey text boxes, its number fields, its selects, comboboxes and date pickers, its
+ * dropdown menus, its tooltips, its check boxes, radio buttons and switches, its progress bars, its
+ * spinners and its sliders.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
  * follows the scheme it is placed in. The rules are deliberately outside any cascade layer: they
  * must win over the components' Tailwind utilities, which live in the `utilities` layer.
  *
- * Text boxes carry their own colours inside a page of the other one, so they remap the text and
- * control tokens for what they hold. Metro has no shadows, gradients or rounded corners; keyboard
- * focus is a dotted rectangle in the text colour, as on Windows 8.
+ * Text boxes and tooltips carry their own colours inside a page of the other one, so they remap
+ * the text and control tokens for what they hold. Metro has no shadows, gradients or rounded
+ * corners; keyboard focus is a dotted rectangle in the text colour, as on Windows 8.
+ *
+ * Windows Phone had no tooltips or number fields; those and the switch's proportions are North
+ * Foundry's own designs in its idiom.
  */
 
 /*
@@ -629,13 +633,59 @@
 }
 
 /*
- * Lists and the calendar, after the phone's list picker, which opened in the page's own colours:
- * a square panel on the page's ground, framed in the text colour, whose rows fill with the accent
- * when highlighted. The menu tokens the rules below share are pointed at the page's colours here.
- * Panels fade in without zooming.
+ * Tooltips: a small square label in the inverse of the page, without frame or shadow. Its colours
+ * apply to what it holds, so the text and control tokens are remapped inside it. It fades in
+ * without zooming.
+ */
+[data-theme='windows-phone'] [data-slot='tooltip-content'] {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+  --tw-exit-translate-x: 0;
+  --tw-exit-translate-y: 0;
+  --background: var(--menu-face);
+  --foreground: var(--menu-foreground);
+  --popover: var(--menu-face);
+  --popover-foreground: var(--menu-foreground);
+  --muted-foreground: var(--menu-subtle);
+  --faint-foreground: var(--menu-subtle);
+  --border: var(--menu-rule);
+  --accent: var(--primary);
+  --accent-foreground: var(--primary-foreground);
+  --control-edge: var(--menu-foreground);
+  --control-foreground: var(--menu-foreground);
+  --control-hover: color-mix(in oklab, var(--menu-foreground) 12%, transparent);
+  --control-disabled: var(--menu-subtle);
+
+  border: 0;
+  border-radius: 0;
+  background: var(--menu-face);
+  color: var(--menu-foreground);
+  box-shadow: none;
+  font-family: var(--font-family-sans);
+}
+
+/* Tooltips are small inverse labels with no tail. */
+[data-theme='windows-phone'] [data-slot='tooltip-content'] {
+  padding: 4px 8px 5px;
+  font-size: var(--control-text);
+
+  [data-slot='tooltip-arrow'] {
+    visibility: hidden;
+  }
+}
+
+/*
+ * Menus, lists and the calendar, after the phone's list picker, which opened in the page's own
+ * colours: a square panel on the page's ground, framed in the text colour, whose rows fill with
+ * the accent when highlighted. The menu tokens the rules below share are pointed at the page's
+ * colours here. Panels fade in without zooming.
  */
 [data-theme='windows-phone']
   :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
     [data-slot='select-content'],
     [data-slot='combobox-content'],
     [data-slot='date-picker-content']
@@ -664,16 +714,31 @@
   font-family: var(--font-family-sans);
 }
 
-[data-theme='windows-phone'] :is([data-slot='select-content'], [data-slot='combobox-content']) {
+[data-theme='windows-phone']
+  :is(
+    [data-slot='select-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='combobox-content']
+  ) {
   padding: 0.25rem 0;
 }
 
-[data-theme='windows-phone'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
+[data-theme='windows-phone']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='select-item'],
+    [data-slot='combobox-item']
+  ) {
   min-height: 2.25rem;
   border-radius: 0;
   transition: none;
 
-  &[data-highlighted] {
+  &[data-highlighted],
+  &[data-state='open'] {
     --muted-foreground: var(--primary-foreground);
 
     background: var(--primary);
@@ -708,14 +773,68 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
-[data-theme='windows-phone'] [data-slot='select-separator'] {
+[data-theme='windows-phone']
+  :is([data-slot='dropdown-menu-separator'], [data-slot='select-separator']) {
   margin: 0.25rem 0;
   background: var(--menu-rule);
 }
 
-[data-theme='windows-phone'] [data-slot='select-label'] {
+[data-theme='windows-phone'] :is([data-slot='dropdown-menu-label'], [data-slot='select-label']) {
   color: var(--menu-subtle);
   font-weight: 400;
+}
+
+[data-theme='windows-phone'] [data-slot='dropdown-menu-shortcut'] {
+  color: inherit;
+  opacity: 0.7;
+}
+
+/* A heading that carries an avatar is the account the menu belongs to: an accent band. */
+[data-theme='windows-phone'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
+  margin: -0.25rem 0 0.25rem;
+  padding: 0.625rem 0.75rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+
+  & * {
+    color: inherit;
+  }
+}
+
+/* On an accent fill, the account band or an open trigger, the avatar turns white. */
+[data-theme='windows-phone']
+  :is(
+    [data-slot='dropdown-menu-label'],
+    [data-slot='dropdown-menu-trigger'][data-state='open']
+  )
+  [data-slot='avatar']
+  > :not(img) {
+  background: var(--primary-foreground);
+  color: var(--primary);
+}
+
+[data-theme='windows-phone']
+  [data-slot='dropdown-menu-label']:has([data-slot='avatar'])
+  + [data-slot='dropdown-menu-separator'] {
+  display: none;
+}
+
+/* Segments are framed tiles in a row; the chosen one fills with the accent. */
+[data-theme='windows-phone'] [data-slot='dropdown-menu-radio-item'][data-appearance='segment'] {
+  border: 2px solid var(--control-edge);
+  border-radius: 0;
+  box-shadow: none;
+
+  &[data-highlighted] {
+    background: var(--control-hover);
+    color: var(--foreground);
+  }
+
+  &[data-state='checked'] {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
 }
 
 /* The combobox's search is a bare line at the top of its list. */
@@ -727,7 +846,7 @@
   box-shadow: none;
 }
 
-/* List rows run from edge to edge. */
+/* List rows run from edge to edge, as the menu's do. */
 [data-theme='windows-phone']
   :is([data-slot='select-viewport'], [data-slot='combobox-viewport'], [data-reka-select-viewport]) {
   padding-inline: 0;
