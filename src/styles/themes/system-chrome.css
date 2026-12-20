@@ -1869,9 +1869,22 @@
 }
 
 /*
- * The message scroller scrolls with the Mac's scroll bars too: the browser's bar comes back in
- * place of the message scroller's thin one.
+ * Scroll areas and the message scroller scroll with the Mac's scroll bars too: the browser's bar
+ * comes back in place of the scroll area's drawn one, which reka hides, and of the message
+ * scroller's thin one.
  */
+[data-theme='system'] [data-slot='scroll-area-viewport'] {
+  scrollbar-width: auto;
+
+  &::-webkit-scrollbar {
+    display: block;
+  }
+}
+
+[data-theme='system'] :is([data-slot='scroll-area-scrollbar'], [data-slot='scroll-area-corner']) {
+  display: none;
+}
+
 [data-theme='system'] [data-slot='message-scroller-viewport'] {
   scrollbar-width: auto;
   scrollbar-color: auto;

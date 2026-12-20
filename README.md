@@ -25,6 +25,7 @@ Shared UI components for North Foundry frontends.
 - [Popover](src/components/popover/) — A floating panel opened from a control, for content that needs room.
 - [Progress](src/components/progress/) — A bar showing how much of a task is done, and whether it is paused or has failed.
 - [RadioGroup](src/components/radio-group/) — Controls for choosing one option from a visible set.
+- [ScrollArea](src/components/scroll-area/) — A region that scrolls its content behind a slim scroll bar drawn the same in every browser.
 - [Select](src/components/select/) — A menu for choosing one option from a list.
 - [Slider](src/components/slider/) — Controls for picking a value or a range by dragging along a track.
 - [Spinner](src/components/spinner/) — A busy indicator for work whose length is unknown.

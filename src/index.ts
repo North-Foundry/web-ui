@@ -43,6 +43,7 @@ export * from './components/icon';
 export * from './components/date-picker';
 export * from './components/number-field';
 export * from './components/popover';
+export * from './components/scroll-area';
 export * from './components/sonner';
 export * from './components/tooltip';
 export * from './components/tree-view';
