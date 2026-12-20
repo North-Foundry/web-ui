@@ -1,8 +1,8 @@
 /*
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push
  * buttons — square frames in the text colour that fill with the accent while pressed — its
- * square grey text boxes, its number fields, its check boxes, radio buttons and switches, its
- * progress bars, its spinners and its sliders.
+ * square grey text boxes, its number fields, its selects, comboboxes and date pickers, its check
+ * boxes, radio buttons and switches, its progress bars, its spinners and its sliders.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -221,7 +221,10 @@
     [data-slot='input'],
     [data-slot='number-field-content'],
     [data-slot='textarea'],
-    [data-slot='input-group']
+    [data-slot='input-group'],
+    [data-slot='select-trigger'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
   ) {
   --background: var(--field-focus);
   --foreground: var(--field-foreground);
@@ -239,7 +242,10 @@
     [data-slot='input'],
     [data-slot='number-field-input'],
     [data-slot='textarea'],
-    [data-slot='input-group']
+    [data-slot='input-group'],
+    [data-slot='select-trigger'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
   ) {
   border: 2px solid var(--field);
   border-radius: 0;
@@ -248,7 +254,7 @@
   box-shadow: none;
   transition: none;
 
-  &:is(:focus-visible, :has(:focus-visible), :focus) {
+  &:is(:focus-visible, :has(:focus-visible), :focus, [data-state='open']) {
     border-color: var(--field-focus-edge);
     background: var(--field-focus);
     box-shadow: none;
@@ -283,6 +289,19 @@
   border: 0;
   background: transparent;
   box-shadow: none;
+}
+
+/* Drop-downs are the phone's list picker: a text box with a chevron. */
+[data-theme='windows-phone']
+  :is(
+    [data-slot='select-trigger'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  ) {
+  & > svg:last-child {
+    color: inherit;
+    opacity: 1;
+  }
 }
 
 /* Number fields keep their minus and plus inside the box, as square ghost buttons. */
@@ -607,6 +626,199 @@
       rotate: -60deg;
     }
   }
+}
+
+/*
+ * Lists and the calendar, after the phone's list picker, which opened in the page's own colours:
+ * a square panel on the page's ground, framed in the text colour, whose rows fill with the accent
+ * when highlighted. The menu tokens the rules below share are pointed at the page's colours here.
+ * Panels fade in without zooming.
+ */
+[data-theme='windows-phone']
+  :is(
+    [data-slot='select-content'],
+    [data-slot='combobox-content'],
+    [data-slot='date-picker-content']
+  ) {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+  --tw-exit-translate-x: 0;
+  --tw-exit-translate-y: 0;
+  --menu-face: var(--background);
+  --menu-foreground: var(--foreground);
+  --menu-subtle: var(--muted-foreground);
+  --menu-rule: var(--rule);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --accent: var(--primary);
+  --accent-foreground: var(--primary-foreground);
+  --control-hover: color-mix(in oklab, var(--foreground) 12%, transparent);
+
+  border: 2px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: none;
+  font-family: var(--font-family-sans);
+}
+
+[data-theme='windows-phone'] :is([data-slot='select-content'], [data-slot='combobox-content']) {
+  padding: 0.25rem 0;
+}
+
+[data-theme='windows-phone'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
+  min-height: 2.25rem;
+  border-radius: 0;
+  transition: none;
+
+  &[data-highlighted] {
+    --muted-foreground: var(--primary-foreground);
+
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  &[data-disabled] {
+    color: var(--menu-subtle);
+    opacity: 1;
+  }
+}
+
+/*
+ * The chosen entry of a list keeps the panel's text colour and is marked with a check at the end
+ * of its row: the select draws its own, the combobox gets one here.
+ */
+[data-theme='windows-phone']
+  :is([data-slot='select-item'], [data-slot='combobox-item'])[data-state='checked']:not(
+    [data-highlighted]
+  ) {
+  background: transparent;
+  color: var(--menu-foreground);
+}
+
+[data-theme='windows-phone'] [data-slot='combobox-item'][data-state='checked']::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  flex: none;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+[data-theme='windows-phone'] [data-slot='select-separator'] {
+  margin: 0.25rem 0;
+  background: var(--menu-rule);
+}
+
+[data-theme='windows-phone'] [data-slot='select-label'] {
+  color: var(--menu-subtle);
+  font-weight: 400;
+}
+
+/* The combobox's search is a bare line at the top of its list. */
+[data-theme='windows-phone'] [data-slot='combobox-search'] {
+  border: 0;
+  border-bottom: 1px solid var(--menu-rule);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* List rows run from edge to edge. */
+[data-theme='windows-phone']
+  :is([data-slot='select-viewport'], [data-slot='combobox-viewport'], [data-reka-select-viewport]) {
+  padding-inline: 0;
+}
+
+/*
+ * Date pickers: the field is a list picker, the calendar a framed panel in the page's colours. The
+ * month heading is semibold, the weekdays small and dim in lowercase, and the days square tiles:
+ * the chosen one filled with the accent, today framed in the text colour. The months and years the
+ * heading zooms out to are drawn like the days.
+ */
+[data-theme='windows-phone'] [data-slot='date-picker-content'] {
+  padding: 0.5rem;
+}
+
+[data-theme='windows-phone'] [data-slot='date-picker-header'] {
+  & [data-slot='date-picker-heading'] {
+    border-radius: 0;
+    font-weight: 600;
+    text-transform: lowercase;
+
+    &:hover {
+      background: var(--control-hover);
+      color: inherit;
+    }
+  }
+
+  & [data-slot='button'] {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--foreground);
+
+    &:not(:disabled):hover {
+      background: var(--control-hover);
+    }
+
+    &:disabled {
+      color: var(--menu-subtle);
+    }
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='date-picker-weekday'] {
+  color: var(--menu-subtle);
+  text-transform: lowercase;
+}
+
+[data-theme='windows-phone']
+  :is([data-slot='date-picker-day'], [data-slot='date-picker-period']) {
+  border: 2px solid transparent;
+  border-radius: 0;
+  color: var(--foreground);
+  font-weight: 400;
+  transition: none;
+
+  &:hover {
+    background: var(--control-hover);
+    color: var(--foreground);
+  }
+
+  &[data-outside-view] {
+    color: var(--menu-subtle);
+  }
+
+  &[data-today] {
+    border-color: var(--foreground);
+    background: none;
+    color: var(--foreground);
+  }
+
+  &[data-selected],
+  &[data-selected]:hover {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: -4px;
+    box-shadow: none;
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='date-picker-today'] {
+  border-radius: 0;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
 }
 
 /*
