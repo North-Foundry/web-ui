@@ -2,8 +2,8 @@
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push buttons
  * — square frames in the text colour that fill with the accent while pressed — its square grey
  * text boxes, its number fields, its selects, comboboxes and date pickers, its dropdown menus, its
- * tooltips, its avatars, its toasts, its dialogs, its check boxes, radio buttons and switches, its
- * progress bars, its spinners and its sliders.
+ * tooltips, its badges and avatars, its tree views, its toasts, its dialogs, its check boxes,
+ * radio buttons and switches, its progress bars, its spinners and its sliders.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -14,8 +14,8 @@
  * the text and control tokens for what they hold. Metro has no shadows, gradients or rounded
  * corners; keyboard focus is a dotted rectangle in the text colour, as on Windows 8.
  *
- * Windows Phone had no tooltips or number fields; those, the switch's proportions and the dialog's
- * close button are North Foundry's own designs in its idiom.
+ * Windows Phone had no tooltips, badges, tree views or number fields; those, the switch's
+ * proportions and the dialog's close button are North Foundry's own designs in its idiom.
  */
 
 /*
@@ -497,6 +497,45 @@
 }
 
 /*
+ * Tree views: a flat list on the page, without frame or lines. A row tints under the pointer; the
+ * selected row fills with the accent, its icon and chevron white like its label.
+ */
+[data-theme='windows-phone'] [data-slot='tree-view'] {
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-theme='windows-phone'] [data-slot='tree-view-item'] {
+  border-radius: 0;
+  transition: none;
+
+  &:hover {
+    background: var(--control-hover);
+    color: var(--foreground);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: -1px;
+    box-shadow: none;
+  }
+
+  &[data-selected] {
+    --muted-foreground: var(--primary-foreground);
+
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  &[data-disabled] {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+/*
  * Progress bars, after the phone's: a groove four pixels high filling with the accent, amber when
  * paused and red on an error. Without a value, five accent dots run across it, slowing in the
  * middle and speeding off, as the phone's busy bar does.
@@ -629,6 +668,46 @@
     &::after {
       rotate: -60deg;
     }
+  }
+}
+
+/*
+ * Badges: square labels in semibold. The default one fills with the accent and the destructive one
+ * with red; the secondary one is a grey tile and the outline one a frame in the text colour.
+ */
+[data-theme='windows-phone'] [data-slot='badge'] {
+  border-width: 2px;
+  border-radius: 0;
+  font-weight: 600;
+  transition: none;
+
+  &[data-variant='default'] {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  &[data-variant='destructive'] {
+    border-color: var(--destructive);
+    background: var(--destructive);
+    color: var(--destructive-foreground);
+  }
+
+  &[data-variant='secondary'] {
+    border-color: var(--secondary);
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+
+  &[data-variant='outline'] {
+    border-color: var(--control-edge);
+    background: none;
+    color: var(--foreground);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+    box-shadow: none;
   }
 }
 
