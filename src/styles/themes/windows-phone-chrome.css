@@ -2,8 +2,8 @@
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push buttons
  * — square frames in the text colour that fill with the accent while pressed — its square grey
  * text boxes, its number fields, its selects, comboboxes and date pickers, its dropdown menus, its
- * tooltips, its avatars, its toasts, its check boxes, radio buttons and switches, its progress
- * bars, its spinners and its sliders.
+ * tooltips, its avatars, its toasts, its dialogs, its check boxes, radio buttons and switches, its
+ * progress bars, its spinners and its sliders.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -14,8 +14,8 @@
  * the text and control tokens for what they hold. Metro has no shadows, gradients or rounded
  * corners; keyboard focus is a dotted rectangle in the text colour, as on Windows 8.
  *
- * Windows Phone had no tooltips or number fields; those and the switch's proportions are North
- * Foundry's own designs in its idiom.
+ * Windows Phone had no tooltips or number fields; those, the switch's proportions and the dialog's
+ * close button are North Foundry's own designs in its idiom.
  */
 
 /*
@@ -914,6 +914,79 @@
     &:hover {
       background: var(--control-hover);
     }
+  }
+}
+
+/*
+ * The phone's message box keeps its text to the left and its buttons side by side, sharing the
+ * width equally with the action first, however narrow the screen, where shadcn stacks the buttons
+ * and centres the text.
+ */
+[data-theme='windows-phone']
+  :is([data-slot='alert-dialog-header'], [data-slot='dialog-header']) {
+  text-align: start;
+}
+
+[data-theme='windows-phone']
+  :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
+  flex-direction: row-reverse;
+
+  & > * {
+    flex: 1 1 0;
+  }
+}
+
+/*
+ * Dialogs, after the phone's message box and Windows 8's message dialog: a band of the chrome grey
+ * across the whole screen, its content in a centred column, the title large and semibold. The
+ * page behind it is dimmed. The close button is a bare cross at the column's top right. The band
+ * fades in without zooming.
+ */
+[data-theme='windows-phone']
+  :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
+  --wp-column: max(1.5rem, calc((100% - 34rem) / 2));
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+
+  left: 0;
+  width: 100%;
+  max-width: none;
+  translate: 0 -50%;
+  padding: 1.75rem var(--wp-column) 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--window-body);
+  color: var(--foreground);
+  box-shadow: none;
+}
+
+[data-theme='windows-phone']
+  :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+}
+
+[data-theme='windows-phone'] [data-slot='dialog-close-button'] {
+  top: 1.5rem;
+  right: calc(var(--wp-column) - 0.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0;
+  color: var(--foreground);
+  opacity: 1;
+  transition: none;
+
+  &:hover {
+    background: var(--control-hover);
+  }
+
+  &:active {
+    background: var(--control-pressed);
+    color: var(--control-pressed-foreground);
   }
 }
 
