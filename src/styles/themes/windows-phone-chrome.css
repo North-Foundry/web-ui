@@ -1,9 +1,9 @@
 /*
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push buttons
  * — square frames in the text colour that fill with the accent while pressed — its square grey
- * text boxes, its number fields, its selects, comboboxes and date pickers, its dropdown menus, its
- * tooltips, its badges and avatars, its tree views, its toasts, its dialogs, its check boxes,
- * radio buttons and switches, its progress bars, its spinners and its sliders.
+ * text boxes, its number fields, its selects, comboboxes and date pickers, its dropdown menus and
+ * popovers, its tooltips, its badges and avatars, its tree views, its toasts, its dialogs, its
+ * check boxes, radio buttons and switches, its progress bars, its spinners and its sliders.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -782,6 +782,7 @@
     [data-slot='dropdown-menu-sub-content'],
     [data-slot='select-content'],
     [data-slot='combobox-content'],
+    [data-slot='popover-content'],
     [data-slot='date-picker-content']
   ) {
   --tw-enter-scale: 1;
@@ -944,6 +945,10 @@
 [data-theme='windows-phone']
   :is([data-slot='select-viewport'], [data-slot='combobox-viewport'], [data-reka-select-viewport]) {
   padding-inline: 0;
+}
+
+[data-theme='windows-phone'] [data-slot='popover-content'] {
+  padding: 1rem;
 }
 
 /*
