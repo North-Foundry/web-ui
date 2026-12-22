@@ -145,6 +145,14 @@
   outline-offset: -4px;
 }
 
+/* A numpad's keys leave the focus in the field, so they draw the rectangle while pressed. */
+[data-theme='windows-xp']
+  :is([data-slot='numpad'], [data-slot='numpad-actions'])
+  [data-slot='button']:not([aria-disabled='true']):active {
+  outline: 1px dotted currentColor;
+  outline-offset: -4px;
+}
+
 [data-theme='windows-xp'] [data-slot='button'][data-variant='link']:focus {
   outline-offset: 1px;
 }
@@ -192,6 +200,7 @@
     [data-slot='input'],
     [data-slot='number-field-input'],
     [data-slot='textarea'],
+    [data-slot='numpad-readout'],
     [data-slot='input-group'],
     [data-slot='chat-input'],
     [data-slot='select-trigger'],

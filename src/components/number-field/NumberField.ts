@@ -1,3 +1,27 @@
+import type { NumberFieldRootProps } from 'reka-ui';
+import { createContext } from 'reka-ui';
+import type { Ref, ShallowRef } from 'vue';
+
+/** The numpad of a number field, as its input and its button see it. */
+export interface NumberFieldNumpadHandle {
+  id: string;
+  /** Whether the number in the field breaks a rule the numpad is showing. */
+  invalid: Readonly<Ref<boolean>>;
+  open: Readonly<Ref<boolean>>;
+  /** Whether the numpad stands in for the device's on-screen keyboard. */
+  replacesKeyboard: Readonly<Ref<boolean>>;
+  toggle: (opener: HTMLElement) => void;
+}
+
+/** What the root of a number field shares with its parts beyond reka-ui's own context. */
+interface NumberFieldSettings {
+  numpad: ShallowRef<NumberFieldNumpadHandle | undefined>;
+  props: NumberFieldRootProps;
+}
+
+export const [injectNumberFieldSettings, provideNumberFieldSettings] =
+  createContext<NumberFieldSettings>('NumberField');
+
 /**
  * Classes of the number field's parts, after shadcn-vue's number field: the input's field with
  * the value centred between a minus button on the left and a plus button on the right, both

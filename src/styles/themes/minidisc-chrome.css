@@ -347,6 +347,7 @@
   :is(
     [data-slot='input'],
     [data-slot='textarea'],
+    [data-slot='numpad-readout'],
     [data-slot='input-group'],
     [data-slot='chat-input'],
     [data-slot='number-field-content']
@@ -419,7 +420,12 @@
 }
 
 [data-theme='minidisc']
-  :is([data-slot='input'], [data-slot='textarea'], [data-slot='number-field-input'])::selection,
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='numpad-readout'],
+    [data-slot='number-field-input']
+  )::selection,
 [data-theme='minidisc'] [data-slot='input-group'] *::selection {
   background: var(--lcd-select);
   color: var(--lcd-select-ink);
@@ -481,6 +487,11 @@
 
 [data-theme='minidisc'] [data-slot='number-field-increment'] {
   right: 3px;
+}
+
+/* Over a numpad in a dialog the number is the largest text on the display. */
+[data-theme='minidisc'] [data-slot='numpad-readout'] {
+  font-size: 1.5rem;
 }
 
 /* Labels are printed on the enclosure: small, bold, upper case. */

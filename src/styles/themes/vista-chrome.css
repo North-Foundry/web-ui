@@ -262,6 +262,7 @@
     [data-slot='input'],
     [data-slot='number-field-input'],
     [data-slot='textarea'],
+    [data-slot='numpad-readout'],
     [data-slot='input-group']
   ) {
   border: 1px solid;

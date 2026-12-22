@@ -49,6 +49,7 @@ export * from './components/dropdown-menu';
 export * from './components/icon';
 export * from './components/date-picker';
 export * from './components/number-field';
+export * from './components/numpad';
 export * from './components/popover';
 export * from './components/scroll-area';
 export * from './components/sonner';

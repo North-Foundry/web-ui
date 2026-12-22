@@ -381,6 +381,7 @@
   :is(
     [data-slot='input'],
     [data-slot='textarea'],
+    [data-slot='numpad-readout'],
     [data-slot='input-group'],
     [data-slot='chat-input'],
     [data-slot='number-field-content']

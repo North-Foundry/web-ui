@@ -26,6 +26,9 @@
   }
 }
 
+/* Viewports too low to stack a tall panel, such as a phone on its side. */
+@custom-variant short (@media (height < 30rem));
+
 @theme inline {
   --animate-progress-indeterminate: progress-indeterminate 1.5s ease-in-out infinite;
 

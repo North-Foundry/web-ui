@@ -27,7 +27,8 @@ Shared UI components for North Foundry frontends.
 - [Menubar](src/components/menubar/) — A row of menus for the commands of a desktop-style application.
 - [MessageScroller](src/components/message-scroller/) — A chat thread that follows new messages and keeps the reading position.
 - [NorthArrow](src/components/north-arrow/) — The North Foundry brand mark.
-- [NumberField](src/components/number-field/) — A text box for a number, stepped with buttons, the keyboard or the wheel.
+- [NumberField](src/components/number-field/) — A text box for a number, stepped with buttons, the keyboard, the wheel or a numpad.
+- [Numpad](src/components/numpad/) — A numeric keypad with keys to delete, clear and step.
 - [Popover](src/components/popover/) — A floating panel opened from a control, for content that needs room.
 - [Progress](src/components/progress/) — A bar showing how much of a task is done, and whether it is paused or has failed.
 - [RadioGroup](src/components/radio-group/) — Controls for choosing one option from a visible set.

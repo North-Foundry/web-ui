@@ -95,6 +95,10 @@
       "types": "./src/components/tree-view/index.ts",
       "default": "./src/components/tree-view/index.ts"
     },
+    "./numpad": {
+      "types": "./src/components/numpad/index.ts",
+      "default": "./src/components/numpad/index.ts"
+    },
     "./separator": {
       "types": "./src/components/separator/index.ts",
       "default": "./src/components/separator/index.ts"
