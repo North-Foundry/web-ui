@@ -107,11 +107,17 @@ SOFTWARE.
 - Project: [98.css](https://github.com/jdan/98.css) 0.1.21,
   [jdan.github.io/98.css](https://jdan.github.io/98.css/).
 - Used in: `src/styles/themes/windows-98.css` and `src/styles/themes/windows-98-chrome.css`, whose
-  bevels and push buttons copy its values, and the Windows 98 families in
-  `src/styles/primitives.css`. The theme sets its text in the pixelated MS Sans Serif and Perfect
-  DOS VGA 437 that the XP theme bundles from XP.css, whose notice is above.
-- Not from 98.css: the Windows 98 dark scheme, which neither 98.css nor Windows 98 has, is North
-  Foundry's own design from 98.css's bevels.
+  bevels, push buttons, fields, check boxes, radio buttons, drop-downs, group boxes, tree views,
+  tabs, sliders, scroll bars, title bars and windows copy its values and pixel glyphs; the Windows
+  98 families in `src/styles/primitives.css`; and its slider thumbs in
+  `src/styles/images/windows-98/`, copied or turned for vertical use, with its licence beside them.
+  The theme sets its text in the pixelated MS Sans Serif and Perfect DOS VGA 437 that the XP theme
+  bundles from XP.css, whose notice is above.
+- Not from 98.css: the Windows 98 dark scheme, switch, badges, toasts, date picker and number field,
+  which neither 98.css nor Windows 98 has in this form, are North Foundry's own designs from
+  98.css's bevels, fields and title bar. The Windows 98 spinner is the XP theme's hourglass; the
+  menus' tick, submenu arrow and radio bullet are the XP theme's pixel drawings of the Windows menu
+  glyphs.
 
 ```text
 Copyright 2020 Jordan Scales

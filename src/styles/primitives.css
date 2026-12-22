@@ -220,20 +220,20 @@
 
   /*
    * Windows 98 theme families, used only by `themes/windows-98.css`, which takes its colours from
-   * 98.css. Its bevel greys lie within 2.5 ΔE of graphite and sand steps and its link blue is
-   * `--nf-luna-700`, so the theme reuses those. Its silver face does not: at 2.4 ΔE from
-   * `--nf-graphite-200`, that step's blue tint shows across a whole window, so the face has a
-   * neutral step of its own.
+   * 98.css. Its bevel greys lie within 2.5 ΔE of graphite and sand steps, its link blue is
+   * `--nf-luna-700` and its tooltip yellow `--nf-amber-50`, so the theme reuses those. Its silver
+   * face does not: at 2.4 ΔE from `--nf-graphite-200`, that step's blue tint shows across a whole
+   * window, so the face has a neutral step of its own.
    */
 
-  /* Marine: the navy and sky blue of the title bar, which actions and the selection take. */
+  /* Marine: the title bar's gradient from navy to sky blue, and the navy of a selection. */
   --nf-marine-500: #1084d0;
   --nf-marine-900: #000080;
 
   /*
-   * Silver: the face of windows and push buttons. The 900 step is the Windows Phone theme's chrome
-   * grey. That theme's other greys, cobalt accent and red lie within 2.5 ΔE of graphite, sand,
-   * silver, luna and red steps, which it reuses.
+   * Silver: the face of windows and buttons, and the pale end of an inactive title bar. The 900
+   * step is the Windows Phone theme's chrome grey. That theme's other greys, cobalt accent and red
+   * lie within 2.5 ΔE of graphite, sand, silver, luna and red steps, which it reuses.
    */
   --nf-silver-200: #c0c0c0;
   --nf-silver-300: #b5b5b5;

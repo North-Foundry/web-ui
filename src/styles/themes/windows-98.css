@@ -1,6 +1,7 @@
 /*
- * Windows 98 theme — the classic desktop skin after 98.css: silver faces drawn with two-pixel
- * bevels and navy selections.
+ * Windows 98 theme — the classic desktop skin after 98.css: silver window faces drawn with
+ * two-pixel bevels, a navy title bar that fades to sky blue, white sunken fields and navy
+ * selections.
  *
  * Active on any element with `data-theme="windows-98"`, usually `<html>`. It defines the same
  * semantic contract as `north-foundry.css`, in the same two colour schemes:
@@ -12,8 +13,11 @@
  *
  * Every selector carries `[data-theme='windows-98']`, so each one outranks its North Foundry
  * counterpart and the scheme classes nest as they do there. Besides the shared contract, control
- * scale included, it adds chrome tokens (`--bevel-*`, `--control-face`, `--control-foreground`)
- * that only `windows-98-chrome.css` reads. This file only refers to primitives.
+ * scale included, it adds chrome tokens (`--bevel-*`, `--control-face`, `--control-foreground`,
+ * `--check-*`, `--field-*`, `--glyph-*`, `--radio-*`, `--window-*`, `--scrollbar-*`,
+ * `--progress-*`, `--spinner-*`, `--tree-*`, `--toast-*`, `--tooltip-*`, `--calendar-*`) that only
+ * `windows-98-chrome.css` reads. This file only refers to primitives; the arrow glyphs and the
+ * radio button's well are pixel drawings whose colours are primitives' values.
  *
  * The bevels are 98.css's: four greys, from the highlight to the frame, laid as inset shadows two
  * pixels deep. Each scheme names its four greys and builds the bevels from them in the same block,
@@ -21,7 +25,8 @@
  *
  * Credits: built on 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence,
  * copyright 2020 Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The dark
- * scheme is North Foundry's own design.
+ * scheme, the switch, the badges, the toasts, the date picker, the number field and the menus'
+ * marks are North Foundry's own designs; the spinner is the XP theme's hourglass.
  */
 
 /* Shared by both schemes. */
@@ -45,6 +50,35 @@
   --font-family-mono: var(--nf-font-dos-vga);
   --font-family-serif: var(--nf-font-palatino);
   --font-family-hand: var(--nf-font-comic);
+
+  /* The title bar fades from navy to sky blue; an inactive one from grey to silver. */
+  --window-title: linear-gradient(90deg, var(--nf-marine-900), var(--nf-marine-500));
+  --window-title-inactive: linear-gradient(90deg, var(--nf-sand-550), var(--nf-silver-300));
+  --window-title-foreground: var(--nf-graphite-25);
+  --window-title-font: var(--nf-font-ms-sans-serif);
+
+  /*
+   * The spinner is the XP theme's hourglass, the pointer Windows 98 already showed: black edges
+   * and sand in white glass, the same on either ground.
+   */
+  --spinner-glass: var(--nf-graphite-25);
+  --spinner-ink: var(--nf-graphite-950);
+
+  /* Tooltips: black text on pale yellow in a black edge, the same on either ground. */
+  --tooltip: var(--nf-amber-50);
+  --tooltip-edge: var(--nf-graphite-950);
+  --tooltip-foreground: var(--nf-graphite-950);
+
+  /*
+   * Toast icons take the colours of 98's message box icons. The information blue depends on the
+   * ground, so each scheme sets its own.
+   */
+  --toast-success: var(--nf-green-600);
+  --toast-warning: var(--nf-amber-500);
+  --toast-error: var(--nf-red-500);
+
+  /* The month calendar circles today in red. */
+  --calendar-today: var(--nf-red-500);
 }
 
 /* Dark scheme. */
@@ -138,21 +172,67 @@
     inset 2px 2px var(--bevel-dark), inset -1px -1px var(--bevel-dark),
     inset -2px -2px var(--bevel-highlight), inset 3px 3px var(--bevel-shadow),
     inset -3px -3px var(--bevel-light);
+  --bevel-window:
+    inset -1px -1px var(--bevel-dark), inset 1px 1px var(--bevel-light),
+    inset -2px -2px var(--bevel-shadow), inset 2px 2px var(--bevel-highlight);
+  --bevel-field:
+    inset -1px -1px var(--bevel-highlight), inset 1px 1px var(--bevel-shadow),
+    inset -2px -2px var(--bevel-light), inset 2px 2px var(--bevel-dark);
+  --bevel-status: inset -1px -1px var(--bevel-light), inset 1px 1px var(--bevel-shadow);
+  --bevel-tab:
+    inset -1px 0 var(--bevel-dark), inset 1px 1px var(--bevel-light),
+    inset -2px 0 var(--bevel-shadow), inset 2px 2px var(--bevel-highlight);
 
   --control-face: var(--nf-graphite-700);
   --control-foreground: var(--nf-graphite-50);
 
+  --field: var(--nf-graphite-900);
+  --field-disabled: var(--nf-graphite-700);
+  --field-disabled-fill: var(--nf-graphite-500);
+
+  --window-body: var(--nf-graphite-700);
+
+  --toast-info: var(--nf-luna-450);
+
+  --check-mark: var(--nf-graphite-50);
+
   /*
    * Arrow glyphs, 98.css's pixel triangles: seven by four pixels, or four by seven pointing
-   * sideways, in `--nf-graphite-50`.
+   * sideways, in `--nf-graphite-50`, and in `--nf-graphite-400` on a disabled control.
    */
   --glyph-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23eef1f5' d='M3 0h1v1h1v1h1v1h1v1H0V3h1V2h1V1h1z'/%3E%3C/svg%3E");
   --glyph-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23eef1f5' d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z'/%3E%3C/svg%3E");
   --glyph-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23eef1f5' d='M3 0h1v7H3V6H2V5H1V4H0V3h1V2h1V1h1z'/%3E%3C/svg%3E");
   --glyph-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23eef1f5' d='M0 0h1v1h1v1h1v1h1v1H3v1H2v1H1v1H0z'/%3E%3C/svg%3E");
+  --glyph-up-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%237d8c9c' d='M3 0h1v1h1v1h1v1h1v1H0V3h1V2h1V1h1z'/%3E%3C/svg%3E");
+  --glyph-down-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%237d8c9c' d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z'/%3E%3C/svg%3E");
+
+  /*
+   * The radio button's well, 98.css's twelve-pixel circle drawn pixel by pixel in the bevel's
+   * greys (`--nf-graphite-850`, `-950`, `-600` and `-500`), filled with the field
+   * (`--nf-graphite-900`), or with the face when pressed or disabled (`--nf-graphite-700`).
+   */
+  --radio-well: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23141a21' d='M8 0H4V1H2V2H1V4H0V8H1V10H2V8H1V4H2V2H4V1H8V2H10V1H8V0Z'/%3E%3Cpath fill='%230a0d11' d='M8 1H4V2H2V3V4H1V8H2V9H3V8H2V4H3V3H4V2H8V3H10V2H8V1Z'/%3E%3Cpath fill='%233a4a5c' d='M9 3H10V4H9V3ZM10 8V4H11V8H10ZM8 10V9H9V8H10V9V10H8ZM4 10V11H8V10H4ZM4 10V9H2V10H4Z'/%3E%3Cpath fill='%235c6d80' d='M11 2H10V4H11V8H10V10H8V11H4V10H2V11H4V12H8V11H10V10H11V8H12V4H11V2Z'/%3E%3Cpath fill='%230e1116' d='M4 2H8V3H9V4H10V8H9V9H8V10H4V9H3V8H2V4H3V3H4V2Z'/%3E%3C/svg%3E");
+  --radio-well-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23141a21' d='M8 0H4V1H2V2H1V4H0V8H1V10H2V8H1V4H2V2H4V1H8V2H10V1H8V0Z'/%3E%3Cpath fill='%230a0d11' d='M8 1H4V2H2V3V4H1V8H2V9H3V8H2V4H3V3H4V2H8V3H10V2H8V1Z'/%3E%3Cpath fill='%233a4a5c' d='M9 3H10V4H9V3ZM10 8V4H11V8H10ZM8 10V9H9V8H10V9V10H8ZM4 10V11H8V10H4ZM4 10V9H2V10H4Z'/%3E%3Cpath fill='%235c6d80' d='M11 2H10V4H11V8H10V10H8V11H4V10H2V11H4V12H8V11H10V10H11V8H12V4H11V2Z'/%3E%3Cpath fill='%232a3746' d='M4 2H8V3H9V4H10V8H9V9H8V10H4V9H3V8H2V4H3V3H4V2Z'/%3E%3C/svg%3E");
+
+  /* The scroll bar's track: the face dithered with the highlight, one pixel at a time. */
+  --scrollbar-track: repeating-conic-gradient(
+      var(--nf-graphite-700) 0 25%,
+      var(--nf-graphite-600) 0 50%
+    )
+    0 0 / 2px 2px;
+
+  /* Progress bars: sky-blue blocks in the dark well, where navy would sink. */
+  --progress-fill: var(--nf-marine-500);
+
+  /* Tree views: the grey dotted connector lines and the edge of the plus and minus boxes. */
+  --tree-line: var(--nf-graphite-400);
 }
 
-/* Paper scheme: the classic desktop, the page and its push buttons on the silver face. */
+/*
+ * Paper scheme: the classic desktop. Windows, menus and the page share the silver face; fields
+ * are white and sunken.
+ */
 [data-theme='windows-98'].paper,
 [data-theme='windows-98'] .paper {
   color-scheme: light;
@@ -241,16 +321,59 @@
     inset 2px 2px var(--bevel-dark), inset -1px -1px var(--bevel-dark),
     inset -2px -2px var(--bevel-highlight), inset 3px 3px var(--bevel-shadow),
     inset -3px -3px var(--bevel-light);
+  --bevel-window:
+    inset -1px -1px var(--bevel-dark), inset 1px 1px var(--bevel-light),
+    inset -2px -2px var(--bevel-shadow), inset 2px 2px var(--bevel-highlight);
+  --bevel-field:
+    inset -1px -1px var(--bevel-highlight), inset 1px 1px var(--bevel-shadow),
+    inset -2px -2px var(--bevel-light), inset 2px 2px var(--bevel-dark);
+  --bevel-status: inset -1px -1px var(--bevel-light), inset 1px 1px var(--bevel-shadow);
+  --bevel-tab:
+    inset -1px 0 var(--bevel-dark), inset 1px 1px var(--bevel-light),
+    inset -2px 0 var(--bevel-shadow), inset 2px 2px var(--bevel-highlight);
 
   --control-face: var(--nf-silver-200);
   --control-foreground: var(--nf-graphite-950);
 
+  --field: var(--nf-graphite-25);
+  --field-disabled: var(--nf-silver-200);
+  --field-disabled-fill: var(--nf-sand-550);
+
+  --window-body: var(--nf-silver-200);
+
+  --toast-info: var(--nf-luna-700);
+
+  --check-mark: var(--nf-graphite-950);
+
   /*
    * Arrow glyphs, 98.css's pixel triangles: seven by four pixels, or four by seven pointing
-   * sideways, in `--nf-graphite-950`.
+   * sideways, in `--nf-graphite-950`, and in `--nf-sand-550` on a disabled control.
    */
   --glyph-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%230a0d11' d='M3 0h1v1h1v1h1v1h1v1H0V3h1V2h1V1h1z'/%3E%3C/svg%3E");
   --glyph-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%230a0d11' d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z'/%3E%3C/svg%3E");
   --glyph-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 7' shape-rendering='crispEdges'%3E%3Cpath fill='%230a0d11' d='M3 0h1v7H3V6H2V5H1V4H0V3h1V2h1V1h1z'/%3E%3C/svg%3E");
   --glyph-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 7' shape-rendering='crispEdges'%3E%3Cpath fill='%230a0d11' d='M0 0h1v1h1v1h1v1h1v1H3v1H2v1H1v1H0z'/%3E%3C/svg%3E");
+  --glyph-up-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23808080' d='M3 0h1v1h1v1h1v1h1v1H0V3h1V2h1V1h1z'/%3E%3C/svg%3E");
+  --glyph-down-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23808080' d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z'/%3E%3C/svg%3E");
+
+  /*
+   * The radio button's well, 98.css's twelve-pixel circle drawn pixel by pixel in the bevel's
+   * greys (`--nf-sand-550`, `--nf-graphite-950`, `-100` and `-25`), white inside
+   * (`--nf-graphite-25`), and filled with the face when pressed or disabled (`--nf-silver-200`).
+   */
+  --radio-well: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23808080' d='M8 0H4V1H2V2H1V4H0V8H1V10H2V8H1V4H2V2H4V1H8V2H10V1H8V0Z'/%3E%3Cpath fill='%230a0d11' d='M8 1H4V2H2V3V4H1V8H2V9H3V8H2V4H3V3H4V2H8V3H10V2H8V1Z'/%3E%3Cpath fill='%23d9dee5' d='M9 3H10V4H9V3ZM10 8V4H11V8H10ZM8 10V9H9V8H10V9V10H8ZM4 10V11H8V10H4ZM4 10V9H2V10H4Z'/%3E%3Cpath fill='%23f9fafc' d='M11 2H10V4H11V8H10V10H8V11H4V10H2V11H4V12H8V11H10V10H11V8H12V4H11V2Z'/%3E%3Cpath fill='%23f9fafc' d='M4 2H8V3H9V4H10V8H9V9H8V10H4V9H3V8H2V4H3V3H4V2Z'/%3E%3C/svg%3E");
+  --radio-well-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23808080' d='M8 0H4V1H2V2H1V4H0V8H1V10H2V8H1V4H2V2H4V1H8V2H10V1H8V0Z'/%3E%3Cpath fill='%230a0d11' d='M8 1H4V2H2V3V4H1V8H2V9H3V8H2V4H3V3H4V2H8V3H10V2H8V1Z'/%3E%3Cpath fill='%23d9dee5' d='M9 3H10V4H9V3ZM10 8V4H11V8H10ZM8 10V9H9V8H10V9V10H8ZM4 10V11H8V10H4ZM4 10V9H2V10H4Z'/%3E%3Cpath fill='%23f9fafc' d='M11 2H10V4H11V8H10V10H8V11H4V10H2V11H4V12H8V11H10V10H11V8H12V4H11V2Z'/%3E%3Cpath fill='%23c0c0c0' d='M4 2H8V3H9V4H10V8H9V9H8V10H4V9H3V8H2V4H3V3H4V2Z'/%3E%3C/svg%3E");
+
+  /* The scroll bar's track: 98.css's checkerboard of silver and white. */
+  --scrollbar-track: repeating-conic-gradient(
+      var(--nf-silver-200) 0 25%,
+      var(--nf-graphite-25) 0 50%
+    )
+    0 0 / 2px 2px;
+
+  /* Progress bars: 98.css's navy blocks. */
+  --progress-fill: var(--nf-marine-900);
+
+  /* Tree views: 98.css's grey dotted lines and plus and minus boxes. */
+  --tree-line: var(--nf-sand-550);
 }

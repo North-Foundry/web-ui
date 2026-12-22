@@ -1,6 +1,6 @@
 /*
- * Windows 98 theme chrome: the shapes that colour tokens cannot carry, so far the square push
- * buttons raised by a two-pixel bevel.
+ * Windows 98 theme chrome: the shapes that colour tokens cannot carry — square push buttons raised
+ * by a two-pixel bevel, white sunken fields, silver menus and windows with a navy title bar.
  *
  * Applies only inside `[data-theme='windows-98']` and finds components by their `data-slot` (and,
  * for buttons, `data-variant`). It reads the chrome tokens of `windows-98.css`, so it follows the
@@ -8,7 +8,10 @@
  * the components' Tailwind utilities, which live in the `utilities` layer.
  *
  * Credits: built on 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence,
- * copyright 2020 Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`.
+ * copyright 2020 Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The
+ * slider's thumbs in `images/windows-98/` are 98.css's artwork. The switch, the badges, the toasts,
+ * the date picker, the number field and the menus' marks are North Foundry's own designs; the
+ * spinner is the XP theme's hourglass and runs on the XP chrome's keyframes.
  */
 
 /*
@@ -215,6 +218,1873 @@
 }
 
 /*
+ * Fields, after 98.css: square and white, sunk by the field bevel, which is the raised one turned
+ * inside out with the frame's black as its inner top-left line. 98 shows focus by the caret alone.
+ * A disabled field takes the silver face; an invalid one draws a red line inside its bevel.
+ */
+[data-theme='windows-98']
+  :is(
+    [data-slot='input'],
+    [data-slot='number-field-input'],
+    [data-slot='textarea'],
+    [data-slot='input-group'],
+    [data-slot='select-trigger'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  ) {
+  border: 0;
+  border-radius: 0;
+  background: var(--field);
+  box-shadow: var(--bevel-field);
+
+  &:is([aria-invalid='true'], :has([aria-invalid='true'])) {
+    box-shadow:
+      var(--bevel-field),
+      inset 0 0 0 3px var(--destructive);
+  }
+
+  &:is(:disabled, :has(:disabled)) {
+    background: var(--field-disabled);
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+/* Field padding follows 98.css's text box, three by four pixels inside the bevel's two. */
+[data-theme='windows-98']
+  :is(
+    [data-slot='input'],
+    [data-slot='number-field-input'],
+    [data-slot='textarea']
+  ) {
+  padding: 3px 4px;
+}
+
+[data-theme='windows-98'] [data-slot='input-group'] {
+  & [data-slot='input-group-control'] {
+    padding: 3px 4px;
+  }
+
+  & [data-slot='input-group-addon'] {
+    padding-block: 2px;
+    padding-inline: 4px;
+  }
+
+  /* An addon holding a button keeps it inside the field's bevel. */
+  & [data-slot='input-group-addon']:has(> [data-slot='button']) {
+    margin-inline: 0;
+    padding-inline-end: 2px;
+  }
+
+  & [data-slot='input-group-addon'] svg:not([class*='size-']) {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+/*
+ * Drop-downs, after 98.css's `select`: a white field with the raised arrow button set two pixels
+ * inside its right edge, sixteen pixels wide and as tall as the field allows. The trigger's chevron
+ * becomes that button, with 98.css's pixel triangle four pixels in from its left edge. Pressed, the
+ * button flattens to a grey line and its triangle moves a pixel down and to the right.
+ */
+[data-theme='windows-98']
+  :is(
+    [data-slot='select-trigger'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  ) {
+  align-items: stretch;
+  gap: 0.25rem;
+  padding: 2px 2px 2px 0.25rem;
+  transition: none;
+
+  & > :first-child {
+    align-self: center;
+  }
+
+  /* The value fills the field up to the button, so its focus highlight does too. */
+  & > [data-slot$='-value'] {
+    flex: 1;
+    text-align: start;
+  }
+
+  & > svg:last-child {
+    box-sizing: border-box;
+    width: 16px;
+    height: auto;
+    background:
+      var(--glyph-down) left 4px center / 7px 4px no-repeat,
+      var(--control-face);
+    box-shadow: var(--bevel-raised);
+    opacity: 1;
+
+    & * {
+      display: none;
+    }
+  }
+
+  &:not(:disabled):active > svg:last-child {
+    background-position:
+      left 5px top calc(50% + 1px),
+      0 0;
+    box-shadow: inset 0 0 0 1px var(--bevel-shadow);
+  }
+
+  /*
+   * Focus, by keyboard or by mouse, and an open list fill the value with the selection navy, as
+   * 98.css's `select:focus` does, inside the field; secondary text in a custom value turns white
+   * with the rest.
+   */
+  &:is(:focus, [data-state='open']) > [data-slot$='-value'] {
+    --muted-foreground: var(--selection-foreground);
+    --faint-foreground: var(--selection-foreground);
+
+    margin-block: 1px;
+    padding-inline: 2px;
+    background: var(--selection);
+    color: var(--selection-foreground);
+    outline: 1px dotted var(--bevel-highlight);
+  }
+
+  &:is(:focus, [data-state='open']) {
+    outline: none;
+  }
+
+  &:disabled > svg:last-child {
+    background-image: var(--glyph-down-disabled), none;
+  }
+}
+
+[data-theme='windows-98']
+  :is(
+    [data-slot='select-trigger'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  )[data-size='sm'] {
+  padding-block: 2px;
+}
+
+/*
+ * Field sets with a legend are group boxes, after 98.css's `fieldset`: an etched edge, a grey line
+ * beside a highlight, with the legend set into its top line in the text colour. Nested sets nest
+ * their boxes; a set without a legend stays an open column.
+ */
+[data-theme='windows-98'] [data-slot='field-set']:has(> [data-slot='field-legend']) {
+  padding: 0.5rem 0.625rem 0.625rem;
+  border: 1px solid var(--bevel-shadow);
+  border-radius: 0;
+  box-shadow:
+    inset 1px 1px var(--bevel-highlight),
+    1px 1px var(--bevel-highlight);
+}
+
+/*
+ * Field spacing follows 98.css's dialogs: a label sits just above its control and fields stack
+ * six pixels apart.
+ */
+[data-theme='windows-98'] [data-slot='field-set'] {
+  gap: 0.5rem;
+}
+
+[data-theme='windows-98'] [data-slot='field-group'] {
+  gap: 0.75rem;
+
+  & > [data-slot='field-group'] {
+    gap: 0.375rem;
+  }
+}
+
+/* A field group marked as a checkbox group carries that slot instead of its own. */
+[data-theme='windows-98'] [data-slot='checkbox-group'] {
+  gap: 0.375rem;
+}
+
+[data-theme='windows-98'] [data-slot='field'][data-orientation='vertical'] {
+  gap: 0.25rem;
+}
+
+/*
+ * The legend covers the box's highlight, a shadow that would run on behind it, with the colour of
+ * the surface it sits on, as 98.css's `legend` does.
+ */
+[data-theme='windows-98'] [data-slot='field-legend'] {
+  margin-bottom: 0.375rem;
+  padding-inline: 2px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--control-text);
+  font-weight: 400;
+  line-height: var(--control-leading);
+}
+
+[data-theme='windows-98']
+  :is(
+    [data-slot='alert-dialog-content'],
+    [data-slot='dialog-content'],
+    [data-slot='popover-content'],
+    [data-slot='tabs-content']
+  )
+  [data-slot='field-legend'] {
+  background: var(--control-face);
+}
+
+/* Rules between fields are etched like the group box's edge. */
+[data-theme='windows-98'] [data-slot='field-separator-line'] {
+  background: var(--bevel-shadow);
+  box-shadow: 0 1px var(--bevel-highlight);
+}
+
+/*
+ * A choice card is a small group box: the same etched edge, and a navy edge with a faint navy wash
+ * once its control is checked.
+ */
+[data-theme='windows-98'] [data-slot='field-label']:has(> [data-slot='field']) {
+  border-color: var(--bevel-shadow);
+  border-radius: 0;
+  box-shadow:
+    inset 1px 1px var(--bevel-highlight),
+    1px 1px var(--bevel-highlight);
+
+  &:has([data-state='checked']) {
+    border-color: var(--selection);
+    background: var(--signal-soft);
+  }
+}
+
+/*
+ * Check boxes and radio buttons, after 98.css: a 13-pixel white box sunk by the field bevel or a
+ * 12-pixel white circle, which turn silver while pressed and when disabled. The marks are
+ * 98.css's pixel check and dot, as masks in `--check-mark`, grey when disabled; the mixed state,
+ * which 98.css leaves out, is a five-pixel square. A consumer's own indicator, passed through the
+ * slot, keeps its look.
+ */
+[data-theme='windows-98'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
+  border: 0;
+  background: var(--field);
+  color: var(--check-mark);
+  box-shadow: var(--bevel-field);
+
+  &:not(:disabled):active {
+    background: var(--control-face);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+  }
+
+  &[aria-invalid='true'] {
+    box-shadow:
+      var(--bevel-field),
+      0 0 0 1px var(--destructive);
+  }
+
+  &:disabled {
+    background: var(--field-disabled);
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+[data-theme='windows-98'] [data-slot='checkbox'] {
+  width: 13px;
+  height: 13px;
+  border-radius: 0;
+}
+
+/*
+ * The radio button is 98.css's pixel circle rather than a bevel, which would bend into crescents
+ * on a round box.
+ */
+[data-theme='windows-98'] [data-slot='radio-group-item'] {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background: var(--radio-well) 0 0 / 100% 100% no-repeat;
+  box-shadow: none;
+
+  &:not(:disabled):active,
+  &:disabled {
+    background: var(--radio-well-disabled) 0 0 / 100% 100% no-repeat;
+  }
+
+  &[aria-invalid='true'] {
+    box-shadow: none;
+    outline: 1px solid var(--destructive);
+    outline-offset: 1px;
+    border-radius: 50%;
+  }
+}
+
+[data-theme='windows-98']
+  :is(
+    [data-slot='checkbox-check-mark'],
+    [data-slot='checkbox-mixed-mark'],
+    [data-slot='radio-group-dot']
+  ) {
+  background: currentColor;
+
+  & * {
+    display: none;
+  }
+}
+
+[data-theme='windows-98'] [data-slot='checkbox-check-mark'] {
+  width: 7px;
+  height: 7px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M7 0H6v1H5v1H4v1H3v1H2V3H1V2H0v3h1v1h1v1h1V6h1V5h1V4h1V3h1z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+[data-theme='windows-98'] [data-slot='checkbox-mixed-mark'] {
+  width: 5px;
+  height: 5px;
+}
+
+[data-theme='windows-98'] [data-slot='radio-group-dot'] {
+  width: 4px;
+  height: 4px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h1v2H3v1H1V3H0V1h1z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+/*
+ * Switches: North Foundry's own design, not taken from 98.css or from Windows 98, neither of which
+ * has a switch. It is assembled from 98.css's parts: a sunken field for a track, which fills with
+ * the selection navy when on, and a small raised push button for a knob. Like every 98 control it
+ * changes state at once. Disabled switches keep full opacity on the silver face, and fill with
+ * grey instead of navy when on.
+ */
+[data-theme='windows-98'] [data-slot='switch'] {
+  width: 32px;
+  height: 16px;
+  padding: 2px;
+  border: 0;
+  border-radius: 0;
+  background: var(--field);
+  box-shadow: var(--bevel-field);
+  transition: none;
+
+  &[data-state='checked'] {
+    background: var(--selection);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+  }
+
+  &[aria-invalid='true'] {
+    box-shadow:
+      var(--bevel-field),
+      0 0 0 1px var(--destructive);
+  }
+
+  &:disabled {
+    background: var(--field-disabled);
+    opacity: 1;
+  }
+
+  &:disabled[data-state='checked'] {
+    background: var(--field-disabled-fill);
+  }
+}
+
+[data-theme='windows-98'] [data-slot='switch-thumb'] {
+  width: 14px;
+  height: 12px;
+  border-radius: 0;
+  background: var(--control-face);
+  box-shadow: var(--bevel-raised);
+  transition: none;
+
+  &[data-state='checked'] {
+    translate: 14px 0;
+  }
+
+  &[data-state='checked']:dir(rtl) {
+    translate: -14px 0;
+  }
+}
+
+/*
+ * Tree views, after 98.css's `tree-view`: a white sunken field, no icons, rows joined by grey
+ * dotted lines and branches opened with a plus or minus box. The rows' indent columns carry the
+ * lines: `data-guide` says whether a column continues an ancestor's line, ends a row's own branch
+ * (`elbow`) or passes it on (`tee`). The toggle column carries the stub that reaches the box or the
+ * label, and the line that drops from an open box to its children. As in 98.css, root rows have
+ * no lines of their own. Only the label of the selected row turns navy.
+ */
+[data-theme='windows-98'] [data-slot='tree-view'] {
+  gap: 0;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 0;
+  background: var(--field);
+  color: var(--foreground);
+  box-shadow: var(--bevel-field);
+}
+
+[data-theme='windows-98'] [data-slot='tree-view-item'] {
+  gap: 0;
+  height: calc(var(--control-leading) + 4px);
+  padding-right: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-weight: 400;
+  box-shadow: none;
+
+  &:hover {
+    background: none;
+    color: inherit;
+  }
+
+  &:focus-visible [data-slot='tree-view-label'] {
+    outline: 1px dotted currentColor;
+  }
+
+  &[data-selected] [data-slot='tree-view-label'] {
+    background: var(--selection);
+    color: var(--selection-foreground);
+  }
+
+  &[data-disabled] {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+/*
+ * The columns sit edge to edge so the lines run unbroken; the label keeps 98.css's few pixels
+ * between the end of a line and the text, and the navy of a selected label pads its text.
+ */
+[data-theme='windows-98'] [data-slot='tree-view-toggle'] {
+  margin-right: 2px;
+}
+
+[data-theme='windows-98'] [data-slot='tree-view-label'] {
+  padding-inline: 2px;
+}
+
+[data-theme='windows-98'] [data-slot='tree-view-icon'] {
+  display: none;
+}
+
+/*
+ * Every line is a pseudo-element of its column, dotted with a two-pixel repeating pattern rather
+ * than a dotted border: a border spreads its dots to fill each piece's length, so two pieces
+ * meeting end to end can put two dots side by side. Columns are 20 pixels wide and rows an even
+ * height, and every piece starts at an edge or the centre, so the dots of all pieces stay in step.
+ */
+[data-theme='windows-98']
+  :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+  }
+}
+
+/* A vertical line through the column's centre: the whole row, or its top half on an elbow. */
+[data-theme='windows-98']
+  [data-slot='tree-view-guide']:is(
+    [data-guide='line'],
+    [data-guide='tee'],
+    [data-guide='elbow']
+  )::before {
+  content: '';
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(var(--tree-line) 50%, transparent 0) 0 0 / 1px 2px
+    repeat-y;
+}
+
+[data-theme='windows-98'] [data-slot='tree-view-guide'][data-guide='elbow']::before {
+  bottom: 50%;
+}
+
+/* The row's own connector leaves the centre for the toggle column. */
+[data-theme='windows-98']
+  [data-slot='tree-view-guide']:is(
+    [data-guide='tee'],
+    [data-guide='elbow']
+  )::after {
+  content: '';
+  top: 50%;
+  right: 0;
+  left: 50%;
+  height: 1px;
+  background: linear-gradient(to right, var(--tree-line) 50%, transparent 0) 0
+    0 / 2px 1px repeat-x;
+}
+
+/*
+ * Below the root, the connector carries on into the toggle column: under the box to its centre on
+ * a branch, or across the whole column on a leaf.
+ */
+[data-theme='windows-98']
+  [data-slot='tree-view-item']:not([data-indent='1'])
+  [data-slot='tree-view-toggle']::before {
+  content: '';
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(to right, var(--tree-line) 50%, transparent 0) 0
+    0 / 2px 1px repeat-x;
+}
+
+[data-theme='windows-98']
+  [data-slot='tree-view-item']:not([data-indent='1'])
+  [data-slot='tree-view-toggle'][data-branch]::before {
+  right: 50%;
+}
+
+/* An open branch drops a line from its box to its first child. */
+[data-theme='windows-98']
+  [data-slot='tree-view-item'][data-expanded]
+  [data-slot='tree-view-toggle']::after {
+  content: '';
+  top: 50%;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(var(--tree-line) 50%, transparent 0) 0 0 / 1px 2px
+    repeat-y;
+}
+
+/*
+ * The plus and minus box: nine pixels inside a grey edge, on the field's white, drawn over the
+ * lines. The minus is a centred bar; a closed branch adds the upright of the plus.
+ */
+[data-theme='windows-98'] [data-slot='tree-view-chevron'] {
+  z-index: 1;
+  box-sizing: border-box;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--tree-line);
+  background:
+    linear-gradient(currentColor, currentColor) center / 5px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 5px no-repeat,
+    var(--field);
+  color: var(--foreground);
+  rotate: none;
+  transition: none;
+
+  & * {
+    display: none;
+  }
+
+  [data-expanded] > * > & {
+    background:
+      linear-gradient(currentColor, currentColor) center / 5px 1px no-repeat,
+      var(--field);
+  }
+}
+
+/*
+ * Tabs, after 98.css: a row of silver tabs with rounded top corners standing on a raised panel.
+ * The panel covers the bottom of the tabs at rest; the chosen tab rises two pixels, widens over
+ * its neighbours and has no bottom edge, so it reads as the front sheet. The list keeps no
+ * stacking context of its own, so the panel can sit between resting tabs and the chosen one.
+ */
+[data-theme='windows-98'] [data-slot='tabs'] {
+  gap: 0;
+}
+
+[data-theme='windows-98'] [data-slot='tabs-list'] {
+  position: relative;
+  align-items: flex-end;
+  height: auto;
+  margin-bottom: -2px;
+  padding: 0 0 0 3px;
+  border-radius: 0;
+  background: none;
+}
+
+[data-theme='windows-98'] [data-slot='tabs-trigger'] {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: auto;
+  margin: 0;
+  padding: 3px 8px 5px;
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--control-face);
+  color: var(--foreground);
+  font-weight: 400;
+  line-height: var(--control-leading);
+  box-shadow: var(--bevel-tab);
+  transition: none;
+
+  &[data-state='active'] {
+    z-index: 3;
+    margin: 0 -3px 0 -3px;
+    padding: 5px 11px 7px;
+    background: var(--window-body);
+    box-shadow: var(--bevel-tab);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -4px;
+  }
+
+  &:disabled {
+    color: var(--faint-foreground);
+    text-shadow: 1px 1px var(--bevel-highlight);
+    opacity: 1;
+  }
+}
+
+[data-theme='windows-98'] [data-slot='tabs-content'] {
+  position: relative;
+  z-index: 2;
+  border: 0;
+  border-radius: 0;
+  background: var(--window-body);
+  box-shadow: var(--bevel-window);
+}
+
+/*
+ * Progress bars, after Windows 98's: a well sunk by a one-pixel edge, grey along its top and left
+ * and lit along its bottom and right, filled from the left with navy blocks. The blocks are the
+ * fill cut by a two-pixel gap every ten pixels, painted in the well's colour. The bar is sized by
+ * width, so its blocks stay put as it grows. Without a value, three blocks slide across the well
+ * again and again: the fill shows through the first 28 pixels and the well's colour covers the
+ * rest.
+ */
+[data-theme='windows-98'] [data-slot='progress'] {
+  box-sizing: border-box;
+  height: 18px;
+  padding: 2px;
+  border: 0;
+  border-radius: 0;
+  background: var(--control-face);
+  box-shadow:
+    inset -1px -1px var(--bevel-highlight),
+    inset 1px 1px var(--bevel-shadow);
+}
+
+[data-theme='windows-98'] [data-slot='progress-indicator'] {
+  width: var(--progress-value);
+  translate: none;
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 8px,
+      var(--control-face) 8px 10px
+    ),
+    var(--progress-fill);
+  transition: none;
+
+  &[data-state='indeterminate'] {
+    width: 100%;
+    background:
+      linear-gradient(
+        90deg,
+        transparent 0 8px,
+        var(--control-face) 8px 10px,
+        transparent 10px 18px,
+        var(--control-face) 18px 20px,
+        transparent 20px 28px,
+        var(--control-face) 28px
+      ),
+      var(--progress-fill);
+    animation: w98-progress-marquee 2s steps(40) infinite;
+  }
+}
+
+@keyframes w98-progress-marquee {
+  from {
+    transform: translateX(-30px);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='windows-98'] [data-slot='progress-indicator'] {
+    animation: none;
+  }
+}
+
+/*
+ * Spinners: the XP theme's hourglass, the pointer Windows 98 already showed, running on the XP
+ * chrome's `xp-spinner-*` keyframes. With reduced motion it rests full at the top.
+ */
+[data-theme='windows-98'] [data-slot='spinner'] {
+  position: relative;
+  background: var(--spinner-glass);
+  mask: url('../images/xp/hourglass-glass.svg') 0 0 / 100% 100% no-repeat;
+  animation: xp-spinner-turn 1.6s step-end infinite;
+
+  > svg {
+    display: none;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--spinner-ink);
+    mask: url('../images/xp/hourglass-ink.svg') 0 0 / 800% 100% no-repeat;
+    animation: xp-spinner-sand 1.6s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='windows-98'] [data-slot='spinner'] {
+    animation: none;
+
+    &::before {
+      animation: none;
+    }
+  }
+}
+
+/*
+ * Badges, which neither 98.css nor Windows 98 has: our own design from 98's parts, square and
+ * edged one pixel deep. The default badge is a strip of the title bar with its white text, the
+ * secondary one a raised button face, the destructive one the destructive red raised the same way,
+ * and the outline one a sunken white field. As a link, a badge sinks while pressed; focus draws
+ * the dotted rectangle; an invalid one keeps its face and takes a red edge.
+ */
+[data-theme='windows-98'] [data-slot='badge'] {
+  padding: 1px 6px;
+  border: 0;
+  border-radius: 0;
+  font-weight: 400;
+  transition: none;
+
+  &[data-variant='default'] {
+    background: var(--window-title);
+    color: var(--window-title-foreground);
+  }
+
+  &:is([data-variant='secondary'], [data-variant='destructive']) {
+    box-shadow:
+      inset -1px -1px var(--bevel-dark),
+      inset 1px 1px var(--bevel-highlight);
+  }
+
+  &[data-variant='secondary'] {
+    background: var(--control-face);
+    color: var(--control-foreground);
+  }
+
+  &[data-variant='outline'] {
+    background: var(--field);
+    color: var(--foreground);
+    box-shadow:
+      inset -1px -1px var(--bevel-highlight),
+      inset 1px 1px var(--bevel-shadow);
+  }
+
+  &[aria-invalid='true'] {
+    outline: 1px solid var(--destructive);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 1px;
+  }
+
+  :is(a&):active {
+    translate: 1px 1px;
+  }
+}
+
+/*
+ * Tooltips, after Windows 98's: a pale yellow label with a thin black edge and square corners, in
+ * the caption text, without a shadow. They had no arrow and appeared without moving, so the arrow
+ * is hidden and the label only fades.
+ */
+[data-theme='windows-98'] [data-slot='tooltip-content'] {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+
+  padding: 1px 4px 2px;
+  border: 1px solid var(--tooltip-edge);
+  border-radius: 0;
+  background: var(--tooltip);
+  color: var(--tooltip-foreground);
+  font-size: var(--control-text);
+  line-height: var(--control-leading);
+  box-shadow: none;
+
+  /* Reka sets the arrow's display inline, so it is hidden rather than removed. */
+  [data-slot='tooltip-arrow'] {
+    visibility: hidden;
+  }
+}
+
+/*
+ * The close glyph of 98.css's caption buttons, an eight-by-seven pixel X, as a mask in the text
+ * colour. Dialogs and toasts draw it on a small raised button, pinned to the button's top left so
+ * that its padding alone places it: a button centres its content vertically otherwise.
+ */
+[data-theme='windows-98']
+  :is(
+    [data-slot='dialog-close-button'],
+    [data-sonner-toast] [data-close-button]
+  ) {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 7px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z'/%3E%3C/svg%3E")
+      0 0 / 100% 100% no-repeat;
+  }
+}
+
+/*
+ * Toasts, which Windows 98 had no counterpart for: our own design, a small message window. The
+ * silver face is raised by the window bevel, the title is bold, the icon takes the colour of 98's
+ * message box icons, actions are push buttons and the close box is the caption bar's. vue-sonner's
+ * parts carry its own attributes rather than `data-slot`.
+ */
+[data-theme='windows-98'] [data-sonner-toast] {
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem 0.625rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--window-body);
+  color: var(--foreground);
+  font-size: var(--control-text);
+  line-height: var(--control-leading);
+  box-shadow: var(--bevel-window);
+
+  &:has([data-close-button]) {
+    padding-right: 1.75rem;
+  }
+
+  & [data-title] {
+    font-weight: 700;
+  }
+
+  & [data-description] {
+    color: inherit;
+    line-height: var(--control-leading);
+  }
+
+  & [data-icon] {
+    margin-top: 0;
+    color: var(--foreground);
+  }
+
+  &[data-type='success'] [data-icon] {
+    color: var(--toast-success);
+  }
+
+  &[data-type='info'] [data-icon] {
+    color: var(--toast-info);
+  }
+
+  &[data-type='warning'] [data-icon] {
+    color: var(--toast-warning);
+  }
+
+  &[data-type='error'] [data-icon] {
+    color: var(--toast-error);
+  }
+
+  & :is([data-button], [data-cancel]) {
+    height: auto;
+    min-width: 4.5rem;
+    padding: 3px 8px;
+    border: 0;
+    border-radius: 0;
+    background: var(--control-face);
+    color: var(--control-foreground);
+    font-size: var(--control-text);
+    font-weight: 400;
+    justify-content: center;
+    box-shadow: var(--bevel-raised);
+
+    &:active {
+      padding: 4px 7px 2px 9px;
+      box-shadow: var(--bevel-pressed);
+    }
+
+    &:focus-visible {
+      outline: 1px dotted currentColor;
+      outline-offset: -4px;
+    }
+  }
+
+  & [data-close-button] {
+    top: 0.375rem;
+    right: 0.375rem;
+    width: 16px;
+    height: 14px;
+    padding: 3px 0 0 4px;
+    border: 0;
+    border-radius: 0;
+    background: var(--control-face);
+    color: var(--control-foreground);
+    box-shadow: var(--bevel-raised);
+
+    & svg {
+      display: none;
+    }
+
+    &:hover {
+      background: var(--control-face);
+    }
+
+    &:active {
+      padding: 4px 0 0 5px;
+      box-shadow: var(--bevel-pressed);
+    }
+  }
+}
+
+/*
+ * Date pickers, after Windows 98's date box and month calendar. The field is a drop-down like the
+ * combo box, without the calendar icon. The calendar hangs from it on a raised silver panel: the
+ * month on the title bar's band between small push buttons, a white sheet below with the weekday
+ * names over a rule, square days with the chosen one in the selection navy, today ringed in red,
+ * and a bold "Today" line with the same red ring at the foot. The months and years the heading
+ * zooms out to are drawn like the days. Nothing zooms: the panel and the views only fade in.
+ */
+[data-theme='windows-98'] [data-slot='date-picker-icon'] {
+  display: none;
+}
+
+/* With the icon hidden, the date is the field's first visible part and centres like a value. */
+[data-theme='windows-98'] [data-slot='date-picker-value'] {
+  align-self: center;
+}
+
+[data-theme='windows-98'] [data-slot='date-picker-content'] {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-y: 0;
+
+  padding: 3px;
+  border: 0;
+  border-radius: 0;
+  background: var(--window-body);
+  box-shadow: var(--bevel-window);
+  font-size: var(--control-text);
+}
+
+[data-theme='windows-98'] [data-slot='date-picker-calendar'] {
+  padding: 0 0 0.375rem;
+  background: var(--field);
+}
+
+[data-theme='windows-98'] [data-slot='date-picker-header'] {
+  padding: 3px;
+  background: var(--window-title);
+  color: var(--window-title-foreground);
+
+  & [data-slot='date-picker-heading'] {
+    padding: 0 0.25rem;
+    border-radius: 0;
+    font-size: var(--control-text);
+    font-weight: 700;
+
+    &:hover {
+      background: none;
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    &:disabled {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 1px dotted currentColor;
+      box-shadow: none;
+    }
+  }
+
+  & [data-slot='button'] {
+    width: 1.125rem;
+    height: 1rem;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--control-face);
+    color: var(--control-foreground);
+    box-shadow: var(--bevel-raised);
+
+    &:not(:disabled):active {
+      padding: 1px 0 0 1px;
+      box-shadow: var(--bevel-pressed);
+    }
+
+    &:disabled {
+      text-shadow: none;
+    }
+
+    & svg {
+      width: 0.75rem;
+      height: 0.75rem;
+      stroke-width: 3;
+    }
+  }
+}
+
+[data-theme='windows-98'] [data-slot='date-picker-body'] {
+  margin: 0.25rem 0.375rem 0;
+}
+
+[data-theme='windows-98'] [data-slot='date-picker-grid'] {
+  width: auto;
+}
+
+[data-theme='windows-98'] [data-slot='date-picker-periods'] {
+  --tw-enter-scale: 1;
+
+  gap: 2px;
+}
+
+[data-theme='windows-98'] [data-slot='date-picker-weekday'] {
+  width: auto;
+  padding: 0 0 1px;
+  border-bottom: 1px solid var(--bevel-shadow);
+  color: var(--foreground);
+  font-size: var(--control-text);
+}
+
+[data-theme='windows-98'] [data-slot='date-picker-cell'] {
+  padding: 0;
+}
+
+[data-theme='windows-98']
+  :is([data-slot='date-picker-day'], [data-slot='date-picker-period']) {
+  width: 1.625rem;
+  height: 1.125rem;
+  margin-top: 1px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: var(--foreground);
+  font-size: var(--control-text);
+
+  &:hover {
+    background: none;
+    color: var(--foreground);
+  }
+
+  &[data-outside-view] {
+    color: var(--faint-foreground);
+  }
+
+  &[data-today] {
+    border-color: var(--calendar-today);
+    border-radius: 50%;
+    background: none;
+    color: var(--foreground);
+  }
+
+  &[data-selected] {
+    background: var(--selection);
+    color: var(--selection-foreground);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -3px;
+    box-shadow: none;
+  }
+}
+
+[data-theme='windows-98'] [data-slot='date-picker-period'] {
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+[data-theme='windows-98'] [data-slot='date-picker-footer'] {
+  justify-content: flex-start;
+  margin: 0.25rem 0.375rem 0;
+  padding: 0;
+  border: 0;
+}
+
+[data-theme='windows-98'] [data-slot='date-picker-today'] {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 1px 2px;
+  border-radius: 0;
+  color: var(--foreground);
+  font-size: var(--control-text);
+  font-weight: 700;
+
+  &::before {
+    content: '';
+    width: 1.125rem;
+    height: 0.625rem;
+    border: 1px solid var(--calendar-today);
+    border-radius: 50%;
+  }
+
+  &:hover {
+    color: var(--foreground);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    box-shadow: none;
+  }
+}
+
+/*
+ * Number fields, after Windows 98's up-down control: the text box with its value at the left, and
+ * two small raised buttons stacked inside its right edge, the upper one raising the value. Each
+ * holds 98.css's pixel triangle; pressed, it sinks and its triangle moves a pixel down and to the
+ * right. A button at its limit greys its triangle.
+ */
+[data-theme='windows-98'] [data-slot='number-field-input'] {
+  padding-right: 1.375rem;
+  text-align: left;
+}
+
+[data-theme='windows-98']
+  :is(
+    [data-slot='number-field-increment'],
+    [data-slot='number-field-decrement']
+  ) {
+  right: 2px;
+  left: auto;
+  width: 16px;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--control-face);
+  background-position: left 4px center;
+  background-size: 7px 4px;
+  background-repeat: no-repeat;
+  box-shadow: var(--bevel-raised);
+  translate: none;
+
+  & svg {
+    display: none;
+  }
+
+  &:not(:disabled):active {
+    background-position: left 5px top calc(50% + 1px);
+    box-shadow: var(--bevel-pressed);
+  }
+
+  &:disabled {
+    opacity: 1;
+  }
+}
+
+[data-theme='windows-98'] [data-slot='number-field-increment'] {
+  top: 2px;
+  bottom: 50%;
+  background-image: var(--glyph-up);
+
+  &:disabled {
+    background-image: var(--glyph-up-disabled);
+  }
+}
+
+[data-theme='windows-98'] [data-slot='number-field-decrement'] {
+  top: 50%;
+  bottom: 2px;
+  background-image: var(--glyph-down);
+
+  &:disabled {
+    background-image: var(--glyph-down-disabled);
+  }
+}
+
+/*
+ * Sliders, after 98.css's track bar: a two-pixel black groove set into a grey and white edge, with
+ * no fill, and 98.css's silver thumb pointing down at it, or right on a vertical slider; with
+ * `indicator="box"` the thumb is 98.css's box indicator instead. The thumb's artwork lives in
+ * `images/windows-98/` (MIT, from 98.css). Focus draws the dotted rectangle around the whole
+ * control.
+ */
+[data-theme='windows-98'] [data-slot='slider'] {
+  &:has([data-slot='slider-thumb']:focus) {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+  }
+
+  &[data-orientation='horizontal'] {
+    min-height: 1.3125rem;
+  }
+
+  &[data-orientation='vertical'] {
+    min-width: 1.3125rem;
+  }
+}
+
+[data-theme='windows-98'] [data-slot='slider-track'] {
+  box-sizing: border-box;
+  overflow: visible;
+  border: 0 solid var(--bevel-shadow);
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  border-radius: 0;
+  background: var(--bevel-dark);
+  box-shadow:
+    1px 0 0 var(--bevel-highlight),
+    1px 1px 0 var(--bevel-highlight),
+    0 1px 0 var(--bevel-highlight),
+    -1px 0 0 var(--bevel-shadow),
+    -1px -1px 0 var(--bevel-shadow),
+    0 -1px 0 var(--bevel-shadow),
+    -1px 1px 0 var(--bevel-highlight),
+    1px -1px 0 var(--bevel-shadow);
+
+  &[data-orientation='horizontal'] {
+    height: 2px;
+  }
+
+  &[data-orientation='vertical'] {
+    width: 2px;
+  }
+}
+
+[data-theme='windows-98'] [data-slot='slider-range'] {
+  display: none;
+}
+
+[data-theme='windows-98'] [data-slot='slider-thumb'] {
+  width: 11px;
+  height: 21px;
+  border: 0;
+  border-radius: 0;
+  background: url('../images/windows-98/slider-thumb.svg') center / 100% 100% no-repeat;
+  box-shadow: none;
+  outline: none;
+  transition: none;
+
+  &[data-orientation='vertical'],
+  [data-orientation='vertical'] > & {
+    width: 21px;
+    height: 11px;
+    background-image: url('../images/windows-98/slider-thumb-vertical.svg');
+  }
+
+  /* The box indicator: a plain raised rectangle, centred on the groove. */
+  &[data-indicator='box'] {
+    background-image: url('../images/windows-98/slider-thumb-box.svg');
+  }
+
+  &[data-indicator='box'][data-orientation='vertical'],
+  [data-orientation='vertical'] > &[data-indicator='box'] {
+    background-image: url('../images/windows-98/slider-thumb-box-vertical.svg');
+  }
+}
+
+/*
+ * Menus, after Windows 98's: a silver panel raised by the window bevel, three pixels of padding
+ * and no shadow; compact square rows in the system face, highlighted in the selection navy with
+ * white text. Drop-down lists start from the same panel and are reshaped further below.
+ */
+[data-theme='windows-98']
+  :is(
+    [data-slot='select-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='combobox-content'],
+    [data-slot='popover-content']
+  ) {
+  padding: 3px;
+  border: 0;
+  border-radius: 0;
+  background: var(--popover);
+  box-shadow: var(--bevel-window);
+  font-family: var(--font-family-sans);
+}
+
+[data-theme='windows-98']
+  :is([data-slot='select-viewport'], [data-slot='combobox-viewport']) {
+  padding: 0;
+}
+
+/* A popover holds free content, set in from its edge as in a dialog. */
+[data-theme='windows-98'] [data-slot='popover-content'] {
+  padding: calc(3px + 0.5rem);
+}
+
+/*
+ * 98's menus appear where they open, without growing or sliding. A submenu opens over the edge of
+ * its menu, its first row level with the row that opened it, as Windows places one.
+ */
+[data-theme='windows-98']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='popover-content']
+  ) {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+  --tw-exit-translate-x: 0;
+  --tw-exit-translate-y: 0;
+}
+
+[data-theme='windows-98'] [data-slot='dropdown-menu-sub-content'] {
+  &[data-side='right'] {
+    translate: -3px -3px;
+  }
+
+  &[data-side='left'] {
+    translate: 3px -3px;
+  }
+}
+
+/*
+ * Every row shares the check column on the left, where marks and icons sit, and keeps room on the
+ * right for a submenu arrow, so all labels start and end in line, as in a Windows menu.
+ */
+[data-theme='windows-98']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
+    [data-slot='dropdown-menu-sub-trigger']
+  ) {
+  position: relative;
+  min-height: 1.375rem;
+  padding: 0.1875rem 1.25rem 0.1875rem 1.625rem;
+  border-radius: 0;
+
+  /*
+   * 98's menus have no destructive colour and no secondary text on a highlight: a highlighted row
+   * is always white on navy, captions and shortcuts included. A row whose submenu is open stays
+   * highlighted while the pointer moves into the submenu.
+   */
+  &[data-highlighted],
+  &[data-state='open'] {
+    --muted-foreground: var(--accent-foreground);
+    --faint-foreground: var(--accent-foreground);
+
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /*
+   * A disabled row is grey text embossed with the highlight, not a faded one, and its icon greys
+   * with it; highlighted, it loses the emboss and stays grey.
+   */
+  &[data-disabled] {
+    --muted-foreground: var(--faint-foreground);
+
+    color: var(--faint-foreground);
+    text-shadow: 1px 1px var(--bevel-highlight);
+    opacity: 1;
+  }
+
+  &[data-disabled][data-highlighted] {
+    color: var(--bevel-shadow);
+    text-shadow: none;
+  }
+}
+
+/* An item's leading icon sits centred in the check column. */
+[data-theme='windows-98']
+  :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'])
+  > svg:first-child {
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  translate: 0 -50%;
+}
+
+/* Marks fill the check column, centred in it. */
+[data-theme='windows-98']
+  :is(
+    [data-slot='dropdown-menu-radio-indicator'],
+    [data-slot='dropdown-menu-checkbox-indicator']
+  ) {
+  left: 0;
+  width: 1.625rem;
+}
+
+/*
+ * A chosen radio row shows Windows' round menu bullet instead of the Lucide circle. It is a mask,
+ * so it takes the row's text colour and turns white on a highlighted row.
+ */
+[data-theme='windows-98'] [data-slot='dropdown-menu-radio-dot'] {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  mask: url('../images/xp/menu-bullet.svg') center / 100% 100% no-repeat;
+
+  & * {
+    display: none;
+  }
+}
+
+/*
+ * A checked option shows the menu tick of Windows, seven pixels square, and a submenu's arrow is
+ * Windows' small solid triangle. Both are masks in the row's text colour.
+ */
+[data-theme='windows-98'] [data-slot='dropdown-menu-check'] {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 7 7' shape-rendering='crispEdges'%3E%3Cpath stroke='%23000' d='M6 0h1M5 1h2M0 2h1M4 2h3M0 3h2M3 3h3M0 4h5M1 5h3M2 6h1'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+
+  & * {
+    display: none;
+  }
+}
+
+[data-theme='windows-98'] [data-slot='dropdown-menu-sub-arrow'] {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  width: 4px;
+  height: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 4 7' shape-rendering='crispEdges'%3E%3Cpath stroke='%23000' d='M0 0h1M0 1h2M0 2h3M0 3h4M0 4h3M0 5h2M0 6h1'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  translate: 0 -50%;
+
+  & * {
+    display: none;
+  }
+}
+
+/* Shortcuts are plain text in the row's colour, in their own column after the label. */
+[data-theme='windows-98'] [data-slot='dropdown-menu-shortcut'] {
+  padding-left: 2rem;
+  color: inherit;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+
+/* The consumer's own rows also start after the check column. */
+[data-theme='windows-98'] [data-slot='dropdown-menu-content'] > :not([data-slot]) {
+  padding-left: 1.625rem;
+}
+
+/* Group headings read as bold captions, in line with the rows' labels. */
+[data-theme='windows-98'] [data-slot='dropdown-menu-label'] {
+  padding-block: 0.25rem 0.125rem;
+  padding-left: 1.625rem;
+  color: var(--foreground);
+  font-size: var(--control-text);
+  font-weight: 700;
+}
+
+/*
+ * A heading that carries an avatar is the account the menu belongs to: it becomes a band of the
+ * title bar's gradient, like the Start menu's banner, with white text and a framed picture.
+ */
+[data-theme='windows-98'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
+  margin: 0 0 2px;
+  padding: 0.5rem 0.625rem;
+  background: var(--window-title);
+  color: var(--window-title-foreground);
+  font-family: var(--window-title-font);
+  font-weight: 400;
+
+  & * {
+    color: inherit;
+  }
+
+  & :first-child:is(span) {
+    font-weight: 700;
+  }
+
+  & [data-slot='avatar'] {
+    border-radius: 0;
+    box-shadow: 0 0 0 1px var(--bevel-highlight);
+  }
+}
+
+/* The banner replaces the separator below it. */
+[data-theme='windows-98']
+  [data-slot='dropdown-menu-label']:has([data-slot='avatar'])
+  + [data-slot='dropdown-menu-separator'] {
+  display: none;
+}
+
+/* Separators are etched: a grey line over a highlight. */
+[data-theme='windows-98'] [data-slot='dropdown-menu-separator'] {
+  margin: 3px 1px 4px;
+  background: var(--bevel-shadow);
+  box-shadow: 0 1px var(--bevel-highlight);
+}
+
+/*
+ * Segments are 98's toolbar buttons: flat at rest, a one-pixel raised edge under the pointer, and
+ * sunken on a dithered face when chosen.
+ */
+[data-theme='windows-98']
+  [data-slot='dropdown-menu-radio-item'][data-appearance='segment'] {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--foreground);
+
+  &[data-highlighted] {
+    background: transparent;
+    color: var(--foreground);
+    box-shadow:
+      inset -1px -1px var(--bevel-shadow),
+      inset 1px 1px var(--bevel-highlight);
+  }
+
+  &[data-state='checked'] {
+    background: var(--scrollbar-track);
+    box-shadow:
+      inset -1px -1px var(--bevel-highlight),
+      inset 1px 1px var(--bevel-shadow);
+  }
+}
+
+/*
+ * The open list of a drop-down hangs straight off the field, as 98.css's does: a white list in a
+ * one-pixel black edge, no padding, no shadow and short rows. The selected row is shown by its
+ * highlight alone, and a long list scrolls with 98's scroll bar instead of scroll arrows.
+ */
+[data-theme='windows-98']
+  :is([data-slot='select-content'], [data-slot='combobox-content']) {
+  padding: 0;
+  border: 1px solid var(--bevel-dark);
+  background: var(--field);
+  box-shadow: none;
+  translate: none;
+
+  &[data-side='bottom'] {
+    margin-top: -1px;
+  }
+
+  &[data-side='top'] {
+    margin-bottom: -1px;
+  }
+}
+
+/*
+ * The list slides open from the field, as Windows 98's combo boxes did with menu animation on,
+ * and vanishes at once when it closes. It neither fades nor zooms.
+ */
+[data-theme='windows-98']
+  :is([data-slot='select-content'], [data-slot='combobox-content']) {
+  &[data-state='open'] {
+    animation: w98-list-slide-down 0.15s ease-out;
+  }
+
+  &[data-state='open'][data-side='top'] {
+    animation-name: w98-list-slide-up;
+  }
+
+  &[data-state='closed'] {
+    animation: none;
+  }
+}
+
+@keyframes w98-list-slide-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes w98-list-slide-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='windows-98']
+    :is(
+      [data-slot='select-content'],
+      [data-slot='combobox-content']
+    )[data-state][data-side] {
+    animation: none;
+  }
+}
+
+[data-theme='windows-98'] [data-slot='combobox-content'][data-side='bottom'] {
+  margin-top: -5px;
+}
+
+[data-theme='windows-98'] [data-slot='combobox-content'][data-side='top'] {
+  margin-bottom: -5px;
+}
+
+[data-theme='windows-98']
+  :is(
+    [data-slot='select-scroll-up-button'],
+    [data-slot='select-scroll-down-button']
+  ) {
+  display: none;
+}
+
+[data-theme='windows-98'] [data-reka-select-viewport] {
+  scrollbar-width: auto;
+}
+
+[data-theme='windows-98'] [data-reka-select-viewport]::-webkit-scrollbar {
+  display: block;
+}
+
+[data-theme='windows-98'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
+  min-height: 0;
+  padding: 2px 0.25rem;
+  border-radius: 0;
+
+  /* A highlighted row is white on navy throughout, its secondary text included. */
+  &[data-highlighted] {
+    --muted-foreground: var(--selection-foreground);
+    --faint-foreground: var(--selection-foreground);
+
+    background: var(--selection);
+    color: var(--selection-foreground);
+  }
+
+  /* Disabled rows are greyed text, not faded rows. */
+  &[data-disabled] {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+
+  /* The check mark of the select's item indicator. */
+  & > span.absolute {
+    display: none;
+  }
+}
+
+/*
+ * A select's groups, which the native list never had, take a bold heading that runs on into an
+ * etched line, a grey line over a highlight. The headings divide the groups, so there is no rule
+ * between them, and a later group keeps a little more room above its heading.
+ */
+[data-theme='windows-98'] [data-slot='select-label'] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0.25rem 1px;
+  color: var(--foreground);
+  font-size: var(--control-text);
+  font-weight: 700;
+  line-height: var(--control-leading);
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--bevel-shadow);
+    box-shadow: 0 1px var(--bevel-highlight);
+  }
+}
+
+[data-theme='windows-98']
+  [data-slot='select-group']:not(:first-child)
+  > [data-slot='select-label'] {
+  padding-top: 6px;
+}
+
+[data-theme='windows-98'] [data-slot='select-separator'] {
+  display: none;
+}
+
+/* The combobox's search row takes the field's bevel and smaller glyphs. */
+[data-theme='windows-98'] [data-slot='combobox-search'] {
+  margin: 2px;
+  border: 0;
+  box-shadow: var(--bevel-field);
+
+  & svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+/*
+ * A window keeps its buttons in a row at its end and its text to the left however narrow the
+ * screen, where shadcn stacks the buttons and centres the text.
+ */
+[data-theme='windows-98']
+  :is([data-slot='alert-dialog-header'], [data-slot='dialog-header']) {
+  text-align: start;
+}
+
+[data-theme='windows-98']
+  :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+/*
+ * Dialogs are windows, after 98.css's `window`: a silver face raised by the window bevel, three
+ * pixels of frame, and the navy title bar across the top with its caption in bold white. The body
+ * keeps 98.css's eight-pixel margin inside the frame.
+ */
+[data-theme='windows-98']
+  :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
+  --w98-dialog-margin: 0.5rem;
+
+  padding: calc(3px + var(--w98-dialog-margin));
+  border: 0;
+  border-radius: 0;
+  background: var(--window-body);
+  box-shadow: var(--bevel-window);
+}
+
+[data-theme='windows-98']
+  :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
+  margin: calc(0px - var(--w98-dialog-margin))
+    calc(0px - var(--w98-dialog-margin)) 0.25rem;
+  padding: 3px 1.5rem 3px 3px;
+  background: var(--window-title);
+  color: var(--window-title-foreground);
+  font-family: var(--window-title-font);
+  font-size: var(--control-text);
+  font-weight: 700;
+  line-height: var(--control-leading);
+  text-align: left;
+}
+
+/*
+ * A dialog's close button is the title bar's, after 98.css: a sixteen-by-fourteen raised button
+ * at the right of the bar holding the pixel X, which sinks while pressed and moves its X a pixel
+ * down and to the right. It changes state at once.
+ */
+[data-theme='windows-98'] [data-slot='dialog-close-button'] {
+  top: 7px;
+  right: 5px;
+  width: 16px;
+  height: 14px;
+  padding: 3px 0 0 4px;
+  border-radius: 0;
+  background: var(--control-face);
+  color: var(--control-foreground);
+  box-shadow: var(--bevel-raised);
+  opacity: 1;
+  transition: none;
+
+  & svg {
+    display: none;
+  }
+
+  &:active {
+    padding: 4px 0 0 5px;
+    box-shadow: var(--bevel-pressed);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: 1px;
+    box-shadow: var(--bevel-raised);
+  }
+}
+
+/*
+ * Scroll bars, after 98.css: a sixteen-pixel track dithered from the face and the highlight, a
+ * raised silver thumb, and raised arrow buttons holding the pixel triangles, which sink while
+ * pressed.
+ */
+[data-theme='windows-98']::-webkit-scrollbar,
+[data-theme='windows-98'] ::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+[data-theme='windows-98']::-webkit-scrollbar-track,
+[data-theme='windows-98'] ::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+[data-theme='windows-98']::-webkit-scrollbar-thumb,
+[data-theme='windows-98'] ::-webkit-scrollbar-thumb {
+  background: var(--control-face);
+  box-shadow: var(--bevel-raised);
+}
+
+[data-theme='windows-98']::-webkit-scrollbar-button,
+[data-theme='windows-98'] ::-webkit-scrollbar-button {
+  display: none;
+}
+
+[data-theme='windows-98']::-webkit-scrollbar-button:start:decrement,
+[data-theme='windows-98'] ::-webkit-scrollbar-button:start:decrement,
+[data-theme='windows-98']::-webkit-scrollbar-button:end:increment,
+[data-theme='windows-98'] ::-webkit-scrollbar-button:end:increment {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: var(--control-face);
+  background-repeat: no-repeat;
+  box-shadow: var(--bevel-raised);
+}
+
+[data-theme='windows-98']::-webkit-scrollbar-button:start:decrement:active,
+[data-theme='windows-98'] ::-webkit-scrollbar-button:start:decrement:active,
+[data-theme='windows-98']::-webkit-scrollbar-button:end:increment:active,
+[data-theme='windows-98'] ::-webkit-scrollbar-button:end:increment:active {
+  box-shadow: inset 0 0 0 1px var(--bevel-shadow);
+}
+
+[data-theme='windows-98']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-98'] ::-webkit-scrollbar-button:vertical:start:decrement {
+  background-image: var(--glyph-up);
+  background-position: 4px 6px;
+  background-size: 7px 4px;
+}
+
+[data-theme='windows-98']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-98'] ::-webkit-scrollbar-button:vertical:end:increment {
+  background-image: var(--glyph-down);
+  background-position: 4px 6px;
+  background-size: 7px 4px;
+}
+
+[data-theme='windows-98']::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-98'] ::-webkit-scrollbar-button:horizontal:start:decrement {
+  background-image: var(--glyph-left);
+  background-position: 5px 4px;
+  background-size: 4px 7px;
+}
+
+[data-theme='windows-98']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='windows-98'] ::-webkit-scrollbar-button:horizontal:end:increment {
+  background-image: var(--glyph-right);
+  background-position: 6px 4px;
+  background-size: 4px 7px;
+}
+
+[data-theme='windows-98']::-webkit-scrollbar-corner,
+[data-theme='windows-98'] ::-webkit-scrollbar-corner {
+  background: var(--control-face);
+}
+
+/*
  * The message scroller's jump button is one of this theme's push buttons, holding the scroll bar's
  * pixel triangle in place of Lucide's arrow: the icon's strokes turn transparent over the glyph,
  * which turns with it for a jump to the first message.
@@ -229,4 +2099,27 @@
   height: 4px;
   background: var(--glyph-down) center / 7px 4px no-repeat;
   stroke: transparent;
+}
+
+/*
+ * Scroll areas and the message scroller scroll with 98's scroll bars too: the browser's bar
+ * comes back in place of the scroll area's drawn one, which reka hides, and of the message
+ * scroller's thin one.
+ */
+[data-theme='windows-98'] [data-slot='scroll-area-viewport'] {
+  scrollbar-width: auto;
+
+  &::-webkit-scrollbar {
+    display: block;
+  }
+}
+
+[data-theme='windows-98']
+  :is([data-slot='scroll-area-scrollbar'], [data-slot='scroll-area-corner']) {
+  display: none;
+}
+
+[data-theme='windows-98'] [data-slot='message-scroller-viewport'] {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
 }
