@@ -416,17 +416,23 @@
   }
 }
 
-[data-theme='minidisc'] :is([data-slot='input'], [data-slot='textarea'])::selection,
+[data-theme='minidisc']
+  :is([data-slot='input'], [data-slot='textarea'], [data-slot='number-field-input'])::selection,
 [data-theme='minidisc'] [data-slot='input-group'] *::selection {
   background: var(--lcd-select);
   color: var(--lcd-select-ink);
 }
 
 /*
- * Number fields: the readout is the LCD, the step keys are small metal keys set into its ends.
+ * Number fields: the readout is the LCD, the step keys are small metal keys set into its ends. The
+ * display's bezel is drawn around the whole field, so the input inside it has no edge or focus ring
+ * of its own and gives up the bezel's two pixels, which keeps the field as tall as a text box.
  */
 [data-theme='minidisc'] [data-slot='number-field-input'] {
+  height: calc(var(--control-size) - 2px);
+  border: 0;
   background: none;
+  box-shadow: none;
   color: var(--foreground);
   opacity: 1;
   font-family: var(--font-family-mono);
@@ -435,7 +441,11 @@
 
 [data-theme='minidisc']
   :is([data-slot='number-field-increment'], [data-slot='number-field-decrement']) {
-  margin: 2px;
+  top: 3px;
+  bottom: 3px;
+  width: 1.625rem;
+  height: auto;
+  translate: none;
   border: 1px solid var(--metal-edge);
   border-radius: calc(var(--radius) - 1px);
   background: var(--md-brush), var(--md-key);
@@ -461,6 +471,14 @@
     color: var(--metal-shadow);
     opacity: 1;
   }
+}
+
+[data-theme='minidisc'] [data-slot='number-field-decrement'] {
+  left: 3px;
+}
+
+[data-theme='minidisc'] [data-slot='number-field-increment'] {
+  right: 3px;
 }
 
 /* Labels are printed on the enclosure: small, bold, upper case. */
