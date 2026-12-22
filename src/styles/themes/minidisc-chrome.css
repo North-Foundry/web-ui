@@ -1,0 +1,1683 @@
+/*
+ * MiniDisc theme chrome: the shapes that colour tokens cannot carry. Two materials build every
+ * component. Brushed aluminium makes the keys, panels, tabs, menus, dialogs and frames: fine
+ * horizontal grain, a directional sheen, a bright upper edge, a dark outline and a short shadow.
+ * A recessed monochrome LCD makes the text boxes, lists, tree views, tooltips and readouts: a pale
+ * reflective face with a faint pixel matrix and uneven light, dark segments, inverted selection.
+ * Indicator lights mark what is on: checks, radios, switches, sliders, progress and badges glow
+ * in the accent's indicator colour.
+ *
+ * Applies inside any `[data-theme='minidisc']` and never looks at `data-accent`, so the Silver,
+ * Titanium and Ice Blue accents share every rule and differ only in their tokens. It finds
+ * components by their `data-slot`, `data-variant`, `data-size` and state attributes. Unlayered, so
+ * it wins over the components' Tailwind utilities; it changes shapes and colours, never the
+ * control scale. Every colour comes from `minidisc.css`; the material recipes below mix those
+ * tokens and are the only literals.
+ *
+ * Two hooks serve content the library has no component for: `[data-lcd]` turns any element into
+ * an LCD panel, and `[data-segment]` sets its text in the seven-segment face, with the unlit
+ * segments of `data-ghost` showing faintly behind it.
+ *
+ * Motion is mechanical: a key goes down in 50 milliseconds and comes back in 80, a light comes on
+ * in 100 and a switch slides in 120. With reduced motion `--md-motion` drops to 0 and nothing
+ * moves.
+ */
+
+/*
+ * The material recipes, resolved again on every scheme element so a nested `.dark` or `.paper`
+ * region gets its own display light.
+ */
+[data-theme='minidisc'],
+[data-theme='minidisc'] :is(.dark, .paper) {
+  /* Motion scale: 1, or 0 with reduced motion. */
+  --md-motion: 1;
+  /* Brushing: hairlines in three periods, so the grain never repeats visibly. */
+  --md-brush:
+    repeating-linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--metal-highlight) 12%, transparent) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--metal-edge) 4%, transparent) 0 1px,
+      transparent 1px 5px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 6px,
+      color-mix(in oklab, var(--metal-highlight) 8%, transparent) 6px 7px,
+      transparent 7px 11px
+    );
+  /* A soft diagonal reflection across a plate. */
+  --md-sheen: linear-gradient(
+    105deg,
+    transparent 18%,
+    color-mix(in oklab, var(--metal-highlight) 26%, transparent) 40%,
+    transparent 62%
+  );
+  /* A raised key: bright on top, rolling into the midtone below. */
+  --md-key: linear-gradient(
+    180deg,
+    var(--metal-highlight),
+    var(--metal-light) 38%,
+    var(--metal-face) 62%,
+    var(--metal-mid)
+  );
+  --md-key-down: linear-gradient(
+    180deg,
+    var(--metal-mid),
+    var(--metal-face) 40%,
+    var(--metal-light)
+  );
+  --md-key-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--metal-highlight) 90%, transparent),
+    inset 0 -1px 0 color-mix(in oklab, var(--metal-shadow) 55%, transparent),
+    0 1px 1px color-mix(in oklab, var(--metal-edge) 45%, transparent);
+  --md-key-down-shadow:
+    inset 0 1px 2px color-mix(in oklab, var(--metal-edge) 55%, transparent),
+    0 1px 0 color-mix(in oklab, var(--metal-highlight) 70%, transparent);
+  /* A plate standing off the enclosure: a panel, a menu, a dialog. */
+  --md-plate: linear-gradient(180deg, var(--metal-light), var(--metal-face));
+  /* A dark well cut into the metal: the bed of a check box, a switch or a slider. */
+  --md-well: linear-gradient(180deg, var(--metal-edge), var(--metal-shadow));
+  --md-well-shadow:
+    inset 0 1px 2px color-mix(in oklab, var(--metal-edge) 70%, transparent),
+    0 1px 0 color-mix(in oklab, var(--metal-highlight) 75%, transparent);
+  /* A lit indicator: bright core, the colour, a dark rim. */
+  --md-lamp: radial-gradient(
+    circle at 50% 35%,
+    var(--led-glow),
+    var(--led) 55%,
+    var(--led-deep)
+  );
+  --md-lamp-glow: 0 0 4px color-mix(in oklab, var(--led-glow) 70%, transparent);
+  /* The LCD: uneven light over a faint pixel matrix on the display's face. */
+  --md-lcd:
+    radial-gradient(
+      120% 90% at 22% 0%,
+      color-mix(in oklab, var(--lcd-glow) 65%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 55%,
+      color-mix(in oklab, var(--lcd-shadow) 22%, transparent)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--lcd-glow) 28%, transparent) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in oklab, var(--lcd-glow) 28%, transparent) 0 1px,
+      transparent 1px 3px
+    ),
+    var(--lcd-lit);
+  --md-lcd-shadow:
+    inset 0 2px 3px color-mix(in oklab, var(--lcd-shadow) 80%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--lcd-shadow) 55%, transparent),
+    inset 0 0 10px var(--lcd-backlight),
+    0 1px 0 color-mix(in oklab, var(--metal-highlight) 80%, transparent);
+}
+
+/* The enclosure itself: the page ground carries the grain. */
+[data-theme='minidisc'] body {
+  background-image: var(--md-brush);
+}
+
+/*
+ * Transport keys: raised brushed-metal keys with a dark outline, a bright upper bevel and a
+ * darker lower one. Under the pointer the reflection brightens; pressed, the key sinks: its light
+ * flips to the bottom, an inner shadow falls on its top edge and its label drops a pixel. A
+ * button used as a menu trigger through `as-child` carries the trigger's `data-slot`, so any
+ * `*-trigger` with a button variant counts too, and toast actions take the same key.
+ */
+[data-theme='minidisc']
+  :is(
+    :is(
+      [data-slot='button'],
+      [data-slot='alert-dialog-action'],
+      [data-slot='alert-dialog-cancel'],
+      [data-slot='message-scroller-button'],
+      [data-slot$='-trigger']
+    ):is(
+      [data-variant='default'],
+      [data-variant='outline'],
+      [data-variant='secondary'],
+      [data-variant='destructive']
+    ),
+    [data-slot='dropdown-menu-trigger']:not([data-variant]),
+    [data-sonner-toast] :is([data-button], [data-cancel])
+  ) {
+  --muted-foreground: var(--metal-ink-soft);
+  border: 1px solid var(--metal-edge);
+  border-radius: var(--radius);
+  background: var(--md-brush), var(--md-key);
+  color: var(--metal-ink);
+  font-family: var(--font-family-sans);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 0 color-mix(in oklab, var(--metal-highlight) 55%, transparent);
+  box-shadow: var(--md-key-shadow);
+  transition:
+    background calc(80ms * var(--md-motion)) linear,
+    box-shadow calc(80ms * var(--md-motion)) linear,
+    padding calc(80ms * var(--md-motion)) linear;
+
+  &:not(:disabled):hover {
+    background: var(--md-sheen), var(--md-brush), var(--md-key);
+    color: var(--metal-ink);
+  }
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    padding-top: 2px;
+    background: var(--md-brush), var(--md-key-down);
+    box-shadow: var(--md-key-down-shadow);
+    transition-duration: calc(50ms * var(--md-motion));
+  }
+
+  &:disabled {
+    background: var(--md-brush), var(--md-plate);
+    color: var(--metal-shadow);
+    text-shadow: 0 1px 0 color-mix(in oklab, var(--metal-highlight) 60%, transparent);
+    opacity: 1;
+  }
+}
+
+/* The secondary key is the darker grey of a recorder's mode keys. */
+[data-theme='minidisc'] [data-slot='button'][data-variant='secondary'] {
+  background:
+    var(--md-brush),
+    linear-gradient(180deg, var(--metal-light), var(--metal-mid) 55%, var(--metal-shadow));
+
+  &:not(:disabled):hover {
+    background:
+      var(--md-sheen),
+      var(--md-brush),
+      linear-gradient(180deg, var(--metal-light), var(--metal-mid) 55%, var(--metal-shadow));
+  }
+}
+
+/*
+ * The default key is anodised in the indicator colour and the destructive one in record red,
+ * with light labels; pressed, they darken into their rim colour.
+ */
+[data-theme='minidisc']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel']
+  ):is([data-variant='default'], [data-variant='destructive']) {
+  --md-anodised: var(--led);
+  --md-anodised-light: var(--led-glow);
+  --md-anodised-deep: var(--led-deep);
+  --md-anodised-ink: var(--led-ink);
+  border-color: color-mix(in oklab, var(--md-anodised-deep) 70%, var(--metal-edge));
+  background:
+    var(--md-brush),
+    linear-gradient(
+      180deg,
+      var(--md-anodised-light),
+      var(--md-anodised) 50%,
+      var(--md-anodised-deep)
+    );
+  color: var(--md-anodised-ink);
+  text-shadow: 0 -1px 0 color-mix(in oklab, var(--md-anodised-deep) 70%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--md-anodised-light) 90%, var(--metal-highlight)),
+    inset 0 -1px 0 color-mix(in oklab, var(--md-anodised-deep) 80%, transparent),
+    0 1px 1px color-mix(in oklab, var(--metal-edge) 45%, transparent);
+
+  &[data-variant='destructive'] {
+    --md-anodised: var(--led-record);
+    --md-anodised-light: color-mix(in oklab, var(--led-record) 60%, var(--metal-highlight));
+    --md-anodised-deep: color-mix(in oklab, var(--led-record) 60%, var(--metal-edge));
+    --md-anodised-ink: var(--destructive-foreground);
+  }
+
+  &:not(:disabled):hover {
+    background:
+      var(--md-sheen),
+      var(--md-brush),
+      linear-gradient(
+        180deg,
+        var(--md-anodised-light),
+        var(--md-anodised) 50%,
+        var(--md-anodised-deep)
+      );
+    color: var(--md-anodised-ink);
+  }
+
+  &:not(:disabled):active {
+    background:
+      var(--md-brush),
+      linear-gradient(180deg, var(--md-anodised-deep), var(--md-anodised) 60%);
+    box-shadow:
+      inset 0 1px 3px color-mix(in oklab, var(--metal-edge) 70%, transparent),
+      0 1px 0 color-mix(in oklab, var(--metal-highlight) 70%, transparent);
+  }
+
+  &:disabled {
+    border-color: var(--metal-shadow);
+    background: var(--md-brush), var(--md-plate);
+    color: var(--metal-shadow);
+    text-shadow: none;
+  }
+}
+
+/* Ghost keys are printed labels that a plate rises under on hover and sinks under when pressed. */
+[data-theme='minidisc'] [data-slot='button'][data-variant='ghost'] {
+  border-radius: var(--radius);
+  color: var(--foreground);
+  font-weight: 700;
+  transition:
+    background calc(80ms * var(--md-motion)) linear,
+    box-shadow calc(80ms * var(--md-motion)) linear;
+
+  &:not(:disabled):hover {
+    background: var(--md-brush), var(--md-plate);
+    color: var(--foreground);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--metal-shadow) 70%, transparent),
+      inset 0 1px 0 var(--metal-highlight);
+  }
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    padding-top: 2px;
+    background: var(--md-brush), var(--md-key-down);
+    box-shadow:
+      inset 0 0 0 1px var(--metal-edge),
+      var(--md-key-down-shadow);
+    transition-duration: calc(50ms * var(--md-motion));
+  }
+
+  &:disabled {
+    color: var(--metal-shadow);
+    opacity: 1;
+  }
+}
+
+[data-theme='minidisc'] [data-slot='button'][data-variant='link'] {
+  color: var(--link);
+  font-weight: 700;
+  text-decoration-color: var(--link-decoration);
+}
+
+/*
+ * Keyboard focus is a ring of the indicator colour around the control, as if its edge were lit.
+ */
+[data-theme='minidisc']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger'][data-variant],
+    [data-slot='dropdown-menu-trigger']:not([data-variant]),
+    [data-slot='badge'],
+    [data-slot='dialog-close-button'],
+    [data-slot='date-picker-heading'],
+    [data-slot='date-picker-today'],
+    [data-slot='number-field-increment'],
+    [data-slot='number-field-decrement']
+  ):focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--led) 75%, transparent);
+  outline-offset: 1px;
+}
+
+/* An icon key in a field keeps to the field's height. */
+[data-theme='minidisc'] [data-slot='input-group'] [data-slot='button'] {
+  min-width: 0;
+}
+
+/*
+ * Text boxes are LCD panels: the display's pale face recessed into the metal, lit unevenly over
+ * a faint pixel matrix, with dark bitmap characters. The caret and the selection are inverted
+ * segments. Focused, the bezel lights in the indicator colour; invalid, in record red. Disabled,
+ * the display goes blank and its characters fade to unlit segments.
+ */
+[data-theme='minidisc']
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='input-group'],
+    [data-slot='chat-input'],
+    [data-slot='number-field-content']
+  ) {
+  --muted-foreground: var(--lcd-unlit);
+  border: 1px solid var(--metal-edge);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--md-lcd);
+  color: var(--lcd-ink);
+  font-family: var(--font-family-mono);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--lcd-ink);
+  box-shadow: var(--md-lcd-shadow);
+  transition: box-shadow calc(100ms * var(--md-motion)) linear;
+
+  &::placeholder {
+    color: var(--lcd-unlit);
+    opacity: 1;
+  }
+
+  &::selection {
+    background: var(--lcd-select);
+    color: var(--lcd-select-ink);
+  }
+
+  &:is(:focus-visible, :focus-within) {
+    border-color: var(--metal-edge);
+    box-shadow:
+      var(--md-lcd-shadow),
+      0 0 0 2px color-mix(in oklab, var(--led) 70%, transparent);
+  }
+
+  &:is([aria-invalid='true'], :has([aria-invalid='true'])) {
+    box-shadow:
+      var(--md-lcd-shadow),
+      0 0 0 2px color-mix(in oklab, var(--led-record) 75%, transparent);
+  }
+
+  &:is(:disabled, [data-disabled], :has(:disabled:only-child)) {
+    background: var(--lcd-face);
+    color: var(--lcd-unlit);
+    opacity: 1;
+  }
+}
+
+/* Inside a group the control and its addons share the one display. */
+[data-theme='minidisc'] [data-slot='input-group'] {
+  & [data-slot='input-group-control'],
+  & [data-slot='input'],
+  & [data-slot='textarea'] {
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  & [data-slot='input-group-addon'] {
+    color: var(--lcd-ink);
+    font-family: var(--font-family-mono);
+  }
+}
+
+[data-theme='minidisc'] :is([data-slot='input'], [data-slot='textarea'])::selection,
+[data-theme='minidisc'] [data-slot='input-group'] *::selection {
+  background: var(--lcd-select);
+  color: var(--lcd-select-ink);
+}
+
+/*
+ * Number fields: the readout is the LCD, the step keys are small metal keys set into its ends.
+ */
+[data-theme='minidisc'] [data-slot='number-field-input'] {
+  color: var(--lcd-ink);
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme='minidisc']
+  :is([data-slot='number-field-increment'], [data-slot='number-field-decrement']) {
+  margin: 2px;
+  border: 1px solid var(--metal-edge);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--md-brush), var(--md-key);
+  color: var(--metal-ink);
+  box-shadow: var(--md-key-shadow);
+
+  &:not(:disabled):hover {
+    background: var(--md-sheen), var(--md-brush), var(--md-key);
+    color: var(--metal-ink);
+  }
+
+  &:not(:disabled):active {
+    background: var(--md-brush), var(--md-key-down);
+    box-shadow: var(--md-key-down-shadow);
+
+    & > * {
+      translate: 0 1px;
+    }
+  }
+
+  &:disabled {
+    background: var(--md-brush), var(--md-plate);
+    color: var(--metal-shadow);
+    opacity: 1;
+  }
+}
+
+/* Labels are printed on the enclosure: small, bold, upper case. */
+[data-theme='minidisc'] :is([data-slot='label'], [data-slot='field-label']) {
+  color: var(--metal-ink);
+  font-family: var(--font-family-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-theme='minidisc'] [data-slot='field-legend'] {
+  color: var(--metal-ink);
+  font-family: var(--font-family-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+[data-theme='minidisc'] [data-slot='field-separator-line'] {
+  border-color: var(--metal-shadow);
+  box-shadow: 0 1px 0 var(--metal-highlight);
+}
+
+/*
+ * Check boxes are square wells cut into the metal; checked, a blue light glows inside around a
+ * pale check. Radios are round metal bezels whose centre lights up. The light comes on in 100
+ * milliseconds; invalid, the well is ringed in record red.
+ */
+[data-theme='minidisc'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
+  border: 1px solid var(--metal-edge);
+  background: var(--md-well);
+  color: var(--led-ink);
+  box-shadow: var(--md-well-shadow);
+  transition:
+    background calc(100ms * var(--md-motion)) linear,
+    box-shadow calc(100ms * var(--md-motion)) linear;
+
+  &:not(:disabled):hover {
+    border-color: var(--metal-edge);
+    box-shadow:
+      var(--md-well-shadow),
+      0 0 0 1px color-mix(in oklab, var(--led) 40%, transparent);
+  }
+
+  &:focus-visible {
+    border-color: var(--metal-edge);
+    outline: 2px solid color-mix(in oklab, var(--led) 75%, transparent);
+    outline-offset: 1px;
+    box-shadow: var(--md-well-shadow);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--metal-edge);
+    box-shadow:
+      var(--md-well-shadow),
+      0 0 0 2px color-mix(in oklab, var(--led-record) 75%, transparent);
+  }
+
+  &:disabled {
+    background: var(--md-plate);
+    box-shadow: inset 0 0 0 1px var(--metal-shadow);
+    opacity: 1;
+  }
+}
+
+[data-theme='minidisc'] [data-slot='checkbox'] {
+  border-radius: 2px;
+
+  &:is([data-state='checked'], [data-state='indeterminate']) {
+    border-color: var(--metal-edge);
+    background: var(--md-lamp);
+    color: var(--led-ink);
+    box-shadow:
+      var(--md-well-shadow),
+      var(--md-lamp-glow);
+  }
+
+  &:disabled:is([data-state='checked'], [data-state='indeterminate']) {
+    background: var(--metal-shadow);
+    box-shadow: none;
+  }
+}
+
+/* The radio's bezel is a metal ring around the well; its dot is the light. */
+[data-theme='minidisc'] [data-slot='radio-group-item'] {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--metal-edge) 0 45%, var(--metal-shadow) 62%, transparent 64%),
+    var(--md-key);
+  box-shadow:
+    inset 0 1px 0 var(--metal-highlight),
+    0 1px 1px color-mix(in oklab, var(--metal-edge) 40%, transparent);
+}
+
+[data-theme='minidisc'] [data-slot='radio-group-dot'] {
+  border-radius: 50%;
+  background: var(--md-lamp);
+  box-shadow: var(--md-lamp-glow);
+
+  & svg {
+    display: none;
+  }
+
+  [data-slot='radio-group-item']:disabled & {
+    background: var(--metal-shadow);
+    box-shadow: none;
+  }
+}
+
+/*
+ * Switches: a recessed slot with a metal slider in it, ridged for the thumb. Off, the slot is
+ * dark; on, a light comes on in it beside the slider. It slides in 120 milliseconds.
+ */
+[data-theme='minidisc'] [data-slot='switch'] {
+  width: 2.5rem;
+  height: 1.25rem;
+  border: 1px solid var(--metal-edge);
+  border-radius: 3px;
+  background: var(--md-well);
+  box-shadow: var(--md-well-shadow);
+  transition: background calc(120ms * var(--md-motion)) linear;
+
+  &[data-state='checked'] {
+    background:
+      linear-gradient(90deg, var(--led-deep), var(--led) 45%, var(--led-glow) 50%, transparent 50%),
+      var(--md-well);
+  }
+
+  &:focus-visible {
+    border-color: var(--metal-edge);
+    outline: 2px solid color-mix(in oklab, var(--led) 75%, transparent);
+    outline-offset: 1px;
+  }
+
+  &[aria-invalid='true'] {
+    box-shadow:
+      var(--md-well-shadow),
+      0 0 0 2px color-mix(in oklab, var(--led-record) 75%, transparent);
+  }
+
+  &:disabled {
+    background: var(--md-plate);
+    opacity: 1;
+  }
+}
+
+[data-theme='minidisc'] [data-slot='switch-thumb'] {
+  width: 1.125rem;
+  height: 1rem;
+  border: 1px solid var(--metal-edge);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 5px,
+      var(--metal-shadow) 5px 6px,
+      var(--metal-highlight) 6px 7px,
+      transparent 7px 9px
+    )
+      center / 10px 60% no-repeat,
+    var(--md-brush),
+    var(--md-key);
+  box-shadow: var(--md-key-shadow);
+  transition: translate calc(120ms * var(--md-motion)) ease-out;
+
+  &[data-state='checked'] {
+    translate: 1.25rem 0;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 5px,
+        var(--metal-shadow) 5px 6px,
+        var(--metal-highlight) 6px 7px,
+        transparent 7px 9px
+      )
+        center / 10px 60% no-repeat,
+      var(--md-brush),
+      var(--md-key);
+  }
+
+  &:dir(rtl)[data-state='checked'] {
+    translate: -1.25rem 0;
+  }
+}
+
+/*
+ * Sliders: a thin dark groove with the travelled part lit, and a rectangular metal cap with a
+ * blue line across it, as on a volume slider. Vertical sliders turn the cap and its line.
+ */
+[data-theme='minidisc'] [data-slot='slider-track'] {
+  border-radius: 2px;
+  background: var(--md-well);
+  box-shadow: var(--md-well-shadow);
+
+  &[data-orientation='horizontal'] {
+    height: 4px;
+  }
+
+  &[data-orientation='vertical'] {
+    width: 4px;
+  }
+}
+
+[data-theme='minidisc'] [data-slot='slider-range'] {
+  background: var(--led);
+  box-shadow: var(--md-lamp-glow);
+
+  [data-slot='slider'][data-disabled] & {
+    background: var(--metal-shadow);
+    box-shadow: none;
+  }
+}
+
+[data-theme='minidisc'] [data-slot='slider-thumb'] {
+  width: 0.75rem;
+  height: 1.25rem;
+  border: 1px solid var(--metal-edge);
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, transparent 4px, var(--led) 4px 6px, transparent 6px)
+      center / 100% 70% no-repeat,
+    var(--md-brush),
+    var(--md-key);
+  box-shadow: var(--md-key-shadow);
+  transition: box-shadow calc(80ms * var(--md-motion)) linear;
+
+  &:hover,
+  &:focus-visible {
+    box-shadow:
+      var(--md-key-shadow),
+      0 0 0 2px color-mix(in oklab, var(--led) 60%, transparent);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  [data-slot='slider'][data-orientation='vertical'] & {
+    width: 1.25rem;
+    height: 0.75rem;
+    background:
+      linear-gradient(180deg, transparent 4px, var(--led) 4px 6px, transparent 6px)
+        center / 70% 100% no-repeat,
+      var(--md-brush),
+      var(--md-key);
+  }
+
+  [data-slot='slider'][data-disabled] & {
+    background: var(--md-brush), var(--md-plate);
+    box-shadow: inset 0 0 0 1px var(--metal-shadow);
+  }
+}
+
+/*
+ * Progress bars: a recessed frame of segments, lit in the indicator colour up to the value and
+ * dark beyond it; paused they glow amber and failed record red. Without a value a short run of
+ * lit segments travels across, as a level meter does.
+ */
+[data-theme='minidisc'] [data-slot='progress'] {
+  height: 0.75rem;
+  padding: 2px;
+  border: 1px solid var(--metal-edge);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, var(--metal-edge) 6px 8px),
+    linear-gradient(180deg, var(--metal-mid), var(--metal-shadow));
+  background-clip: content-box;
+  box-shadow: var(--md-well-shadow);
+}
+
+[data-theme='minidisc'] [data-slot='progress-indicator'] {
+  --md-segment: var(--led);
+  width: var(--progress-value);
+  translate: none;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, var(--metal-edge) 6px 8px),
+    linear-gradient(180deg, var(--led-glow), var(--md-segment) 60%, var(--led-deep));
+  filter: drop-shadow(0 0 2px color-mix(in oklab, var(--led-glow) 60%, transparent));
+  transition: width calc(100ms * var(--md-motion)) steps(4, end);
+
+  [data-slot='progress'][data-status='paused'] & {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 6px, var(--metal-edge) 6px 8px),
+      var(--progress-paused);
+    filter: none;
+  }
+
+  [data-slot='progress'][data-status='error'] & {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 6px, var(--metal-edge) 6px 8px),
+      var(--progress-error);
+    filter: none;
+  }
+
+  &[data-state='indeterminate'] {
+    width: 24px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 6px, var(--metal-edge) 6px 8px),
+      var(--led);
+    animation: md-meter 1.2s steps(12, end) infinite;
+  }
+}
+
+@keyframes md-meter {
+  from {
+    translate: -24px 0;
+  }
+  to {
+    translate: calc(var(--md-meter-width, 20rem)) 0;
+  }
+}
+
+/* An LCD progress bar, inside any LCD: dark segments on the display. */
+[data-theme='minidisc'] [data-lcd] [data-slot='progress'] {
+  border-color: var(--lcd-shadow);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, var(--lcd-face) 6px 8px),
+    var(--lcd-unlit);
+  background-clip: content-box;
+  box-shadow: none;
+
+  & [data-slot='progress-indicator'] {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 6px, var(--lcd-face) 6px 8px),
+      var(--lcd-ink);
+    filter: none;
+  }
+}
+
+/*
+ * Select, combobox and date picker fields: a metal enclosure holding the chosen value, with a
+ * separate arrow key at its end, as on a recorder's mode selector. The key is drawn under the
+ * chevron, behind a dark seam; pressed or open, the key sinks.
+ */
+[data-theme='minidisc']
+  :is(
+    [data-slot='select-trigger'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  ) {
+  --muted-foreground: var(--metal-ink);
+  --md-arrow-key: 1.75rem;
+  padding-right: 0.375rem;
+  border: 1px solid var(--metal-edge);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(var(--metal-edge), var(--metal-edge)) right var(--md-arrow-key) top 0 / 1px
+      100% no-repeat,
+    var(--md-key) right / var(--md-arrow-key) 100% no-repeat,
+    var(--md-brush),
+    var(--md-plate);
+  color: var(--metal-ink);
+  font-family: var(--font-family-sans);
+  font-weight: 700;
+  box-shadow: var(--md-key-shadow);
+
+  &:not(:disabled):hover {
+    background:
+      linear-gradient(var(--metal-edge), var(--metal-edge)) right var(--md-arrow-key) top 0 /
+        1px 100% no-repeat,
+      var(--md-sheen) right / var(--md-arrow-key) 100% no-repeat,
+      var(--md-key) right / var(--md-arrow-key) 100% no-repeat,
+      var(--md-brush),
+      var(--md-plate);
+  }
+
+  &:not(:disabled):is(:active, [data-state='open'], [aria-expanded='true']) {
+    background:
+      linear-gradient(var(--metal-edge), var(--metal-edge)) right var(--md-arrow-key) top 0 /
+        1px 100% no-repeat,
+      var(--md-key-down) right / var(--md-arrow-key) 100% no-repeat,
+      var(--md-brush),
+      var(--md-plate);
+  }
+
+  &:focus-visible {
+    border-color: var(--metal-edge);
+    outline: 2px solid color-mix(in oklab, var(--led) 75%, transparent);
+    outline-offset: 1px;
+    box-shadow: var(--md-key-shadow);
+  }
+
+  &[aria-invalid='true'] {
+    box-shadow:
+      var(--md-key-shadow),
+      0 0 0 2px color-mix(in oklab, var(--led-record) 75%, transparent);
+  }
+
+  &:disabled {
+    color: var(--metal-shadow);
+    opacity: 1;
+  }
+
+  & > svg:last-child {
+    color: var(--metal-ink);
+    opacity: 1;
+  }
+}
+
+/* The combobox's own text box is part of the enclosure, so it drops its display. */
+[data-theme='minidisc'] [data-slot='combobox-trigger'] [data-slot='input'] {
+  border: 0;
+  background: none;
+  color: var(--metal-ink);
+  box-shadow: none;
+}
+
+/*
+ * Floating panels. Menus and popovers are aluminium plates standing off the enclosure; lists
+ * (select, combobox) and tooltips are LCD panels, so the chosen value reads like the display.
+ * They only fade in, as a display wakes.
+ */
+[data-theme='minidisc']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='popover-content'],
+    [data-slot='date-picker-content'],
+    [data-slot='select-content'],
+    [data-slot='combobox-content'],
+    [data-slot='tooltip-content']
+  ) {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+  --tw-exit-translate-x: 0;
+  --tw-exit-translate-y: 0;
+}
+
+[data-theme='minidisc']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='popover-content'],
+    [data-slot='date-picker-content']
+  ) {
+  --muted-foreground: var(--metal-ink-soft);
+  border: 1px solid var(--metal-edge);
+  border-radius: var(--radius);
+  background: var(--md-sheen), var(--md-brush), var(--md-plate);
+  color: var(--metal-ink);
+  font-family: var(--font-family-sans);
+  box-shadow: var(--float-shadow);
+}
+
+[data-theme='minidisc']
+  :is([data-slot='select-content'], [data-slot='combobox-content']) {
+  --muted-foreground: var(--lcd-unlit);
+  --accent: var(--lcd-select);
+  --accent-foreground: var(--lcd-select-ink);
+  border: 2px solid var(--metal-edge);
+  border-radius: var(--radius);
+  background: var(--md-lcd);
+  color: var(--lcd-ink);
+  font-family: var(--font-family-mono);
+  font-size: 1rem;
+  box-shadow:
+    var(--md-lcd-shadow),
+    var(--float-shadow);
+}
+
+/* Menu rows: the high-contrast selection is the indicator colour with light text. */
+[data-theme='minidisc']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
+    [data-slot='dropdown-menu-sub-trigger']
+  ) {
+  border-radius: 2px;
+  font-weight: 700;
+  transition: none;
+
+  &:is([data-highlighted], [data-state='open']) {
+    --muted-foreground: var(--led-ink);
+    background: linear-gradient(180deg, var(--led-glow), var(--led) 50%, var(--led-deep));
+    color: var(--led-ink);
+  }
+
+  &[data-disabled] {
+    color: var(--metal-shadow);
+    opacity: 1;
+  }
+}
+
+/* List rows on the LCD: the highlight is an inverted bar, the chosen row is marked by its check. */
+[data-theme='minidisc'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
+  border-radius: 0;
+  transition: none;
+
+  &[data-highlighted] {
+    --muted-foreground: var(--lcd-select-ink);
+    background: var(--lcd-select);
+    color: var(--lcd-select-ink);
+  }
+
+  &[data-state='checked']:not([data-highlighted]) {
+    background: transparent;
+    color: var(--lcd-ink);
+  }
+
+  & svg {
+    color: currentColor;
+  }
+
+  &[data-disabled] {
+    color: var(--lcd-unlit);
+    opacity: 1;
+  }
+}
+
+[data-theme='minidisc'] [data-slot='combobox-item'][data-state='checked']::after {
+  content: '▸';
+  margin-left: auto;
+  font-family: var(--font-family-mono);
+}
+
+[data-theme='minidisc'] [data-slot='combobox-search'] {
+  border-color: var(--lcd-shadow);
+  color: var(--lcd-ink);
+
+  & input {
+    font-family: var(--font-family-mono);
+  }
+}
+
+[data-theme='minidisc']
+  :is([data-slot='dropdown-menu-separator'], [data-slot='select-separator']) {
+  height: 2px;
+  background: linear-gradient(180deg, var(--metal-shadow) 50%, var(--metal-highlight) 50%);
+
+  [data-slot='select-content'] & {
+    height: 1px;
+    background: var(--lcd-shadow);
+  }
+}
+
+[data-theme='minidisc'] :is([data-slot='dropdown-menu-label'], [data-slot='select-label']) {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-theme='minidisc'] [data-slot='dropdown-menu-label'] {
+  color: var(--metal-ink-soft);
+}
+
+[data-theme='minidisc'] [data-slot='select-label'] {
+  color: var(--lcd-unlit);
+  font-family: var(--font-family-sans);
+}
+
+[data-theme='minidisc'] [data-slot='dropdown-menu-shortcut'] {
+  color: inherit;
+  font-family: var(--font-family-mono);
+  letter-spacing: 0;
+  opacity: 0.75;
+}
+
+/* Menu checks and radios are small lights. */
+[data-theme='minidisc']
+  :is([data-slot='dropdown-menu-checkbox-indicator'], [data-slot='dropdown-menu-radio-indicator'])
+  svg {
+  color: var(--led);
+  filter: drop-shadow(0 0 2px color-mix(in oklab, var(--led-glow) 70%, transparent));
+
+  [data-highlighted] & {
+    color: var(--led-ink);
+    filter: none;
+  }
+}
+
+/*
+ * Tooltips are a small LCD: the display face, dark characters and no arrow, ringed by the metal
+ * bezel.
+ */
+[data-theme='minidisc'] [data-slot='tooltip-content'] {
+  border: 2px solid var(--metal-edge);
+  border-radius: 3px;
+  background: var(--md-lcd);
+  color: var(--lcd-ink);
+  font-family: var(--font-family-mono);
+  font-size: 0.875rem;
+  box-shadow:
+    var(--md-lcd-shadow),
+    var(--float-shadow);
+
+  & * {
+    color: inherit;
+  }
+}
+
+/* reka positions the arrow with an inline style, so it is hidden rather than taken out. */
+[data-theme='minidisc'] [data-slot='tooltip-arrow'] {
+  visibility: hidden;
+}
+
+/*
+ * Tabs are metal keys standing on a plate. The chosen one rises, takes the plate's face with no
+ * lower edge so it joins the panel below, and lights a blue line along its top.
+ */
+[data-theme='minidisc'] [data-slot='tabs'] {
+  gap: 0;
+}
+
+[data-theme='minidisc'] [data-slot='tabs-list'] {
+  position: relative;
+  align-items: flex-end;
+  height: auto;
+  margin-bottom: -1px;
+  padding: 0 0 0 0.375rem;
+  border-radius: 0;
+  background: none;
+}
+
+[data-theme='minidisc'] [data-slot='tabs-trigger'] {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: auto;
+  margin-right: 2px;
+  padding: 0.25rem 0.75rem 0.3125rem;
+  border: 1px solid var(--metal-edge);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--md-brush), linear-gradient(180deg, var(--metal-light), var(--metal-mid));
+  color: var(--metal-ink-soft);
+  font-family: var(--font-family-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 var(--metal-highlight);
+  transition: none;
+
+  &:not(:disabled):hover {
+    background:
+      var(--md-sheen),
+      var(--md-brush),
+      linear-gradient(180deg, var(--metal-light), var(--metal-mid));
+    color: var(--metal-ink);
+  }
+
+  &[data-state='active'] {
+    z-index: 3;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    background:
+      linear-gradient(var(--led), var(--led)) top / 100% 2px no-repeat,
+      var(--md-brush),
+      linear-gradient(180deg, var(--metal-highlight), var(--metal-light));
+    color: var(--metal-ink);
+    box-shadow:
+      inset 0 3px 0 -1px color-mix(in oklab, var(--led-glow) 60%, transparent),
+      0 -1px 3px color-mix(in oklab, var(--led-glow) 35%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--led) 75%, transparent);
+    outline-offset: -3px;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    color: var(--metal-shadow);
+    opacity: 1;
+  }
+}
+
+[data-theme='minidisc'] [data-slot='tabs-content'] {
+  position: relative;
+  z-index: 2;
+  padding: 0.75rem;
+  border: 1px solid var(--metal-edge);
+  border-radius: var(--radius);
+  background: var(--md-brush), linear-gradient(180deg, var(--metal-light), var(--metal-face));
+  box-shadow:
+    inset 0 1px 0 var(--metal-highlight),
+    0 1px 2px color-mix(in oklab, var(--metal-edge) 35%, transparent);
+}
+
+/*
+ * Dialogs are aluminium units: a compact title bar of darker brushed metal with the title printed
+ * small and bold, the face below, and a round metal close key.
+ */
+[data-theme='minidisc']
+  :is([data-slot='alert-dialog-header'], [data-slot='dialog-header']) {
+  text-align: start;
+}
+
+[data-theme='minidisc']
+  :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+[data-theme='minidisc'] :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
+  --md-dialog-margin: 1rem;
+  overflow: hidden;
+  padding: var(--md-dialog-margin);
+  border: 1px solid var(--metal-edge);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--md-sheen), var(--md-brush), var(--md-plate);
+  color: var(--metal-ink);
+  box-shadow:
+    inset 0 1px 0 var(--metal-highlight),
+    var(--float-shadow);
+}
+
+[data-theme='minidisc'] :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
+  margin: calc(0px - var(--md-dialog-margin)) calc(0px - var(--md-dialog-margin)) 0.5rem;
+  padding: 0.4375rem var(--md-dialog-margin);
+  border-bottom: 1px solid var(--metal-edge);
+  background: var(--md-brush), linear-gradient(180deg, var(--metal-mid), var(--metal-shadow));
+  color: var(--metal-highlight);
+  font-family: var(--font-family-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-shadow: 0 -1px 0 var(--metal-edge);
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--metal-highlight) 45%, transparent);
+}
+
+[data-theme='minidisc'] [data-slot='dialog-close-button'] {
+  top: 0.3125rem;
+  right: 0.5rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid var(--metal-edge);
+  border-radius: 50%;
+  background: var(--md-key);
+  color: var(--metal-ink);
+  opacity: 1;
+  box-shadow: var(--md-key-shadow);
+  transition: none;
+
+  & svg {
+    width: 0.625rem;
+    height: 0.625rem;
+  }
+
+  &:hover {
+    background: var(--md-sheen), var(--md-key);
+  }
+
+  &:active {
+    background: var(--md-key-down);
+    box-shadow: var(--md-key-down-shadow);
+  }
+}
+
+/*
+ * Badges are indicator lamps: a small metal chip with a lit LED before the label. Default lights
+ * the indicator colour, destructive record red, secondary amber; outline is the unlit lamp.
+ */
+[data-theme='minidisc'] [data-slot='badge'] {
+  --md-badge-lamp: var(--led);
+  --md-badge-glow: var(--led-glow);
+  gap: 0.375rem;
+  padding: 0.0625rem 0.4375rem 0.0625rem 0.3125rem;
+  border: 1px solid var(--metal-edge);
+  border-radius: 3px;
+  background: var(--md-brush), var(--md-key);
+  color: var(--metal-ink);
+  font-family: var(--font-family-sans);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: var(--md-key-shadow);
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 50% 35%,
+      var(--md-badge-glow),
+      var(--md-badge-lamp) 60%
+    );
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--metal-edge) 70%, transparent),
+      0 0 4px var(--md-badge-glow);
+  }
+
+  &[data-variant='destructive'] {
+    --md-badge-lamp: var(--led-record);
+    --md-badge-glow: color-mix(in oklab, var(--led-record) 55%, var(--metal-highlight));
+  }
+
+  &[data-variant='secondary'] {
+    --md-badge-lamp: var(--led-amber);
+    --md-badge-glow: color-mix(in oklab, var(--led-amber) 55%, var(--metal-highlight));
+  }
+
+  &[data-variant='outline']::before {
+    background: var(--metal-shadow);
+    box-shadow: inset 0 1px 1px var(--metal-edge);
+  }
+
+  & > svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+}
+
+/* Avatars sit in a round metal bezel; their initials are lit on a small LCD. */
+[data-theme='minidisc'] [data-slot='avatar'] {
+  border: 2px solid var(--metal-light);
+  box-shadow:
+    0 0 0 1px var(--metal-edge),
+    inset 0 0 0 1px var(--metal-edge);
+
+  & > :not(img) {
+    background: var(--md-lcd);
+    color: var(--lcd-ink);
+    font-family: var(--font-family-mono);
+  }
+}
+
+/*
+ * Tree views are LCD lists: dark bitmap characters on the display, the chosen row inverted.
+ */
+[data-theme='minidisc'] [data-slot='tree-view'] {
+  --muted-foreground: var(--lcd-unlit);
+  padding: 0.25rem;
+  border: 1px solid var(--metal-edge);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--md-lcd);
+  color: var(--lcd-ink);
+  font-family: var(--font-family-mono);
+  font-size: 1rem;
+  box-shadow: var(--md-lcd-shadow);
+}
+
+[data-theme='minidisc'] [data-slot='tree-view-item'] {
+  border-radius: 0;
+  color: var(--lcd-ink);
+
+  &:hover:not([data-selected]) {
+    background: color-mix(in oklab, var(--lcd-shadow) 30%, transparent);
+  }
+
+  &[data-selected] {
+    --muted-foreground: var(--lcd-select-ink);
+    background: var(--lcd-select);
+    color: var(--lcd-select-ink);
+    font-weight: 400;
+  }
+
+  &:focus-visible {
+    outline: 1px dashed var(--lcd-ink);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+}
+
+[data-theme='minidisc'] [data-slot='tree-view-guide'] {
+  border-color: var(--lcd-unlit);
+}
+
+/*
+ * The date picker's calendar: the panel is metal, the month is an LCD with the days in bitmap
+ * digits, the chosen day inverted and today framed in the indicator colour.
+ */
+[data-theme='minidisc'] [data-slot='date-picker-header'] {
+  font-family: var(--font-family-sans);
+}
+
+[data-theme='minidisc'] [data-slot='date-picker-heading'] {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme='minidisc'] [data-slot='date-picker-body'] {
+  padding: 0.25rem;
+  border: 1px solid var(--metal-edge);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--md-lcd);
+  color: var(--lcd-ink);
+  box-shadow: var(--md-lcd-shadow);
+}
+
+[data-theme='minidisc'] [data-slot='date-picker-weekday'] {
+  color: var(--lcd-unlit);
+  font-family: var(--font-family-sans);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+[data-theme='minidisc'] :is([data-slot='date-picker-day'], [data-slot='date-picker-period']) {
+  border-radius: 0;
+  color: var(--lcd-ink);
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+
+  &:hover:not([data-selected]) {
+    background: color-mix(in oklab, var(--lcd-shadow) 35%, transparent);
+    color: var(--lcd-ink);
+  }
+
+  &[data-outside-view] {
+    color: var(--lcd-unlit);
+  }
+
+  &[data-today]:not([data-selected]) {
+    background: transparent;
+    color: var(--lcd-ink);
+    box-shadow: inset 0 0 0 2px var(--led);
+  }
+
+  &[data-selected],
+  &[data-selected]:hover {
+    background: var(--lcd-select);
+    color: var(--lcd-select-ink);
+  }
+
+  &[data-disabled] {
+    color: var(--lcd-unlit);
+    opacity: 1;
+  }
+}
+
+/*
+ * Toasts are small metal units with a status lamp: the indicator colour, record red for errors.
+ */
+[data-theme='minidisc'] [data-sonner-toast] {
+  border: 1px solid var(--metal-edge);
+  border-radius: var(--radius);
+  background: var(--md-sheen), var(--md-brush), var(--md-plate);
+  color: var(--metal-ink);
+  font-family: var(--font-family-sans);
+  box-shadow:
+    inset 0 1px 0 var(--metal-highlight),
+    var(--float-shadow);
+
+  & [data-title] {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  & [data-description] {
+    color: var(--metal-ink-soft);
+  }
+
+  & [data-icon] {
+    color: var(--led);
+    filter: drop-shadow(0 0 3px color-mix(in oklab, var(--led-glow) 70%, transparent));
+  }
+
+  &[data-type='error'] [data-icon] {
+    color: var(--led-record);
+    filter: drop-shadow(0 0 3px color-mix(in oklab, var(--led-record) 60%, transparent));
+  }
+
+  & [data-close-button] {
+    border: 1px solid var(--metal-edge);
+    background: var(--md-key);
+    color: var(--metal-ink);
+    box-shadow: var(--md-key-shadow);
+  }
+}
+
+/*
+ * Spinners are a ring of LCD segments, one lit at a time running round, as a disc spins up.
+ * With reduced motion the ring rests with a quarter lit.
+ */
+[data-theme='minidisc'] [data-slot='spinner'] {
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--led) 0 12.5%,
+    color-mix(in oklab, var(--led) 55%, transparent) 0 25%,
+    color-mix(in oklab, var(--led) 25%, transparent) 0 37.5%,
+    color-mix(in oklab, var(--metal-shadow) 45%, transparent) 0
+  );
+  mask:
+    repeating-conic-gradient(#000 0 10%, transparent 0 12.5%),
+    radial-gradient(circle, transparent 38%, #000 40% 70%, transparent 72%);
+  mask-composite: intersect;
+  animation: md-spin 0.8s steps(8, end) infinite;
+
+  & > svg {
+    visibility: hidden;
+  }
+}
+
+@keyframes md-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='minidisc'] [data-slot='spinner'] {
+    animation: none;
+  }
+
+  [data-theme='minidisc'],
+  [data-theme='minidisc'] :is(.dark, .paper) {
+    --md-motion: 0;
+  }
+
+  [data-theme='minidisc'] [data-slot='progress-indicator'][data-state='indeterminate'] {
+    animation: none;
+  }
+}
+
+/* Breadcrumbs are printed on the enclosure. */
+[data-theme='minidisc'] [data-slot='breadcrumb-list'] {
+  font-family: var(--font-family-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-theme='minidisc'] [data-slot='breadcrumb-page'] {
+  color: var(--led);
+}
+
+/*
+ * Scroll bars: a recessed track, a metal thumb ridged for the finger and metal arrow keys. The
+ * arrows are drawn with conic gradients in the ink colour, so every accent tints them.
+ */
+[data-theme='minidisc']::-webkit-scrollbar,
+[data-theme='minidisc'] ::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+[data-theme='minidisc']::-webkit-scrollbar-track,
+[data-theme='minidisc'] ::-webkit-scrollbar-track {
+  background: linear-gradient(
+    90deg,
+    var(--metal-shadow),
+    var(--metal-mid) 50%,
+    var(--metal-shadow)
+  );
+  box-shadow: inset 0 0 0 1px var(--metal-edge), inset 1px 1px 3px var(--metal-edge);
+}
+
+[data-theme='minidisc']::-webkit-scrollbar-track:horizontal,
+[data-theme='minidisc'] ::-webkit-scrollbar-track:horizontal {
+  background: linear-gradient(
+    180deg,
+    var(--metal-shadow),
+    var(--metal-mid) 50%,
+    var(--metal-shadow)
+  );
+}
+
+[data-theme='minidisc']::-webkit-scrollbar-thumb,
+[data-theme='minidisc'] ::-webkit-scrollbar-thumb {
+  border: 1px solid var(--metal-edge);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      var(--metal-shadow) 0 1px,
+      var(--metal-highlight) 1px 2px,
+      transparent 2px 4px
+    )
+      center / 6px 11px no-repeat,
+    linear-gradient(90deg, var(--metal-highlight), var(--metal-light) 40%, var(--metal-mid));
+}
+
+[data-theme='minidisc']::-webkit-scrollbar-thumb:horizontal,
+[data-theme='minidisc'] ::-webkit-scrollbar-thumb:horizontal {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--metal-shadow) 0 1px,
+      var(--metal-highlight) 1px 2px,
+      transparent 2px 4px
+    )
+      center / 11px 6px no-repeat,
+    linear-gradient(180deg, var(--metal-highlight), var(--metal-light) 40%, var(--metal-mid));
+}
+
+[data-theme='minidisc']::-webkit-scrollbar-button,
+[data-theme='minidisc'] ::-webkit-scrollbar-button {
+  display: none;
+}
+
+[data-theme='minidisc']::-webkit-scrollbar-button:single-button,
+[data-theme='minidisc'] ::-webkit-scrollbar-button:single-button {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--metal-edge);
+  border-radius: 2px;
+}
+
+[data-theme='minidisc']::-webkit-scrollbar-button:vertical:decrement,
+[data-theme='minidisc'] ::-webkit-scrollbar-button:vertical:decrement {
+  background:
+    conic-gradient(from 141deg at 50% 0, var(--metal-ink) 0 78deg, transparent 0) center / 6px
+      4px no-repeat,
+    var(--md-key);
+}
+
+[data-theme='minidisc']::-webkit-scrollbar-button:vertical:increment,
+[data-theme='minidisc'] ::-webkit-scrollbar-button:vertical:increment {
+  background:
+    conic-gradient(from 321deg at 50% 100%, var(--metal-ink) 0 78deg, transparent 0) center /
+      6px 4px no-repeat,
+    var(--md-key);
+}
+
+[data-theme='minidisc']::-webkit-scrollbar-button:horizontal:decrement,
+[data-theme='minidisc'] ::-webkit-scrollbar-button:horizontal:decrement {
+  background:
+    conic-gradient(from 51deg at 0 50%, var(--metal-ink) 0 78deg, transparent 0) center / 4px
+      6px no-repeat,
+    var(--md-key);
+}
+
+[data-theme='minidisc']::-webkit-scrollbar-button:horizontal:increment,
+[data-theme='minidisc'] ::-webkit-scrollbar-button:horizontal:increment {
+  background:
+    conic-gradient(from 231deg at 100% 50%, var(--metal-ink) 0 78deg, transparent 0) center /
+      4px 6px no-repeat,
+    var(--md-key);
+}
+
+[data-theme='minidisc']::-webkit-scrollbar-button:active,
+[data-theme='minidisc'] ::-webkit-scrollbar-button:active {
+  background-color: var(--metal-mid);
+}
+
+[data-theme='minidisc']::-webkit-scrollbar-corner,
+[data-theme='minidisc'] ::-webkit-scrollbar-corner {
+  background: var(--metal-face);
+}
+
+/* Scroll areas and the message scroller use these scroll bars too. */
+[data-theme='minidisc'] [data-slot='scroll-area-viewport'] {
+  scrollbar-width: auto;
+
+  &::-webkit-scrollbar {
+    display: block;
+  }
+}
+
+[data-theme='minidisc']
+  :is([data-slot='scroll-area-scrollbar'], [data-slot='scroll-area-corner']) {
+  display: none;
+}
+
+[data-theme='minidisc'] [data-slot='message-scroller-viewport'] {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+/* The jump key floats over the thread, so it stays an opaque metal key. */
+[data-theme='minidisc'] [data-slot='message-scroller-button'] {
+  border-radius: 50%;
+}
+
+/*
+ * Two hooks for content the library has no component for. `[data-lcd]` makes any element an LCD
+ * panel, whose current entry (`aria-current`) is inverted; `[data-segment]` sets its text in the
+ * seven-segment face, with the unlit segments of its `data-ghost` text faintly behind it.
+ */
+[data-theme='minidisc'] [data-lcd] {
+  --muted-foreground: var(--lcd-unlit);
+  border: 1px solid var(--metal-edge);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--md-lcd);
+  color: var(--lcd-ink);
+  font-family: var(--font-family-mono);
+  box-shadow: var(--md-lcd-shadow);
+
+  & ::selection {
+    background: var(--lcd-select);
+    color: var(--lcd-select-ink);
+  }
+
+  /* The current entry of a list on the display is inverted. */
+  & [aria-current]:not([aria-current='false']) {
+    background: var(--lcd-select);
+    color: var(--lcd-select-ink);
+  }
+}
+
+[data-theme='minidisc'] [data-segment] {
+  position: relative;
+  display: inline-block;
+  font-family: var(--lcd-segment-font);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: pre;
+
+  &[data-ghost]::before {
+    content: attr(data-ghost);
+    position: absolute;
+    inset: 0;
+    color: var(--lcd-unlit);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  & > * {
+    position: relative;
+  }
+}
+
+/* Calendars: the surface is a metal plate whose events are lit chips. */
+[data-theme='minidisc'] [data-slot='calendar-toolbar'] {
+  font-family: var(--font-family-sans);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+[data-theme='minidisc'] [data-slot='calendar-event'] {
+  border-radius: 2px;
+  font-family: var(--font-family-sans);
+  font-weight: 700;
+}

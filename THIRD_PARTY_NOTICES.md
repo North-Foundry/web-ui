@@ -6,11 +6,17 @@ Each project is MIT licensed and its notice follows, as its licence requires; th
 theme bundles are under Creative Commons Attribution and are credited in its section. The Windows
 Phone theme is North Foundry's own recreation, drawn after Windows Phone 8's published theme
 resources, and contains no third-party code or artwork; it bundles no font and names Segoe WP only
-as a font an app may already have.
+as a font an app may already have. The MiniDisc theme is North Foundry's own design, after the
+industrial design of portable MiniDisc recorders; its seven-segment face, NF Segment, was drawn
+for North Foundry. Its display is set in Perfect DOS VGA 437 by Zeh Fernando
+([zeh.dev](http://zeh.dev)), offered as a free font on
+[dafont](https://www.dafont.com/perfect-dos-vga-437.font); the package bundles the copy that comes
+with XP.css, whose notice is below.
 
 Windows, Windows 98, Windows XP, Windows Vista, Windows 7 and Windows Phone are trademarks of
-Microsoft Corporation. Apple, Macintosh, Chicago and Geneva are trademarks of Apple Inc. These
-themes are unofficial recreations and are not affiliated with or endorsed by Microsoft or Apple.
+Microsoft Corporation. Apple, Macintosh, Chicago and Geneva are trademarks of Apple Inc. MiniDisc
+is a trademark of Sony Group Corporation. These themes are unofficial recreations and are not
+affiliated with or endorsed by Microsoft, Apple or Sony.
 
 ## XP.css
 

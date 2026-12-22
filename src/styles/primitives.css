@@ -65,9 +65,11 @@
   /*
    * Red: error states only. 400 on dark grounds, 600 on paper; 500 is the Vista theme's failed
    * progress bar, after 7.css, and 750 the foot of the Windows 7 theme's pressed close button.
+   * 525 is the MiniDisc theme's record red.
    */
   --nf-red-400: #e8877d;
   --nf-red-500: #ef0000;
+  --nf-red-525: #e52c32;
   --nf-red-600: #ba3533;
   --nf-red-750: #7d0d01;
   --nf-red-800: #6f1d13;
@@ -116,13 +118,14 @@
 
   /*
    * Amber: the glow around a hovered control, the hot top edge of a hovered or chosen tab, and the
-   * pale yellow of a tooltip.
+   * pale yellow of a tooltip. 450 is the MiniDisc theme's indicator amber.
    */
   --nf-amber-50: #ffffe1;
   --nf-amber-100: #fff0cf;
   --nf-amber-200: #fdd889;
   --nf-amber-300: #fbc761;
   --nf-amber-400: #f8b636;
+  --nf-amber-450: #f7aa25;
   --nf-amber-500: #e5a01a;
   --nf-amber-600: #e68b2c;
 
@@ -185,6 +188,7 @@
   --nf-steel-400: #abadb3;
   --nf-steel-500: #8e8f8f;
   --nf-steel-550: #6d91ab;
+  --nf-steel-575: #6a8399;
   --nf-steel-600: #5586a3;
 
   /* Indigo: the check mark, and the jewel and its rim on a chosen menu radio item. */
@@ -240,6 +244,51 @@
    */
   --nf-black: #000000;
 
+  /*
+   * MiniDisc theme colours, used only by `themes/minidisc.css`, after Japanese portable MiniDisc
+   * recorders of 1997 to 2003. Its silver highlight, light, face and midtone, its ink, the
+   * Titanium enclosure's highlight and text, the amber and blue displays' faces and highlights
+   * and the Ice Blue enclosure lie within 2.5 ΔE of graphite, steel, sand, silver, amber, aero
+   * and blue steps, which it reuses; `--nf-steel-575` above is its Ice Blue shadow.
+   *
+   * Alloy: the aluminium's shadow, edge and secondary print, and the Titanium enclosure's metal.
+   */
+  --nf-alloy-500: #74767f;
+  --nf-alloy-600: #55585e;
+  --nf-alloy-700: #484a50;
+  --nf-alloy-750: #41434a;
+  --nf-alloy-850: #2c2e33;
+
+  /* Olive: the reflective green LCD, from its highlight to its dark segments. */
+  --nf-olive-100: #d3e5bc;
+  --nf-olive-200: #bed3a5;
+  --nf-olive-300: #9bae89;
+  --nf-olive-400: #82966c;
+  --nf-olive-900: #202d14;
+
+  /* Cobalt: the electric blue of the transport keys and indicators, and Ice Blue's deep blue. */
+  --nf-cobalt-400: #458bff;
+  --nf-cobalt-450: #4e74f0;
+  --nf-cobalt-550: #004bff;
+  --nf-cobalt-650: #1238c4;
+  --nf-cobalt-800: #00278b;
+  --nf-cobalt-850: #0a1f7a;
+
+  /* Ochre: the Titanium accent's amber LCD, its unlit segments, shadow and ink. */
+  --nf-ochre-500: #ce8c33;
+  --nf-ochre-700: #a8681a;
+  --nf-ochre-950: #2b1503;
+
+  /* Orange: the Titanium accent's warm indicators. */
+  --nf-orange-300: #ffa35c;
+  --nf-orange-500: #ff7a1a;
+  --nf-orange-800: #a33f00;
+
+  /* Glacier: the Ice Blue accent's backlit LCD, its unlit segments and ink. */
+  --nf-glacier-300: #86bedd;
+  --nf-glacier-850: #0a2c45;
+  --nf-glacier-900: #062338;
+
   /* Typography. */
   --nf-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   --nf-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -280,6 +329,14 @@
    * Selawik stand in for it, then common faces.
    */
   --nf-font-segoe-wp: 'Segoe WP', 'Segoe UI', Selawik, 'Helvetica Neue', Arial, sans-serif;
+
+  /*
+   * MiniDisc typography: Helvetica for the printed labels, Perfect DOS VGA 437 for the LCD's
+   * bitmap characters and NF Segment, a seven-segment face drawn for North Foundry and bundled in
+   * `fonts.css`, for its digits.
+   */
+  --nf-font-helvetica: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --nf-font-segment: 'NF Segment', 'Perfect DOS VGA 437', 'Courier New', monospace;
 
   --nf-weight-book: 450;
   --nf-weight-medium: 500;
@@ -365,6 +422,13 @@
    * eight shadows deep.
    */
   --nf-shadow-float-vista: 4px 4px 3px -2px rgb(0 0 0 / 0.5);
+  /*
+   * MiniDisc panels stand a few millimetres off the enclosure: a bright top edge, then a short,
+   * soft shadow below.
+   */
+  --nf-shadow-float-minidisc:
+    0 1px 0 rgb(255 255 255 / 0.45) inset, 0 4px 10px -2px rgb(18 20 24 / 0.45),
+    0 1px 2px rgb(18 20 24 / 0.35);
   --nf-shadow-window-vista: 0 0 0 1px rgb(0 0 0 / 0.7), 2px 2px 10px 1px rgb(0 0 0 / 0.7);
   --nf-glow-light-vista:
     0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff,

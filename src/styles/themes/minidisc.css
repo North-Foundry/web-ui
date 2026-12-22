@@ -1,0 +1,342 @@
+/*
+ * MiniDisc theme — the industrial design of Japanese portable MiniDisc recorders of 1997 to 2003:
+ * brushed aluminium keys and panels, recessed monochrome LCDs and small indicator lights.
+ *
+ * Active under `[data-theme='minidisc']`, usually on `<html>`. Its accents share every shape and
+ * differ only in their materials; `data-accent`, on the same element, picks one:
+ *
+ * - `silver`, the default: silver aluminium, a reflective green LCD and cobalt-blue keys;
+ * - `titanium`: a dark gunmetal enclosure, an amber LCD and warm orange indicators;
+ * - `ice-blue`: pale blue anodised aluminium, a cool blue backlit LCD and deep blue indicators.
+ *
+ * Silver is the theme's own block, so it also applies without the attribute or with an accent the
+ * theme does not have. The other accents redefine every colour token and nothing else.
+ *
+ * Every accent defines the same semantic contract as `north-foundry.css` in the same two colour
+ * schemes. A recorder is the same object by day and by night, so the schemes share every colour
+ * but the display's: on paper the LCD only reflects the light, while the dark scheme turns its
+ * backlight on. Every selector carries the theme's attribute, and the colour blocks match `.dark`
+ * and `.paper` elements too, so each one outranks its North Foundry counterpart and the scheme
+ * classes nest as they do there.
+ *
+ * Besides the shared contract, control scale included, it adds chrome tokens (`--metal-*`,
+ * `--lcd-*`, `--led-*`, `--progress-*`) that only `minidisc-chrome.css` reads. This file only
+ * refers to primitives.
+ */
+
+/* Shared by every accent and scheme. */
+[data-theme='minidisc'] {
+  /* Small, machined corners. */
+  --radius: var(--nf-radius-md);
+
+  /* Control scale: compact, like the keys of a pocket recorder. */
+  --control-size-xs: var(--nf-control-xp-xs);
+  --control-size-sm: var(--nf-control-xp-sm);
+  --control-size: var(--nf-control-xp-md);
+  --control-size-lg: var(--nf-control-xp-lg);
+  --control-text: var(--nf-text-caption);
+  --control-leading: var(--nf-leading-xp);
+  --control-text-touch: var(--nf-text-control-touch);
+  --control-leading-touch: var(--nf-leading-control-touch);
+
+  /* Printed labels in Helvetica, the display in bitmap and seven-segment faces. */
+  --font-family-sans: var(--nf-font-helvetica);
+  --font-family-mono: var(--nf-font-dos-vga);
+  --font-family-serif: var(--nf-font-serif);
+  --font-family-hand: var(--nf-font-hand);
+  --lcd-segment-font: var(--nf-font-segment);
+}
+
+/* Silver, the default accent: brushed aluminium, a reflective green LCD and cobalt-blue keys. */
+[data-theme='minidisc'],
+[data-theme='minidisc'] .dark,
+[data-theme='minidisc'] .paper {
+  /* Surfaces and text: the enclosure, lighter where a panel stands off it. */
+  --background: var(--nf-graphite-200);
+  --foreground: var(--nf-graphite-850);
+  --card: var(--nf-graphite-75);
+  --card-foreground: var(--nf-graphite-850);
+  --popover: var(--nf-graphite-75);
+  --popover-foreground: var(--nf-graphite-850);
+  --muted: var(--nf-steel-400);
+  --muted-foreground: var(--nf-alloy-700);
+  --faint-foreground: var(--nf-alloy-500);
+  /* Actions: the indicator colour, and plain metal keys. */
+  --primary: var(--nf-cobalt-550);
+  --primary-foreground: var(--nf-graphite-25);
+  --secondary: var(--nf-graphite-75);
+  --secondary-foreground: var(--nf-graphite-850);
+  --accent: var(--nf-cobalt-550);
+  --accent-foreground: var(--nf-graphite-25);
+  --destructive: var(--nf-red-525);
+  --destructive-foreground: var(--nf-graphite-25);
+  /* Lines and focus. */
+  --border: var(--nf-alloy-500);
+  --input: var(--nf-alloy-750);
+  --ring: var(--nf-cobalt-550);
+  --rule: color-mix(in srgb, var(--nf-alloy-500) 60%, var(--nf-graphite-200));
+  --rule-strong: var(--nf-alloy-750);
+  /* Editorial. */
+  --signal: var(--nf-cobalt-550);
+  --signal-soft: color-mix(in oklab, var(--nf-cobalt-550) 18%, transparent);
+  --link: var(--nf-cobalt-800);
+  --link-decoration: var(--nf-cobalt-550);
+  /* Selected text is inverted, as on the LCD. */
+  --selection: var(--nf-olive-900);
+  --selection-foreground: var(--nf-olive-100);
+  --annotation: var(--nf-cobalt-550);
+  --float-shadow: var(--nf-shadow-float-minidisc);
+  --scrim: color-mix(in oklab, var(--nf-alloy-750) 45%, transparent);
+  /* Tones: the ink rising out of the enclosure, and the indicator rising from it. */
+  --tone-ink-1: color-mix(in srgb, var(--nf-graphite-850) 20%, var(--nf-graphite-200));
+  --tone-ink-2: color-mix(in srgb, var(--nf-graphite-850) 40%, var(--nf-graphite-200));
+  --tone-ink-3: color-mix(in srgb, var(--nf-graphite-850) 60%, var(--nf-graphite-200));
+  --tone-ink-4: color-mix(in srgb, var(--nf-graphite-850) 80%, var(--nf-graphite-200));
+  --tone-ink-5: var(--nf-graphite-850);
+  --tone-signal-1: color-mix(in srgb, var(--nf-cobalt-550) 25%, var(--nf-graphite-200));
+  --tone-signal-2: color-mix(in srgb, var(--nf-cobalt-550) 50%, var(--nf-graphite-200));
+  --tone-signal-3: color-mix(in srgb, var(--nf-cobalt-550) 75%, var(--nf-graphite-200));
+  --tone-signal-4: var(--nf-cobalt-550);
+  --tone-signal-5: var(--nf-cobalt-800);
+  /* Chrome: the brushed metal, from its brightest edge to its dark outline. */
+  --metal-highlight: var(--nf-graphite-25);
+  --metal-light: var(--nf-graphite-75);
+  --metal-face: var(--nf-graphite-200);
+  --metal-mid: var(--nf-steel-400);
+  --metal-shadow: var(--nf-alloy-500);
+  --metal-edge: var(--nf-alloy-750);
+  --metal-ink: var(--nf-graphite-850);
+  --metal-ink-soft: var(--nf-alloy-700);
+  /* The LCD: its face, highlight, shadow, segments, unlit segments and selection. */
+  --lcd-face: var(--nf-olive-200);
+  --lcd-glow: var(--nf-olive-100);
+  --lcd-shadow: var(--nf-olive-400);
+  --lcd-ink: var(--nf-olive-900);
+  --lcd-unlit: var(--nf-olive-300);
+  --lcd-select: var(--nf-olive-900);
+  --lcd-select-ink: var(--nf-olive-100);
+  /* Indicator lights: lit, their glow, their dark rim, and the record and amber lamps. */
+  --led: var(--nf-cobalt-550);
+  --led-glow: var(--nf-cobalt-400);
+  --led-deep: var(--nf-cobalt-800);
+  --led-ink: var(--nf-graphite-25);
+  --led-record: var(--nf-red-525);
+  --led-amber: var(--nf-amber-450);
+  --progress-paused: var(--nf-amber-450);
+  --progress-error: var(--nf-red-525);
+}
+
+/* Silver, dark scheme. */
+[data-theme='minidisc'],
+[data-theme='minidisc'].dark,
+[data-theme='minidisc'] .dark {
+  color-scheme: light;
+  /* The backlight is on: the display glows a step brighter. */
+  --lcd-lit: color-mix(in srgb, var(--nf-olive-200) 55%, var(--nf-olive-100));
+  --lcd-backlight: color-mix(in oklab, var(--nf-olive-100) 60%, transparent);
+}
+
+/* Silver, paper scheme. */
+[data-theme='minidisc'].paper,
+[data-theme='minidisc'] .paper {
+  color-scheme: light;
+  /* In daylight the display only reflects. */
+  --lcd-lit: var(--nf-olive-200);
+  --lcd-backlight: transparent;
+}
+
+/* Titanium accent: a dark gunmetal enclosure, an amber LCD and warm orange indicators. */
+[data-theme='minidisc'][data-accent='titanium'],
+[data-theme='minidisc'][data-accent='titanium'] .dark,
+[data-theme='minidisc'][data-accent='titanium'] .paper {
+  /* Surfaces and text: the enclosure, lighter where a panel stands off it. */
+  --background: var(--nf-alloy-600);
+  --foreground: var(--nf-graphite-50);
+  --card: var(--nf-alloy-500);
+  --card-foreground: var(--nf-graphite-50);
+  --popover: var(--nf-alloy-500);
+  --popover-foreground: var(--nf-graphite-50);
+  --muted: var(--nf-alloy-750);
+  --muted-foreground: var(--nf-silver-300);
+  --faint-foreground: var(--nf-alloy-850);
+  /* Actions: the indicator colour, and plain metal keys. */
+  --primary: var(--nf-orange-500);
+  --primary-foreground: var(--nf-ochre-950);
+  --secondary: var(--nf-alloy-500);
+  --secondary-foreground: var(--nf-graphite-50);
+  --accent: var(--nf-orange-500);
+  --accent-foreground: var(--nf-ochre-950);
+  --destructive: var(--nf-red-525);
+  --destructive-foreground: var(--nf-graphite-25);
+  /* Lines and focus. */
+  --border: var(--nf-alloy-850);
+  --input: var(--nf-graphite-850);
+  --ring: var(--nf-orange-500);
+  --rule: color-mix(in srgb, var(--nf-alloy-850) 60%, var(--nf-alloy-600));
+  --rule-strong: var(--nf-graphite-850);
+  /* Editorial. */
+  --signal: var(--nf-orange-500);
+  --signal-soft: color-mix(in oklab, var(--nf-orange-500) 18%, transparent);
+  --link: var(--nf-orange-300);
+  --link-decoration: var(--nf-orange-500);
+  /* Selected text is inverted, as on the LCD. */
+  --selection: var(--nf-ochre-950);
+  --selection-foreground: var(--nf-amber-300);
+  --annotation: var(--nf-orange-500);
+  --float-shadow: var(--nf-shadow-float-minidisc);
+  --scrim: color-mix(in oklab, var(--nf-graphite-850) 45%, transparent);
+  /* Tones: the ink rising out of the enclosure, and the indicator rising from it. */
+  --tone-ink-1: color-mix(in srgb, var(--nf-graphite-50) 20%, var(--nf-alloy-600));
+  --tone-ink-2: color-mix(in srgb, var(--nf-graphite-50) 40%, var(--nf-alloy-600));
+  --tone-ink-3: color-mix(in srgb, var(--nf-graphite-50) 60%, var(--nf-alloy-600));
+  --tone-ink-4: color-mix(in srgb, var(--nf-graphite-50) 80%, var(--nf-alloy-600));
+  --tone-ink-5: var(--nf-graphite-50);
+  --tone-signal-1: color-mix(in srgb, var(--nf-orange-500) 25%, var(--nf-alloy-600));
+  --tone-signal-2: color-mix(in srgb, var(--nf-orange-500) 50%, var(--nf-alloy-600));
+  --tone-signal-3: color-mix(in srgb, var(--nf-orange-500) 75%, var(--nf-alloy-600));
+  --tone-signal-4: var(--nf-orange-500);
+  --tone-signal-5: var(--nf-orange-800);
+  /* Chrome: the brushed metal, from its brightest edge to its dark outline. */
+  --metal-highlight: var(--nf-sand-500);
+  --metal-light: var(--nf-alloy-500);
+  --metal-face: var(--nf-alloy-600);
+  --metal-mid: var(--nf-alloy-750);
+  --metal-shadow: var(--nf-alloy-850);
+  --metal-edge: var(--nf-graphite-850);
+  --metal-ink: var(--nf-graphite-50);
+  --metal-ink-soft: var(--nf-silver-300);
+  /* The LCD: its face, highlight, shadow, segments, unlit segments and selection. */
+  --lcd-face: var(--nf-amber-500);
+  --lcd-glow: var(--nf-amber-300);
+  --lcd-shadow: var(--nf-ochre-700);
+  --lcd-ink: var(--nf-ochre-950);
+  --lcd-unlit: var(--nf-ochre-500);
+  --lcd-select: var(--nf-ochre-950);
+  --lcd-select-ink: var(--nf-amber-300);
+  /* Indicator lights: lit, their glow, their dark rim, and the record and amber lamps. */
+  --led: var(--nf-orange-500);
+  --led-glow: var(--nf-orange-300);
+  --led-deep: var(--nf-orange-800);
+  --led-ink: var(--nf-ochre-950);
+  --led-record: var(--nf-red-525);
+  --led-amber: var(--nf-amber-450);
+  --progress-paused: var(--nf-amber-450);
+  --progress-error: var(--nf-red-525);
+}
+
+/* Titanium, dark scheme. */
+[data-theme='minidisc'][data-accent='titanium'],
+[data-theme='minidisc'][data-accent='titanium'].dark,
+[data-theme='minidisc'][data-accent='titanium'] .dark {
+  color-scheme: dark;
+  /* The backlight is on: the display glows a step brighter. */
+  --lcd-lit: color-mix(in srgb, var(--nf-amber-500) 55%, var(--nf-amber-300));
+  --lcd-backlight: color-mix(in oklab, var(--nf-amber-300) 60%, transparent);
+}
+
+/* Titanium, paper scheme. */
+[data-theme='minidisc'][data-accent='titanium'].paper,
+[data-theme='minidisc'][data-accent='titanium'] .paper {
+  color-scheme: dark;
+  /* In daylight the display only reflects. */
+  --lcd-lit: var(--nf-amber-500);
+  --lcd-backlight: transparent;
+}
+
+/* Ice Blue accent: pale blue anodised aluminium, a blue backlit LCD and deep blue indicators. */
+[data-theme='minidisc'][data-accent='ice-blue'],
+[data-theme='minidisc'][data-accent='ice-blue'] .dark,
+[data-theme='minidisc'][data-accent='ice-blue'] .paper {
+  /* Surfaces and text: the enclosure, lighter where a panel stands off it. */
+  --background: var(--nf-steel-150);
+  --foreground: var(--nf-graphite-850);
+  --card: var(--nf-aero-100);
+  --card-foreground: var(--nf-graphite-850);
+  --popover: var(--nf-aero-100);
+  --popover-foreground: var(--nf-graphite-850);
+  --muted: var(--nf-graphite-250);
+  --muted-foreground: var(--nf-graphite-600);
+  --faint-foreground: var(--nf-steel-575);
+  /* Actions: the indicator colour, and plain metal keys. */
+  --primary: var(--nf-cobalt-650);
+  --primary-foreground: var(--nf-graphite-25);
+  --secondary: var(--nf-aero-100);
+  --secondary-foreground: var(--nf-graphite-850);
+  --accent: var(--nf-cobalt-650);
+  --accent-foreground: var(--nf-graphite-25);
+  --destructive: var(--nf-red-525);
+  --destructive-foreground: var(--nf-graphite-25);
+  /* Lines and focus. */
+  --border: var(--nf-steel-575);
+  --input: var(--nf-graphite-600);
+  --ring: var(--nf-cobalt-650);
+  --rule: color-mix(in srgb, var(--nf-steel-575) 60%, var(--nf-steel-150));
+  --rule-strong: var(--nf-graphite-600);
+  /* Editorial. */
+  --signal: var(--nf-cobalt-650);
+  --signal-soft: color-mix(in oklab, var(--nf-cobalt-650) 18%, transparent);
+  --link: var(--nf-cobalt-850);
+  --link-decoration: var(--nf-cobalt-650);
+  /* Selected text is inverted, as on the LCD. */
+  --selection: var(--nf-glacier-850);
+  --selection-foreground: var(--nf-blue-200);
+  --annotation: var(--nf-cobalt-650);
+  --float-shadow: var(--nf-shadow-float-minidisc);
+  --scrim: color-mix(in oklab, var(--nf-graphite-600) 45%, transparent);
+  /* Tones: the ink rising out of the enclosure, and the indicator rising from it. */
+  --tone-ink-1: color-mix(in srgb, var(--nf-graphite-850) 20%, var(--nf-steel-150));
+  --tone-ink-2: color-mix(in srgb, var(--nf-graphite-850) 40%, var(--nf-steel-150));
+  --tone-ink-3: color-mix(in srgb, var(--nf-graphite-850) 60%, var(--nf-steel-150));
+  --tone-ink-4: color-mix(in srgb, var(--nf-graphite-850) 80%, var(--nf-steel-150));
+  --tone-ink-5: var(--nf-graphite-850);
+  --tone-signal-1: color-mix(in srgb, var(--nf-cobalt-650) 25%, var(--nf-steel-150));
+  --tone-signal-2: color-mix(in srgb, var(--nf-cobalt-650) 50%, var(--nf-steel-150));
+  --tone-signal-3: color-mix(in srgb, var(--nf-cobalt-650) 75%, var(--nf-steel-150));
+  --tone-signal-4: var(--nf-cobalt-650);
+  --tone-signal-5: var(--nf-cobalt-850);
+  /* Chrome: the brushed metal, from its brightest edge to its dark outline. */
+  --metal-highlight: var(--nf-graphite-25);
+  --metal-light: var(--nf-aero-100);
+  --metal-face: var(--nf-steel-150);
+  --metal-mid: var(--nf-graphite-250);
+  --metal-shadow: var(--nf-steel-575);
+  --metal-edge: var(--nf-graphite-600);
+  --metal-ink: var(--nf-graphite-850);
+  --metal-ink-soft: var(--nf-graphite-600);
+  /* The LCD: its face, highlight, shadow, segments, unlit segments and selection. */
+  --lcd-face: var(--nf-steel-200);
+  --lcd-glow: var(--nf-blue-200);
+  --lcd-shadow: var(--nf-aero-500);
+  --lcd-ink: var(--nf-glacier-900);
+  --lcd-unlit: var(--nf-glacier-300);
+  --lcd-select: var(--nf-glacier-850);
+  --lcd-select-ink: var(--nf-blue-200);
+  /* Indicator lights: lit, their glow, their dark rim, and the record and amber lamps. */
+  --led: var(--nf-cobalt-650);
+  --led-glow: var(--nf-cobalt-450);
+  --led-deep: var(--nf-cobalt-850);
+  --led-ink: var(--nf-graphite-25);
+  --led-record: var(--nf-red-525);
+  --led-amber: var(--nf-amber-450);
+  --progress-paused: var(--nf-amber-450);
+  --progress-error: var(--nf-red-525);
+}
+
+/* Ice Blue, dark scheme. */
+[data-theme='minidisc'][data-accent='ice-blue'],
+[data-theme='minidisc'][data-accent='ice-blue'].dark,
+[data-theme='minidisc'][data-accent='ice-blue'] .dark {
+  color-scheme: light;
+  /* The backlight is on: the display glows a step brighter. */
+  --lcd-lit: color-mix(in srgb, var(--nf-steel-200) 55%, var(--nf-blue-200));
+  --lcd-backlight: color-mix(in oklab, var(--nf-blue-200) 60%, transparent);
+}
+
+/* Ice Blue, paper scheme. */
+[data-theme='minidisc'][data-accent='ice-blue'].paper,
+[data-theme='minidisc'][data-accent='ice-blue'] .paper {
+  color-scheme: light;
+  /* In daylight the display only reflects. */
+  --lcd-lit: var(--nf-steel-200);
+  --lcd-backlight: transparent;
+}

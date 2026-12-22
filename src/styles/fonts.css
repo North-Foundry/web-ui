@@ -3,11 +3,16 @@
  * are the ones no font service carries.
  *
  * The XP theme's faces come from XP.css 0.2.6 by Adam Hammad (MIT, see `fonts/xp/LICENSE`): the
- * pixelated MS Sans Serif it sets every control in, and Perfect DOS VGA 437 for code.
+ * pixelated MS Sans Serif it sets every control in, and Perfect DOS VGA 437, drawn by Zeh Fernando,
+ * for code. The MiniDisc theme sets its display in the latter.
  *
  * The System theme's faces are Giles Booth's recreations of the classic Mac OS system fonts,
  * ChiKareGo2 after Chicago 12 and FindersKeepers after Geneva 9 (Creative Commons Attribution, see
  * `fonts/system/LICENSE`), as system.css 0.1.11 by Sakun Acharige bundles them.
+ *
+ * The MiniDisc theme's NF Segment is a seven-segment display face drawn for North Foundry, with
+ * digits, the letters a seven-segment display can show, a colon, a point and a dash; it slants
+ * like the LCDs of the recorders it follows.
  *
  * A browser downloads a face only when a page uses it, so other themes pay nothing for them.
  */
@@ -46,6 +51,14 @@
 @font-face {
   font-family: FindersKeepers;
   src: url('./fonts/system/finders-keepers.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NF Segment';
+  src: url('./fonts/minidisc/nf-segment.woff') format('woff');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
