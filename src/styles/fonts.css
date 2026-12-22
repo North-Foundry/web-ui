@@ -12,7 +12,10 @@
  *
  * The MiniDisc theme's NF Segment is a seven-segment display face drawn for North Foundry, with
  * digits, the letters a seven-segment display can show, a colon, a point and a dash; it slants
- * like the LCDs of the recorders it follows.
+ * like the LCDs of the recorders it follows. The KITT theme sets its readouts in it too.
+ *
+ * The KITT theme prints its labels in Barlow Semi Condensed by Jeremy Tribby (SIL Open Font
+ * License 1.1, see `fonts/kitt/LICENSE`), in two weights that cover the lighter and bolder ranges.
  *
  * A browser downloads a face only when a page uses it, so other themes pay nothing for them.
  */
@@ -60,6 +63,22 @@
   font-family: 'NF Segment';
   src: url('./fonts/minidisc/nf-segment.woff') format('woff');
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('./fonts/kitt/barlow-semi-condensed-medium.woff2') format('woff2');
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('./fonts/kitt/barlow-semi-condensed-semibold.woff2') format('woff2');
+  font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }

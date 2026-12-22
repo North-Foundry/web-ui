@@ -1,0 +1,2049 @@
+/*
+ * KITT theme chrome: the shapes that colour tokens cannot carry. Four materials build every
+ * component:
+ *
+ * - moulded black plastic, for panels, menus, dialogs, toasts and frames: a gradient falling
+ *   across the piece, a hairline of light along its top bevel and a hard shadow under it;
+ * - smoked glass, for text boxes, selects, lists, tree views, calendars and tooltips: a nearly
+ *   black pane set deep in its frame, a warm tint at the bottom, lit characters behind it;
+ * - backlit keys, for buttons, tabs and arrow keys: glossy black caps that go down when pressed,
+ *   and translucent red or amber ones with a lamp behind them;
+ * - lamps, for checks, radios, switches, progress and badges: small lit lenses that stay visible
+ *   as dark tinted glass when they are off.
+ *
+ * Applies inside any `[data-theme='kitt']`. It finds components by their `data-slot`,
+ * `data-variant`, `data-size` and state attributes. Unlayered, so it wins over the components'
+ * Tailwind utilities; it changes shapes and colours, never the control scale. Every colour comes
+ * from `kitt.css`; the material recipes below mix those tokens and are the only literals.
+ *
+ * Four hooks serve content the library has no component for: `[data-enclosure]` makes an element a
+ * moulded panel, `[data-glass]` a smoked display (`data-glass='red'` lights it red), whose table,
+ * if it holds one, becomes a data readout, `[data-segment]` sets text in the seven-segment face
+ * with the unlit segments of `data-ghost` behind it, and `[data-scanner]` is the sweeping red
+ * light.
+ *
+ * Motion is mechanical: a key goes down in 50 milliseconds and comes back in 80, a lamp comes on
+ * in 100 and a switch slides in 120. With reduced motion `--kt-motion` drops to 0, nothing moves
+ * and the scanner rests with its light in the middle.
+ */
+
+/*
+ * The material recipes, resolved again on every scheme element so a nested `.dark` or `.paper`
+ * region gets its own light.
+ */
+[data-theme='kitt'],
+[data-theme='kitt'] :is(.dark, .paper) {
+  /* Motion scale: 1, or 0 with reduced motion. */
+  --kt-motion: 1;
+  /* A moulded piece: light from the upper left, falling into black and rising at the far edge. */
+  --kt-plastic: linear-gradient(
+    145deg,
+    var(--plastic-light),
+    color-mix(in oklab, var(--plastic-deep) 55%, var(--plastic-face)) 42%,
+    var(--plastic-face)
+  );
+  --kt-plastic-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--plastic-rim) 60%, transparent),
+    inset 1px 0 0 color-mix(in oklab, var(--plastic-rim) 18%, transparent),
+    inset 0 -1px 0 var(--plastic-shadow);
+  /* A strip of plastic: title bars, toolbars and footers. */
+  --kt-strip: linear-gradient(180deg, var(--plastic-light), var(--plastic-face) 55%);
+  /* A glossy cap: the sky in its upper half, black below, a little light bouncing back. */
+  --kt-key: linear-gradient(
+    180deg,
+    var(--plastic-shine),
+    var(--plastic-light) 14%,
+    var(--plastic-deep) 50%,
+    var(--plastic-face)
+  );
+  --kt-key-hover: linear-gradient(
+    180deg,
+    var(--plastic-edge),
+    var(--plastic-shine) 16%,
+    var(--plastic-face) 52%,
+    var(--plastic-light)
+  );
+  --kt-key-down: linear-gradient(180deg, var(--plastic-shadow), var(--plastic-face));
+  --kt-key-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--plastic-rim) 85%, transparent),
+    inset 0 -1px 0 var(--plastic-shadow),
+    0 0 0 1px var(--plastic-shadow),
+    0 2px 3px 1px color-mix(in oklab, var(--plastic-shadow) 75%, transparent);
+  --kt-key-down-shadow:
+    inset 0 2px 5px var(--plastic-shadow),
+    0 0 0 1px var(--plastic-shadow),
+    0 1px 0 1px color-mix(in oklab, var(--plastic-rim) 30%, transparent);
+  /* A slot cut into the plastic, with light on its lower lip. */
+  --kt-slot: linear-gradient(180deg, var(--plastic-shadow), var(--plastic-deep));
+  --kt-slot-shadow:
+    inset 0 2px 4px var(--plastic-shadow),
+    0 1px 0 color-mix(in oklab, var(--plastic-rim) 35%, transparent);
+  /* Smoked glass: light on the upper part of the pane and a warm tint in its depth. */
+  --kt-glass-reflection: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--plastic-ink-bright) 7%, transparent),
+    transparent 45%
+  );
+  --kt-glass:
+    var(--kt-glass-reflection),
+    radial-gradient(110% 90% at 50% 100%, var(--glass-tint), transparent 75%),
+    var(--glass-face);
+  --kt-glass-shadow:
+    inset 0 2px 5px var(--plastic-shadow),
+    inset 0 0 0 1px color-mix(in oklab, var(--plastic-shadow) 70%, transparent),
+    0 1px 0 color-mix(in oklab, var(--plastic-rim) 30%, transparent);
+  /* Lit lenses, hottest where the bulb sits. */
+  --kt-lens-amber: radial-gradient(
+    circle at 50% 38%,
+    var(--lamp-amber-core),
+    var(--lamp-amber) 58%,
+    color-mix(in oklab, var(--lamp-amber) 65%, var(--lamp-amber-deep))
+  );
+  --kt-lens-red: linear-gradient(
+    180deg,
+    var(--lamp-red-bright),
+    var(--lamp-red) 55%,
+    color-mix(in oklab, var(--lamp-red) 60%, var(--lamp-red-deep))
+  );
+  --kt-bloom-amber: 0 0 7px color-mix(in oklab, var(--lamp-amber) var(--lamp-bloom), transparent);
+  --kt-bloom-red: 0 0 8px color-mix(in oklab, var(--lamp-red) var(--lamp-bloom), transparent);
+  /* The keyboard's focus and an invalid value are lit frames. */
+  --kt-focus: 2px solid var(--ring);
+  --kt-invalid: 0 0 0 1px var(--lamp-red-bright), var(--kt-bloom-red);
+  /* The scanner's light: a hot centre fading out on both sides. */
+  --kt-scan: linear-gradient(
+    90deg,
+    transparent,
+    var(--lamp-red) 35%,
+    var(--lamp-red-core) 50%,
+    var(--lamp-red) 65%,
+    transparent
+  );
+  /* The bars between lamps in a row, one every eight pixels. */
+  --kt-lamp-row: repeating-linear-gradient(
+    90deg,
+    transparent 0 6px,
+    var(--plastic-shadow) 6px 8px
+  );
+}
+
+/*
+ * Keys. The plain one is a glossy black cap with a metallic edge; under the pointer its
+ * reflection brightens, pressed it goes down a pixel into its own shadow. A button used as a menu
+ * trigger through `as-child` carries the trigger's `data-slot`, so any `*-trigger` with a button
+ * variant counts too; toast actions and the arrows of a calendar take the same key. The lit
+ * variants below only swap the key's parts; `:where()` keeps this rule under them.
+ */
+[data-theme='kitt']
+  :where(
+    :is(
+      [data-slot='button'],
+      [data-slot='alert-dialog-action'],
+      [data-slot='alert-dialog-cancel'],
+      [data-slot='message-scroller-button'],
+      [data-slot$='-trigger']
+    ):is(
+      [data-variant='default'],
+      [data-variant='outline'],
+      [data-variant='secondary'],
+      [data-variant='destructive']
+    ),
+    [data-slot='dropdown-menu-trigger']:not([data-variant]),
+    :is([data-slot='date-picker-header'], [data-slot='calendar-toolbar'])
+      [data-slot='button'][data-variant='ghost'],
+    [data-sonner-toast] :is([data-button], [data-cancel])
+  ) {
+  --muted-foreground: currentColor;
+  --kt-cap: var(--kt-key);
+  --kt-cap-hover: var(--kt-key-hover);
+  --kt-cap-down: var(--kt-key-down);
+  --kt-cap-edge: var(--plastic-edge);
+  --kt-cap-edge-hover: var(--plastic-rim);
+  --kt-cap-ink: var(--plastic-ink);
+  --kt-cap-ink-hover: var(--plastic-ink-bright);
+  --kt-cap-light: 0 0 transparent;
+  border: 1px solid var(--kt-cap-edge);
+  border-radius: var(--radius);
+  background: var(--kt-cap);
+  color: var(--kt-cap-ink);
+  font-family: var(--font-family-sans);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--kt-cap-light), var(--kt-key-shadow);
+  transition:
+    transform calc(80ms * var(--kt-motion)) linear,
+    translate 200ms,
+    opacity 200ms,
+    box-shadow calc(80ms * var(--kt-motion)) linear,
+    color calc(80ms * var(--kt-motion)) linear;
+
+  &:not(:disabled):hover {
+    border-color: var(--kt-cap-edge-hover);
+    background: var(--kt-cap-hover);
+    color: var(--kt-cap-ink-hover);
+  }
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    background: var(--kt-cap-down);
+    box-shadow: var(--kt-cap-light), var(--kt-key-down-shadow);
+    transform: translateY(1px);
+    transition-duration: calc(50ms * var(--kt-motion));
+  }
+
+  &:disabled {
+    border-color: var(--plastic-light);
+    background: var(--plastic-face);
+    color: var(--plastic-ink-off);
+    box-shadow: 0 0 0 1px var(--plastic-shadow);
+    opacity: 1;
+  }
+}
+
+/* A key or menu heading that shows a person prints their name and address as they are written. */
+[data-theme='kitt']
+  :is([data-slot$='-trigger'], [data-slot='button'], [data-slot='dropdown-menu-label']):has(
+    [data-slot='avatar']
+  ) {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* The default key is a translucent red cap with its lamp on. */
+[data-theme='kitt']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger']
+  )[data-variant='default'] {
+  --kt-cap: linear-gradient(180deg, var(--lamp-red-deep), var(--lamp-red-dark));
+  --kt-cap-hover: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--lamp-red-deep) 78%, var(--lamp-red)),
+    color-mix(in oklab, var(--lamp-red-dark) 60%, var(--lamp-red-deep))
+  );
+  --kt-cap-down: linear-gradient(180deg, var(--lamp-red-dark), var(--lamp-red-deep));
+  --kt-cap-edge: var(--lamp-red);
+  --kt-cap-edge-hover: var(--lamp-red-bright);
+  --kt-cap-ink: var(--lamp-red-core);
+  --kt-cap-ink-hover: var(--plastic-ink-bright);
+  --kt-cap-light:
+    inset 0 0 9px color-mix(in oklab, var(--lamp-red) 80%, transparent), var(--kt-bloom-red);
+}
+
+/* The secondary key is a translucent amber cap with its lamp on. */
+[data-theme='kitt']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger']
+  )[data-variant='secondary'] {
+  --kt-cap: linear-gradient(180deg, var(--lamp-amber-deep), var(--lamp-amber-dark));
+  --kt-cap-hover: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--lamp-amber-deep) 78%, var(--lamp-amber)),
+    color-mix(in oklab, var(--lamp-amber-dark) 60%, var(--lamp-amber-deep))
+  );
+  --kt-cap-down: linear-gradient(180deg, var(--lamp-amber-dark), var(--lamp-amber-deep));
+  --kt-cap-edge: color-mix(in oklab, var(--lamp-amber) 85%, var(--lamp-amber-deep));
+  --kt-cap-edge-hover: var(--lamp-amber-bright);
+  --kt-cap-ink: var(--lamp-amber-bright);
+  --kt-cap-ink-hover: var(--lamp-amber-core);
+  --kt-cap-light: inset 0 0 8px color-mix(in oklab, var(--lamp-amber) 50%, transparent);
+}
+
+/* The destructive key is an alarm: the red lens at full power under black print. */
+[data-theme='kitt']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger']
+  )[data-variant='destructive'] {
+  --kt-cap: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--lamp-red-bright) 75%, var(--lamp-red-core)),
+    var(--lamp-red-bright) 45%,
+    var(--lamp-red)
+  );
+  --kt-cap-hover: linear-gradient(
+    180deg,
+    var(--lamp-red-core),
+    color-mix(in oklab, var(--lamp-red-bright) 80%, var(--lamp-red-core)) 45%,
+    var(--lamp-red-bright)
+  );
+  --kt-cap-down: linear-gradient(180deg, var(--lamp-red), var(--lamp-red-bright));
+  --kt-cap-edge: var(--lamp-red-core);
+  --kt-cap-edge-hover: var(--plastic-ink-bright);
+  --kt-cap-ink: var(--lamp-print);
+  --kt-cap-ink-hover: var(--lamp-print);
+  --kt-cap-light: var(--kt-bloom-red);
+  font-weight: 700;
+}
+
+/* Ghost keys are print on the plastic; a cap rises under them on hover. */
+[data-theme='kitt']
+  [data-slot='button'][data-variant='ghost']:not(
+    [data-slot='date-picker-header'] *,
+    [data-slot='calendar-toolbar'] *
+  ) {
+  border-radius: var(--radius);
+  background: none;
+  color: var(--foreground);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  &:not(:disabled):hover {
+    background: var(--kt-key);
+    color: var(--plastic-ink-bright);
+    box-shadow:
+      inset 0 0 0 1px var(--plastic-edge),
+      inset 0 2px 0 -1px var(--plastic-rim);
+  }
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    background: var(--kt-key-down);
+    color: var(--plastic-ink-bright);
+    box-shadow:
+      inset 0 0 0 1px var(--plastic-edge),
+      inset 0 2px 5px var(--plastic-shadow);
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    color: var(--plastic-ink-off);
+    opacity: 1;
+  }
+}
+
+[data-theme='kitt'] [data-slot='button'][data-variant='link'] {
+  color: var(--link);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration-color: var(--link-decoration);
+}
+
+[data-theme='kitt'] [data-slot='button'][aria-invalid='true'] {
+  border-color: var(--lamp-red-bright);
+  box-shadow: var(--kt-invalid), var(--kt-key-shadow);
+}
+
+/* Keyboard focus is a lit amber frame around the control. */
+[data-theme='kitt']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger'][data-variant],
+    [data-slot='dropdown-menu-trigger']:not([data-variant]),
+    [data-slot='badge'],
+    [data-slot='checkbox'],
+    [data-slot='radio-group-item'],
+    [data-slot='switch'],
+    [data-slot='slider-thumb'],
+    [data-slot='dialog-close-button'],
+    [data-slot='date-picker-heading'],
+    [data-slot='date-picker-day'],
+    [data-slot='date-picker-period'],
+    [data-slot='date-picker-today'],
+    [data-slot='number-field-increment'],
+    [data-slot='number-field-decrement'],
+    [data-sonner-toast] button
+  ):focus-visible {
+  outline: var(--kt-focus);
+  outline-offset: 2px;
+}
+
+/* A key in a field keeps to the field's height. */
+[data-theme='kitt'] [data-slot='input-group'] [data-slot='button'] {
+  min-width: 0;
+}
+
+/*
+ * Text boxes are smoked glass: amber characters behind a dark pane set deep in a thin metal frame.
+ * Focused, the frame lights up amber; invalid, red. Disabled, the display is switched off and its
+ * characters fade into the glass.
+ */
+[data-theme='kitt']
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='input-group'],
+    [data-slot='chat-input'],
+    [data-slot='number-field-content']
+  ) {
+  --foreground: var(--glass-ink);
+  --muted-foreground: var(--glass-ink-soft);
+  --destructive: var(--glass-alert);
+  border: 1px solid var(--glass-frame);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--kt-glass);
+  color: var(--glass-ink);
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--lamp-amber-core);
+  box-shadow: var(--kt-glass-shadow);
+  transition:
+    border-color calc(100ms * var(--kt-motion)) linear,
+    box-shadow calc(100ms * var(--kt-motion)) linear;
+
+  &::placeholder {
+    color: var(--glass-ink-soft);
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: color-mix(in oklab, var(--glass-frame) 60%, var(--glass-ink));
+  }
+
+  &:is(:focus-visible, :has(:is(input, textarea):focus-visible)) {
+    border-color: var(--lamp-amber-bright);
+    outline: none;
+    box-shadow:
+      var(--kt-glass-shadow),
+      0 0 0 1px var(--lamp-amber-bright),
+      var(--kt-bloom-amber);
+  }
+
+  &:is([aria-invalid='true'], :has(:is(input, textarea)[aria-invalid='true'])) {
+    border-color: var(--lamp-red-bright);
+    box-shadow: var(--kt-glass-shadow), var(--kt-invalid);
+  }
+
+  /* A disabled button inside, such as an empty message's send key, leaves the display on. */
+  &:is(:disabled, [data-disabled], :has(:is(input, textarea):disabled)) {
+    --foreground: var(--glass-ink-off);
+    --muted-foreground: var(--glass-ink-off);
+    border-color: var(--plastic-light);
+    background: var(--plastic-deep);
+    color: var(--glass-ink-off);
+    opacity: 1;
+  }
+
+  &:disabled::placeholder {
+    color: var(--glass-ink-off);
+  }
+}
+
+/* An invalid field that has focus keeps its red frame and gains the focus outline. */
+[data-theme='kitt']
+  :is([data-slot='input'], [data-slot='textarea'])[aria-invalid='true']:focus-visible,
+[data-theme='kitt']
+  :is([data-slot='input-group'], [data-slot='number-field-content']):has(
+    :is(input, textarea)[aria-invalid='true']:focus-visible
+  ) {
+  outline: var(--kt-focus);
+  outline-offset: 2px;
+}
+
+/* Inside a group the control and its addons share the one pane. */
+[data-theme='kitt'] [data-slot='input-group'] {
+  & :is([data-slot='input-group-control'], [data-slot='input'], [data-slot='textarea']) {
+    border: 0;
+    outline: none;
+    background: none;
+    box-shadow: none;
+  }
+
+  & [data-slot='input-group-addon'] {
+    color: var(--muted-foreground);
+    font-family: var(--font-family-mono);
+  }
+}
+
+[data-theme='kitt'] :is(input, textarea)::selection {
+  background: var(--glass-select);
+  color: var(--glass-select-ink);
+}
+
+/*
+ * Number fields: the readout is the glass, the step keys are small black caps set into its ends.
+ * The frame is drawn around the whole field, so the input inside has no edge or focus frame of its
+ * own and gives up the frame's two pixels, which keeps the field as tall as a text box.
+ */
+[data-theme='kitt'] [data-slot='number-field-input'] {
+  height: calc(var(--control-size) - 2px);
+  border: 0;
+  outline: none;
+  background: none;
+  box-shadow: none;
+  color: var(--foreground);
+  font-family: var(--font-family-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+}
+
+[data-theme='kitt']
+  :is([data-slot='number-field-increment'], [data-slot='number-field-decrement']) {
+  top: 3px;
+  bottom: 3px;
+  width: 1.625rem;
+  height: auto;
+  translate: none;
+  border: 1px solid var(--plastic-edge);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--kt-key);
+  color: var(--lamp-amber-bright);
+  box-shadow: var(--kt-key-shadow);
+  opacity: 1;
+
+  &:not(:disabled):hover {
+    background: var(--kt-key-hover);
+    color: var(--lamp-amber-core);
+  }
+
+  &:not(:disabled):active {
+    background: var(--kt-key-down);
+    box-shadow: var(--kt-key-down-shadow);
+
+    & > * {
+      translate: 0 1px;
+    }
+  }
+
+  &:disabled {
+    border-color: var(--plastic-light);
+    background: var(--plastic-face);
+    color: var(--plastic-ink-off);
+    box-shadow: none;
+  }
+}
+
+[data-theme='kitt'] [data-slot='number-field-decrement'] {
+  left: 3px;
+}
+
+[data-theme='kitt'] [data-slot='number-field-increment'] {
+  right: 3px;
+}
+
+/* Labels are printed on the plastic: small, condensed, upper case. */
+[data-theme='kitt'] :is([data-slot='label'], [data-slot='field-label']) {
+  color: var(--plastic-ink);
+  font-family: var(--font-family-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme='kitt'] [data-slot='field-legend'] {
+  color: var(--plastic-ink-bright);
+  font-family: var(--font-family-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* A groove between fields: shadow, then the light on its lower lip. */
+[data-theme='kitt'] [data-slot='field-separator-line'] {
+  border-color: var(--plastic-shadow);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--plastic-rim) 40%, transparent);
+}
+
+/* A choice card is a black cap that holds its control; chosen, its edge lights up amber. */
+[data-theme='kitt'] [data-slot='field-label']:has(> [data-slot='field']) {
+  border: 1px solid var(--plastic-edge);
+  border-radius: var(--radius);
+  background: var(--kt-plastic);
+  box-shadow: var(--kt-key-shadow);
+
+  &:hover {
+    border-color: var(--plastic-rim);
+  }
+
+  &:has([data-state='checked']) {
+    border-color: var(--lamp-amber);
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--lamp-amber-deep) 55%, transparent),
+        color-mix(in oklab, var(--lamp-amber-dark) 55%, transparent)
+      ),
+      var(--plastic-deep);
+  }
+
+  & [data-slot='field-description'] {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}
+
+/*
+ * Check boxes and radios are small lenses sunk in the plastic: dark when off, amber with dark
+ * print when on. The lamp comes on in 100 milliseconds; invalid, the frame lights red.
+ */
+[data-theme='kitt'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
+  border: 1px solid var(--plastic-rim);
+  background: linear-gradient(180deg, var(--plastic-shadow), var(--lamp-amber-off));
+  color: var(--lamp-print);
+  box-shadow: var(--kt-slot-shadow);
+  transition:
+    background calc(100ms * var(--kt-motion)) linear,
+    box-shadow calc(100ms * var(--kt-motion)) linear;
+
+  &:not(:disabled):hover {
+    border-color: var(--lamp-amber-bright);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--lamp-red-bright);
+    box-shadow: var(--kt-slot-shadow), var(--kt-invalid);
+  }
+
+  &:disabled {
+    border-color: var(--plastic-edge);
+    background: var(--plastic-face);
+    box-shadow: none;
+    opacity: 1;
+  }
+}
+
+[data-theme='kitt'] [data-slot='checkbox'] {
+  border-radius: 2px;
+
+  &:is([data-state='checked'], [data-state='indeterminate']):not(:disabled) {
+    background: var(--kt-lens-amber);
+    color: var(--lamp-print);
+
+    &:not([aria-invalid='true']) {
+      border-color: var(--lamp-amber-bright);
+      box-shadow:
+        0 0 0 1px var(--plastic-shadow),
+        var(--kt-bloom-amber);
+    }
+  }
+
+  /* Partly on: the lamp is only half lit behind its bar. */
+  &[data-state='indeterminate']:not(:disabled) {
+    background: linear-gradient(
+      180deg,
+      var(--lamp-amber-deep) 28%,
+      var(--lamp-amber) 28% 72%,
+      var(--lamp-amber-deep) 72%
+    );
+  }
+
+  &:disabled:is([data-state='checked'], [data-state='indeterminate']) {
+    background: var(--plastic-edge);
+    color: var(--plastic-shadow);
+  }
+
+  & svg {
+    stroke-width: 3.5;
+  }
+}
+
+[data-theme='kitt'] [data-slot='radio-group-item'] {
+  border-radius: 50%;
+
+  &[data-state='checked']:not(:disabled, [aria-invalid='true']) {
+    border-color: var(--lamp-amber-bright);
+  }
+}
+
+[data-theme='kitt'] [data-slot='radio-group-dot'] {
+  border-radius: 50%;
+  background: var(--kt-lens-amber);
+  box-shadow: var(--kt-bloom-amber);
+
+  /* The dot is an icon by default; its drawn circle would cover the lens. */
+  & > circle {
+    display: none;
+  }
+
+  [data-slot='radio-group-item']:disabled & {
+    background: var(--plastic-rim);
+    box-shadow: none;
+  }
+}
+
+/*
+ * Switches: a rectangular slider in a slot, with a red lamp beside it. The uncovered end of the
+ * slot tells the state twice: lit with a bar when on, dark with a ring when off.
+ */
+[data-theme='kitt'] [data-slot='switch'] {
+  width: 2.5rem;
+  height: 1.25rem;
+  border: 1px solid var(--plastic-rim);
+  border-radius: 3px;
+  background:
+    radial-gradient(
+        circle,
+        transparent 2px,
+        var(--plastic-ink-soft) 2.5px 3px,
+        transparent 3.5px
+      )
+      right 5px center / 9px 9px no-repeat,
+    var(--kt-slot);
+  box-shadow: var(--kt-slot-shadow);
+  transition: background calc(100ms * var(--kt-motion)) linear;
+
+  &[data-state='checked'] {
+    border-color: var(--lamp-red-bright);
+    background:
+      linear-gradient(var(--lamp-print), var(--lamp-print)) left 9px center / 2px 8px no-repeat,
+      var(--kt-lens-red);
+    box-shadow:
+      inset 0 1px 3px color-mix(in oklab, var(--lamp-red-dark) 80%, transparent),
+      var(--kt-bloom-red);
+  }
+
+  &:dir(rtl) {
+    background-position-x: left 5px, 0%;
+
+    &[data-state='checked'] {
+      background-position-x: right 9px, 0%;
+    }
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--lamp-red-bright);
+    box-shadow: var(--kt-slot-shadow), var(--kt-invalid);
+  }
+
+  &:disabled {
+    border-color: var(--plastic-edge);
+    box-shadow: none;
+    opacity: 1;
+
+    &[data-state='checked'] {
+      background:
+        linear-gradient(var(--plastic-ink-soft), var(--plastic-ink-soft)) left 9px center / 2px
+          8px no-repeat,
+        var(--lamp-red-off);
+    }
+  }
+}
+
+[data-theme='kitt'] [data-slot='switch-thumb'] {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid var(--plastic-shadow);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(
+        90deg,
+        var(--plastic-shadow) 0 1px,
+        var(--plastic-rim) 1px 2px,
+        transparent 2px 3px
+      )
+      center / 8px 60% no-repeat,
+    linear-gradient(180deg, var(--plastic-rim), var(--plastic-edge) 20%, var(--plastic-light));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--plastic-ink-bright) 35%, transparent);
+  transition: translate calc(120ms * var(--kt-motion)) ease-out;
+
+  &[data-state='checked'] {
+    translate: 1.25rem 0;
+  }
+
+  &:dir(rtl)[data-state='checked'] {
+    translate: -1.25rem 0;
+  }
+
+  [data-slot='switch']:disabled & {
+    background: var(--plastic-light);
+    box-shadow: none;
+  }
+}
+
+/*
+ * Sliders: a black metal cap with a lit red line, on a slot lit red up to its place, over a scale
+ * of eleven printed marks. The scale is inset by half a cap, so the marks meet the line.
+ */
+[data-theme='kitt'] [data-slot='slider'] {
+  --kt-scale: var(--plastic-rim);
+
+  &[data-disabled] {
+    --kt-scale: var(--plastic-edge);
+    opacity: 1;
+  }
+
+  &:is(:not([data-orientation]), [data-orientation='horizontal']) {
+    min-height: 1.5rem;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        var(--kt-scale) 0 1px,
+        transparent 1px calc((100% - 1px) / 10)
+      )
+        center / calc(100% - 0.75rem) 100% no-repeat;
+    background-size: calc(100% - 0.75rem) 1.125rem;
+  }
+
+  &[data-orientation='vertical'] {
+    min-width: 1.5rem;
+    background:
+      repeating-linear-gradient(
+        180deg,
+        var(--kt-scale) 0 1px,
+        transparent 1px calc((100% - 1px) / 10)
+      )
+        center / 1.125rem calc(100% - 0.75rem) no-repeat;
+  }
+}
+
+[data-theme='kitt'] [data-slot='slider-track'] {
+  border: 1px solid var(--plastic-edge);
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--plastic-shadow), var(--lamp-red-off));
+  box-shadow:
+    0 0 0 2px var(--plastic-shadow),
+    0 3px 0 color-mix(in oklab, var(--plastic-rim) 30%, transparent);
+
+  &[data-orientation='horizontal'] {
+    height: 0.5rem;
+  }
+
+  &[data-orientation='vertical'] {
+    width: 0.5rem;
+  }
+}
+
+[data-theme='kitt'] [data-slot='slider-range'] {
+  background: var(--kt-lens-red);
+
+  [data-slot='slider'][data-orientation='vertical'] & {
+    background: linear-gradient(90deg, var(--lamp-red-bright), var(--lamp-red) 60%);
+  }
+
+  [data-slot='slider'][data-disabled] & {
+    background: var(--plastic-edge);
+  }
+}
+
+[data-theme='kitt'] [data-slot='slider-thumb'] {
+  width: 0.75rem;
+  height: 1.375rem;
+  border: 1px solid var(--plastic-rim);
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--lamp-red-bright), var(--lamp-red-bright)) center / 2px 60% no-repeat,
+    var(--kt-key);
+  box-shadow: var(--kt-key-shadow);
+  transition: border-color calc(80ms * var(--kt-motion)) linear;
+
+  &:is(:hover, :active) {
+    border-color: var(--plastic-ink-bright);
+    background:
+      linear-gradient(var(--lamp-red-core), var(--lamp-red-core)) center / 2px 60% no-repeat,
+      var(--kt-key-hover);
+    box-shadow: var(--kt-key-shadow), var(--kt-bloom-red);
+  }
+
+  &:focus-visible {
+    box-shadow: var(--kt-key-shadow);
+  }
+
+  [data-slot='slider'][data-orientation='vertical'] & {
+    width: 1.375rem;
+    height: 0.75rem;
+    background:
+      linear-gradient(var(--lamp-red-bright), var(--lamp-red-bright)) center / 60% 2px no-repeat,
+      var(--kt-key);
+  }
+
+  [data-slot='slider'][data-disabled] & {
+    border-color: var(--plastic-edge);
+    background: var(--plastic-light);
+    box-shadow: 0 0 0 1px var(--plastic-shadow);
+  }
+}
+
+/*
+ * Progress bars are a row of lamps in a sunken frame: amber up to the value, dark tinted beyond it.
+ * Paused, every other lamp is out; failed, they are red. The bars between the lamps lie over the
+ * light, so it only ever fills whole lamps. Without a value the row is the red scanner.
+ */
+[data-theme='kitt'] [data-slot='progress'] {
+  height: 0.875rem;
+  padding: 2px;
+  border: 1px solid var(--plastic-edge);
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--plastic-shadow), var(--glass-unlit) 60%);
+  box-shadow: var(--kt-slot-shadow);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--plastic-shadow);
+    background: var(--kt-lamp-row) padding-box;
+    pointer-events: none;
+  }
+
+  &[data-status='error'] {
+    background: linear-gradient(180deg, var(--plastic-shadow), var(--lamp-red-off) 60%);
+  }
+
+  &:has(> [data-state='indeterminate']) {
+    background: linear-gradient(180deg, var(--plastic-shadow), var(--lamp-red-off) 60%);
+  }
+}
+
+[data-theme='kitt'] [data-slot='progress-indicator'] {
+  width: var(--progress-value);
+  translate: none;
+  background: linear-gradient(
+    180deg,
+    var(--lamp-amber-core),
+    var(--lamp-amber) 40% 75%,
+    color-mix(in oklab, var(--lamp-amber) 65%, var(--lamp-amber-deep))
+  );
+  transition: width calc(100ms * var(--kt-motion)) linear;
+
+  @supports (width: round(up, 10%, 8px)) {
+    width: min(100%, round(up, var(--progress-value), 8px));
+  }
+
+  [data-slot='progress'][data-status='paused'] & {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--lamp-amber) 0 8px,
+      var(--lamp-amber-deep) 8px 16px
+    );
+  }
+
+  [data-slot='progress'][data-status='error'] & {
+    background: linear-gradient(
+      180deg,
+      var(--lamp-red-core),
+      var(--lamp-red) 40% 75%,
+      var(--lamp-red-deep)
+    );
+  }
+
+  &[data-state='indeterminate'] {
+    width: 24%;
+    background: var(--kt-scan);
+    animation: kitt-scan 1.4s ease-in-out infinite alternate;
+  }
+}
+
+/* The scanner's light crosses its row and comes back; its element is 24% of the row. */
+@keyframes kitt-scan {
+  from {
+    translate: -25% 0;
+  }
+  to {
+    translate: 341.6% 0;
+  }
+}
+
+/*
+ * Select, combobox and date picker fields: the chosen value glows behind glass, and a black cap
+ * with the arrow sits in the end of the field. Open, the cap is down and its arrow lit brighter.
+ */
+[data-theme='kitt']
+  :is(
+    [data-slot='select-trigger'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  ) {
+  --foreground: var(--glass-ink);
+  --muted-foreground: var(--glass-ink-soft);
+  position: relative;
+  padding-inline: 0.625rem 2.25rem;
+  border: 1px solid var(--glass-frame);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--kt-glass);
+  color: var(--glass-ink);
+  font-family: var(--font-family-mono);
+  box-shadow: var(--kt-glass-shadow);
+
+  &[data-placeholder] {
+    color: var(--glass-ink-soft);
+  }
+
+  & > svg:last-child {
+    position: absolute;
+    top: 3px;
+    inset-inline-end: 3px;
+    width: 1.625rem;
+    height: calc(100% - 6px);
+    padding: 0.25rem;
+    border: 1px solid var(--plastic-edge);
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--kt-key);
+    color: var(--lamp-amber-bright);
+    stroke-width: 3;
+    box-shadow: var(--kt-key-shadow);
+    opacity: 1;
+  }
+
+  &:not(:disabled):hover {
+    border-color: color-mix(in oklab, var(--glass-frame) 60%, var(--glass-ink));
+
+    & > svg:last-child {
+      background: var(--kt-key-hover);
+    }
+  }
+
+  &:not(:disabled):is(:active, [data-state='open'], [aria-expanded='true']) > svg:last-child {
+    background: var(--kt-key-down);
+    color: var(--lamp-amber-core);
+    box-shadow: var(--kt-key-down-shadow);
+  }
+
+  &:focus-visible {
+    border-color: var(--lamp-amber-bright);
+    box-shadow:
+      var(--kt-glass-shadow),
+      0 0 0 1px var(--lamp-amber-bright),
+      var(--kt-bloom-amber);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--lamp-red-bright);
+    box-shadow: var(--kt-glass-shadow), var(--kt-invalid);
+
+    &:focus-visible {
+      outline: var(--kt-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  &:disabled {
+    border-color: var(--plastic-light);
+    background: var(--plastic-deep);
+    color: var(--glass-ink-off);
+    opacity: 1;
+
+    & svg {
+      color: var(--glass-ink-off);
+    }
+
+    & > svg:last-child {
+      border-color: var(--plastic-light);
+      background: var(--plastic-face);
+      color: var(--plastic-ink-off);
+      box-shadow: none;
+    }
+  }
+}
+
+/* Floating panels do not grow or slide: they come on where they stand, like a display. */
+[data-theme='kitt']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='popover-content'],
+    [data-slot='date-picker-content'],
+    [data-slot='select-content'],
+    [data-slot='combobox-content'],
+    [data-slot='tooltip-content'],
+    [data-slot='dialog-content'],
+    [data-slot='alert-dialog-content']
+  ) {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+  --tw-exit-translate-x: 0;
+  --tw-exit-translate-y: 0;
+}
+
+/* Menus, popovers and the calendar's own panels are moulded plastic. */
+[data-theme='kitt']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='popover-content'],
+    [data-slot='date-picker-content'],
+    :has(> [data-slot='calendar-surface-body'])
+  ) {
+  border: 1px solid var(--plastic-edge);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--kt-plastic);
+  color: var(--plastic-ink);
+  font-family: var(--font-family-sans);
+  box-shadow: var(--float-shadow);
+}
+
+/* The lists of selects and comboboxes are smoked glass, like the value they set. */
+[data-theme='kitt'] :is([data-slot='select-content'], [data-slot='combobox-content']) {
+  --foreground: var(--glass-ink);
+  --muted-foreground: var(--glass-ink-soft);
+  --destructive: var(--glass-alert);
+  border: 1px solid var(--glass-frame);
+  border-radius: var(--radius);
+  background: var(--kt-glass);
+  color: var(--glass-ink);
+  font-family: var(--font-family-mono);
+  box-shadow:
+    inset 0 2px 5px var(--plastic-shadow),
+    0 0 0 2px var(--plastic-deep),
+    0 0 0 3px var(--plastic-edge),
+    var(--float-shadow);
+}
+
+/* Menu rows: the one under the pointer or the keyboard is a red key with its lamp on. */
+[data-theme='kitt']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'],
+    [data-slot='dropdown-menu-sub-trigger']
+  ) {
+  border-radius: 2px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: none;
+
+  &:is([data-highlighted], [data-state='open']) {
+    --muted-foreground: var(--lamp-red-core);
+    background: linear-gradient(180deg, var(--lamp-red-deep), var(--lamp-red-dark));
+    color: var(--lamp-red-core);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--lamp-red) 75%, transparent),
+      inset 0 0 8px color-mix(in oklab, var(--lamp-red) 45%, transparent);
+  }
+
+  &[data-disabled] {
+    color: var(--plastic-ink-off);
+    opacity: 1;
+  }
+}
+
+/* A destructive row lights up like the alarm key. */
+[data-theme='kitt'] [data-slot='dropdown-menu-item'][data-variant='destructive'][data-highlighted] {
+  --muted-foreground: var(--lamp-print);
+  background: var(--kt-lens-red);
+  color: var(--lamp-print);
+}
+
+/* List rows: the highlight is a lit amber field, the chosen row a dim one with a mark. */
+[data-theme='kitt'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
+  border-radius: 1px;
+  transition: none;
+
+  & svg {
+    color: currentColor;
+  }
+
+  &[data-state='checked'] {
+    --muted-foreground: var(--lamp-amber-bright);
+    background: color-mix(in srgb, var(--lamp-amber-deep) 75%, transparent);
+    color: var(--lamp-amber-core);
+  }
+
+  &[data-highlighted] {
+    --muted-foreground: var(--glass-select-ink);
+    background: var(--glass-select);
+    color: var(--glass-select-ink);
+  }
+
+  &[data-disabled] {
+    color: var(--glass-ink-off);
+    opacity: 1;
+  }
+}
+
+/* The combobox leaves the chosen option without a mark: a small lit lamp at the row's end. */
+[data-theme='kitt'] [data-slot='combobox-item'][data-state='checked']::after {
+  content: '';
+  flex: none;
+  width: 0.625rem;
+  height: 0.375rem;
+  margin-inline-start: auto;
+  background: currentColor;
+}
+
+[data-theme='kitt'] [data-slot='combobox-search'] {
+  border-color: var(--glass-frame);
+
+  & input {
+    font-family: var(--font-family-mono);
+    caret-color: var(--lamp-amber-core);
+  }
+}
+
+/* Separators are grooves in the plastic, and thin unlit lines on glass. */
+[data-theme='kitt'] [data-slot='dropdown-menu-separator'] {
+  height: 2px;
+  background: linear-gradient(
+    180deg,
+    var(--plastic-shadow) 50%,
+    color-mix(in oklab, var(--plastic-rim) 45%, transparent) 50%
+  );
+}
+
+[data-theme='kitt'] [data-slot='select-separator'] {
+  background: var(--glass-frame);
+}
+
+[data-theme='kitt'] :is([data-slot='dropdown-menu-label'], [data-slot='select-label']) {
+  font-family: var(--font-family-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+[data-theme='kitt'] [data-slot='dropdown-menu-shortcut'] {
+  color: inherit;
+  font-family: var(--font-family-mono);
+  letter-spacing: 0;
+  opacity: 0.8;
+}
+
+/* Menu checks and radios are small amber lamps. */
+[data-theme='kitt']
+  :is([data-slot='dropdown-menu-checkbox-indicator'], [data-slot='dropdown-menu-radio-indicator'])
+  svg {
+  color: var(--lamp-amber);
+
+  [data-highlighted] & {
+    color: var(--lamp-amber-bright);
+  }
+}
+
+/* Tooltips are a small pane of glass with amber text and a lit edge. */
+[data-theme='kitt'] [data-slot='tooltip-content'] {
+  --foreground: var(--glass-ink);
+  --muted-foreground: var(--glass-ink-soft);
+  --background: var(--glass-ink);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--lamp-amber) 75%, var(--lamp-amber-deep));
+  border-radius: 2px;
+  background: var(--kt-glass);
+  color: var(--glass-ink);
+  font-family: var(--font-family-mono);
+  box-shadow:
+    0 0 0 1px var(--plastic-shadow),
+    0 3px 8px var(--plastic-shadow);
+}
+
+/* reka positions the arrow with an inline style, so it is hidden rather than taken out. */
+[data-theme='kitt'] [data-slot='tooltip-arrow'] {
+  visibility: hidden;
+}
+
+/*
+ * Tabs are a bank of push keys in one sunken frame; the chosen one is down with its red lamp on.
+ * The panel below is a moulded plate.
+ */
+[data-theme='kitt'] [data-slot='tabs'] {
+  gap: 0.375rem;
+}
+
+[data-theme='kitt'] [data-slot='tabs-list'] {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 3px;
+  height: auto;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--plastic-edge);
+  border-radius: calc(var(--radius) + 1px);
+  background: var(--plastic-shadow);
+  box-shadow: var(--kt-slot-shadow);
+}
+
+[data-theme='kitt'] [data-slot='tabs-trigger'] {
+  flex: none;
+  height: auto;
+  min-height: calc(var(--control-size) - 8px);
+  padding: 0.125rem 0.75rem;
+  border: 1px solid var(--plastic-edge);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--kt-key);
+  color: var(--plastic-ink);
+  font-family: var(--font-family-sans);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--plastic-rim) 85%, transparent);
+  transition: none;
+
+  &:not(:disabled):hover {
+    background: var(--kt-key-hover);
+    color: var(--plastic-ink-bright);
+  }
+
+  &[data-state='active'] {
+    border-color: var(--lamp-red);
+    background: linear-gradient(180deg, var(--lamp-red-dark), var(--lamp-red-deep));
+    color: var(--lamp-red-core);
+    box-shadow:
+      inset 0 0 10px color-mix(in oklab, var(--lamp-red) 80%, transparent),
+      var(--kt-bloom-red);
+
+    &:hover {
+      background: linear-gradient(180deg, var(--lamp-red-dark), var(--lamp-red-deep));
+    }
+  }
+
+  &:focus-visible {
+    outline: var(--kt-focus);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    border-color: var(--plastic-light);
+    background: var(--plastic-face);
+    color: var(--plastic-ink-off);
+    box-shadow: none;
+    opacity: 1;
+  }
+}
+
+[data-theme='kitt'] [data-slot='tabs-content'] {
+  padding: 0.875rem;
+  border: 1px solid var(--plastic-edge);
+  border-radius: calc(var(--radius) + 1px);
+  background: var(--kt-plastic);
+  box-shadow: var(--kt-plastic-shadow);
+}
+
+/*
+ * Dialogs are units bolted over the page: a strip of plastic with the title and a square close
+ * key, the content on the recessed face below it, and the actions on a second strip.
+ */
+[data-theme='kitt'] :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
+  --kt-dialog-margin: 1rem;
+  overflow: hidden;
+  padding: var(--kt-dialog-margin);
+  border: 1px solid var(--plastic-edge);
+  border-radius: calc(var(--radius) + 2px);
+  background: linear-gradient(180deg, var(--plastic-deep), var(--plastic-face));
+  color: var(--plastic-ink);
+  box-shadow: var(--float-shadow);
+}
+
+[data-theme='kitt'] :is([data-slot='alert-dialog-header'], [data-slot='dialog-header']) {
+  text-align: start;
+}
+
+[data-theme='kitt'] :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
+  margin: calc(0px - var(--kt-dialog-margin)) calc(0px - var(--kt-dialog-margin)) 0.625rem;
+  padding: 0.5rem var(--kt-dialog-margin);
+  border-bottom: 1px solid var(--plastic-shadow);
+  background: var(--kt-strip);
+  color: var(--plastic-ink-bright);
+  font-family: var(--font-family-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: 0.1em;
+  text-align: start;
+  text-transform: uppercase;
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--plastic-rim) 70%, transparent),
+    0 1px 0 color-mix(in oklab, var(--plastic-rim) 25%, transparent);
+}
+
+[data-theme='kitt'] [data-slot='dialog-title'] {
+  padding-inline-end: 2.75rem;
+}
+
+[data-theme='kitt'] :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  gap: 0.625rem;
+  margin: 0.25rem calc(0px - var(--kt-dialog-margin)) calc(0px - var(--kt-dialog-margin));
+  padding: 0.75rem var(--kt-dialog-margin);
+  border-top: 1px solid var(--plastic-shadow);
+  background: var(--kt-strip);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--plastic-rim) 45%, transparent);
+}
+
+[data-theme='kitt'] [data-slot='dialog-close-button'] {
+  top: 0.4375rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.375rem;
+  border: 1px solid var(--plastic-edge);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--kt-key);
+  color: var(--plastic-ink);
+  opacity: 1;
+  box-shadow: var(--kt-key-shadow);
+  transition: none;
+
+  & svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    stroke-width: 3;
+  }
+
+  &:hover {
+    background: var(--kt-key-hover);
+    color: var(--lamp-red-bright);
+  }
+
+  &:active {
+    background: var(--kt-key-down);
+    box-shadow: var(--kt-key-down-shadow);
+    transform: translateY(1px);
+  }
+}
+
+/*
+ * Badges are status lamps: a rectangular lens and its legend behind a chip of dark glass. Default
+ * is green, on line; secondary amber, standing by; destructive red; outline is off.
+ */
+[data-theme='kitt'] [data-slot='badge'] {
+  --kt-status: var(--lamp-green);
+  --kt-status-core: var(--lamp-green-core);
+  --kt-status-off: var(--lamp-green-off);
+  gap: 0.375rem;
+  padding: 0.0625rem 0.4375rem 0.0625rem 0.375rem;
+  border: 1px solid color-mix(in oklab, var(--kt-status) 40%, var(--plastic-edge));
+  border-radius: 2px;
+  background:
+    var(--kt-glass-reflection),
+    color-mix(in srgb, var(--kt-status-off) 45%, var(--plastic-shadow));
+  color: var(--kt-status-core);
+  font-family: var(--font-family-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 3px var(--plastic-shadow);
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 0.375rem;
+    height: 0.625rem;
+    border-radius: 1px;
+    background: linear-gradient(180deg, var(--kt-status-core), var(--kt-status) 60%);
+    box-shadow: 0 0 5px color-mix(in oklab, var(--kt-status) var(--lamp-bloom), transparent);
+  }
+
+  &[data-variant='secondary'] {
+    --kt-status: var(--lamp-amber);
+    --kt-status-core: var(--lamp-amber-bright);
+    --kt-status-off: var(--lamp-amber-off);
+  }
+
+  &[data-variant='destructive'] {
+    --kt-status: var(--lamp-red);
+    --kt-status-core: color-mix(in oklab, var(--lamp-red-bright) 70%, var(--lamp-red-core));
+    --kt-status-off: var(--lamp-red-off);
+  }
+
+  &[data-variant='outline'] {
+    --kt-status: var(--plastic-edge);
+    --kt-status-core: var(--plastic-ink-soft);
+    --kt-status-off: var(--plastic-light);
+
+    &::before {
+      background: var(--plastic-light);
+      box-shadow: inset 0 0 0 1px var(--plastic-edge);
+    }
+  }
+
+  & > svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--lamp-red-bright);
+    box-shadow: var(--kt-invalid);
+  }
+}
+
+/* Avatars sit in a square moulded bezel; initials glow amber behind its glass. */
+[data-theme='kitt'] [data-slot='avatar'] {
+  border: 1px solid var(--plastic-rim);
+  border-radius: var(--radius);
+  background: var(--glass-face);
+  box-shadow: 0 0 0 1px var(--plastic-shadow);
+
+  & > * {
+    border-radius: 0;
+  }
+
+  & > :not(img) {
+    background: var(--kt-glass);
+    color: var(--glass-ink);
+    font-family: var(--font-family-mono);
+    font-weight: 600;
+  }
+}
+
+/*
+ * Tree views are glass: amber rows joined by thin unlit lines, the chosen one a lit amber field.
+ * The rows' indent columns carry the lines: `data-guide` says whether a column continues an
+ * ancestor's line, ends a row's own branch (`elbow`) or passes it on (`tee`).
+ */
+[data-theme='kitt'] [data-slot='tree-view'] {
+  --foreground: var(--glass-ink);
+  --muted-foreground: var(--glass-ink-soft);
+  --destructive: var(--glass-alert);
+  gap: 0;
+  padding: 0.375rem;
+  border: 1px solid var(--glass-frame);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--kt-glass);
+  color: var(--glass-ink);
+  font-family: var(--font-family-mono);
+  box-shadow: var(--kt-glass-shadow);
+}
+
+[data-theme='kitt'] [data-slot='tree-view-item'] {
+  gap: 0;
+  border-radius: 1px;
+  color: var(--glass-ink);
+
+  & [data-slot='tree-view-icon'] {
+    margin-inline: 0.125rem 0.375rem;
+    color: var(--glass-ink-soft);
+  }
+
+  & [data-slot='tree-view-chevron'] {
+    color: var(--lamp-amber-bright);
+    stroke-width: 3;
+  }
+
+  &:hover:not([data-selected]) {
+    background: color-mix(in srgb, var(--lamp-amber-deep) 60%, transparent);
+    color: var(--lamp-amber-core);
+  }
+
+  &[data-selected] {
+    --muted-foreground: var(--glass-select-ink);
+    background: var(--glass-select);
+    color: var(--glass-select-ink);
+    font-weight: 600;
+
+    & :is([data-slot='tree-view-icon'], [data-slot='tree-view-chevron']) {
+      color: var(--glass-select-ink);
+    }
+  }
+
+  &:focus-visible {
+    outline: var(--kt-focus);
+    outline-offset: 0;
+    box-shadow: none;
+  }
+
+  &[data-disabled] {
+    color: var(--glass-ink-off);
+    opacity: 1;
+  }
+}
+
+[data-theme='kitt'] [data-slot='tree-view-guide'] {
+  --kt-line: linear-gradient(var(--glass-frame), var(--glass-frame));
+
+  &[data-guide='line'] {
+    background: var(--kt-line) center / 1px 100% no-repeat;
+  }
+
+  &[data-guide='tee'] {
+    background:
+      var(--kt-line) center / 1px 100% no-repeat,
+      var(--kt-line) right center / 50% 1px no-repeat;
+  }
+
+  &[data-guide='elbow'] {
+    background:
+      var(--kt-line) center top / 1px 50% no-repeat,
+      var(--kt-line) right center / 50% 1px no-repeat;
+  }
+}
+
+/*
+ * The date picker's calendar: a moulded panel with arrow keys around the month, whose days are
+ * amber digits on glass. The chosen day is a lit red lens, today is framed.
+ */
+[data-theme='kitt'] [data-slot='date-picker-heading'] {
+  color: var(--plastic-ink-bright);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  &:hover:not(:disabled) {
+    background: var(--kt-key-hover);
+    color: var(--lamp-amber-bright);
+  }
+}
+
+[data-theme='kitt'] [data-slot='date-picker-body'] {
+  padding: 0.375rem;
+  border: 1px solid var(--glass-frame);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--kt-glass);
+  color: var(--glass-ink);
+  box-shadow: var(--kt-glass-shadow);
+}
+
+[data-theme='kitt'] [data-slot='date-picker-periods'] {
+  inset: 0.375rem;
+}
+
+[data-theme='kitt'] [data-slot='date-picker-weekday'] {
+  color: color-mix(in oklab, var(--lamp-red-bright) 75%, var(--lamp-red-core));
+  font-family: var(--font-family-sans);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme='kitt'] :is([data-slot='date-picker-day'], [data-slot='date-picker-period']) {
+  border-radius: 2px;
+  color: var(--glass-ink);
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+
+  &:hover:not([data-selected]) {
+    background: var(--lamp-amber-deep);
+    color: var(--lamp-amber-core);
+  }
+
+  &[data-outside-view]:not([data-selected]) {
+    color: var(--glass-ink-soft);
+  }
+
+  &[data-today]:not([data-selected]) {
+    background: transparent;
+    color: var(--lamp-amber-core);
+    box-shadow: inset 0 0 0 1px var(--lamp-amber);
+  }
+
+  &[data-selected],
+  &[data-selected]:hover {
+    background: var(--kt-lens-red);
+    color: var(--lamp-print);
+    font-weight: 600;
+    box-shadow: var(--kt-bloom-red);
+  }
+
+  &:is([data-disabled], [data-unavailable], :disabled):not([data-selected]) {
+    color: var(--glass-ink-off);
+    opacity: 1;
+  }
+}
+
+[data-theme='kitt'] [data-slot='date-picker-footer'] {
+  border-color: var(--plastic-shadow);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--plastic-rim) 40%, transparent);
+}
+
+[data-theme='kitt'] [data-slot='date-picker-today'] {
+  color: var(--plastic-ink);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  &:hover {
+    color: var(--lamp-amber-bright);
+  }
+}
+
+/* Toasts are small units with a lamp down their side in the colour of what they report. */
+[data-theme='kitt'] [data-sonner-toast] {
+  --kt-status: var(--plastic-rim);
+  --kt-status-core: var(--plastic-ink-bright);
+  padding-inline-start: 1.25rem;
+  border: 1px solid var(--plastic-edge);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, var(--kt-status-core), var(--kt-status) 40%) left 6px center / 4px
+      calc(100% - 12px) no-repeat,
+    var(--kt-plastic);
+  color: var(--plastic-ink);
+  font-family: var(--font-family-sans);
+  box-shadow: var(--float-shadow);
+
+  &[data-type='success'] {
+    --kt-status: var(--lamp-green);
+    --kt-status-core: var(--lamp-green-core);
+  }
+
+  &:is([data-type='info'], [data-type='warning'], [data-type='loading']) {
+    --kt-status: var(--lamp-amber);
+    --kt-status-core: var(--lamp-amber-bright);
+  }
+
+  &[data-type='error'] {
+    --kt-status: var(--lamp-red);
+    --kt-status-core: var(--lamp-red-bright);
+  }
+
+  & [data-title] {
+    color: var(--plastic-ink-bright);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  & [data-description] {
+    color: var(--plastic-ink-soft);
+  }
+
+  & [data-icon],
+  & [data-icon] svg {
+    color: var(--kt-status-core);
+  }
+
+  & [data-close-button] {
+    border: 1px solid var(--plastic-edge);
+    border-radius: 2px;
+    background: var(--kt-key);
+    color: var(--plastic-ink);
+    box-shadow: var(--kt-key-shadow);
+
+    &:hover {
+      background: var(--kt-key-hover);
+      color: var(--plastic-ink-bright);
+    }
+  }
+}
+
+/*
+ * Spinners are a ring of eight red lamps with the light running round it. On a key they take the
+ * colour of its print, so they show on every cap.
+ */
+[data-theme='kitt'] [data-slot='spinner'] {
+  --kt-spin: var(--lamp-red-bright);
+  --kt-spin-off: var(--lamp-red-off);
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--kt-spin-off) 0 62.5%,
+    color-mix(in oklab, var(--kt-spin) 35%, var(--kt-spin-off)) 0 75%,
+    color-mix(in oklab, var(--kt-spin) 65%, var(--kt-spin-off)) 0 87.5%,
+    var(--kt-spin) 0
+  );
+  mask:
+    repeating-conic-gradient(#000 0 9.5%, transparent 0 12.5%),
+    radial-gradient(closest-side, transparent 48%, #000 52%);
+  mask-composite: intersect;
+  animation: kitt-spin 0.8s steps(8, end) infinite;
+
+  & > svg {
+    visibility: hidden;
+  }
+
+  :is(button, [data-slot='badge']) & {
+    --kt-spin: currentColor;
+    --kt-spin-off: color-mix(in oklab, currentColor 25%, transparent);
+  }
+}
+
+@keyframes kitt-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Breadcrumbs are printed on the plastic, with the current page lit. */
+[data-theme='kitt'] [data-slot='breadcrumb-list'] {
+  font-family: var(--font-family-sans);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme='kitt'] [data-slot='breadcrumb-page'] {
+  color: var(--lamp-amber-bright);
+  font-weight: 600;
+}
+
+/*
+ * Scroll bars: a narrow black slot and a plastic slider with three grips. They have no arrow keys.
+ */
+[data-theme='kitt']::-webkit-scrollbar,
+[data-theme='kitt'] ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+[data-theme='kitt']::-webkit-scrollbar-track,
+[data-theme='kitt'] ::-webkit-scrollbar-track {
+  background: linear-gradient(90deg, var(--plastic-shadow), var(--plastic-face));
+  box-shadow: inset 0 0 0 1px var(--plastic-light);
+}
+
+[data-theme='kitt']::-webkit-scrollbar-track:horizontal,
+[data-theme='kitt'] ::-webkit-scrollbar-track:horizontal {
+  background: linear-gradient(180deg, var(--plastic-shadow), var(--plastic-face));
+}
+
+[data-theme='kitt']::-webkit-scrollbar-thumb,
+[data-theme='kitt'] ::-webkit-scrollbar-thumb {
+  border: 1px solid var(--plastic-rim);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(
+        180deg,
+        var(--plastic-shadow) 0 1px,
+        var(--plastic-rim) 1px 2px,
+        transparent 2px 4px
+      )
+      center / 6px 10px no-repeat,
+    linear-gradient(90deg, var(--plastic-edge), var(--plastic-light) 40%, var(--plastic-face));
+}
+
+[data-theme='kitt']::-webkit-scrollbar-thumb:horizontal,
+[data-theme='kitt'] ::-webkit-scrollbar-thumb:horizontal {
+  background:
+    repeating-linear-gradient(
+        90deg,
+        var(--plastic-shadow) 0 1px,
+        var(--plastic-rim) 1px 2px,
+        transparent 2px 4px
+      )
+      center / 10px 6px no-repeat,
+    linear-gradient(180deg, var(--plastic-edge), var(--plastic-light) 40%, var(--plastic-face));
+}
+
+[data-theme='kitt']::-webkit-scrollbar-thumb:hover,
+[data-theme='kitt'] ::-webkit-scrollbar-thumb:hover {
+  border-color: var(--plastic-ink-bright);
+}
+
+[data-theme='kitt']::-webkit-scrollbar-button,
+[data-theme='kitt'] ::-webkit-scrollbar-button {
+  display: none;
+}
+
+[data-theme='kitt']::-webkit-scrollbar-corner,
+[data-theme='kitt'] ::-webkit-scrollbar-corner {
+  background: var(--plastic-face);
+}
+
+/* Scroll areas and the message scroller use these scroll bars too. */
+[data-theme='kitt'] [data-slot='scroll-area-viewport'] {
+  scrollbar-width: auto;
+
+  &::-webkit-scrollbar {
+    display: block;
+  }
+}
+
+[data-theme='kitt']
+  :is([data-slot='scroll-area-scrollbar'], [data-slot='scroll-area-corner']) {
+  display: none;
+}
+
+[data-theme='kitt'] [data-slot='message-scroller-viewport'] {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+/*
+ * Large calendars: a strip of plastic with the arrow keys over a pane of glass, whose weekdays are
+ * printed in red. Today's date is a lit amber lens and entries are square chips.
+ */
+[data-theme='kitt'] [data-slot='calendar'] {
+  border: 1px solid var(--plastic-edge);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--glass-face);
+  box-shadow: var(--kt-plastic-shadow);
+}
+
+[data-theme='kitt'] [data-slot='calendar-toolbar'] {
+  border-color: var(--plastic-shadow);
+  background: var(--kt-strip);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--plastic-rim) 70%, transparent);
+
+  & h2 {
+    color: var(--plastic-ink-bright);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+}
+
+[data-theme='kitt'] :is([data-slot='calendar-month-view'], [data-slot='calendar-time-grid']) {
+  --card: var(--glass-face);
+  --rule: color-mix(in srgb, var(--glass-frame) 55%, var(--glass-face));
+  background: var(--kt-glass);
+}
+
+[data-theme='kitt'] [data-slot='calendar-month-view'] > :first-child {
+  background: var(--plastic-shadow);
+
+  & > * {
+    color: color-mix(in oklab, var(--lamp-red-bright) 75%, var(--lamp-red-core));
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+[data-theme='kitt']
+  :is([data-slot='calendar-month-view'], [data-slot='calendar-time-grid'])
+  button:not([data-slot]) {
+  border-radius: 2px;
+  font-family: var(--font-family-mono);
+}
+
+[data-theme='kitt']
+  :is(
+    [data-slot='calendar-month-view'] button[aria-current='date'],
+    [data-slot='calendar-time-grid'] [aria-current='date'] > :last-child
+  ) {
+  border-radius: 2px;
+  background: var(--kt-lens-amber);
+  color: var(--lamp-print);
+  box-shadow: var(--kt-bloom-amber);
+}
+
+[data-theme='kitt'] [data-slot='calendar-event'] {
+  border-radius: 2px;
+  font-weight: 600;
+
+  &::before {
+    border-radius: 1px;
+  }
+}
+
+/* A moulded panel, for a card, a toolbar or a section of a page. */
+[data-theme='kitt'] [data-enclosure] {
+  border: 1px solid var(--plastic-edge);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--kt-plastic);
+  color: var(--plastic-ink);
+  box-shadow: var(--kt-plastic-shadow), 0 0 0 1px var(--plastic-shadow);
+}
+
+/* A smoked display for any content; red ones carry the instruments that matter most. */
+[data-theme='kitt'] [data-glass] {
+  --foreground: var(--glass-ink);
+  --muted-foreground: var(--glass-ink-soft);
+  --destructive: var(--glass-alert);
+  --kt-unlit: var(--glass-unlit);
+  border: 1px solid var(--glass-frame);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--kt-glass);
+  color: var(--glass-ink);
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--kt-glass-shadow);
+
+  &[data-glass='red'] {
+    --foreground: var(--glass-red-ink);
+    --muted-foreground: color-mix(in oklab, var(--lamp-red-bright) 75%, var(--lamp-red-core));
+    --kt-unlit: var(--glass-red-unlit);
+    border-color: color-mix(in srgb, var(--lamp-red-deep) 60%, var(--plastic-edge));
+    background:
+      var(--kt-glass-reflection),
+      radial-gradient(110% 90% at 50% 100%, var(--lamp-red-dark), transparent 75%),
+      var(--glass-red-face);
+    color: var(--glass-red-ink);
+  }
+
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  & :is(th, td) {
+    padding: 0.375rem 0.75rem;
+  }
+
+  & thead th {
+    border-bottom: 1px solid var(--glass-frame);
+    color: color-mix(in oklab, var(--lamp-red-bright) 75%, var(--lamp-red-core));
+    font-family: var(--font-family-sans);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  & tbody th {
+    font-weight: inherit;
+  }
+
+  & tbody tr:not(:last-child) > * {
+    border-bottom: 1px solid color-mix(in srgb, var(--glass-frame) 45%, transparent);
+  }
+
+  & tr:is([aria-selected='true'], [data-selected]) {
+    --muted-foreground: var(--glass-select-ink);
+    background: var(--glass-select);
+    color: var(--glass-select-ink);
+  }
+}
+
+/* Seven-segment digits, with the segments that are off showing faintly behind them. */
+[data-theme='kitt'] [data-segment] {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  font-family: var(--readout-font);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: pre;
+  text-shadow: 0 0 12px color-mix(in oklab, currentColor var(--lamp-bloom), transparent);
+
+  &[data-ghost]::before {
+    content: attr(data-ghost) / '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    color: var(--kt-unlit, var(--glass-unlit));
+    text-shadow: none;
+    pointer-events: none;
+  }
+}
+
+/* The scanner: a row of red lamps with the light sweeping across it and back. */
+[data-theme='kitt'] [data-scanner] {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 0.625rem;
+  border: 1px solid color-mix(in srgb, var(--lamp-red-deep) 60%, var(--plastic-edge));
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--plastic-shadow), var(--lamp-red-off) 60%);
+  box-shadow: var(--kt-slot-shadow);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 24%;
+    background: var(--kt-scan);
+    animation: kitt-scan 1.4s ease-in-out infinite alternate;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(12.5% - 2px),
+      var(--plastic-shadow) calc(12.5% - 2px) 12.5%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='kitt'],
+  [data-theme='kitt'] :is(.dark, .paper) {
+    --kt-motion: 0;
+  }
+
+  [data-theme='kitt'] [data-slot='spinner'] {
+    animation: none;
+  }
+
+  [data-theme='kitt'] [data-slot='progress-indicator'][data-state='indeterminate'],
+  [data-theme='kitt'] [data-scanner]::before {
+    animation: none;
+    translate: 158% 0;
+  }
+}

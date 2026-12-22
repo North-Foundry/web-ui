@@ -5,13 +5,13 @@
  *   @import '@north-foundry/web-ui/styles.css';
  *
  * Primitives, semantic tokens, the Tailwind bridge and the Windows XP, Vista, Windows 7, Windows
- * 98, System, Windows Phone and MiniDisc themes' chrome. It has to come after `tailwindcss` so the
- * theme's utilities are part of the same build. Set `data-theme="windows-xp"`,
+ * 98, System, Windows Phone, MiniDisc and KITT themes' chrome. It has to come after `tailwindcss`
+ * so the theme's utilities are part of the same build. Set `data-theme="windows-xp"`,
  * `data-theme="vista"`, `data-theme="7"`, `data-theme="windows-98"`, `data-theme="system"`,
- * `data-theme="windows-phone"` or `data-theme="minidisc"` on `<html>` to switch to the Windows XP,
- * Vista, Windows 7, Windows 98, System, Windows Phone or MiniDisc theme. A theme with accents takes
- * one from `data-accent` on the same element: MiniDisc has `silver` (the default), `titanium` and
- * `ice-blue`.
+ * `data-theme="windows-phone"`, `data-theme="minidisc"` or `data-theme="kitt"` on `<html>` to
+ * switch to the Windows XP, Vista, Windows 7, Windows 98, System, Windows Phone, MiniDisc or KITT
+ * theme. A theme with accents takes one from `data-accent` on the same element: MiniDisc has
+ * `silver` (the default), `titanium` and `ice-blue`.
  */
 @import './tokens.css';
 @import './tailwind.css';
@@ -26,3 +26,4 @@
 @import './themes/system-chrome.css';
 @import './themes/windows-phone-chrome.css';
 @import './themes/minidisc-chrome.css';
+@import './themes/kitt-chrome.css';

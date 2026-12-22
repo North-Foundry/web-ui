@@ -11,12 +11,15 @@ after the industrial design of portable MiniDisc recorders; its seven-segment fa
 drawn for North Foundry. Its display is set in Perfect DOS VGA 437 by Zeh Fernando
 ([zeh.dev](http://zeh.dev)), offered as a free font on
 [dafont](https://www.dafont.com/perfect-dos-vga-437.font); the package bundles the copy that comes
-with XP.css, whose notice is below.
+with XP.css, whose notice is below. The KITT theme is North Foundry's own design, after the
+dashboard of the car in the 1982 television series Knight Rider, and contains no third-party code,
+artwork or logo; it bundles the Barlow Semi Condensed fonts, credited below.
 
 Windows, Windows 98, Windows XP, Windows Vista, Windows 7 and Windows Phone are trademarks of
 Microsoft Corporation. Apple, Macintosh, Chicago and Geneva are trademarks of Apple Inc. MiniDisc
-is a trademark of Sony Group Corporation. These themes are unofficial recreations and are not
-affiliated with or endorsed by Microsoft, Apple or Sony.
+is a trademark of Sony Group Corporation. Knight Rider and KITT are trademarks of their respective
+owners. These themes are unofficial recreations and are not affiliated with or endorsed by
+Microsoft, Apple, Sony or the makers of Knight Rider.
 
 ## XP.css
 
@@ -177,3 +180,12 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
+
+## Barlow Semi Condensed
+
+- Author: Jeremy Tribby and the Barlow Project Authors ([jpt](https://github.com/jpt)).
+- Project: [Barlow](https://github.com/jpt/barlow) 1.408.
+- Used in: the KITT theme's labels, keys and headings. The Medium and SemiBold weights are bundled
+  as `barlow-semi-condensed-medium.woff2` and `barlow-semi-condensed-semibold.woff2` in
+  `src/styles/fonts/kitt/`, converted to WOFF2 and otherwise unmodified.
+- Licence: SIL Open Font License 1.1, in `src/styles/fonts/kitt/LICENSE`.

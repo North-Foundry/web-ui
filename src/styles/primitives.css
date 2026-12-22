@@ -124,6 +124,7 @@
    */
   --nf-amber-50: #ffffe1;
   --nf-amber-100: #fff0cf;
+  --nf-amber-150: #ffe4a0;
   --nf-amber-200: #fdd889;
   --nf-amber-300: #fbc761;
   --nf-amber-400: #f8b636;
@@ -280,6 +281,7 @@
   /* Ochre: the Titanium accent's amber LCD, its unlit segments, shadow and ink. */
   --nf-ochre-500: #ce8c33;
   --nf-ochre-700: #a8681a;
+  --nf-ochre-850: #5e3600;
   --nf-ochre-950: #2b1503;
 
   /* Orange: the Titanium accent's warm indicators. */
@@ -291,6 +293,25 @@
   --nf-glacier-300: #86bedd;
   --nf-glacier-850: #0a2c45;
   --nf-glacier-900: #062338;
+
+  /*
+   * KITT theme colours, used only by `themes/kitt.css`, after the dashboard electronics of 1982.
+   * Its black plastics, metal edges, printed greys, lit amber, deep red, dark amber and unlit
+   * green lie within 2.5 ΔE of black, silver, alloy, steel, sand, graphite, amber, red, ochre and
+   * olive steps, which it reuses. Two of its steps join those families: `--nf-amber-150` is the
+   * hot core of an amber lamp and `--nf-ochre-850` its unlit lens.
+   *
+   * Scarlet: the red lamps, from the text on a lit key to a lamp that is off.
+   */
+  --nf-scarlet-200: #ffb29c;
+  --nf-scarlet-400: #ff5033;
+  --nf-scarlet-500: #ff3018;
+  --nf-scarlet-900: #410500;
+  --nf-scarlet-950: #320400;
+
+  /* Lime: the green status lamps. */
+  --nf-lime-300: #a4f24d;
+  --nf-lime-400: #79d82c;
 
   /* Typography. */
   --nf-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
@@ -340,6 +361,14 @@
    */
   --nf-font-helvetica: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --nf-font-segment: 'NF Segment', 'Perfect DOS VGA 437', 'Courier New', monospace;
+
+  /*
+   * KITT typography: Barlow Semi Condensed, bundled in `fonts.css`, for the labels printed on the
+   * dashboard, then the condensed technical faces a system may have.
+   */
+  --nf-font-barlow-condensed:
+    'Barlow Semi Condensed', 'DIN Condensed', Bahnschrift, 'Arial Narrow', 'Roboto Condensed',
+    sans-serif;
 
   --nf-weight-book: 450;
   --nf-weight-medium: 500;
@@ -432,6 +461,10 @@
   --nf-shadow-float-minidisc:
     0 1px 0 rgb(255 255 255 / 0.45) inset, 0 4px 10px -2px rgb(18 20 24 / 0.45),
     0 1px 2px rgb(18 20 24 / 0.35);
+  /* KITT panels are bolted to the dashboard: a hairline of light on top, a short hard shadow. */
+  --nf-shadow-float-kitt:
+    0 1px 0 rgb(255 255 255 / 0.14) inset, 0 6px 14px -2px rgb(0 0 0 / 0.8),
+    0 1px 3px rgb(0 0 0 / 0.7);
   --nf-shadow-window-vista: 0 0 0 1px rgb(0 0 0 / 0.7), 2px 2px 10px 1px rgb(0 0 0 / 0.7);
   --nf-glow-light-vista:
     0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff,

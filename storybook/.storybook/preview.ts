@@ -74,6 +74,7 @@ const preview: Preview = {
           { value: '7', title: '7', right: 'after 7.css' },
           { value: 'windows-phone', title: 'Windows Phone', right: 'Metro' },
           { value: 'minidisc', title: 'MiniDisc' },
+          { value: 'kitt', title: 'KITT', right: '1982' },
         ],
         dynamicTitle: true,
       },
