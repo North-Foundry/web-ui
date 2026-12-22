@@ -4,6 +4,7 @@
  * vue-sonner's toaster with the theme's look: Lucide icons, the error icon in the destructive
  * colour, the package's spinner while a toast loads, and the classes in `Sonner.ts` on every part.
  * The list inherits the page's font, which vue-sonner's stylesheet replaces with the system's.
+ * A spread stack stays open while the pointer is over it, also where a toast has just gone.
  * The Windows XP and Vista themes redraw the toasts as their notification balloons.
  *
  * Toasts take the scheme of the band the toaster sits in, so a toaster inside `.paper` shows paper
@@ -18,10 +19,13 @@ import { computed } from 'vue';
 import { cn } from '../../lib/utils';
 import { Spinner } from '../spinner';
 import { toastClasses } from './Sonner';
+import { useStackHover } from './useStackHover';
 
 const props = withDefaults(defineProps<ToasterProps>(), {
   position: 'bottom-right',
 });
+
+const { onMouseleave } = useStackHover();
 
 const delegatedProps = reactiveOmit(props, 'class', 'toastOptions');
 
@@ -47,6 +51,7 @@ const toastOptions = computed(() => {
     v-bind="delegatedProps"
     :class="cn('toaster group font-[inherit]', props.class)"
     :toast-options="toastOptions"
+    @mouseleave="onMouseleave"
   >
     <template #success-icon>
       <CircleCheck class="size-4" aria-hidden="true" />
