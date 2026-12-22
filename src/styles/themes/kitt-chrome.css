@@ -1421,13 +1421,17 @@
 /*
  * Badges are status lamps: a rectangular lens and its legend behind a chip of dark glass. Default
  * is green, on line; secondary amber, standing by; destructive red; outline is off.
+ *
+ * Barlow's capitals sit low in their line, so the line is raised by a pixel to centre them in the
+ * chip; the lens, as tall as the capitals, and the icons are lowered back beside them. The end
+ * padding is shorter by the letter spacing that follows the last letter.
  */
 [data-theme='kitt'] [data-slot='badge'] {
   --kt-status: var(--lamp-green);
   --kt-status-core: var(--lamp-green-core);
   --kt-status-off: var(--lamp-green-off);
   gap: 0.375rem;
-  padding: 0.0625rem 0.4375rem 0.0625rem 0.375rem;
+  padding: 0 0.3125rem 0.125rem 0.375rem;
   border: 1px solid color-mix(in oklab, var(--kt-status) 40%, var(--plastic-edge));
   border-radius: 2px;
   background:
@@ -1446,7 +1450,8 @@
     content: '';
     flex: none;
     width: 0.375rem;
-    height: 0.625rem;
+    height: 0.5rem;
+    margin-top: 0.125rem;
     border-radius: 1px;
     background: linear-gradient(180deg, var(--kt-status-core), var(--kt-status) 60%);
     box-shadow: 0 0 5px color-mix(in oklab, var(--kt-status) var(--lamp-bloom), transparent);
@@ -1478,6 +1483,7 @@
   & > svg {
     width: 0.75rem;
     height: 0.75rem;
+    margin-top: 0.125rem;
   }
 
   &[aria-invalid='true'] {
@@ -1675,11 +1681,15 @@
   }
 }
 
-/* Toasts are small units with a lamp down their side in the colour of what they report. */
+/*
+ * Toasts are small units with a lamp down their side in the colour of what they report. The icon,
+ * the title's first line, the action key and the close key share one centre line, with room
+ * between the lamp and the icon and between the two keys.
+ */
 [data-theme='kitt'] [data-sonner-toast] {
   --kt-status: var(--plastic-rim);
   --kt-status-core: var(--plastic-ink-bright);
-  padding-inline-start: 1.25rem;
+  padding-inline-start: 1.5rem;
   border: 1px solid var(--plastic-edge);
   border-radius: var(--radius);
   background:
@@ -1689,6 +1699,10 @@
   color: var(--plastic-ink);
   font-family: var(--font-family-sans);
   box-shadow: var(--float-shadow);
+
+  &:has([data-close-button]) {
+    padding-inline-end: 3.25rem;
+  }
 
   &[data-type='success'] {
     --kt-status: var(--lamp-green);
@@ -1721,7 +1735,18 @@
     color: var(--kt-status-core);
   }
 
+  & [data-icon] {
+    margin-inline-start: 0;
+  }
+
+  /* A key is taller than the title's line and overhangs it evenly. */
+  & :is([data-button], [data-cancel]) {
+    margin-block: -0.25rem;
+  }
+
   & [data-close-button] {
+    top: 1rem;
+    right: 1rem;
     border: 1px solid var(--plastic-edge);
     border-radius: 2px;
     background: var(--kt-key);
