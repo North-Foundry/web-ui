@@ -3,8 +3,8 @@
  * — square frames in the text colour that fill with the accent while pressed — its square grey
  * text boxes, its number fields, its selects, comboboxes and date pickers, its dropdown menus and
  * popovers, its tooltips, its badges and avatars, its tree views, its tabs, its toasts, its
- * dialogs, its check boxes, radio buttons and switches, its progress bars, its spinners and its
- * sliders.
+ * dialogs, its check boxes, radio buttons and switches, its progress bars, its spinners, its
+ * sliders and its scroll bars.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -15,8 +15,9 @@
  * the text and control tokens for what they hold. Metro has no shadows, gradients or rounded
  * corners; keyboard focus is a dotted rectangle in the text colour, as on Windows 8.
  *
- * Windows Phone had no tooltips, badges, tree views or number fields; those, the switch's
- * proportions and the dialog's close button are North Foundry's own designs in its idiom.
+ * Windows Phone had no tooltips, badges, tree views, number fields or desktop scroll bars; those,
+ * the switch's proportions and the dialog's close button are North Foundry's own designs in its
+ * idiom.
  */
 
 /*
@@ -1291,4 +1292,56 @@
   [data-disabled] > & {
     background: var(--control-disabled);
   }
+}
+
+/*
+ * Scroll bars: Metro shows only a thin square thumb on the page, with no track or arrows; it
+ * darkens under the pointer.
+ */
+[data-theme='windows-phone']::-webkit-scrollbar,
+[data-theme='windows-phone'] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+}
+
+[data-theme='windows-phone']::-webkit-scrollbar-thumb,
+[data-theme='windows-phone'] ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+}
+
+[data-theme='windows-phone']::-webkit-scrollbar-thumb:hover,
+[data-theme='windows-phone'] ::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+[data-theme='windows-phone']::-webkit-scrollbar-button,
+[data-theme='windows-phone'] ::-webkit-scrollbar-button,
+[data-theme='windows-phone']::-webkit-scrollbar-corner,
+[data-theme='windows-phone'] ::-webkit-scrollbar-corner {
+  display: none;
+  background: transparent;
+}
+
+/*
+ * Scroll areas and the message scroller scroll with these scroll bars too: the browser's bar
+ * comes back in place of the scroll area's drawn one, which reka hides, and of the message
+ * scroller's thin one.
+ */
+[data-theme='windows-phone'] [data-slot='scroll-area-viewport'] {
+  scrollbar-width: auto;
+
+  &::-webkit-scrollbar {
+    display: block;
+  }
+}
+
+[data-theme='windows-phone']
+  :is([data-slot='scroll-area-scrollbar'], [data-slot='scroll-area-corner']) {
+  display: none;
+}
+
+[data-theme='windows-phone'] [data-slot='message-scroller-viewport'] {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
 }
