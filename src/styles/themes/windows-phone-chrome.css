@@ -171,7 +171,11 @@
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
     [data-slot$='-trigger'][data-variant],
-    [data-slot='dropdown-menu-trigger']:not([data-variant])
+    [data-slot='dropdown-menu-trigger']:not([data-variant]),
+    [data-slot='badge'],
+    [data-slot='dialog-close-button'],
+    [data-slot='date-picker-heading'],
+    [data-slot='date-picker-today']
   ):focus-visible {
   outline: 1px dotted var(--foreground);
   outline-offset: 2px;
