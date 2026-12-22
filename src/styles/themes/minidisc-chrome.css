@@ -189,7 +189,8 @@
 }
 
 /* The secondary key is the darker grey of a recorder's mode keys. */
-[data-theme='minidisc'] [data-slot='button'][data-variant='secondary'] {
+[data-theme='minidisc']
+  :is([data-slot='button'], [data-slot$='-trigger'])[data-variant='secondary'] {
   background:
     var(--md-brush),
     linear-gradient(180deg, var(--metal-light), var(--metal-mid) 55%, var(--metal-shadow));
@@ -210,7 +211,8 @@
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
-    [data-slot='alert-dialog-cancel']
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger']
   ):is([data-variant='default'], [data-variant='destructive']) {
   --md-anodised: var(--led);
   --md-anodised-light: var(--led-glow);
@@ -252,7 +254,7 @@
     color: var(--md-anodised-ink);
   }
 
-  &:not(:disabled):active {
+  &:not(:disabled):is(:active, [data-state='open']) {
     background:
       var(--md-brush),
       linear-gradient(180deg, var(--md-anodised-deep), var(--md-anodised) 60%);
@@ -1718,4 +1720,22 @@
   border-radius: 2px;
   font-family: var(--font-family-sans);
   font-weight: 700;
+}
+
+/* Button groups: a row of keys cut from one plate, sharing the dark line between them. */
+[data-theme='minidisc'] [data-slot='button-group'] {
+  --button-group-overlap: 1px;
+
+  & > [data-slot='select-trigger'] {
+    gap: 0.875rem;
+  }
+}
+
+[data-theme='minidisc'] [data-slot='button-group-text'] {
+  border: 1px solid var(--metal-edge);
+  border-radius: var(--radius);
+  background: var(--md-brush), var(--md-plate);
+  color: var(--metal-ink);
+  font-weight: 700;
+  box-shadow: none;
 }

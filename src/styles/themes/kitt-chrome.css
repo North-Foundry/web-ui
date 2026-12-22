@@ -2047,3 +2047,17 @@
     translate: 158% 0;
   }
 }
+
+/* Button groups: a bank of keys in one housing, sharing the edge between them. */
+[data-theme='kitt'] [data-slot='button-group'] {
+  --button-group-overlap: 1px;
+}
+
+[data-theme='kitt'] [data-slot='button-group-text'] {
+  border: 1px solid var(--plastic-edge);
+  border-radius: var(--radius);
+  color: var(--plastic-ink);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: none;
+}

@@ -1,0 +1,79 @@
+/*
+ * Button groups in the themes that frame their controls. Those frames are unlayered, so they
+ * outrank the component's utilities, which would square the inner corners and drop one of the two
+ * edges that meet. Here the controls keep their whole frame and overlap by its width instead,
+ * `--button-group-overlap`, which each theme's chrome sets, so the one in use can show all of it.
+ *
+ * The default theme sets no `data-theme` and is left to the utilities.
+ */
+[data-theme] [data-slot='button-group'] {
+  isolation: isolate;
+}
+
+[data-theme] [data-slot='button-group'] > :not([data-slot='button-group']) {
+  position: relative;
+  z-index: 1;
+
+  &:disabled {
+    z-index: 0;
+  }
+
+  &:is(:hover, :active, [data-state='open'], [aria-invalid='true']):not(:disabled) {
+    z-index: 2;
+  }
+
+  &:is(:focus-visible, :has(:focus-visible)) {
+    z-index: 3;
+  }
+}
+
+[data-theme]
+  [data-slot='button-group'][data-orientation='horizontal']
+  > :not([data-slot='button-group']) {
+  &:not(:first-child) {
+    margin-inline-start: calc(-1 * var(--button-group-overlap, 0px));
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  /* A select in a form is followed by its hidden native control, so it can be last too. */
+  &:not(:last-child, :has(+ select[aria-hidden='true']:last-child)) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+}
+
+[data-theme]
+  [data-slot='button-group'][data-orientation='vertical']
+  > :not([data-slot='button-group']) {
+  &:not(:first-child) {
+    margin-block-start: calc(-1 * var(--button-group-overlap, 0px));
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+
+  &:not(:last-child, :has(+ select[aria-hidden='true']:last-child)) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+}
+
+/*
+ * Two framed controls already have an edge between them, so a separator is drawn only next to a
+ * ghost or link button, unless the theme's chrome asks for it with `--button-group-separator`.
+ */
+[data-theme]
+  [data-slot='button-group']
+  > [data-variant]:not([data-variant='ghost'], [data-variant='link'])
+  + [data-slot='button-group-separator'] {
+  display: var(--button-group-separator, none);
+}
+
+/* A separator that shows is not overlapped, nor is the control after it. */
+[data-theme] [data-slot='button-group'][data-orientation]
+  > :is(
+    [data-slot='button-group-separator'],
+    :is([data-variant='ghost'], [data-variant='link']) + [data-slot='button-group-separator'] + *
+  ):not(:first-child) {
+  margin: 0;
+}

@@ -1903,3 +1903,66 @@
   scrollbar-width: auto;
   scrollbar-color: auto;
 }
+
+/*
+ * Button groups: neighbours share one ink line. The frames are masks, so a joined side is squared
+ * by adding that half of the button back to its outline, and the same half, one pixel in, to its
+ * face. The heavy ring has no room between two buttons, so a default button in a group is a plain
+ * one.
+ */
+[data-theme='system'] [data-slot='button-group'] {
+  --button-group-overlap: 1px;
+
+  & > * {
+    --s6-start: none;
+    --s6-start-inner: none;
+    --s6-end: none;
+    --s6-end-inner: none;
+    --s6-left: left;
+    --s6-right: right;
+
+    &:dir(rtl) {
+      --s6-left: right;
+      --s6-right: left;
+    }
+  }
+
+  & > [data-variant]:not([data-variant='ghost'], [data-variant='link'])::before {
+    inset: 0;
+    mask: var(--s6-round), var(--s6-start), var(--s6-end);
+  }
+
+  & > [data-variant]:not([data-variant='ghost'], [data-variant='link'])::after {
+    mask: var(--s6-round-inner), var(--s6-start-inner), var(--s6-end-inner);
+  }
+
+  &[data-orientation='horizontal'] > :not(:first-child) {
+    --s6-start: var(--s6-px) var(--s6-left) 0 top 0 / 50% 100% no-repeat;
+    --s6-start-inner:
+      var(--s6-px) var(--s6-left) 1px top 1px / 50% calc(100% - 2px) no-repeat;
+  }
+
+  &[data-orientation='horizontal'] > :not(:last-child) {
+    --s6-end: var(--s6-px) var(--s6-right) 0 top 0 / 50% 100% no-repeat;
+    --s6-end-inner:
+      var(--s6-px) var(--s6-right) 1px top 1px / 50% calc(100% - 2px) no-repeat;
+  }
+
+  &[data-orientation='vertical'] > :not(:first-child) {
+    --s6-start: var(--s6-px) left 0 top 0 / 100% 50% no-repeat;
+    --s6-start-inner: var(--s6-px) left 1px top 1px / calc(100% - 2px) 50% no-repeat;
+  }
+
+  &[data-orientation='vertical'] > :not(:last-child) {
+    --s6-end: var(--s6-px) left 0 bottom 0 / 100% 50% no-repeat;
+    --s6-end-inner: var(--s6-px) left 1px bottom 1px / calc(100% - 2px) 50% no-repeat;
+  }
+}
+
+[data-theme='system'] [data-slot='button-group-text'] {
+  border: 1px solid var(--control-edge);
+  background: var(--control-face);
+  color: var(--control-foreground);
+  font-weight: 400;
+  box-shadow: none;
+}

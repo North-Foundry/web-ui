@@ -64,13 +64,14 @@
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
-    [data-slot='message-scroller-button']
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger']
   )[data-variant='destructive'] {
   border: 0;
   border-radius: 0;
   box-shadow: var(--bevel-raised);
 
-  &:not(:disabled):active {
+  &:not(:disabled):is(:active, [data-state='open']) {
     box-shadow: var(--bevel-pressed);
   }
 }
@@ -2122,4 +2123,18 @@
 [data-theme='windows-98'] [data-slot='message-scroller-viewport'] {
   scrollbar-width: auto;
   scrollbar-color: auto;
+}
+
+/*
+ * Button groups: the bevels sit side by side, as on 98's toolbars, so the pieces need no line
+ * between them. Text is a flat plate in the same etched edge as a status bar's panes.
+ */
+[data-theme='windows-98'] [data-slot='button-group-text'] {
+  border: 0;
+  background: var(--control-face);
+  color: var(--control-foreground);
+  font-weight: 400;
+  box-shadow:
+    inset 1px 1px var(--bevel-shadow),
+    inset -1px -1px var(--bevel-highlight);
 }

@@ -83,7 +83,8 @@
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
-    [data-slot='alert-dialog-cancel']
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger']
   ):is([data-variant='default'], [data-variant='destructive']) {
   border-color: var(--primary);
   background: var(--primary);
@@ -107,7 +108,7 @@
     color: var(--destructive-foreground);
   }
 
-  &:not(:disabled):active {
+  &:not(:disabled):is(:active, [data-state='open']) {
     border-color: var(--control-edge);
     background: var(--control-edge);
     color: var(--background);
@@ -118,7 +119,8 @@
  * The secondary button is a grey tile, as the phone's light-weight commands were: filled with the
  * secondary grey and framed in it, so it keeps the outline button's size without its frame.
  */
-[data-theme='windows-phone'] [data-slot='button'][data-variant='secondary'] {
+[data-theme='windows-phone']
+  :is([data-slot='button'], [data-slot$='-trigger'])[data-variant='secondary'] {
   border-color: var(--secondary);
   background: var(--secondary);
   color: var(--secondary-foreground);
@@ -1377,4 +1379,37 @@
 [data-theme='windows-phone'] [data-slot='message-scroller-viewport'] {
   scrollbar-width: auto;
   scrollbar-color: auto;
+}
+
+/*
+ * Button groups: frames share one line. Filled tiles have no line to share, so a separator parts
+ * them as the start screen did, with a gap that shows the page.
+ */
+[data-theme='windows-phone'] [data-slot='button-group'] {
+  --button-group-overlap: 2px;
+  --button-group-separator: block;
+
+  & > [data-slot='button-group-separator'] {
+    background: transparent;
+
+    &[data-orientation='vertical'] {
+      width: 2px;
+    }
+
+    &[data-orientation='horizontal'] {
+      height: 2px;
+    }
+  }
+
+  &[data-orientation] > [data-slot='button-group-separator'] + :not(:first-child) {
+    margin: 0;
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='button-group-text'] {
+  border: 2px solid var(--muted);
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 400;
+  box-shadow: none;
 }

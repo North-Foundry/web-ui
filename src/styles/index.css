@@ -20,6 +20,7 @@
 @import 'vue-sonner/style.css' layer(components);
 @import './elements.css';
 @import './utilities.css';
+@import './button-group.css';
 @import './hourglass.css';
 @import './themes/windows-xp-chrome.css';
 @import './themes/vista-chrome.css';

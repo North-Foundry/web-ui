@@ -7,6 +7,7 @@ Shared UI components for North Foundry frontends.
 - [Badge](src/components/badge/) — Compact labels for status, categories and counts.
 - [Breadcrumb](src/components/breadcrumb/) — The trail of pages leading to the current one.
 - [Button](src/components/button/) — Controls for actions and navigation.
+- [ButtonGroup](src/components/button-group/) — Related buttons and fields joined into one control.
 - [Calendar](src/components/calendar/) — An extensible event calendar with editable entries, custom views and templates.
 - [ChatInput](src/components/chat-input/) — A message composer that grows with its text and hosts send, stop and custom controls.
 - [Checkbox](src/components/checkbox/) — Controls for toggling individual options and showing partial selections.

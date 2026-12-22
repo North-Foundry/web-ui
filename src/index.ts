@@ -19,6 +19,7 @@ export * from './components/dither-underlay';
 export * from './components/badge';
 export * from './components/breadcrumb';
 export * from './components/button';
+export * from './components/button-group';
 export * from './components/calendar';
 export * from './components/chat-input';
 export * from './components/checkbox';
