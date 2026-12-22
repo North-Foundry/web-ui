@@ -11,9 +11,9 @@
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
  * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The
- * switch, the badges, the tooltip, the toasts, the date picker, the number field, the dialog's
- * close button, the menus' tick and submenu arrow and the spinner's hourglass are North Foundry's
- * own designs.
+ * switch, the badges, the tooltip, the toasts, the date picker, the large calendar, the number
+ * field, the chat input, the popover, the dialog's close button, the menus' tick and submenu arrow
+ * and the spinner's hourglass are North Foundry's own designs.
  */
 
 /*
@@ -50,6 +50,10 @@
   &:focus {
     box-shadow: var(--control-focus-glow);
   }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
 }
 
 /* The default variant is the dialog's default button: it keeps the blue focus glow at rest. */
@@ -60,7 +64,7 @@
   box-shadow: var(--control-focus-glow);
 }
 
-/* Destructive keeps its fill but takes the XP shape. */
+/* Destructive is the same push button moulded in red. */
 [data-theme='windows-xp']
   :is(
     [data-slot='button'],
@@ -70,9 +74,22 @@
   )[data-variant='destructive'] {
   border: 1px solid var(--control-edge);
   border-radius: 3px;
+  background: var(--control-face-alert);
+  box-shadow: none;
+  font-weight: 400;
+  transition: none;
 
   &:not(:disabled):hover {
     box-shadow: var(--control-hover-glow);
+  }
+
+  &:not(:disabled):active {
+    background: var(--control-face-alert-pressed);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    box-shadow: var(--control-focus-glow);
   }
 }
 
@@ -175,6 +192,7 @@
     [data-slot='number-field-input'],
     [data-slot='textarea'],
     [data-slot='input-group'],
+    [data-slot='chat-input'],
     [data-slot='select-trigger'],
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger']
@@ -401,6 +419,10 @@
     outline-offset: 2px;
   }
 
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+
   &:disabled {
     border-color: var(--check-disabled-edge);
     background: var(--field);
@@ -498,6 +520,11 @@
     border-color: var(--check-disabled-edge);
     background: var(--field);
     opacity: 1;
+  }
+
+  /* Disabled but on: the green bar greys out, so the state still shows. */
+  &[data-state='checked']:disabled {
+    background: var(--check-disabled-edge);
   }
 }
 
@@ -777,8 +804,9 @@
  * Progress bars, after XP.css: a 14-pixel well with rounded corners and a grey edge, filled with
  * green blocks that grow from the left. The blocks are the fill cut by a two-pixel gap every ten
  * pixels, painted in the well's colour. The bar is sized by width, so its blocks stay put as it
- * grows. Without a value, three blocks slide across the well again and again: the fill shows
- * through the first 28 pixels and the well's colour covers the rest.
+ * grows; they are amber while paused and red after an error. Without a value, three blocks slide
+ * across the well again and again: the fill shows through the first 28 pixels and the well's
+ * colour covers the rest.
  */
 [data-theme='windows-xp'] [data-slot='progress'] {
   box-sizing: border-box;
@@ -788,6 +816,14 @@
   border-radius: 4px;
   background: var(--progress-well);
   box-shadow: inset 0 0 1px 0 var(--progress-edge);
+
+  &[data-status='paused'] {
+    --progress-fill: var(--progress-fill-paused);
+  }
+
+  &[data-status='error'] {
+    --progress-fill: var(--progress-fill-error);
+  }
 }
 
 [data-theme='windows-xp'] [data-slot='progress-indicator'] {
@@ -1017,6 +1053,11 @@
   & [data-icon] {
     margin-top: 0;
     color: var(--tooltip-foreground);
+  }
+
+  /* The error icon brings its own colour, which is meant for the page and not for the balloon. */
+  & [data-icon] svg {
+    color: inherit;
   }
 
   &[data-type='success'] [data-icon] {
@@ -1348,6 +1389,8 @@
     [data-slot='number-field-increment'],
     [data-slot='number-field-decrement']
   ) {
+  /* Above the field, which fades over the button before it when disabled. */
+  z-index: 1;
   right: 2px;
   left: auto;
   width: 15px;
@@ -1879,6 +1922,21 @@
 }
 
 /*
+ * A window keeps its buttons in a row at its end and its text to the left however narrow the
+ * screen, where shadcn stacks the buttons and centres the text.
+ */
+[data-theme='windows-xp']
+  :is([data-slot='alert-dialog-header'], [data-slot='dialog-header']) {
+  text-align: start;
+}
+
+[data-theme='windows-xp']
+  :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+/*
  * Dialogs are windows: a blue frame, a glossy title bar and the window face below. The face keeps
  * Windows XP's dialog margin of seven dialog units, eleven pixels in Tahoma 8pt, so the buttons
  * sit that far from the frame and the text lines up under the caption.
@@ -1948,9 +2006,165 @@
 }
 
 /*
- * Scroll bars, after XP.css's Luna scroll bar: a 17-pixel warm track, a periwinkle thumb with a
- * white rim and a ribbed grip, and arrow buttons that match the drop-down's arrow. The glyphs are
- * XP.css's pixel chevrons, drawn in `--nf-iris-850`.
+ * Chat inputs, which XP never had: a text box like the others, whose send button is Internet
+ * Explorer's green Go button. With nothing to send it is a plain grey square.
+ */
+[data-theme='windows-xp'] [data-slot='chat-input'] [data-slot='button'] {
+  border-radius: 3px;
+}
+
+[data-theme='windows-xp'] [data-slot='chat-input-submit'] {
+  border: 1px solid var(--control-edge);
+  border-radius: 3px;
+  background: var(--go-face);
+  color: var(--go-foreground);
+  box-shadow: none;
+  transition: none;
+
+  &:not(:disabled):hover {
+    background: var(--go-face);
+    box-shadow: var(--control-hover-glow);
+  }
+
+  &:not(:disabled):active {
+    background: var(--go-face-pressed);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    box-shadow: var(--control-focus-glow);
+  }
+
+  &:disabled {
+    border-color: var(--check-disabled-edge);
+    background: var(--control-face);
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+/*
+ * Popovers and the calendar's entry panels open like the menus: a square panel with a thin edge
+ * and a hard shadow that only fades in, with a window's inner margin.
+ */
+[data-theme='windows-xp'] [data-slot='popover-content'],
+[data-theme='windows-xp'] :has(> [data-slot='calendar-surface-body']) {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+
+  padding: 0.6875rem;
+  border: 1px solid var(--menu-edge);
+  border-radius: 0;
+  background: var(--popover);
+  box-shadow: var(--float-shadow);
+}
+
+/*
+ * The large calendar: a window whose toolbar is the glossy title bar, with push buttons on it, over
+ * a white sheet with column headers like a list view's. As in the month calendar, today is ringed
+ * in red instead of filled.
+ */
+[data-theme='windows-xp'] [data-slot='calendar'] {
+  border: 1px solid var(--window-frame);
+  border-radius: 0;
+}
+
+[data-theme='windows-xp'] [data-slot='calendar-toolbar'] {
+  min-height: 0;
+  padding: 0.375rem;
+  border-bottom: 0;
+  background: var(--window-title);
+  color: var(--window-title-foreground);
+
+  & h2 {
+    font-family: var(--window-title-font);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-shadow: 1px 1px var(--window-frame);
+  }
+
+  & [data-slot='button'][data-variant='ghost'] {
+    border: 1px solid var(--control-edge);
+    border-radius: 3px;
+    background: var(--control-face);
+    color: var(--control-foreground);
+
+    &:hover {
+      box-shadow: var(--control-hover-glow);
+    }
+
+    &:active {
+      background: var(--control-face-pressed);
+      box-shadow: none;
+    }
+  }
+}
+
+[data-theme='windows-xp'] [data-slot='calendar-month-view'] > :first-child {
+  background: var(--control-face);
+
+  & > * {
+    border-inline-end: 1px solid var(--border);
+    color: var(--control-foreground);
+    font-weight: 400;
+  }
+
+  & > :last-child {
+    border-inline-end: 0;
+  }
+}
+
+/* Dates and "more" links highlight in the selection blue, which needs white text. */
+[data-theme='windows-xp'] :is([data-slot='calendar-month-view'], [data-slot='calendar-time-grid']) {
+  & button:not([data-slot]),
+  & button:not([data-slot]) > span {
+    border-radius: 0;
+  }
+
+  & button:not([data-slot], [aria-current]):hover {
+    color: var(--accent-foreground);
+  }
+}
+
+/* A day heading only highlights its number. */
+[data-theme='windows-xp'] [data-slot='calendar-time-grid'] {
+  & button:not([data-slot], [aria-current]):hover > span + span {
+    color: var(--accent-foreground);
+  }
+}
+
+[data-theme='windows-xp'] [data-slot='calendar-month-view'] button[aria-current='date'],
+[data-theme='windows-xp'] [data-slot='calendar-time-grid'] [aria-current='date'] > :last-child {
+  border: 1px solid var(--calendar-today);
+  border-radius: 0;
+  background: none;
+  color: var(--foreground);
+}
+
+/* Entries are small raised blocks in their own colour, lit along the top. */
+[data-theme='windows-xp'] [data-slot='calendar-event'] {
+  border-radius: 3px;
+
+  &:is([data-variant='bar'], [data-variant='timed']):not([data-calendar-draft]) {
+    box-shadow:
+      inset 0 0 0 1px var(--calendar-event-color),
+      inset 0 2px color-mix(in oklab, var(--window-title-foreground) 35%, transparent);
+  }
+
+  &:is([data-variant='month'], [data-variant='agenda']):hover {
+    --muted-foreground: var(--accent-foreground);
+
+    color: var(--accent-foreground);
+  }
+}
+
+/*
+ * Scroll bars, after XP.css's Luna scroll bar: a 17-pixel track, a rounded thumb with a rim and a
+ * ribbed grip, and arrow buttons at both ends that match the drop-down's. Each scheme has its own
+ * colours and chevrons. A horizontal bar is the same one laid down.
  */
 [data-theme='windows-xp']::-webkit-scrollbar,
 [data-theme='windows-xp'] ::-webkit-scrollbar {
@@ -1963,12 +2177,37 @@
   background: var(--scrollbar-track);
 }
 
+[data-theme='windows-xp']::-webkit-scrollbar-track:horizontal,
+[data-theme='windows-xp'] ::-webkit-scrollbar-track:horizontal {
+  background: var(--scrollbar-track-across);
+}
+
 [data-theme='windows-xp']::-webkit-scrollbar-thumb,
 [data-theme='windows-xp'] ::-webkit-scrollbar-thumb {
   border: 1px solid var(--scrollbar-thumb-edge);
   border-radius: 3px;
-  background: var(--scrollbar-grip) center / 7px 8px no-repeat, var(--scrollbar-thumb);
+  background:
+    repeating-linear-gradient(
+        180deg,
+        var(--scrollbar-grip-light) 0 1px,
+        var(--scrollbar-grip-dark) 1px 2px
+      )
+      center / 7px 8px no-repeat,
+    var(--scrollbar-thumb);
   box-shadow: inset -3px 0 var(--scrollbar-thumb-shade), inset 1px 1px var(--scrollbar-thumb-shade);
+}
+
+[data-theme='windows-xp']::-webkit-scrollbar-thumb:horizontal,
+[data-theme='windows-xp'] ::-webkit-scrollbar-thumb:horizontal {
+  background:
+    repeating-linear-gradient(
+        90deg,
+        var(--scrollbar-grip-light) 0 1px,
+        var(--scrollbar-grip-dark) 1px 2px
+      )
+      center / 8px 7px no-repeat,
+    var(--scrollbar-thumb);
+  box-shadow: inset 0 -3px var(--scrollbar-thumb-shade), inset 1px 1px var(--scrollbar-thumb-shade);
 }
 
 [data-theme='windows-xp']::-webkit-scrollbar-button,
@@ -1979,8 +2218,13 @@
 [data-theme='windows-xp']::-webkit-scrollbar-button:vertical:start:decrement,
 [data-theme='windows-xp'] ::-webkit-scrollbar-button:vertical:start:decrement,
 [data-theme='windows-xp']::-webkit-scrollbar-button:vertical:end:increment,
-[data-theme='windows-xp'] ::-webkit-scrollbar-button:vertical:end:increment {
+[data-theme='windows-xp'] ::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-xp']::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-xp'] ::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-xp']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='windows-xp'] ::-webkit-scrollbar-button:horizontal:end:increment {
   display: block;
+  width: 17px;
   height: 17px;
   border: 1px solid var(--scrollbar-thumb-edge);
   border-radius: 3px;
@@ -1988,18 +2232,22 @@
 
 [data-theme='windows-xp']::-webkit-scrollbar-button:vertical:start:decrement,
 [data-theme='windows-xp'] ::-webkit-scrollbar-button:vertical:start:decrement {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M8 5h1M7 6h3M6 7h5M5 8h3m1 0h3M4 9h3m3 0h3M5 10h1m5 0h1'/%3E%3C/svg%3E")
-      center / 17px 17px no-repeat,
-    var(--dropdown-arrow);
+  background: var(--scrollbar-arrow-up) center / 17px 17px no-repeat, var(--scrollbar-button);
 }
 
 [data-theme='windows-xp']::-webkit-scrollbar-button:vertical:end:increment,
 [data-theme='windows-xp'] ::-webkit-scrollbar-button:vertical:end:increment {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M5 6h1m5 0h1M4 7h3m3 0h3M5 8h3m1 0h3M6 9h5M7 10h3M8 11h1'/%3E%3C/svg%3E")
-      center / 17px 17px no-repeat,
-    var(--dropdown-arrow);
+  background: var(--scrollbar-arrow-down) center / 17px 17px no-repeat, var(--scrollbar-button);
+}
+
+[data-theme='windows-xp']::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-xp'] ::-webkit-scrollbar-button:horizontal:start:decrement {
+  background: var(--scrollbar-arrow-left) center / 17px 17px no-repeat, var(--scrollbar-button);
+}
+
+[data-theme='windows-xp']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='windows-xp'] ::-webkit-scrollbar-button:horizontal:end:increment {
+  background: var(--scrollbar-arrow-right) center / 17px 17px no-repeat, var(--scrollbar-button);
 }
 
 [data-theme='windows-xp']::-webkit-scrollbar-corner,
@@ -2020,8 +2268,7 @@
 [data-theme='windows-xp'] [data-slot='message-scroller-button'] svg {
   width: 17px;
   height: 17px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M5 6h1m5 0h1M4 7h3m3 0h3M5 8h3m1 0h3M6 9h5M7 10h3M8 11h1'/%3E%3C/svg%3E")
-    center / 17px 17px no-repeat;
+  background: var(--scrollbar-arrow-down) center / 17px 17px no-repeat;
   stroke: transparent;
 }
 

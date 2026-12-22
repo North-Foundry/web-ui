@@ -14,16 +14,16 @@
  * counterpart and the scheme classes nest as they do there. Besides the shared contract, control
  * scale included, it adds chrome tokens (`--control-face*`, `--control-edge`,
  * `--control-foreground`, `--control-*-glow`, `--badge-*`, `--calendar-*`, `--check-*`,
- * `--field-*`, `--window-*`, `--menu-*`, `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`,
- * `--groupbox-*`, `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`, `--toast-*`, `--tooltip-*`,
- * `--switch-grip`) that only `windows-xp-chrome.css` reads. This file only refers to primitives.
+ * `--field-*`, `--go-*`, `--window-*`, `--menu-*`, `--dropdown-*`, `--scrollbar-*`,
+ * `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`,
+ * `--toast-*`, `--tooltip-*`, `--switch-grip`) that only `windows-xp-chrome.css` reads. This file only refers to primitives.
  *
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
  * 2020 Adam Hammad, Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The
- * switch, the badges, the tooltip, the toasts, the date picker, the number field, the dialog's
- * close button, the menus' tick and submenu arrow and the spinner's hourglass are North Foundry's
- * own designs.
+ * switch, the badges, the tooltip, the toasts, the date picker, the large calendar, the number
+ * field, the chat input, the popover, the dialog's close button, the menus' tick and submenu arrow
+ * and the spinner's hourglass are North Foundry's own designs.
  */
 
 /* Shared by both schemes. */
@@ -119,23 +119,6 @@
   );
   --window-close-edge: var(--nf-graphite-25);
 
-  /* The Luna scroll bar: a warm track and a periwinkle thumb with a ribbed grip. */
-  --scrollbar-track: linear-gradient(
-    90deg,
-    var(--nf-sand-100),
-    var(--nf-graphite-50) 6%,
-    var(--nf-graphite-25) 80%,
-    var(--nf-sand-100)
-  );
-  --scrollbar-thumb: var(--nf-iris-200);
-  --scrollbar-thumb-edge: var(--nf-graphite-25);
-  --scrollbar-thumb-shade: var(--nf-iris-300);
-  --scrollbar-grip: repeating-linear-gradient(
-    180deg,
-    var(--nf-graphite-50) 0 1px,
-    var(--nf-iris-350) 1px 2px
-  );
-
   /* Progress bars: XP.css's green bar, bright at top and bottom, saturated through the middle. */
   --progress-fill: linear-gradient(
     180deg,
@@ -146,6 +129,30 @@
     var(--nf-green-400) 57%,
     var(--nf-green-300) 71%,
     var(--nf-green-200) 85%,
+    var(--nf-graphite-25)
+  );
+
+  /* A paused bar turns amber and a failed one the close button's red, lit the same way. */
+  --progress-fill-paused: linear-gradient(
+    180deg,
+    var(--nf-amber-100) 0,
+    var(--nf-amber-200) 14%,
+    var(--nf-amber-400) 28%,
+    var(--nf-amber-500) 42%,
+    var(--nf-amber-400) 57%,
+    var(--nf-amber-300) 71%,
+    var(--nf-amber-200) 85%,
+    var(--nf-graphite-25)
+  );
+  --progress-fill-error: linear-gradient(
+    180deg,
+    var(--nf-ember-300) 0,
+    var(--nf-ember-425) 14%,
+    var(--nf-ember-500) 28%,
+    var(--nf-ember-600) 42%,
+    var(--nf-ember-500) 57%,
+    var(--nf-ember-425) 71%,
+    var(--nf-ember-300) 85%,
     var(--nf-graphite-25)
   );
 
@@ -190,15 +197,25 @@
 
   /*
    * Toasts are XP's notification balloons, which take the tooltip's colours; their icons are
-   * green, blue, amber and the close button's red.
+   * green, blue, ochre and the close button's red, each dark enough to read on the pale yellow.
    */
-  --toast-success: var(--nf-green-500);
+  --toast-success: var(--nf-green-600);
   --toast-info: var(--nf-luna-550);
-  --toast-warning: var(--nf-amber-600);
+  --toast-warning: var(--nf-ochre-700);
   --toast-error: var(--nf-ember-600);
 
   /* The month calendar circles today in red, as Windows XP's does. */
   --calendar-today: var(--nf-red-500);
+
+  /* The chat input's send button is Internet Explorer's green Go button, on either ground. */
+  --go-face: linear-gradient(
+    160deg,
+    var(--nf-green-300),
+    var(--nf-green-600) 45%,
+    var(--nf-green-600)
+  );
+  --go-face-pressed: linear-gradient(160deg, var(--nf-green-600), var(--nf-green-500));
+  --go-foreground: var(--nf-graphite-25);
 }
 
 /* Dark scheme. */
@@ -286,6 +303,20 @@
     var(--nf-graphite-800) 94%,
     var(--nf-graphite-700)
   );
+  --control-face-alert: linear-gradient(
+    180deg,
+    var(--nf-ember-300),
+    var(--nf-red-400) 40%,
+    var(--nf-red-400) 86%,
+    var(--nf-ember-450)
+  );
+  --control-face-alert-pressed: linear-gradient(
+    180deg,
+    var(--nf-ember-550),
+    var(--nf-ember-450) 8%,
+    var(--nf-ember-450) 94%,
+    var(--nf-red-400)
+  );
   --control-edge: var(--nf-graphite-500);
   --control-foreground: var(--nf-graphite-50);
 
@@ -331,6 +362,41 @@
   --tab-panel-top: var(--nf-graphite-800);
   --tab-panel-edge: var(--nf-graphite-500);
   --tab-panel-shadow: 1px 2px 2px 0 color-mix(in oklab, var(--nf-graphite-950) 75%, transparent);
+
+  /*
+   * The Luna scroll bar at night: a graphite track with a slate-blue thumb and buttons. The track
+   * is shaded across its width, so a horizontal bar has its own.
+   */
+  --scrollbar-track: linear-gradient(
+    90deg,
+    var(--nf-graphite-950),
+    var(--nf-graphite-850) 20%,
+    var(--nf-graphite-850) 80%,
+    var(--nf-graphite-900)
+  );
+  --scrollbar-track-across: linear-gradient(
+    180deg,
+    var(--nf-graphite-950),
+    var(--nf-graphite-850) 20%,
+    var(--nf-graphite-850) 80%,
+    var(--nf-graphite-900)
+  );
+  --scrollbar-thumb: var(--nf-iris-850);
+  --scrollbar-thumb-edge: var(--nf-graphite-800);
+  --scrollbar-thumb-shade: var(--nf-graphite-600);
+  --scrollbar-grip-light: var(--nf-graphite-300);
+  --scrollbar-grip-dark: var(--nf-graphite-700);
+  --scrollbar-button: linear-gradient(
+    160deg,
+    var(--nf-graphite-500),
+    var(--nf-iris-850) 60%,
+    var(--nf-graphite-600)
+  );
+  /* XP.css's pixel chevrons and the same ones turned, drawn in `--nf-graphite-100`. */
+  --scrollbar-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%23d9dee5' d='M8 5h1M7 6h3M6 7h5M5 8h3M9 8h3M4 9h3M10 9h3M5 10h1M11 10h1'/%3E%3C/svg%3E");
+  --scrollbar-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%23d9dee5' d='M5 6h1M11 6h1M4 7h3M10 7h3M5 8h3M9 8h3M6 9h5M7 10h3M8 11h1'/%3E%3C/svg%3E");
+  --scrollbar-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%23d9dee5' d='M9 4h1M8 5h3M7 6h3M6 7h3M5 8h3M6 9h3M7 10h3M8 11h3M9 12h1'/%3E%3C/svg%3E");
+  --scrollbar-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%23d9dee5' d='M7 4h1M6 5h3M7 6h3M8 7h3M9 8h3M8 9h3M7 10h3M6 11h3M7 12h1'/%3E%3C/svg%3E");
 }
 
 /*
@@ -419,6 +485,21 @@
     var(--nf-graphite-75) 94%,
     var(--nf-graphite-50)
   );
+  --control-face-alert: linear-gradient(
+    180deg,
+    var(--nf-ember-425),
+    var(--nf-red-525) 10%,
+    var(--nf-red-600) 45%,
+    var(--nf-red-600) 86%,
+    var(--nf-red-700)
+  );
+  --control-face-alert-pressed: linear-gradient(
+    180deg,
+    var(--nf-red-750),
+    var(--nf-red-700) 8%,
+    var(--nf-red-700) 94%,
+    var(--nf-red-600)
+  );
   --control-edge: var(--nf-luna-850);
   --control-foreground: var(--nf-graphite-950);
 
@@ -469,4 +550,34 @@
   --tab-panel-top: var(--nf-graphite-25);
   --tab-panel-edge: var(--nf-sand-500);
   --tab-panel-shadow: 1px 2px 2px 0 color-mix(in oklab, var(--nf-sand-200) 75%, transparent);
+
+  /*
+   * The Luna scroll bar: a warm track, a periwinkle thumb with a ribbed grip and the drop-down's
+   * arrow buttons.
+   */
+  --scrollbar-track: linear-gradient(
+    90deg,
+    var(--nf-sand-100),
+    var(--nf-graphite-50) 6%,
+    var(--nf-graphite-25) 80%,
+    var(--nf-sand-100)
+  );
+  --scrollbar-track-across: linear-gradient(
+    180deg,
+    var(--nf-sand-100),
+    var(--nf-graphite-50) 6%,
+    var(--nf-graphite-25) 80%,
+    var(--nf-sand-100)
+  );
+  --scrollbar-thumb: var(--nf-iris-200);
+  --scrollbar-thumb-edge: var(--nf-graphite-25);
+  --scrollbar-thumb-shade: var(--nf-iris-300);
+  --scrollbar-grip-light: var(--nf-graphite-50);
+  --scrollbar-grip-dark: var(--nf-iris-350);
+  --scrollbar-button: var(--dropdown-arrow);
+  /* XP.css's pixel chevrons and the same ones turned, drawn in `--nf-iris-850`. */
+  --scrollbar-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M8 5h1M7 6h3M6 7h5M5 8h3M9 8h3M4 9h3M10 9h3M5 10h1M11 10h1'/%3E%3C/svg%3E");
+  --scrollbar-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M5 6h1M11 6h1M4 7h3M10 7h3M5 8h3M9 8h3M6 9h5M7 10h3M8 11h1'/%3E%3C/svg%3E");
+  --scrollbar-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M9 4h1M8 5h3M7 6h3M6 7h3M5 8h3M6 9h3M7 10h3M8 11h3M9 12h1'/%3E%3C/svg%3E");
+  --scrollbar-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M7 4h1M6 5h3M7 6h3M8 7h3M9 8h3M8 9h3M7 10h3M6 11h3M7 12h1'/%3E%3C/svg%3E");
 }

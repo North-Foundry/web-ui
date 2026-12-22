@@ -37,9 +37,10 @@ affiliated with or endorsed by Microsoft, Apple or Sony.
   and text box. The XP tooltip, which XP.css lacks, is North Foundry's own drawing of Windows XP's,
   and so are the XP toasts, after its notification balloons, and the XP date picker, after its date
   box and month calendar. The XP number field's step buttons are North Foundry's own drawing of
-  Windows XP's up-down control, built from XP.css's scroll-bar arrow buttons. The XP dialog's close
-  button is North Foundry's own drawing of Windows XP's, and the menus' tick and submenu arrow are
-  its own pixel drawings of the Windows menu glyphs.
+  Windows XP's up-down control, built from XP.css's scroll-bar arrow buttons. The XP chat input,
+  with a send button after Internet Explorer's Go button, popover and large calendar are North
+  Foundry's own designs too. The XP dialog's close button is North Foundry's own drawing of Windows
+  XP's, and the menus' tick and submenu arrow are its own pixel drawings of the Windows menu glyphs.
 
 ```text
 Copyright 2020 Adam Hammad, Jordan Scales
