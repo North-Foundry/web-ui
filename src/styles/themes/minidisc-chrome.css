@@ -132,7 +132,7 @@
 /*
  * Transport keys: raised brushed-metal keys with a dark outline, a bright upper bevel and a
  * darker lower one. Under the pointer the reflection brightens; pressed, the key sinks: its light
- * flips to the bottom, an inner shadow falls on its top edge and its label drops a pixel. A
+ * flips to the bottom and an inner shadow falls on its top edge, while its label keeps still. A
  * button used as a menu trigger through `as-child` carries the trigger's `data-slot`, so any
  * `*-trigger` with a button variant counts too, and toast actions take the same key.
  */
@@ -165,8 +165,7 @@
   box-shadow: var(--md-key-shadow);
   transition:
     background calc(80ms * var(--md-motion)) linear,
-    box-shadow calc(80ms * var(--md-motion)) linear,
-    padding calc(80ms * var(--md-motion)) linear;
+    box-shadow calc(80ms * var(--md-motion)) linear;
 
   &:not(:disabled):hover {
     background: var(--md-sheen), var(--md-brush), var(--md-key);
@@ -174,7 +173,6 @@
   }
 
   &:not(:disabled):is(:active, [data-state='open']) {
-    padding-top: 2px;
     background: var(--md-brush), var(--md-key-down);
     box-shadow: var(--md-key-down-shadow);
     transition-duration: calc(50ms * var(--md-motion));
@@ -289,7 +287,6 @@
   }
 
   &:not(:disabled):is(:active, [data-state='open']) {
-    padding-top: 2px;
     background: var(--md-brush), var(--md-key-down);
     color: var(--metal-ink);
     box-shadow:
