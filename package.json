@@ -27,6 +27,10 @@
       "types": "./src/components/button/index.ts",
       "default": "./src/components/button/index.ts"
     },
+    "./chat-input": {
+      "types": "./src/components/chat-input/index.ts",
+      "default": "./src/components/chat-input/index.ts"
+    },
     "./checkbox": {
       "types": "./src/components/checkbox/index.ts",
       "default": "./src/components/checkbox/index.ts"
@@ -66,6 +70,10 @@
     "./textarea": {
       "types": "./src/components/textarea/index.ts",
       "default": "./src/components/textarea/index.ts"
+    },
+    "./field": {
+      "types": "./src/components/field/index.ts",
+      "default": "./src/components/field/index.ts"
     },
     "./input-group": {
       "types": "./src/components/input-group/index.ts",

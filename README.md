@@ -8,6 +8,7 @@ Shared UI components for North Foundry frontends.
 - [Breadcrumb](src/components/breadcrumb/) — The trail of pages leading to the current one.
 - [Button](src/components/button/) — Controls for actions and navigation.
 - [Calendar](src/components/calendar/) — An extensible event calendar with editable entries, custom views and templates.
+- [ChatInput](src/components/chat-input/) — A message composer that grows with its text and hosts send, stop and custom controls.
 - [Checkbox](src/components/checkbox/) — Controls for toggling individual options and showing partial selections.
 - [ChristmasTree](src/components/christmas-tree/) — A decorative animated Christmas tree.
 - [Combobox](src/components/combobox/) — A searchable select over a fixed list or a remote search, with custom option templates.
@@ -15,6 +16,7 @@ Shared UI components for North Foundry frontends.
 - [Dialog](src/components/dialog/) — A modal window for a task or details, closed with its X, Escape or a click outside.
 - [DitherUnderlay](src/components/dither-underlay/) — Decorative dithered textures and gradients.
 - [DropdownMenu](src/components/dropdown-menu/) — A menu of actions, options and submenus opened from a trigger.
+- [Field](src/components/field/) — Field sets, groups and fields that join a label, a control, its help and its errors.
 - [Icon](src/components/icon/) — Lucide glyphs at the theme's size steps.
 - [Input](src/components/input/) — Single-line text entry.
 - [InputGroup](src/components/input-group/) — A field that joins an input or textarea with icons, text and buttons.

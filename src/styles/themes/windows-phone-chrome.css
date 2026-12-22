@@ -1,10 +1,10 @@
 /*
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push buttons
  * — square frames in the text colour that fill with the accent while pressed — its square grey
- * text boxes, its number fields, its selects, comboboxes and date pickers, its dropdown menus and
- * popovers, its tooltips, its badges and avatars, its tree views, its tabs, its toasts, its
- * dialogs, its check boxes, radio buttons and switches, its progress bars, its spinners, its
- * sliders and its scroll bars.
+ * text boxes and chat inputs, its field sets, its number fields, its selects, comboboxes and date
+ * pickers, its dropdown menus and popovers, its tooltips, its badges and avatars, its tree views,
+ * its tabs, its toasts, its dialogs, its check boxes, radio buttons and switches, its progress
+ * bars, its spinners, its sliders and its scroll bars.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -230,7 +230,8 @@
     [data-slot='input-group'],
     [data-slot='select-trigger'],
     [data-slot='combobox-trigger'],
-    [data-slot='date-picker-trigger']
+    [data-slot='date-picker-trigger'],
+    [data-slot='chat-input']
   ) {
   --background: var(--field-focus);
   --foreground: var(--field-foreground);
@@ -251,7 +252,8 @@
     [data-slot='input-group'],
     [data-slot='select-trigger'],
     [data-slot='combobox-trigger'],
-    [data-slot='date-picker-trigger']
+    [data-slot='date-picker-trigger'],
+    [data-slot='chat-input']
   ) {
   border: 2px solid var(--field);
   border-radius: 0;
@@ -325,6 +327,33 @@
 
 [data-theme='windows-phone'] [data-slot='number-field-content']:has(input:disabled) {
   --field-foreground: var(--control-disabled);
+}
+
+/*
+ * Field sets are titled by a light, large header with no box around them, as the phone grouped its
+ * settings. Field labels sit just above their controls; rules between fields are thin.
+ */
+[data-theme='windows-phone'] [data-slot='field-legend'] {
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1.75rem;
+}
+
+[data-theme='windows-phone'] [data-slot='field-separator-line'] {
+  background: var(--rule);
+}
+
+/* A choice card is framed like a button and takes the accent's frame once its control is on. */
+[data-theme='windows-phone'] [data-slot='field-label']:has(> [data-slot='field']) {
+  border: 2px solid var(--border);
+  border-radius: 0;
+
+  &:has([data-state='checked']) {
+    border-color: var(--primary);
+    background: var(--signal-soft);
+  }
 }
 
 /*
