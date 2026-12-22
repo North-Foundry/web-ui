@@ -103,7 +103,7 @@ export const Playground: Story = {
  * the XP and Vista themes draw them.
  */
 export const PropertySheet: Story = {
-  parameters: { controls: { disable: true } },
+  parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
    * Fills each tab's panel with a few settings.
    */
@@ -117,23 +117,27 @@ export const PropertySheet: Story = {
       return { sheets };
     },
     template: `
-      <Tabs default-value="Desktop" class="w-md gap-0">
-        <TabsList>
-          <TabsTrigger v-for="sheet in sheets" :key="sheet" :value="sheet">{{ sheet }}</TabsTrigger>
-        </TabsList>
-        <TabsContent
-          v-for="sheet in sheets"
-          :key="sheet"
-          :value="sheet"
-          class="grid min-h-40 content-start gap-3 p-4 text-sm"
-        >
-          <p>{{ sheet }} settings for this display.</p>
-          <div class="flex items-center gap-2">
-            <Checkbox :id="'tabs-sheet-' + sheet" default-value />
-            <Label :for="'tabs-sheet-' + sheet">Apply to all users</Label>
-          </div>
-        </TabsContent>
-      </Tabs>
+      <div class="flex min-h-dvh items-center justify-center p-4">
+        <Tabs default-value="Desktop" class="w-md min-w-0 gap-0">
+          <TabsList>
+            <TabsTrigger v-for="sheet in sheets" :key="sheet" :value="sheet">
+              {{ sheet }}
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent
+            v-for="sheet in sheets"
+            :key="sheet"
+            :value="sheet"
+            class="grid min-h-40 content-start gap-3 p-4 text-sm"
+          >
+            <p>{{ sheet }} settings for this display.</p>
+            <div class="flex items-center gap-2">
+              <Checkbox :id="'tabs-sheet-' + sheet" default-value />
+              <Label :for="'tabs-sheet-' + sheet">Apply to all users</Label>
+            </div>
+          </TabsContent>
+        </Tabs>
+      </div>
     `,
   }),
 };

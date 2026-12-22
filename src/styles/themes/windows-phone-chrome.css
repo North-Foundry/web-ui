@@ -2,8 +2,9 @@
  * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push buttons
  * — square frames in the text colour that fill with the accent while pressed — its square grey
  * text boxes, its number fields, its selects, comboboxes and date pickers, its dropdown menus and
- * popovers, its tooltips, its badges and avatars, its tree views, its toasts, its dialogs, its
- * check boxes, radio buttons and switches, its progress bars, its spinners and its sliders.
+ * popovers, its tooltips, its badges and avatars, its tree views, its tabs, its toasts, its
+ * dialogs, its check boxes, radio buttons and switches, its progress bars, its spinners and its
+ * sliders.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -533,6 +534,80 @@
     color: var(--faint-foreground);
     opacity: 1;
   }
+}
+
+/*
+ * Tabs, after the phone's pivot: large light headers in lowercase, the current one in the text
+ * colour and the others dimmed, with no frame, underline or panel. As on the phone, the row of
+ * headers is wider than the screen when it must be: it scrolls sideways on its own, without a
+ * visible bar, while the content below stays put, and each header snaps to the row's start. The
+ * row only scrolls sideways, and keeps a little room around its headers for the focus ring.
+ */
+[data-theme='windows-phone'] [data-slot='tabs-list'] {
+  justify-content: flex-start;
+  gap: 1.25rem;
+  max-width: calc(100% + 0.5rem);
+  height: auto;
+  margin: -0.25rem;
+  padding: 0.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-padding-inline: 0.25rem;
+  overscroll-behavior-x: contain;
+  border-radius: 0;
+  background: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='tabs-trigger'] {
+  flex: none;
+  scroll-snap-align: start;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--faint-foreground);
+  font-size: 1.75rem;
+  font-weight: 300;
+  line-height: 2.25rem;
+  text-transform: lowercase;
+  box-shadow: none;
+  transition: none;
+
+  &:hover {
+    color: var(--muted-foreground);
+  }
+
+  &[data-state='active'] {
+    background: none;
+    color: var(--foreground);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    color: var(--faint-foreground);
+    opacity: 0.5;
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='tabs-content'] {
+  padding-top: 0.5rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 
 /*
