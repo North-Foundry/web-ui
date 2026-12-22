@@ -502,9 +502,22 @@
   text-transform: uppercase;
 }
 
-[data-theme='minidisc'] [data-slot='field-separator-line'] {
-  border-color: var(--metal-shadow);
+/*
+ * Separators and rules between fields are engraved: a shaded line with the light on its far edge.
+ * On an LCD a separator is a printed line.
+ */
+[data-theme='minidisc'] :is([data-slot='field-separator-line'], [data-slot='separator']) {
+  background: var(--metal-shadow);
   box-shadow: 0 1px 0 var(--metal-highlight);
+}
+
+[data-theme='minidisc'] [data-slot='separator'][data-orientation='vertical'] {
+  box-shadow: 1px 0 0 var(--metal-highlight);
+}
+
+[data-theme='minidisc'] [data-lcd] [data-slot='separator'] {
+  background: var(--lcd-shadow);
+  box-shadow: none;
 }
 
 /*

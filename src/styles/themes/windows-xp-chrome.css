@@ -377,8 +377,8 @@
   line-height: var(--control-leading);
 }
 
-/* Rules between fields take the group box's edge. */
-[data-theme='windows-xp'] [data-slot='field-separator-line'] {
+/* Separators and rules between fields take the group box's edge. */
+[data-theme='windows-xp'] :is([data-slot='field-separator-line'], [data-slot='separator']) {
   background: var(--groupbox-edge);
 }
 

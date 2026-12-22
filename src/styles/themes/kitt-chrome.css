@@ -550,10 +550,21 @@
   text-transform: uppercase;
 }
 
-/* A groove between fields: shadow, then the light on its lower lip. */
-[data-theme='kitt'] [data-slot='field-separator-line'] {
-  border-color: var(--plastic-shadow);
+/*
+ * Separators and rules between fields are grooves: a line, then the light on its far lip. On glass
+ * a separator is a thin unlit line.
+ */
+[data-theme='kitt'] :is([data-slot='field-separator-line'], [data-slot='separator']) {
   box-shadow: 0 1px 0 color-mix(in oklab, var(--plastic-rim) 40%, transparent);
+}
+
+[data-theme='kitt'] [data-slot='separator'][data-orientation='vertical'] {
+  box-shadow: 1px 0 0 color-mix(in oklab, var(--plastic-rim) 40%, transparent);
+}
+
+[data-theme='kitt'] [data-glass] [data-slot='separator'] {
+  background: var(--glass-frame);
+  box-shadow: none;
 }
 
 /* A choice card is a black cap that holds its control; chosen, its edge lights up amber. */

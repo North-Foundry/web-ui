@@ -430,10 +430,14 @@
   background: var(--control-face);
 }
 
-/* Rules between fields are etched like the group box's edge. */
-[data-theme='windows-98'] [data-slot='field-separator-line'] {
+/* Separators and rules between fields are etched like the group box's edge. */
+[data-theme='windows-98'] :is([data-slot='field-separator-line'], [data-slot='separator']) {
   background: var(--bevel-shadow);
   box-shadow: 0 1px var(--bevel-highlight);
+}
+
+[data-theme='windows-98'] [data-slot='separator'][data-orientation='vertical'] {
+  box-shadow: 1px 0 var(--bevel-highlight);
 }
 
 /*

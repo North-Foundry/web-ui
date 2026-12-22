@@ -95,6 +95,10 @@
       "types": "./src/components/tree-view/index.ts",
       "default": "./src/components/tree-view/index.ts"
     },
+    "./separator": {
+      "types": "./src/components/separator/index.ts",
+      "default": "./src/components/separator/index.ts"
+    },
     "./slider": {
       "types": "./src/components/slider/index.ts",
       "default": "./src/components/slider/index.ts"

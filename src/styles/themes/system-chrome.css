@@ -400,9 +400,14 @@
   font-family: var(--caption-font);
 }
 
-/* Rules between fields are dotted, the Mac's grey line. */
-[data-theme='system'] [data-slot='field-separator-line'] {
+/* Separators and rules between fields are dotted, the Mac's grey line. */
+[data-theme='system']
+  :is([data-slot='field-separator-line'], [data-slot='separator'][data-orientation='horizontal']) {
   background: repeating-linear-gradient(90deg, var(--control-edge) 0 1px, transparent 1px 2px);
+}
+
+[data-theme='system'] [data-slot='separator'][data-orientation='vertical'] {
+  background: repeating-linear-gradient(180deg, var(--control-edge) 0 1px, transparent 1px 2px);
 }
 
 /* A choice card is a framed box whose frame thickens once its control is checked. */

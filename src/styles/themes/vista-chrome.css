@@ -2250,8 +2250,9 @@
   line-height: var(--control-leading);
 }
 
-/* Rules between fields take the group box's edge. */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='field-separator-line'] {
+/* Separators and rules between fields take the group box's edge. */
+:is([data-theme='vista'], [data-theme='7'])
+  :is([data-slot='field-separator-line'], [data-slot='separator']) {
   background: var(--groupbox-edge);
 }
 

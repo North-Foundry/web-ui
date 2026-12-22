@@ -345,7 +345,8 @@
   line-height: 1.75rem;
 }
 
-[data-theme='windows-phone'] [data-slot='field-separator-line'] {
+/* Separators and rules between fields are the phone's thin, faint line. */
+[data-theme='windows-phone'] :is([data-slot='field-separator-line'], [data-slot='separator']) {
   background: var(--rule);
 }
 
