@@ -182,7 +182,7 @@
 
   &:disabled {
     background: var(--md-brush), var(--md-plate);
-    color: var(--metal-shadow);
+    color: var(--metal-ink-disabled);
     text-shadow: 0 1px 0 color-mix(in oklab, var(--metal-highlight) 60%, transparent);
     opacity: 1;
   }
@@ -266,7 +266,7 @@
   &:disabled {
     border-color: var(--metal-shadow);
     background: var(--md-brush), var(--md-plate);
-    color: var(--metal-shadow);
+    color: var(--metal-ink-disabled);
     text-shadow: none;
   }
 }
@@ -299,7 +299,7 @@
   }
 
   &:disabled {
-    color: var(--metal-shadow);
+    color: var(--metal-ink-disabled);
     opacity: 1;
   }
 }
@@ -470,7 +470,7 @@
 
   &:disabled {
     background: var(--md-brush), var(--md-plate);
-    color: var(--metal-shadow);
+    color: var(--metal-ink-disabled);
     opacity: 1;
   }
 }
@@ -873,7 +873,7 @@
   }
 
   &:disabled {
-    color: var(--metal-shadow);
+    color: var(--metal-ink-disabled);
     opacity: 1;
   }
 
@@ -1195,8 +1195,9 @@
     box-shadow: none;
   }
 
+  /* Dimmer than the other tabs, whose labels are secondary ink already. */
   &:disabled {
-    color: var(--metal-shadow);
+    color: var(--metal-tab-disabled);
     opacity: 1;
   }
 }
@@ -1804,7 +1805,7 @@
 
   :disabled & {
     background: var(--md-brush), var(--md-plate);
-    color: var(--metal-shadow);
+    color: var(--metal-ink-disabled);
   }
 
   [data-slot='tooltip-content'] & {
