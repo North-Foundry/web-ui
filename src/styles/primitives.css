@@ -77,9 +77,9 @@
   --nf-red-800: #6f1d13;
 
   /*
-   * XP theme families, used only by `themes/xp.css`. Where an XP colour lies within 2.5 ΔE of a
-   * graphite or blue step, the theme reuses that step instead (white, the pale button and focus
-   * tints, the selection blue).
+   * Windows XP theme families, used only by `themes/windows-xp.css`. Where an XP colour lies within
+   * 2.5 ΔE of a graphite or blue step, the theme reuses that step instead (white, the pale button
+   * and focus tints, the selection blue).
    */
 
   /*

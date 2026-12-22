@@ -1,5 +1,6 @@
 /**
- * Stories for the number field, which the XP and Vista themes draw as Windows' up-down control.
+ * Stories for the number field, which the Windows XP and Vista themes draw as Windows' up-down
+ * control.
  */
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { ref } from 'vue';

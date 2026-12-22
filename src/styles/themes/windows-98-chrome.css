@@ -11,7 +11,7 @@
  * copyright 2020 Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The
  * slider's thumbs in `images/windows-98/` are 98.css's artwork. The switch, the badges, the toasts,
  * the date picker, the number field and the menus' marks are North Foundry's own designs; the
- * spinner is the XP theme's hourglass and runs on the XP chrome's keyframes.
+ * spinner is the Windows XP theme's hourglass and runs on the Windows XP chrome's keyframes.
  */
 
 /*
@@ -919,13 +919,13 @@
 }
 
 /*
- * Spinners: the XP theme's hourglass, the pointer Windows 98 already showed, running on the XP
- * chrome's `xp-spinner-*` keyframes. With reduced motion it rests full at the top.
+ * Spinners: the Windows XP theme's hourglass, the pointer Windows 98 already showed, running on the
+ * XP chrome's `xp-spinner-*` keyframes. With reduced motion it rests full at the top.
  */
 [data-theme='windows-98'] [data-slot='spinner'] {
   position: relative;
   background: var(--spinner-glass);
-  mask: url('../images/xp/hourglass-glass.svg') 0 0 / 100% 100% no-repeat;
+  mask: url('../images/windows-xp/hourglass-glass.svg') 0 0 / 100% 100% no-repeat;
   animation: xp-spinner-turn 1.6s step-end infinite;
 
   > svg {
@@ -937,7 +937,7 @@
     position: absolute;
     inset: 0;
     background: var(--spinner-ink);
-    mask: url('../images/xp/hourglass-ink.svg') 0 0 / 800% 100% no-repeat;
+    mask: url('../images/windows-xp/hourglass-ink.svg') 0 0 / 800% 100% no-repeat;
     animation: xp-spinner-sand 1.6s infinite;
   }
 }
@@ -1631,7 +1631,7 @@
   width: 6px;
   height: 6px;
   background: currentColor;
-  mask: url('../images/xp/menu-bullet.svg') center / 100% 100% no-repeat;
+  mask: url('../images/windows-xp/menu-bullet.svg') center / 100% 100% no-repeat;
 
   & * {
     display: none;

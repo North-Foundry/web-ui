@@ -1,14 +1,14 @@
 # Third-party notices
 
-`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its XP, Vista, Windows 7,
-Windows 98 and System themes are recreations built on the work of the projects below, whose authors
-we thank. Each project is MIT licensed and its notice follows, as its licence requires; the fonts
-the System theme bundles are under Creative Commons Attribution and are credited in its section. The
-Windows Phone theme is North Foundry's own recreation, drawn after Windows Phone 8's published theme
-resources, and contains no third-party code or artwork; it bundles no font and names Segoe WP only
-as a font an app may already have. The MiniDisc theme is North Foundry's own design, after the
-industrial design of portable MiniDisc recorders; its seven-segment face, NF Segment, was drawn for
-North Foundry. Its display is set in Perfect DOS VGA 437 by Zeh Fernando
+`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its Windows XP, Vista, Windows
+7, Windows 98 and System themes are recreations built on the work of the projects below, whose
+authors we thank. Each project is MIT licensed and its notice follows, as its licence requires; the
+fonts the System theme bundles are under Creative Commons Attribution and are credited in its
+section. The Windows Phone theme is North Foundry's own recreation, drawn after Windows Phone 8's
+published theme resources, and contains no third-party code or artwork; it bundles no font and names
+Segoe WP only as a font an app may already have. The MiniDisc theme is North Foundry's own design,
+after the industrial design of portable MiniDisc recorders; its seven-segment face, NF Segment, was
+drawn for North Foundry. Its display is set in Perfect DOS VGA 437 by Zeh Fernando
 ([zeh.dev](http://zeh.dev)), offered as a free font on
 [dafont](https://www.dafont.com/perfect-dos-vga-437.font); the package bundles the copy that comes
 with XP.css, whose notice is below.
@@ -25,18 +25,18 @@ affiliated with or endorsed by Microsoft, Apple or Sony.
 - Project: [XP.css](https://github.com/botoxparty/XP.css) 0.2.6,
   [botoxparty.github.io/XP.css](https://botoxparty.github.io/XP.css/); 98.css at
   [github.com/jdan/98.css](https://github.com/jdan/98.css).
-- Used in: `src/styles/themes/xp.css` and `src/styles/themes/xp-chrome.css`, whose colours,
-  measurements and shapes follow it; the pixel artwork in `src/styles/images/xp/`, but for the
-  hourglass; the fonts in `src/styles/fonts/xp/`; the XP control scale and families in
-  `src/styles/primitives.css`.
+- Used in: `src/styles/themes/windows-xp.css` and `src/styles/themes/windows-xp-chrome.css`, whose
+  colours, measurements and shapes follow it; the pixel artwork in `src/styles/images/windows-xp/`,
+  but for the hourglass; the fonts in `src/styles/fonts/windows-xp/`; the XP control scale and
+  families in `src/styles/primitives.css`.
 - Not from XP.css: the XP switch, which neither XP.css nor Windows XP has, is North Foundry's own
   design, assembled from XP.css's check box, push button and progress bar. The XP spinner's
-  hourglass (`hourglass-glass.svg` and `hourglass-ink.svg` in `src/styles/images/xp/`) is North
-  Foundry's own pixel drawing after Windows XP's animated hourglass pointer. The XP badges, which
-  neither has, are North Foundry's own design from XP's title bar, close button, push button and
-  text box. The XP tooltip, which XP.css lacks, is North Foundry's own drawing of Windows XP's, and
-  so are the XP toasts, after its notification balloons, and the XP date picker, after its date box
-  and month calendar. The XP number field's step buttons are North Foundry's own drawing of
+  hourglass (`hourglass-glass.svg` and `hourglass-ink.svg` in `src/styles/images/windows-xp/`) is
+  North Foundry's own pixel drawing after Windows XP's animated hourglass pointer. The XP badges,
+  which neither has, are North Foundry's own design from XP's title bar, close button, push button
+  and text box. The XP tooltip, which XP.css lacks, is North Foundry's own drawing of Windows XP's,
+  and so are the XP toasts, after its notification balloons, and the XP date picker, after its date
+  box and month calendar. The XP number field's step buttons are North Foundry's own drawing of
   Windows XP's up-down control, built from XP.css's scroll-bar arrow buttons. The XP dialog's close
   button is North Foundry's own drawing of Windows XP's, and the menus' tick and submenu arrow are
   its own pixel drawings of the Windows menu glyphs.
@@ -111,13 +111,13 @@ SOFTWARE.
   tabs, sliders, scroll bars, title bars and windows copy its values and pixel glyphs; the Windows
   98 families in `src/styles/primitives.css`; and its slider thumbs in
   `src/styles/images/windows-98/`, copied or turned for vertical use, with its licence beside them.
-  The theme sets its text in the pixelated MS Sans Serif and Perfect DOS VGA 437 that the XP theme
-  bundles from XP.css, whose notice is above.
+  The theme sets its text in the pixelated MS Sans Serif and Perfect DOS VGA 437 that the Windows XP
+  theme bundles from XP.css, whose notice is above.
 - Not from 98.css: the Windows 98 dark scheme, switch, badges, toasts, date picker and number field,
   which neither 98.css nor Windows 98 has in this form, are North Foundry's own designs from
-  98.css's bevels, fields and title bar. The Windows 98 spinner is the XP theme's hourglass; the
-  menus' tick, submenu arrow and radio bullet are the XP theme's pixel drawings of the Windows menu
-  glyphs.
+  98.css's bevels, fields and title bar. The Windows 98 spinner is the Windows XP theme's hourglass;
+  the menus' tick, submenu arrow and radio bullet are the Windows XP theme's pixel drawings of the
+  Windows menu glyphs.
 
 ```text
 Copyright 2020 Jordan Scales

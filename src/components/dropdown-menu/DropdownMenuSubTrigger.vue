@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
  * The item that opens a submenu, by hover, click or the right arrow key. It ends with a chevron;
- * the XP and Vista themes draw their own arrow in its place. `inset` lines it up with the rows
- * that have an icon or a check.
+ * the Windows XP and Vista themes draw their own arrow in its place. `inset` lines it up with the
+ * rows that have an icon or a check.
  */
 import { ChevronRight } from '@lucide/vue';
 import { reactiveOmit } from '@vueuse/core';

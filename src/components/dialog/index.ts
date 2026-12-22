@@ -1,6 +1,7 @@
 /**
  * The shadcn-vue dialog: a modal window with its trigger, panel, close control, header, footer,
- * title and description. It shares the alert dialog's surface; XP and Vista draw it as a window.
+ * title and description. It shares the alert dialog's surface; Windows XP and Vista draw it as a
+ * window.
  *
  * @packageDocumentation
  */

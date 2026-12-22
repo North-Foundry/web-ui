@@ -35,8 +35,8 @@
   --radius: var(--nf-radius-md);
 
   /*
-   * Control scale: Vista kept XP's 23-pixel push button, so it shares the XP theme's compact
-   * scale and its 13-pixel text.
+   * Control scale: Vista kept XP's 23-pixel push button, so it shares the Windows XP theme's
+   * compact scale and its 13-pixel text.
    */
   --control-size-xs: var(--nf-control-xp-xs);
   --control-size-sm: var(--nf-control-xp-sm);

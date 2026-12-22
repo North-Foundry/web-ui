@@ -100,7 +100,7 @@ export const Playground: Story = {
 
 /**
  * A property sheet after the classic Display Properties dialog: five tabs over one panel, the way
- * the XP and Vista themes draw them.
+ * the Windows XP and Vista themes draw them.
  */
 export const PropertySheet: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },

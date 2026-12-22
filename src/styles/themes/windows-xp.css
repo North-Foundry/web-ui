@@ -1,22 +1,22 @@
 /*
- * XP theme — a nostalgic desktop skin after XP.css: warm window faces, glossy blue title bars,
- * gradient buttons with an amber hover glow and green check marks.
+ * Windows XP theme — a nostalgic desktop skin after XP.css: warm window faces, glossy blue title
+ * bars, gradient buttons with an amber hover glow and green check marks.
  *
- * Active on any element with `data-theme="xp"`, usually `<html>`. It defines the same semantic
- * contract as `north-foundry.css`, in the same two colour schemes:
+ * Active on any element with `data-theme="windows-xp"`, usually `<html>`. It defines the same
+ * semantic contract as `north-foundry.css`, in the same two colour schemes:
  *
  * - dark, a night variant with the same blue chrome, on the themed element and on any `.dark`
  *   element inside it;
  * - paper, the classic daylight look, on any `.paper` element inside it or on the themed element
  *   itself.
  *
- * Every selector carries `[data-theme='xp']`, so each one outranks its North Foundry counterpart
- * and the scheme classes nest as they do there. Besides the shared contract, control scale
- * included, it adds chrome tokens (`--control-face*`, `--control-edge`, `--control-foreground`,
- * `--control-*-glow`, `--badge-*`, `--calendar-*`, `--check-*`, `--field-*`, `--window-*`,
- * `--menu-*`, `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--groupbox-*`, `--tree-*`,
- * `--progress-*`, `--spinner-*`, `--tab-*`, `--toast-*`, `--tooltip-*`, `--switch-grip`) that only
- * `xp-chrome.css` reads. This file only refers to primitives.
+ * Every selector carries `[data-theme='windows-xp']`, so each one outranks its North Foundry
+ * counterpart and the scheme classes nest as they do there. Besides the shared contract, control
+ * scale included, it adds chrome tokens (`--control-face*`, `--control-edge`,
+ * `--control-foreground`, `--control-*-glow`, `--badge-*`, `--calendar-*`, `--check-*`,
+ * `--field-*`, `--window-*`, `--menu-*`, `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`,
+ * `--groupbox-*`, `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`, `--toast-*`, `--tooltip-*`,
+ * `--switch-grip`) that only `windows-xp-chrome.css` reads. This file only refers to primitives.
  *
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
@@ -27,7 +27,7 @@
  */
 
 /* Shared by both schemes. */
-[data-theme='xp'] {
+[data-theme='windows-xp'] {
   --radius: var(--nf-radius-md);
 
   /*
@@ -202,9 +202,9 @@
 }
 
 /* Dark scheme. */
-[data-theme='xp'],
-[data-theme='xp'].dark,
-[data-theme='xp'] .dark {
+[data-theme='windows-xp'],
+[data-theme='windows-xp'].dark,
+[data-theme='windows-xp'] .dark {
   color-scheme: dark;
 
   /* Surfaces and text. */
@@ -337,8 +337,8 @@
  * Paper scheme: the daylight desktop. Windows and the page share the sand face; fields, cards and
  * menus are white, as they were.
  */
-[data-theme='xp'].paper,
-[data-theme='xp'] .paper {
+[data-theme='windows-xp'].paper,
+[data-theme='windows-xp'] .paper {
   color-scheme: light;
 
   /* Surfaces and text. */

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
  * The button that lowers the value by one step; held down, it repeats. It sits at the input's
- * left edge and shows a minus unless given its own content. XP and Vista stack both buttons at
- * the right edge as Windows' up-down control.
+ * left edge and shows a minus unless given its own content. Windows XP and Vista stack both buttons
+ * at the right edge as Windows' up-down control.
  */
 import { reactiveOmit } from '@vueuse/core';
 import { Minus } from '@lucide/vue';

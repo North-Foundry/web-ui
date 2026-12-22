@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * The dialog's accessible name; screen readers announce it when the dialog opens. XP and Vista
- * set it in the window's title bar.
+ * The dialog's accessible name; screen readers announce it when the dialog opens. Windows XP and
+ * Vista set it in the window's title bar.
  */
 import { reactiveOmit } from '@vueuse/core';
 import type { DialogTitleProps } from 'reka-ui';

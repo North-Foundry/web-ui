@@ -2,9 +2,9 @@
 /**
  * A field that shows a date and opens a month calendar to pick one, after shadcn-vue's date
  * picker: the select's field holding a calendar icon, the date in the locale's medium style and a
- * chevron, over a popover with the calendar. Picking a day closes the panel. The XP and Vista
- * themes draw the field as their date box, a combo box with a drop-down button, and the calendar
- * as their month calendar.
+ * chevron, over a popover with the calendar. Picking a day closes the panel. The Windows XP and
+ * Vista themes draw the field as their date box, a combo box with a drop-down button, and the
+ * calendar as their month calendar.
  *
  * Dates are `@internationalized/date` values, as in reka-ui; bind one with `v-model`, and whether
  * the panel is open with `v-model:open`.

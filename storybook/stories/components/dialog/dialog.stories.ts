@@ -1,6 +1,6 @@
 /**
- * Stories for the dialog, which the XP and Vista themes draw as a window with its title bar and
- * red close button.
+ * Stories for the dialog, which the Windows XP and Vista themes draw as a window with its title bar
+ * and red close button.
  *
  * The backdrop and panel are teleported to `body`, so these stories also check that the dialog
  * keeps the scheme of the band its trigger sits in.

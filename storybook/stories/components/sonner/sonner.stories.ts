@@ -1,5 +1,5 @@
 /**
- * Stories for the shadcn-vue Sonner toaster, which the XP and Vista themes draw as their
+ * Stories for the shadcn-vue Sonner toaster, which the Windows XP and Vista themes draw as their
  * notification balloons.
  */
 import type { Meta, StoryObj } from '@storybook/vue3-vite';

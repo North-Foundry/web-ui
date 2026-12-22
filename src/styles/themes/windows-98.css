@@ -26,7 +26,7 @@
  * Credits: built on 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence,
  * copyright 2020 Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`. The dark
  * scheme, the switch, the badges, the toasts, the date picker, the number field and the menus'
- * marks are North Foundry's own designs; the spinner is the XP theme's hourglass.
+ * marks are North Foundry's own designs; the spinner is the Windows XP theme's hourglass.
  */
 
 /* Shared by both schemes. */
@@ -34,7 +34,7 @@
   /* 98 draws every corner square. */
   --radius: 0;
 
-  /* Control scale: the XP theme's, a step smaller than the default with 13-pixel text. */
+  /* Control scale: the Windows XP theme's, a step smaller than the default with 13-pixel text. */
   --control-size-xs: var(--nf-control-xp-xs);
   --control-size-sm: var(--nf-control-xp-sm);
   --control-size: var(--nf-control-xp-md);
@@ -58,8 +58,8 @@
   --window-title-font: var(--nf-font-ms-sans-serif);
 
   /*
-   * The spinner is the XP theme's hourglass, the pointer Windows 98 already showed: black edges
-   * and sand in white glass, the same on either ground.
+   * The spinner is the Windows XP theme's hourglass, the pointer Windows 98 already showed: black
+   * edges and sand in white glass, the same on either ground.
    */
   --spinner-glass: var(--nf-graphite-25);
   --spinner-ink: var(--nf-graphite-950);

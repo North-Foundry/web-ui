@@ -69,7 +69,7 @@ const preview: Preview = {
           { value: 'north-foundry', title: 'North Foundry' },
           { value: 'system', title: 'System', right: 'after system.css' },
           { value: 'windows-98', title: 'Windows 98', right: 'after 98.css' },
-          { value: 'xp', title: 'XP', right: 'after XP.css' },
+          { value: 'windows-xp', title: 'Windows XP', right: 'after XP.css' },
           { value: 'vista', title: 'Vista', right: 'after 7.css' },
           { value: '7', title: '7', right: 'after 7.css' },
           { value: 'windows-phone', title: 'Windows Phone', right: 'Metro' },

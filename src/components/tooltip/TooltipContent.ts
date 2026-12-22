@@ -1,7 +1,7 @@
 /**
  * Classes of the shadcn-vue tooltip: a small dark label in the foreground colour, which fades and
- * grows in from its trigger, with a rotated square for an arrow. The XP and Vista themes redraw it
- * as Windows' own tooltip and hide the arrow.
+ * grows in from its trigger, with a rotated square for an arrow. The Windows XP and Vista themes
+ * redraw it as Windows' own tooltip and hide the arrow.
  */
 export const tooltipContentClasses = `
   z-50

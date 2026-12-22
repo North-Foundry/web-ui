@@ -4,8 +4,8 @@
  * your own control the trigger.
  *
  * Like the tooltip's trigger, with `as-child` it leaves the child's own `data-slot` in place, so
- * a button keeps the slot the XP and Vista themes find it by. Only a trigger that renders its own
- * element is marked `popover-trigger`.
+ * a button keeps the slot the Windows XP and Vista themes find it by. Only a trigger that renders
+ * its own element is marked `popover-trigger`.
  */
 import type { PopoverTriggerProps } from 'reka-ui';
 import { PopoverTrigger, useForwardProps } from 'reka-ui';

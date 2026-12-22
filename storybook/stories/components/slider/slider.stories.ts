@@ -143,8 +143,8 @@ export const Overview: Story = {
 };
 
 /**
- * XP.css's cowbell: a short vertical slider with three settings and the box indicator, which the XP
- * theme draws as a plain rectangle.
+ * XP.css's cowbell: a short vertical slider with three settings and the box indicator, which the
+ * Windows XP theme draws as a plain rectangle.
  */
 export const Cowbell: Story = {
   args: {

@@ -16,7 +16,8 @@ import fieldStatesSource from './examples/FieldStatesExample.vue?raw';
 
 /**
  * Fields shown as they are used. A field set groups fields under a legend; on North Foundry it is
- * an open column, and the XP theme draws it as a group box with the legend set into its edge.
+ * an open column, and the Windows XP theme draws it as a group box with the legend set into its
+ * edge.
  */
 const meta = {
   title: 'Components/Field',

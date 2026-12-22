@@ -36,8 +36,8 @@
   --radius: 0;
 
   /*
-   * Control scale: the XP theme's heights, with the 16-pixel text the Chicago recreation is drawn
-   * for, so its pixels land on the screen's.
+   * Control scale: the Windows XP theme's heights, with the 16-pixel text the Chicago recreation is
+   * drawn for, so its pixels land on the screen's.
    */
   --control-size-xs: var(--nf-control-xp-xs);
   --control-size-sm: var(--nf-control-xp-sm);

@@ -4,7 +4,7 @@
  * of its own: pass `as-child` to make your own button the control.
  *
  * With `as-child` it leaves the child's own `data-slot` in place, so a button keeps the slot the
- * XP and Vista themes find it by. Only a control that renders its own element is marked
+ * Windows XP and Vista themes find it by. Only a control that renders its own element is marked
  * `dialog-close`.
  */
 import type { DialogCloseProps } from 'reka-ui';

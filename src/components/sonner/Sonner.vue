@@ -4,7 +4,7 @@
  * vue-sonner's toaster with the theme's look: Lucide icons, the error icon in the destructive
  * colour, the package's spinner while a toast loads, and the classes in `Sonner.ts` on every part.
  * The list inherits the page's font, which vue-sonner's stylesheet replaces with the system's.
- * The XP and Vista themes redraw the toasts as their notification balloons.
+ * The Windows XP and Vista themes redraw the toasts as their notification balloons.
  *
  * Toasts take the scheme of the band the toaster sits in, so a toaster inside `.paper` shows paper
  * toasts. Give a toaster an `id` and pass the same `toasterId` to `toast()` to aim at it.

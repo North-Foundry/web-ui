@@ -7,8 +7,8 @@
  * shares it (`7-chrome.css` adds its few differences), and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `vista.css`, so it follows the
  * scheme it is placed in. The rules are deliberately outside any cascade layer: they must win over
- * the components' Tailwind utilities, which live in the `utilities` layer. Like the XP chrome, it
- * changes shapes and colours, never the control scale.
+ * the components' Tailwind utilities, which live in the `utilities` layer. Like the Windows XP
+ * chrome, it changes shapes and colours, never the control scale.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales

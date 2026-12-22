@@ -1,6 +1,6 @@
 /**
- * Classes of the dialog's close button, the X in the panel's top right corner. XP and Vista turn
- * it into the window's red close button on the title bar.
+ * Classes of the dialog's close button, the X in the panel's top right corner. Windows XP and Vista
+ * turn it into the window's red close button on the title bar.
  */
 export const dialogCloseButtonClasses = `
   absolute

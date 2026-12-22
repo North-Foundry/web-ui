@@ -1,5 +1,5 @@
 /**
- * Stories for the shadcn-vue tooltip, which the XP and Vista themes draw as Windows' own.
+ * Stories for the shadcn-vue tooltip, which the Windows XP and Vista themes draw as Windows' own.
  *
  * The label is teleported to `body`, so these stories also check that it keeps the scheme of the
  * band its trigger sits in.

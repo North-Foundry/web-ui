@@ -1,6 +1,6 @@
 /**
- * Stories for the date picker, which the XP and Vista themes draw as Windows' date box and month
- * calendar.
+ * Stories for the date picker, which the Windows XP and Vista themes draw as Windows' date box and
+ * month calendar.
  *
  * The panel is teleported to `body`, so these stories also check that it keeps the scheme of the
  * band its field sits in.

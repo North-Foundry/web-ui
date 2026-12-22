@@ -1,12 +1,12 @@
 /*
- * XP theme chrome: the shapes that colour tokens cannot carry — gradient buttons with an amber
- * hover glow, square white fields, bevelled check boxes, group boxes, square menus and windows
- * with a blue title bar.
+ * Windows XP theme chrome: the shapes that colour tokens cannot carry — gradient buttons with an
+ * amber hover glow, square white fields, bevelled check boxes, group boxes, square menus and
+ * windows with a blue title bar.
  *
- * Applies only inside `[data-theme='xp']` and finds components by their `data-slot` (and, for
- * buttons, `data-variant`). It reads the chrome tokens of `xp.css`, so it follows the scheme it is
- * placed in. The rules are deliberately outside any cascade layer: they must win over the
- * components' Tailwind utilities, which live in the `utilities` layer.
+ * Applies only inside `[data-theme='windows-xp']` and finds components by their `data-slot` (and,
+ * for buttons, `data-variant`). It reads the chrome tokens of `windows-xp.css`, so it follows the
+ * scheme it is placed in. The rules are deliberately outside any cascade layer: they must win over
+ * the components' Tailwind utilities, which live in the `utilities` layer.
  *
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
@@ -21,7 +21,7 @@
  * a menu trigger through `as-child` carries the trigger's `data-slot`, so any `*-trigger` with a
  * button variant counts too.
  */
-[data-theme='xp']
+[data-theme='windows-xp']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -29,7 +29,7 @@
     [data-slot='message-scroller-button'],
     [data-slot$='-trigger']
   ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']),
-[data-theme='xp'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
   border: 1px solid var(--control-edge);
   border-radius: 3px;
   background: var(--control-face);
@@ -53,7 +53,7 @@
 }
 
 /* The default variant is the dialog's default button: it keeps the blue focus glow at rest. */
-[data-theme='xp']
+[data-theme='windows-xp']
   :is([data-slot='button'], [data-slot='alert-dialog-action'])[data-variant='default']:not(
     :disabled
   ):not(:hover):not(:active):not([data-state='open']) {
@@ -61,7 +61,7 @@
 }
 
 /* Destructive keeps its fill but takes the XP shape. */
-[data-theme='xp']
+[data-theme='windows-xp']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -77,7 +77,7 @@
 }
 
 /* Ghost buttons are flat toolbar buttons that raise a frame on hover. */
-[data-theme='xp'] [data-slot='button'][data-variant='ghost'] {
+[data-theme='windows-xp'] [data-slot='button'][data-variant='ghost'] {
   border: 1px solid transparent;
   border-radius: 3px;
 
@@ -89,7 +89,7 @@
 }
 
 /* Links are the classic underlined blue. */
-[data-theme='xp'] [data-slot='button'][data-variant='link'] {
+[data-theme='windows-xp'] [data-slot='button'][data-variant='link'] {
   color: var(--link);
   text-decoration: underline;
 }
@@ -98,7 +98,7 @@
  * XP changes a button's state at once: no variant animates its colours, glow or focus rectangle.
  * Without this, the components' `transition-all` would slide the dotted rectangle into place.
  */
-[data-theme='xp']
+[data-theme='windows-xp']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -106,7 +106,7 @@
     [data-slot='message-scroller-button'],
     [data-slot$='-trigger'][data-variant]
   ),
-[data-theme='xp'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
   transition: none;
 }
 
@@ -114,7 +114,7 @@
  * Focus, by keyboard or by mouse, draws XP.css's dotted rectangle four pixels inside every button,
  * in the button's own text colour; a link takes it just outside its text.
  */
-[data-theme='xp']
+[data-theme='windows-xp']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -122,12 +122,12 @@
     [data-slot='message-scroller-button'],
     [data-slot$='-trigger'][data-variant]
   ):focus,
-[data-theme='xp'] [data-slot='dropdown-menu-trigger']:not([data-variant]):focus {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-trigger']:not([data-variant]):focus {
   outline: 1px dotted currentColor;
   outline-offset: -4px;
 }
 
-[data-theme='xp'] [data-slot='button'][data-variant='link']:focus {
+[data-theme='windows-xp'] [data-slot='button'][data-variant='link']:focus {
   outline-offset: 1px;
 }
 
@@ -137,7 +137,7 @@
  * button and here follows the button's height, its tighter padding and smaller glyphs, and lets
  * buttons inside a field group shrink to their content.
  */
-[data-theme='xp']
+[data-theme='windows-xp']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -160,7 +160,7 @@
   }
 }
 
-[data-theme='xp'] [data-slot='input-group'] [data-slot='button'] {
+[data-theme='windows-xp'] [data-slot='input-group'] [data-slot='button'] {
   min-width: 0;
 
   &:is([data-size='xs'], [data-size='sm']) {
@@ -169,7 +169,7 @@
 }
 
 /* Fields: square, white, with the thin steel-blue edge. */
-[data-theme='xp']
+[data-theme='windows-xp']
   :is(
     [data-slot='input'],
     [data-slot='number-field-input'],
@@ -197,12 +197,12 @@
  * Field padding follows XP.css's text box, three by four pixels; heights and text come from the
  * control scale.
  */
-[data-theme='xp']
+[data-theme='windows-xp']
   :is([data-slot='input'], [data-slot='number-field-input'], [data-slot='textarea']) {
   padding: 3px 4px;
 }
 
-[data-theme='xp'] [data-slot='input-group'] {
+[data-theme='windows-xp'] [data-slot='input-group'] {
   & [data-slot='input-group-control'] {
     padding: 3px 4px;
   }
@@ -231,7 +231,7 @@
  * its glyph is XP.css's pixel chevron, drawn in `--nf-iris-850` at its original size. Like XP's
  * buttons, the field changes state at once: its text and white inner margin never fade.
  */
-[data-theme='xp']
+[data-theme='windows-xp']
   :is(
     [data-slot='select-trigger'],
     [data-slot='combobox-trigger'],
@@ -304,7 +304,7 @@
   }
 }
 
-[data-theme='xp']
+[data-theme='windows-xp']
   :is(
     [data-slot='select-trigger'],
     [data-slot='combobox-trigger'],
@@ -318,7 +318,7 @@
  * edge with the legend set into its top line, in the heading blue at the control text size and
  * regular weight. Nested sets nest their boxes; a set without a legend stays an open column.
  */
-[data-theme='xp'] [data-slot='field-set']:has(> [data-slot='field-legend']) {
+[data-theme='windows-xp'] [data-slot='field-set']:has(> [data-slot='field-legend']) {
   padding: 0.5rem 0.625rem 0.625rem;
   border: 1px solid var(--groupbox-edge);
   border-radius: 3px;
@@ -328,11 +328,11 @@
  * Field spacing follows the dense XP dialog: a label sits just above its control and fields
  * stack a few pixels apart.
  */
-[data-theme='xp'] [data-slot='field-set'] {
+[data-theme='windows-xp'] [data-slot='field-set'] {
   gap: 0.5rem;
 }
 
-[data-theme='xp'] [data-slot='field-group'] {
+[data-theme='windows-xp'] [data-slot='field-group'] {
   gap: 0.75rem;
 
   & > [data-slot='field-group'] {
@@ -341,15 +341,15 @@
 }
 
 /* A field group marked as a checkbox group carries that slot instead of its own. */
-[data-theme='xp'] [data-slot='checkbox-group'] {
+[data-theme='windows-xp'] [data-slot='checkbox-group'] {
   gap: 0.375rem;
 }
 
-[data-theme='xp'] [data-slot='field'][data-orientation='vertical'] {
+[data-theme='windows-xp'] [data-slot='field'][data-orientation='vertical'] {
   gap: 0.25rem;
 }
 
-[data-theme='xp'] [data-slot='field-legend'] {
+[data-theme='windows-xp'] [data-slot='field-legend'] {
   margin-bottom: 0.375rem;
   padding-inline: 2px;
   color: var(--groupbox-legend);
@@ -359,7 +359,7 @@
 }
 
 /* Rules between fields take the group box's edge. */
-[data-theme='xp'] [data-slot='field-separator-line'] {
+[data-theme='windows-xp'] [data-slot='field-separator-line'] {
   background: var(--groupbox-edge);
 }
 
@@ -367,7 +367,7 @@
  * A choice card is a small group box: the same edge and corners, and the focus blue with a faint
  * blue wash once its control is checked.
  */
-[data-theme='xp'] [data-slot='field-label']:has(> [data-slot='field']) {
+[data-theme='windows-xp'] [data-slot='field-label']:has(> [data-slot='field']) {
   border-color: var(--groupbox-edge);
   border-radius: 3px;
 
@@ -380,11 +380,11 @@
 /*
  * Check boxes and radio buttons, after XP.css: a 13-pixel bevelled box or circle with an amber
  * hover glow. Disabled ones keep full opacity and turn to a white face with a pale edge. The
- * default marks become XP.css's pixel artwork from `images/xp/`: the green tick, and the green dot
- * for radios; the mixed state, which XP.css leaves out, is XP's green square. A consumer's own
- * indicator, passed through the slot, keeps its look.
+ * default marks become XP.css's pixel artwork from `images/windows-xp/`: the green tick, and the
+ * green dot for radios; the mixed state, which XP.css leaves out, is XP's green square. A
+ * consumer's own indicator, passed through the slot, keeps its look.
  */
-[data-theme='xp'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
+[data-theme='windows-xp'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
   width: 13px;
   height: 13px;
   border: 1px solid var(--check-edge);
@@ -408,11 +408,11 @@
   }
 }
 
-[data-theme='xp'] [data-slot='checkbox'] {
+[data-theme='windows-xp'] [data-slot='checkbox'] {
   border-radius: 0;
 }
 
-[data-theme='xp']
+[data-theme='windows-xp']
   :is(
     [data-slot='checkbox-check-mark'],
     [data-slot='checkbox-mixed-mark'],
@@ -425,35 +425,39 @@
   }
 }
 
-[data-theme='xp'] :is([data-slot='checkbox-check-mark'], [data-slot='checkbox-mixed-mark']) {
+[data-theme='windows-xp']
+  :is(
+    [data-slot='checkbox-check-mark'],
+    [data-slot='checkbox-mixed-mark']
+  ) {
   width: 11px;
   height: 11px;
 }
 
-[data-theme='xp'] [data-slot='checkbox-check-mark'] {
-  background-image: url('../images/xp/check.svg');
+[data-theme='windows-xp'] [data-slot='checkbox-check-mark'] {
+  background-image: url('../images/windows-xp/check.svg');
 }
 
-[data-theme='xp'] [data-slot='checkbox']:disabled [data-slot='checkbox-check-mark'] {
-  background-image: url('../images/xp/check-disabled.svg');
+[data-theme='windows-xp'] [data-slot='checkbox']:disabled [data-slot='checkbox-check-mark'] {
+  background-image: url('../images/windows-xp/check-disabled.svg');
 }
 
-[data-theme='xp'] [data-slot='checkbox-mixed-mark'] {
-  background-image: url('../images/xp/check-mixed.svg');
+[data-theme='windows-xp'] [data-slot='checkbox-mixed-mark'] {
+  background-image: url('../images/windows-xp/check-mixed.svg');
 }
 
-[data-theme='xp'] [data-slot='checkbox']:disabled [data-slot='checkbox-mixed-mark'] {
-  background-image: url('../images/xp/check-mixed-disabled.svg');
+[data-theme='windows-xp'] [data-slot='checkbox']:disabled [data-slot='checkbox-mixed-mark'] {
+  background-image: url('../images/windows-xp/check-mixed-disabled.svg');
 }
 
-[data-theme='xp'] [data-slot='radio-group-dot'] {
+[data-theme='windows-xp'] [data-slot='radio-group-dot'] {
   width: 5px;
   height: 5px;
-  background-image: url('../images/xp/radio-dot.svg');
+  background-image: url('../images/windows-xp/radio-dot.svg');
 }
 
-[data-theme='xp'] [data-slot='radio-group-item']:disabled [data-slot='radio-group-dot'] {
-  background-image: url('../images/xp/radio-dot-disabled.svg');
+[data-theme='windows-xp'] [data-slot='radio-group-item']:disabled [data-slot='radio-group-dot'] {
+  background-image: url('../images/windows-xp/radio-dot-disabled.svg');
 }
 
 /*
@@ -463,7 +467,7 @@
  * green filling the well when on. Like every XP control it changes state at once. Disabled
  * switches keep full opacity, with the disabled check box's pale edge and white face.
  */
-[data-theme='xp'] [data-slot='switch'] {
+[data-theme='windows-xp'] [data-slot='switch'] {
   width: 30px;
   height: 15px;
   padding: 1px;
@@ -497,7 +501,7 @@
   }
 }
 
-[data-theme='xp'] [data-slot='switch-thumb'] {
+[data-theme='windows-xp'] [data-slot='switch-thumb'] {
   box-sizing: border-box;
   width: 13px;
   height: 11px;
@@ -531,7 +535,7 @@
  * or the label, and the line that drops from an open box to its children. As in XP.css, root rows
  * have no lines of their own. Only the label of the selected row turns blue.
  */
-[data-theme='xp'] [data-slot='tree-view'] {
+[data-theme='windows-xp'] [data-slot='tree-view'] {
   gap: 0;
   padding: 2px 5px;
   border: 1px solid var(--field-edge);
@@ -540,7 +544,7 @@
   color: var(--foreground);
 }
 
-[data-theme='xp'] [data-slot='tree-view-item'] {
+[data-theme='windows-xp'] [data-slot='tree-view-item'] {
   gap: 0;
   height: calc(var(--control-leading) + 4px);
   padding-right: 0;
@@ -574,15 +578,15 @@
  * The columns sit edge to edge so the lines run unbroken; the label keeps XP.css's few pixels
  * between the end of a line and the text, and the blue of a selected label pads its text.
  */
-[data-theme='xp'] [data-slot='tree-view-toggle'] {
+[data-theme='windows-xp'] [data-slot='tree-view-toggle'] {
   margin-right: 2px;
 }
 
-[data-theme='xp'] [data-slot='tree-view-label'] {
+[data-theme='windows-xp'] [data-slot='tree-view-label'] {
   padding-inline: 2px;
 }
 
-[data-theme='xp'] [data-slot='tree-view-icon'] {
+[data-theme='windows-xp'] [data-slot='tree-view-icon'] {
   display: none;
 }
 
@@ -592,7 +596,7 @@
  * meeting end to end can put two dots side by side. Columns are 20 pixels wide and rows an even
  * height, and every piece starts at an edge or the centre, so the dots of all pieces stay in step.
  */
-[data-theme='xp'] :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+[data-theme='windows-xp'] :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
   position: relative;
 
   &::before,
@@ -602,7 +606,7 @@
 }
 
 /* A vertical line through the column's centre: the whole row, or its top half on an elbow. */
-[data-theme='xp']
+[data-theme='windows-xp']
   [data-slot='tree-view-guide']:is(
     [data-guide='line'],
     [data-guide='tee'],
@@ -616,12 +620,12 @@
   background: linear-gradient(var(--tree-line) 50%, transparent 0) 0 0 / 1px 2px repeat-y;
 }
 
-[data-theme='xp'] [data-slot='tree-view-guide'][data-guide='elbow']::before {
+[data-theme='windows-xp'] [data-slot='tree-view-guide'][data-guide='elbow']::before {
   bottom: 50%;
 }
 
 /* The row's own connector leaves the centre for the toggle column. */
-[data-theme='xp']
+[data-theme='windows-xp']
   [data-slot='tree-view-guide']:is([data-guide='tee'], [data-guide='elbow'])::after {
   content: '';
   top: 50%;
@@ -635,7 +639,7 @@
  * Below the root, the connector carries on into the toggle column: under the box to its centre on
  * a branch, or across the whole column on a leaf.
  */
-[data-theme='xp']
+[data-theme='windows-xp']
   [data-slot='tree-view-item']:not([data-indent='1'])
   [data-slot='tree-view-toggle']::before {
   content: '';
@@ -646,14 +650,14 @@
   background: linear-gradient(to right, var(--tree-line) 50%, transparent 0) 0 0 / 2px 1px repeat-x;
 }
 
-[data-theme='xp']
+[data-theme='windows-xp']
   [data-slot='tree-view-item']:not([data-indent='1'])
   [data-slot='tree-view-toggle'][data-branch]::before {
   right: 50%;
 }
 
 /* An open branch drops a line from its box to its first child. */
-[data-theme='xp']
+[data-theme='windows-xp']
   [data-slot='tree-view-item'][data-expanded]
   [data-slot='tree-view-toggle']::after {
   content: '';
@@ -668,7 +672,7 @@
  * The plus and minus box: nine pixels inside a grey edge, on the field's white, drawn over the
  * lines. The minus is a centred bar; a closed branch adds the upright of the plus.
  */
-[data-theme='xp'] [data-slot='tree-view-chevron'] {
+[data-theme='windows-xp'] [data-slot='tree-view-chevron'] {
   z-index: 1;
   box-sizing: border-box;
   width: 11px;
@@ -700,11 +704,11 @@
  * A hovered or chosen tab gets an orange top edge with a yellow line under it. The list keeps no
  * stacking context of its own, so the panel can sit between resting tabs and the chosen one.
  */
-[data-theme='xp'] [data-slot='tabs'] {
+[data-theme='windows-xp'] [data-slot='tabs'] {
   gap: 0;
 }
 
-[data-theme='xp'] [data-slot='tabs-list'] {
+[data-theme='windows-xp'] [data-slot='tabs-list'] {
   position: relative;
   align-items: flex-end;
   height: auto;
@@ -714,7 +718,7 @@
   background: none;
 }
 
-[data-theme='xp'] [data-slot='tabs-trigger'] {
+[data-theme='windows-xp'] [data-slot='tabs-trigger'] {
   position: relative;
   z-index: 1;
   flex: none;
@@ -757,7 +761,7 @@
   }
 }
 
-[data-theme='xp'] [data-slot='tabs-content'] {
+[data-theme='windows-xp'] [data-slot='tabs-content'] {
   position: relative;
   z-index: 2;
   border: 1px solid var(--tab-panel-edge);
@@ -776,7 +780,7 @@
  * grows. Without a value, three blocks slide across the well again and again: the fill shows
  * through the first 28 pixels and the well's colour covers the rest.
  */
-[data-theme='xp'] [data-slot='progress'] {
+[data-theme='windows-xp'] [data-slot='progress'] {
   box-sizing: border-box;
   height: 14px;
   padding: 1px 2px 1px 0;
@@ -786,7 +790,7 @@
   box-shadow: inset 0 0 1px 0 var(--progress-edge);
 }
 
-[data-theme='xp'] [data-slot='progress-indicator'] {
+[data-theme='windows-xp'] [data-slot='progress-indicator'] {
   width: var(--progress-value);
   translate: none;
   border-radius: 2px;
@@ -823,7 +827,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-theme='xp'] [data-slot='progress-indicator'] {
+  [data-theme='windows-xp'] [data-slot='progress-indicator'] {
     animation: none;
   }
 }
@@ -832,13 +836,14 @@
  * Spinners, after XP's animated hourglass pointer: a 15-by-20-pixel hourglass, drawn on a square
  * of 20 pixels, whose sand runs down a row at a time in eight frames, then turns over in four
  * steps of 45 degrees and runs again. Our own pixel drawing, made symmetric so that the turned
- * glass matches the upright one: the glass is `images/xp/hourglass-glass.svg`, its edges and sand
- * the frames of `images/xp/hourglass-ink.svg`. With reduced motion it rests full at the top.
+ * glass matches the upright one: the glass is `images/windows-xp/hourglass-glass.svg`, its edges
+ * and sand the frames of `images/windows-xp/hourglass-ink.svg`. With reduced motion it rests full
+ * at the top.
  */
-[data-theme='xp'] [data-slot='spinner'] {
+[data-theme='windows-xp'] [data-slot='spinner'] {
   position: relative;
   background: var(--spinner-glass);
-  mask: url('../images/xp/hourglass-glass.svg') 0 0 / 100% 100% no-repeat;
+  mask: url('../images/windows-xp/hourglass-glass.svg') 0 0 / 100% 100% no-repeat;
   animation: xp-spinner-turn 1.6s step-end infinite;
 
   > svg {
@@ -850,7 +855,7 @@
     position: absolute;
     inset: 0;
     background: var(--spinner-ink);
-    mask: url('../images/xp/hourglass-ink.svg') 0 0 / 800% 100% no-repeat;
+    mask: url('../images/windows-xp/hourglass-ink.svg') 0 0 / 800% 100% no-repeat;
     animation: xp-spinner-sand 1.6s infinite;
   }
 }
@@ -891,7 +896,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-theme='xp'] [data-slot='spinner'] {
+  [data-theme='windows-xp'] [data-slot='spinner'] {
     animation: none;
 
     &::before {
@@ -907,7 +912,7 @@
  * white text box, rounded like the others. As a link, a badge brightens under the pointer; focus
  * draws XP's dotted rectangle; an invalid one keeps its face and takes the destructive edge.
  */
-[data-theme='xp'] [data-slot='badge'] {
+[data-theme='windows-xp'] [data-slot='badge'] {
   padding: 1px 6px;
   border-radius: 3px;
   font-weight: 400;
@@ -956,7 +961,7 @@
  * the caption text, casting the menus' short shadow. XP's tooltips had no arrow and faded in
  * without moving, so the arrow is hidden and the label only fades.
  */
-[data-theme='xp'] [data-slot='tooltip-content'] {
+[data-theme='windows-xp'] [data-slot='tooltip-content'] {
   --tw-enter-scale: 1;
   --tw-exit-scale: 1;
   --tw-enter-translate-x: 0;
@@ -985,7 +990,7 @@
  * tail is a right triangle drawn by two gradients, its long side towards the corner. vue-sonner's
  * parts carry its own attributes rather than `data-slot`.
  */
-[data-theme='xp'] [data-sonner-toast] {
+[data-theme='windows-xp'] [data-sonner-toast] {
   gap: 0.5rem;
   padding: 0.5rem 0.625rem 0.625rem;
   border: 1px solid var(--tooltip-edge);
@@ -1128,7 +1133,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-theme='xp'] [data-sonner-toast]::before {
+  [data-theme='windows-xp'] [data-sonner-toast]::before {
     transition: none;
   }
 }
@@ -1141,16 +1146,16 @@
  * "Today" line with the same red ring at the foot. The months and years the heading zooms out to
  * are drawn like the days. Nothing zooms: the panel and the views only fade in, as XP's lists did.
  */
-[data-theme='xp'] [data-slot='date-picker-icon'] {
+[data-theme='windows-xp'] [data-slot='date-picker-icon'] {
   display: none;
 }
 
 /* With the icon hidden, the date is the field's first visible part and centres like a value. */
-[data-theme='xp'] [data-slot='date-picker-value'] {
+[data-theme='windows-xp'] [data-slot='date-picker-value'] {
   align-self: center;
 }
 
-[data-theme='xp'] [data-slot='date-picker-content'] {
+[data-theme='windows-xp'] [data-slot='date-picker-content'] {
   --tw-enter-scale: 1;
   --tw-exit-scale: 1;
   --tw-enter-translate-y: 0;
@@ -1163,11 +1168,11 @@
   font-size: var(--control-text);
 }
 
-[data-theme='xp'] [data-slot='date-picker-calendar'] {
+[data-theme='windows-xp'] [data-slot='date-picker-calendar'] {
   padding: 0 0 0.375rem;
 }
 
-[data-theme='xp'] [data-slot='date-picker-header'] {
+[data-theme='windows-xp'] [data-slot='date-picker-header'] {
   padding: 3px;
   background: var(--window-title);
   color: var(--window-title-foreground);
@@ -1221,21 +1226,21 @@
   }
 }
 
-[data-theme='xp'] [data-slot='date-picker-body'] {
+[data-theme='windows-xp'] [data-slot='date-picker-body'] {
   margin: 0.25rem 0.375rem 0;
 }
 
-[data-theme='xp'] [data-slot='date-picker-grid'] {
+[data-theme='windows-xp'] [data-slot='date-picker-grid'] {
   width: auto;
 }
 
-[data-theme='xp'] [data-slot='date-picker-periods'] {
+[data-theme='windows-xp'] [data-slot='date-picker-periods'] {
   --tw-enter-scale: 1;
 
   gap: 2px;
 }
 
-[data-theme='xp'] [data-slot='date-picker-weekday'] {
+[data-theme='windows-xp'] [data-slot='date-picker-weekday'] {
   width: auto;
   padding: 0 0 1px;
   border-bottom: 1px solid var(--menu-edge);
@@ -1243,11 +1248,11 @@
   font-size: var(--control-text);
 }
 
-[data-theme='xp'] [data-slot='date-picker-cell'] {
+[data-theme='windows-xp'] [data-slot='date-picker-cell'] {
   padding: 0;
 }
 
-[data-theme='xp'] :is([data-slot='date-picker-day'], [data-slot='date-picker-period']) {
+[data-theme='windows-xp'] :is([data-slot='date-picker-day'], [data-slot='date-picker-period']) {
   width: 1.625rem;
   height: 1.125rem;
   margin-top: 1px;
@@ -1284,20 +1289,20 @@
   }
 }
 
-[data-theme='xp'] [data-slot='date-picker-period'] {
+[data-theme='windows-xp'] [data-slot='date-picker-period'] {
   width: auto;
   height: auto;
   margin: 0;
 }
 
-[data-theme='xp'] [data-slot='date-picker-footer'] {
+[data-theme='windows-xp'] [data-slot='date-picker-footer'] {
   justify-content: flex-start;
   margin: 0.25rem 0.375rem 0;
   padding: 0;
   border: 0;
 }
 
-[data-theme='xp'] [data-slot='date-picker-today'] {
+[data-theme='windows-xp'] [data-slot='date-picker-today'] {
   display: flex;
   align-items: center;
   gap: 0.375rem;
@@ -1333,12 +1338,16 @@
  * white on paper as in XP and dark on the dark scheme, so the two buttons always stand apart. Like
  * XP's buttons, they change state at once.
  */
-[data-theme='xp'] [data-slot='number-field-input'] {
+[data-theme='windows-xp'] [data-slot='number-field-input'] {
   padding-right: 1.25rem;
   text-align: left;
 }
 
-[data-theme='xp'] :is([data-slot='number-field-increment'], [data-slot='number-field-decrement']) {
+[data-theme='windows-xp']
+  :is(
+    [data-slot='number-field-increment'],
+    [data-slot='number-field-decrement']
+  ) {
   right: 2px;
   left: auto;
   width: 15px;
@@ -1363,7 +1372,7 @@
   }
 }
 
-[data-theme='xp'] [data-slot='number-field-increment'] {
+[data-theme='windows-xp'] [data-slot='number-field-increment'] {
   top: 2px;
   bottom: 50%;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 9 6' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M4 0h1M3 1h3M2 2h5M1 3h3m1 0h3M0 4h3m3 0h3M1 5h1m5 0h1'/%3E%3C/svg%3E"), var(--dropdown-arrow);
@@ -1377,7 +1386,7 @@
   }
 }
 
-[data-theme='xp'] [data-slot='number-field-decrement'] {
+[data-theme='windows-xp'] [data-slot='number-field-decrement'] {
   top: 50%;
   bottom: 2px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 9 6' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M1 0h1m5 0h1M0 1h3m3 0h3M1 2h3m1 0h3M2 3h5M3 4h3M4 5h1'/%3E%3C/svg%3E"), var(--dropdown-arrow);
@@ -1394,10 +1403,10 @@
 /*
  * Sliders, after XP.css's track bar: a two-pixel sunken groove with no fill, and XP.css's green-
  * capped thumb pointing down at it, or right on a vertical slider; with `indicator="box"` the
- * thumb is XP.css's box indicator instead. The thumb's artwork lives in `images/xp/` (MIT, from
- * XP.css). Focus draws the dotted rectangle around the whole control.
+ * thumb is XP.css's box indicator instead. The thumb's artwork lives in `images/windows-xp/` (MIT,
+ * from XP.css). Focus draws the dotted rectangle around the whole control.
  */
-[data-theme='xp'] [data-slot='slider'] {
+[data-theme='windows-xp'] [data-slot='slider'] {
   &:has([data-slot='slider-thumb']:focus) {
     outline: 1px dotted var(--foreground);
     outline-offset: 2px;
@@ -1412,7 +1421,7 @@
   }
 }
 
-[data-theme='xp'] [data-slot='slider-track'] {
+[data-theme='windows-xp'] [data-slot='slider-track'] {
   box-sizing: border-box;
   overflow: visible;
   border: 0 solid var(--trackbar-light);
@@ -1439,16 +1448,16 @@
   }
 }
 
-[data-theme='xp'] [data-slot='slider-range'] {
+[data-theme='windows-xp'] [data-slot='slider-range'] {
   display: none;
 }
 
-[data-theme='xp'] [data-slot='slider-thumb'] {
+[data-theme='windows-xp'] [data-slot='slider-thumb'] {
   width: 11px;
   height: 21px;
   border: 0;
   border-radius: 0;
-  background: url('../images/xp/slider-thumb.svg') center / 100% 100% no-repeat;
+  background: url('../images/windows-xp/slider-thumb.svg') center / 100% 100% no-repeat;
   box-shadow: none;
   outline: none;
   transition: none;
@@ -1457,20 +1466,20 @@
   [data-orientation='vertical'] > & {
     width: 21px;
     height: 11px;
-    background-image: url('../images/xp/slider-thumb-vertical.svg');
+    background-image: url('../images/windows-xp/slider-thumb-vertical.svg');
   }
 
   /* The box indicator: a plain rectangle capped in green at both ends, centred on the groove. */
   &[data-indicator='box'] {
     height: 22px;
-    background-image: url('../images/xp/slider-thumb-box.svg');
+    background-image: url('../images/windows-xp/slider-thumb-box.svg');
   }
 
   &[data-indicator='box'][data-orientation='vertical'],
   [data-orientation='vertical'] > &[data-indicator='box'] {
     width: 22px;
     height: 11px;
-    background-image: url('../images/xp/slider-thumb-box-vertical.svg');
+    background-image: url('../images/windows-xp/slider-thumb-box-vertical.svg');
   }
 }
 
@@ -1479,7 +1488,7 @@
  * a hard drop shadow; compact square rows in the system face, highlighted in the selection blue
  * with white text. Drop-down lists start from the same panel and are tightened further below.
  */
-[data-theme='xp']
+[data-theme='windows-xp']
   :is(
     [data-slot='select-content'],
     [data-slot='dropdown-menu-content'],
@@ -1494,7 +1503,7 @@
   font-family: var(--font-family-sans);
 }
 
-[data-theme='xp'] :is([data-slot='select-viewport'], [data-slot='combobox-viewport']) {
+[data-theme='windows-xp'] :is([data-slot='select-viewport'], [data-slot='combobox-viewport']) {
   padding: 0;
 }
 
@@ -1502,7 +1511,11 @@
  * XP menus fade in and out where they open, without growing or sliding. A submenu opens over the
  * edge of its menu, its first row level with the row that opened it, as Windows places one.
  */
-[data-theme='xp'] :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content']) {
+[data-theme='windows-xp']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content']
+  ) {
   --tw-enter-scale: 1;
   --tw-exit-scale: 1;
   --tw-enter-translate-x: 0;
@@ -1511,7 +1524,7 @@
   --tw-exit-translate-y: 0;
 }
 
-[data-theme='xp'] [data-slot='dropdown-menu-sub-content'] {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-sub-content'] {
   &[data-side='right'] {
     translate: -3px -3px;
   }
@@ -1525,7 +1538,7 @@
  * Every row shares the check column on the left, where marks and icons sit, and keeps room on the
  * right for a submenu arrow, so all labels start and end in line, as in a Windows menu.
  */
-[data-theme='xp']
+[data-theme='windows-xp']
   :is(
     [data-slot='dropdown-menu-item'],
     [data-slot='dropdown-menu-checkbox-item'],
@@ -1561,7 +1574,7 @@
 }
 
 /* An item's leading icon sits centred in the check column. */
-[data-theme='xp']
+[data-theme='windows-xp']
   :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'])
   > svg:first-child {
   position: absolute;
@@ -1571,7 +1584,7 @@
 }
 
 /* Marks fill the check column, centred in it. */
-[data-theme='xp']
+[data-theme='windows-xp']
   :is([data-slot='dropdown-menu-radio-indicator'], [data-slot='dropdown-menu-checkbox-indicator']) {
   left: 0;
   width: 1.625rem;
@@ -1581,11 +1594,11 @@
  * A chosen radio row shows Windows' round menu bullet instead of the Lucide circle. It is a mask,
  * so it takes the row's text colour and turns white on a highlighted row.
  */
-[data-theme='xp'] [data-slot='dropdown-menu-radio-dot'] {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-radio-dot'] {
   width: 6px;
   height: 6px;
   background: currentColor;
-  mask: url('../images/xp/menu-bullet.svg') center / 100% 100% no-repeat;
+  mask: url('../images/windows-xp/menu-bullet.svg') center / 100% 100% no-repeat;
 
   & * {
     display: none;
@@ -1596,7 +1609,7 @@
  * A checked option shows the menu tick of Windows, seven pixels square, and a submenu's arrow is
  * Windows' small solid triangle. Both are masks in the row's text colour.
  */
-[data-theme='xp'] [data-slot='dropdown-menu-check'] {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-check'] {
   width: 7px;
   height: 7px;
   background: currentColor;
@@ -1608,7 +1621,7 @@
   }
 }
 
-[data-theme='xp'] [data-slot='dropdown-menu-sub-arrow'] {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-sub-arrow'] {
   position: absolute;
   top: 50%;
   right: 7px;
@@ -1625,7 +1638,7 @@
 }
 
 /* Shortcuts are plain text in the row's colour, in their own column after the label. */
-[data-theme='xp'] [data-slot='dropdown-menu-shortcut'] {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-shortcut'] {
   padding-left: 2rem;
   color: inherit;
   font-size: inherit;
@@ -1633,12 +1646,12 @@
 }
 
 /* The consumer's own rows also start after the check column. */
-[data-theme='xp'] [data-slot='dropdown-menu-content'] > :not([data-slot]) {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-content'] > :not([data-slot]) {
   padding-left: 1.625rem;
 }
 
 /* Group headings read as bold captions in the title blue, in line with the rows' labels. */
-[data-theme='xp'] [data-slot='dropdown-menu-label'] {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-label'] {
   padding-block: 0.25rem 0.125rem;
   padding-left: 1.625rem;
   color: var(--menu-heading);
@@ -1650,7 +1663,7 @@
  * A heading that carries an avatar is the account the menu belongs to: it becomes the Start
  * menu's banner, on the title-bar gradient with white text and a framed picture.
  */
-[data-theme='xp'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
   margin: -2px -2px 0;
   padding: 0.5rem 0.625rem;
   background: var(--window-title);
@@ -1676,19 +1689,19 @@
 }
 
 /* The banner replaces the separator below it. */
-[data-theme='xp']
+[data-theme='windows-xp']
   [data-slot='dropdown-menu-label']:has([data-slot='avatar'])
   + [data-slot='dropdown-menu-separator'] {
   display: none;
 }
 
-[data-theme='xp'] [data-slot='dropdown-menu-separator'] {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-separator'] {
   margin: 3px 1px;
   background: var(--menu-edge);
 }
 
 /* Segments are toolbar buttons: flat at rest, framed on hover, sunken when chosen. */
-[data-theme='xp'] [data-slot='dropdown-menu-radio-item'][data-appearance='segment'] {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-radio-item'][data-appearance='segment'] {
   border: 1px solid transparent;
   border-radius: 3px;
   box-shadow: none;
@@ -1712,7 +1725,7 @@
  * no padding and short rows. The selected row is shown by its highlight alone, and a long
  * list scrolls with the Luna scroll bar instead of scroll arrows.
  */
-[data-theme='xp'] :is([data-slot='select-content'], [data-slot='combobox-content']) {
+[data-theme='windows-xp'] :is([data-slot='select-content'], [data-slot='combobox-content']) {
   padding: 0;
   border-color: var(--dropdown-list-edge);
   box-shadow: none;
@@ -1732,7 +1745,7 @@
  * and vanishes at once when it closes, so the field keeps its focus colour throughout. It neither
  * fades nor zooms.
  */
-[data-theme='xp'] :is([data-slot='select-content'], [data-slot='combobox-content']) {
+[data-theme='windows-xp'] :is([data-slot='select-content'], [data-slot='combobox-content']) {
   &[data-state='open'] {
     animation: xp-list-slide-down 0.15s ease-out;
   }
@@ -1767,33 +1780,37 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-theme='xp']
+  [data-theme='windows-xp']
     :is([data-slot='select-content'], [data-slot='combobox-content'])[data-state][data-side] {
     animation: none;
   }
 }
 
-[data-theme='xp'] [data-slot='combobox-content'][data-side='bottom'] {
+[data-theme='windows-xp'] [data-slot='combobox-content'][data-side='bottom'] {
   margin-top: -5px;
 }
 
-[data-theme='xp'] [data-slot='combobox-content'][data-side='top'] {
+[data-theme='windows-xp'] [data-slot='combobox-content'][data-side='top'] {
   margin-bottom: -5px;
 }
 
-[data-theme='xp'] :is([data-slot='select-scroll-up-button'], [data-slot='select-scroll-down-button']) {
+[data-theme='windows-xp']
+  :is(
+    [data-slot='select-scroll-up-button'],
+    [data-slot='select-scroll-down-button']
+  ) {
   display: none;
 }
 
-[data-theme='xp'] [data-reka-select-viewport] {
+[data-theme='windows-xp'] [data-reka-select-viewport] {
   scrollbar-width: auto;
 }
 
-[data-theme='xp'] [data-reka-select-viewport]::-webkit-scrollbar {
+[data-theme='windows-xp'] [data-reka-select-viewport]::-webkit-scrollbar {
   display: block;
 }
 
-[data-theme='xp'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
+[data-theme='windows-xp'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
   min-height: 0;
   padding: 2px 0.25rem;
   border-radius: 0;
@@ -1825,7 +1842,7 @@
  * line. XP draws the line solid, without Vista's fade. The headings divide the groups, so there is
  * no rule between them, and a later group keeps a little more room above its heading.
  */
-[data-theme='xp'] [data-slot='select-label'] {
+[data-theme='windows-xp'] [data-slot='select-label'] {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1842,16 +1859,17 @@
   }
 }
 
-[data-theme='xp'] [data-slot='select-group']:not(:first-child) > [data-slot='select-label'] {
+[data-theme='windows-xp']
+  [data-slot='select-group']:not(:first-child) > [data-slot='select-label'] {
   padding-top: 6px;
 }
 
-[data-theme='xp'] [data-slot='select-separator'] {
+[data-theme='windows-xp'] [data-slot='select-separator'] {
   display: none;
 }
 
 /* The combobox's search row takes the menu edge and smaller glyphs. */
-[data-theme='xp'] [data-slot='combobox-search'] {
+[data-theme='windows-xp'] [data-slot='combobox-search'] {
   border-color: var(--menu-edge);
 
   & svg {
@@ -1865,7 +1883,7 @@
  * Windows XP's dialog margin of seven dialog units, eleven pixels in Tahoma 8pt, so the buttons
  * sit that far from the frame and the text lines up under the caption.
  */
-[data-theme='xp'] :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
+[data-theme='windows-xp'] :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
   --xp-dialog-margin: 0.6875rem;
 
   overflow: hidden;
@@ -1877,7 +1895,7 @@
   box-shadow: var(--float-shadow);
 }
 
-[data-theme='xp'] :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
+[data-theme='windows-xp'] :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
   margin: calc(0px - var(--xp-dialog-margin)) calc(0px - var(--xp-dialog-margin)) 0.25rem;
   padding: 0.375rem 0.625rem;
   background: var(--window-title);
@@ -1894,7 +1912,7 @@
  * corners and a white edge at the right of the title bar, holding a white pixel X. It changes
  * state at once, as XP's caption buttons did.
  */
-[data-theme='xp'] [data-slot='dialog-close-button'] {
+[data-theme='windows-xp'] [data-slot='dialog-close-button'] {
   top: 6px;
   right: 3px;
   width: 21px;
@@ -1934,58 +1952,58 @@
  * white rim and a ribbed grip, and arrow buttons that match the drop-down's arrow. The glyphs are
  * XP.css's pixel chevrons, drawn in `--nf-iris-850`.
  */
-[data-theme='xp']::-webkit-scrollbar,
-[data-theme='xp'] ::-webkit-scrollbar {
+[data-theme='windows-xp']::-webkit-scrollbar,
+[data-theme='windows-xp'] ::-webkit-scrollbar {
   width: 17px;
   height: 17px;
 }
 
-[data-theme='xp']::-webkit-scrollbar-track,
-[data-theme='xp'] ::-webkit-scrollbar-track {
+[data-theme='windows-xp']::-webkit-scrollbar-track,
+[data-theme='windows-xp'] ::-webkit-scrollbar-track {
   background: var(--scrollbar-track);
 }
 
-[data-theme='xp']::-webkit-scrollbar-thumb,
-[data-theme='xp'] ::-webkit-scrollbar-thumb {
+[data-theme='windows-xp']::-webkit-scrollbar-thumb,
+[data-theme='windows-xp'] ::-webkit-scrollbar-thumb {
   border: 1px solid var(--scrollbar-thumb-edge);
   border-radius: 3px;
   background: var(--scrollbar-grip) center / 7px 8px no-repeat, var(--scrollbar-thumb);
   box-shadow: inset -3px 0 var(--scrollbar-thumb-shade), inset 1px 1px var(--scrollbar-thumb-shade);
 }
 
-[data-theme='xp']::-webkit-scrollbar-button,
-[data-theme='xp'] ::-webkit-scrollbar-button {
+[data-theme='windows-xp']::-webkit-scrollbar-button,
+[data-theme='windows-xp'] ::-webkit-scrollbar-button {
   display: none;
 }
 
-[data-theme='xp']::-webkit-scrollbar-button:vertical:start:decrement,
-[data-theme='xp'] ::-webkit-scrollbar-button:vertical:start:decrement,
-[data-theme='xp']::-webkit-scrollbar-button:vertical:end:increment,
-[data-theme='xp'] ::-webkit-scrollbar-button:vertical:end:increment {
+[data-theme='windows-xp']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-xp'] ::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-xp']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-xp'] ::-webkit-scrollbar-button:vertical:end:increment {
   display: block;
   height: 17px;
   border: 1px solid var(--scrollbar-thumb-edge);
   border-radius: 3px;
 }
 
-[data-theme='xp']::-webkit-scrollbar-button:vertical:start:decrement,
-[data-theme='xp'] ::-webkit-scrollbar-button:vertical:start:decrement {
+[data-theme='windows-xp']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-xp'] ::-webkit-scrollbar-button:vertical:start:decrement {
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M8 5h1M7 6h3M6 7h5M5 8h3m1 0h3M4 9h3m3 0h3M5 10h1m5 0h1'/%3E%3C/svg%3E")
       center / 17px 17px no-repeat,
     var(--dropdown-arrow);
 }
 
-[data-theme='xp']::-webkit-scrollbar-button:vertical:end:increment,
-[data-theme='xp'] ::-webkit-scrollbar-button:vertical:end:increment {
+[data-theme='windows-xp']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-xp'] ::-webkit-scrollbar-button:vertical:end:increment {
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M5 6h1m5 0h1M4 7h3m3 0h3M5 8h3m1 0h3M6 9h5M7 10h3M8 11h1'/%3E%3C/svg%3E")
       center / 17px 17px no-repeat,
     var(--dropdown-arrow);
 }
 
-[data-theme='xp']::-webkit-scrollbar-corner,
-[data-theme='xp'] ::-webkit-scrollbar-corner {
+[data-theme='windows-xp']::-webkit-scrollbar-corner,
+[data-theme='windows-xp'] ::-webkit-scrollbar-corner {
   background: var(--window-body);
 }
 
@@ -1995,11 +2013,11 @@
  * which turns with it for a jump to the first message.
  */
 /* It keeps floating over the thread, which the push buttons' own positioning would undo. */
-[data-theme='xp'] [data-slot='message-scroller-button'][data-direction] {
+[data-theme='windows-xp'] [data-slot='message-scroller-button'][data-direction] {
   position: absolute;
 }
 
-[data-theme='xp'] [data-slot='message-scroller-button'] svg {
+[data-theme='windows-xp'] [data-slot='message-scroller-button'] svg {
   width: 17px;
   height: 17px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M5 6h1m5 0h1M4 7h3m3 0h3M5 8h3m1 0h3M6 9h5M7 10h3M8 11h1'/%3E%3C/svg%3E")
@@ -2012,7 +2030,7 @@
  * comes back in place of the scroll area's drawn one, which reka hides, and of the message
  * scroller's thin one.
  */
-[data-theme='xp'] [data-slot='scroll-area-viewport'] {
+[data-theme='windows-xp'] [data-slot='scroll-area-viewport'] {
   scrollbar-width: auto;
 
   &::-webkit-scrollbar {
@@ -2020,11 +2038,15 @@
   }
 }
 
-[data-theme='xp'] :is([data-slot='scroll-area-scrollbar'], [data-slot='scroll-area-corner']) {
+[data-theme='windows-xp']
+  :is(
+    [data-slot='scroll-area-scrollbar'],
+    [data-slot='scroll-area-corner']
+  ) {
   display: none;
 }
 
-[data-theme='xp'] [data-slot='message-scroller-viewport'] {
+[data-theme='windows-xp'] [data-slot='message-scroller-viewport'] {
   scrollbar-width: auto;
   scrollbar-color: auto;
 }
