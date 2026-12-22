@@ -879,8 +879,10 @@
   :is(
     [data-slot='dropdown-menu-content'],
     [data-slot='menubar-content'],
+    [data-slot='context-menu-content'],
     [data-slot='dropdown-menu-sub-content'],
     [data-slot='menubar-sub-content'],
+    [data-slot='context-menu-sub-content'],
     [data-slot='select-content'],
     [data-slot='combobox-content'],
     [data-slot='popover-content'],
@@ -915,8 +917,10 @@
     [data-slot='select-content'],
     [data-slot='dropdown-menu-content'],
     [data-slot='menubar-content'],
+    [data-slot='context-menu-content'],
     [data-slot='dropdown-menu-sub-content'],
     [data-slot='menubar-sub-content'],
+    [data-slot='context-menu-sub-content'],
     [data-slot='combobox-content']
   ) {
   padding: 0.25rem 0;
@@ -926,12 +930,16 @@
   :is(
     [data-slot='dropdown-menu-item'],
     [data-slot='menubar-item'],
+    [data-slot='context-menu-item'],
     [data-slot='dropdown-menu-checkbox-item'],
     [data-slot='menubar-checkbox-item'],
+    [data-slot='context-menu-checkbox-item'],
     [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
     [data-slot='menubar-radio-item'],
+    [data-slot='context-menu-radio-item'],
     [data-slot='dropdown-menu-sub-trigger'],
     [data-slot='menubar-sub-trigger'],
+    [data-slot='context-menu-sub-trigger'],
     [data-slot='select-item'],
     [data-slot='combobox-item']
   ) {
@@ -979,6 +987,7 @@
   :is(
     [data-slot='dropdown-menu-separator'],
     [data-slot='menubar-separator'],
+    [data-slot='context-menu-separator'],
     [data-slot='select-separator']
   ) {
   margin: 0.25rem 0;
@@ -989,6 +998,7 @@
   :is(
     [data-slot='dropdown-menu-label'],
     [data-slot='menubar-label'],
+    [data-slot='context-menu-label'],
     [data-slot='select-label']
   ) {
   color: var(--menu-subtle);
@@ -998,7 +1008,8 @@
 [data-theme='windows-phone']
   :is(
     [data-slot='dropdown-menu-shortcut'],
-    [data-slot='menubar-shortcut']
+    [data-slot='menubar-shortcut'],
+    [data-slot='context-menu-shortcut']
   ) {
   color: inherit;
   opacity: 0.7;
@@ -1021,6 +1032,7 @@
   :is(
     [data-slot='dropdown-menu-label'],
     [data-slot='menubar-label'],
+    [data-slot='context-menu-label'],
     [data-slot='dropdown-menu-trigger'][data-state='open']
   )
   [data-slot='avatar']
@@ -1454,7 +1466,8 @@
     [data-slot='input-group'],
     [data-slot='tooltip-content'],
     [data-slot='dropdown-menu-item'],
-    [data-slot='menubar-item']
+    [data-slot='menubar-item'],
+    [data-slot='context-menu-item']
   ) & {
     border: 1px solid currentColor;
     background: none;
@@ -1470,7 +1483,8 @@
 [data-theme='windows-phone']
   :is(
     [data-slot='dropdown-menu-shortcut'],
-    [data-slot='menubar-shortcut']
+    [data-slot='menubar-shortcut'],
+    [data-slot='context-menu-shortcut']
   ):has(> kbd) {
   opacity: 1;
 }

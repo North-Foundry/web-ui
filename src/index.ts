@@ -25,6 +25,7 @@ export * from './components/chat-input';
 export * from './components/checkbox';
 export * from './components/christmas-tree';
 export * from './components/combobox';
+export * from './components/context-menu';
 export * from './components/progress';
 export * from './components/radio-group';
 export * from './components/select';

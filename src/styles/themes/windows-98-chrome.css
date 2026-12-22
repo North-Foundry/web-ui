@@ -1507,8 +1507,10 @@
     [data-slot='select-content'],
     [data-slot='dropdown-menu-content'],
     [data-slot='menubar-content'],
+    [data-slot='context-menu-content'],
     [data-slot='dropdown-menu-sub-content'],
     [data-slot='menubar-sub-content'],
+    [data-slot='context-menu-sub-content'],
     [data-slot='combobox-content'],
     [data-slot='popover-content']
   ) {
@@ -1538,8 +1540,10 @@
   :is(
     [data-slot='dropdown-menu-content'],
     [data-slot='menubar-content'],
+    [data-slot='context-menu-content'],
     [data-slot='dropdown-menu-sub-content'],
     [data-slot='menubar-sub-content'],
+    [data-slot='context-menu-sub-content'],
     [data-slot='popover-content']
   ) {
   --tw-enter-scale: 1;
@@ -1553,7 +1557,8 @@
 [data-theme='windows-98']
   :is(
     [data-slot='dropdown-menu-sub-content'],
-    [data-slot='menubar-sub-content']
+    [data-slot='menubar-sub-content'],
+    [data-slot='context-menu-sub-content']
   ) {
   &[data-side='right'] {
     translate: -3px -3px;
@@ -1572,12 +1577,16 @@
   :is(
     [data-slot='dropdown-menu-item'],
     [data-slot='menubar-item'],
+    [data-slot='context-menu-item'],
     [data-slot='dropdown-menu-checkbox-item'],
     [data-slot='menubar-checkbox-item'],
+    [data-slot='context-menu-checkbox-item'],
     [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
     [data-slot='menubar-radio-item'],
+    [data-slot='context-menu-radio-item'],
     [data-slot='dropdown-menu-sub-trigger'],
-    [data-slot='menubar-sub-trigger']
+    [data-slot='menubar-sub-trigger'],
+    [data-slot='context-menu-sub-trigger']
   ) {
   position: relative;
   min-height: 1.375rem;
@@ -1621,8 +1630,10 @@
   :is(
     [data-slot='dropdown-menu-item'],
     [data-slot='menubar-item'],
+    [data-slot='context-menu-item'],
     [data-slot='dropdown-menu-sub-trigger'],
-    [data-slot='menubar-sub-trigger']
+    [data-slot='menubar-sub-trigger'],
+    [data-slot='context-menu-sub-trigger']
   )
   > svg:first-child {
   position: absolute;
@@ -1636,8 +1647,10 @@
   :is(
     [data-slot='dropdown-menu-radio-indicator'],
     [data-slot='menubar-radio-indicator'],
+    [data-slot='context-menu-radio-indicator'],
     [data-slot='dropdown-menu-checkbox-indicator'],
-    [data-slot='menubar-checkbox-indicator']
+    [data-slot='menubar-checkbox-indicator'],
+    [data-slot='context-menu-checkbox-indicator']
   ) {
   left: 0;
   width: 1.625rem;
@@ -1650,7 +1663,8 @@
 [data-theme='windows-98']
   :is(
     [data-slot='dropdown-menu-radio-dot'],
-    [data-slot='menubar-radio-dot']
+    [data-slot='menubar-radio-dot'],
+    [data-slot='context-menu-radio-dot']
   ) {
   width: 6px;
   height: 6px;
@@ -1666,7 +1680,12 @@
  * A checked option shows the menu tick of Windows, seven pixels square, and a submenu's arrow is
  * Windows' small solid triangle. Both are masks in the row's text colour.
  */
-[data-theme='windows-98'] :is([data-slot='dropdown-menu-check'], [data-slot='menubar-check']) {
+[data-theme='windows-98']
+  :is(
+    [data-slot='dropdown-menu-check'],
+    [data-slot='menubar-check'],
+    [data-slot='context-menu-check']
+  ) {
   width: 7px;
   height: 7px;
   background: currentColor;
@@ -1681,7 +1700,8 @@
 [data-theme='windows-98']
   :is(
     [data-slot='dropdown-menu-sub-arrow'],
-    [data-slot='menubar-sub-arrow']
+    [data-slot='menubar-sub-arrow'],
+    [data-slot='context-menu-sub-arrow']
   ) {
   position: absolute;
   top: 50%;
@@ -1702,7 +1722,8 @@
 [data-theme='windows-98']
   :is(
     [data-slot='dropdown-menu-shortcut'],
-    [data-slot='menubar-shortcut']
+    [data-slot='menubar-shortcut'],
+    [data-slot='context-menu-shortcut']
   ) {
   padding-left: 2rem;
   color: inherit;
@@ -1714,13 +1735,19 @@
 [data-theme='windows-98']
   :is(
     [data-slot='dropdown-menu-content'],
-    [data-slot='menubar-content']
+    [data-slot='menubar-content'],
+    [data-slot='context-menu-content']
   ) > :not([data-slot]) {
   padding-left: 1.625rem;
 }
 
 /* Group headings read as bold captions, in line with the rows' labels. */
-[data-theme='windows-98'] :is([data-slot='dropdown-menu-label'], [data-slot='menubar-label']) {
+[data-theme='windows-98']
+  :is(
+    [data-slot='dropdown-menu-label'],
+    [data-slot='menubar-label'],
+    [data-slot='context-menu-label']
+  ) {
   padding-block: 0.25rem 0.125rem;
   padding-left: 1.625rem;
   color: var(--foreground);
@@ -1765,7 +1792,8 @@
 [data-theme='windows-98']
   :is(
     [data-slot='dropdown-menu-separator'],
-    [data-slot='menubar-separator']
+    [data-slot='menubar-separator'],
+    [data-slot='context-menu-separator']
   ) {
   margin: 3px 1px 4px;
   background: var(--bevel-shadow);

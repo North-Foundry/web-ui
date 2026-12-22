@@ -206,7 +206,8 @@
     [data-slot$='-trigger'],
     [data-slot='button'],
     [data-slot='dropdown-menu-label'],
-    [data-slot='menubar-label']
+    [data-slot='menubar-label'],
+    [data-slot='context-menu-label']
   ):has(
     [data-slot='avatar']
   ) {
@@ -1041,8 +1042,10 @@
   :is(
     [data-slot='dropdown-menu-content'],
     [data-slot='menubar-content'],
+    [data-slot='context-menu-content'],
     [data-slot='dropdown-menu-sub-content'],
     [data-slot='menubar-sub-content'],
+    [data-slot='context-menu-sub-content'],
     [data-slot='popover-content'],
     [data-slot='date-picker-content'],
     [data-slot='select-content'],
@@ -1064,8 +1067,10 @@
   :is(
     [data-slot='dropdown-menu-content'],
     [data-slot='menubar-content'],
+    [data-slot='context-menu-content'],
     [data-slot='dropdown-menu-sub-content'],
     [data-slot='menubar-sub-content'],
+    [data-slot='context-menu-sub-content'],
     [data-slot='popover-content'],
     [data-slot='date-picker-content'],
     :has(> [data-slot='calendar-surface-body'])
@@ -1100,12 +1105,16 @@
   :is(
     [data-slot='dropdown-menu-item'],
     [data-slot='menubar-item'],
+    [data-slot='context-menu-item'],
     [data-slot='dropdown-menu-checkbox-item'],
     [data-slot='menubar-checkbox-item'],
+    [data-slot='context-menu-checkbox-item'],
     [data-slot='dropdown-menu-radio-item'],
     [data-slot='menubar-radio-item'],
+    [data-slot='context-menu-radio-item'],
     [data-slot='dropdown-menu-sub-trigger'],
-    [data-slot='menubar-sub-trigger']
+    [data-slot='menubar-sub-trigger'],
+    [data-slot='context-menu-sub-trigger']
   ) {
   border-radius: 2px;
   font-weight: 600;
@@ -1131,7 +1140,8 @@
 [data-theme='kitt']
   :is(
     [data-slot='dropdown-menu-item'],
-    [data-slot='menubar-item']
+    [data-slot='menubar-item'],
+    [data-slot='context-menu-item']
   )[data-variant='destructive'][data-highlighted] {
   --muted-foreground: var(--lamp-print);
   background: var(--kt-lens-red);
@@ -1185,7 +1195,12 @@
 }
 
 /* Separators are grooves in the plastic, and thin unlit lines on glass. */
-[data-theme='kitt'] :is([data-slot='dropdown-menu-separator'], [data-slot='menubar-separator']) {
+[data-theme='kitt']
+  :is(
+    [data-slot='dropdown-menu-separator'],
+    [data-slot='menubar-separator'],
+    [data-slot='context-menu-separator']
+  ) {
   height: 2px;
   background: linear-gradient(
     180deg,
@@ -1202,6 +1217,7 @@
   :is(
     [data-slot='dropdown-menu-label'],
     [data-slot='menubar-label'],
+    [data-slot='context-menu-label'],
     [data-slot='select-label']
   ) {
   font-family: var(--font-family-sans);
@@ -1211,7 +1227,12 @@
   text-transform: uppercase;
 }
 
-[data-theme='kitt'] :is([data-slot='dropdown-menu-shortcut'], [data-slot='menubar-shortcut']) {
+[data-theme='kitt']
+  :is(
+    [data-slot='dropdown-menu-shortcut'],
+    [data-slot='menubar-shortcut'],
+    [data-slot='context-menu-shortcut']
+  ) {
   color: inherit;
   font-family: var(--font-family-mono);
   letter-spacing: 0;
@@ -1223,8 +1244,10 @@
   :is(
     [data-slot='dropdown-menu-checkbox-indicator'],
     [data-slot='menubar-checkbox-indicator'],
+    [data-slot='context-menu-checkbox-indicator'],
     [data-slot='dropdown-menu-radio-indicator'],
-    [data-slot='menubar-radio-indicator']
+    [data-slot='menubar-radio-indicator'],
+    [data-slot='context-menu-radio-indicator']
   )
   svg {
   color: var(--lamp-amber);
@@ -2155,7 +2178,8 @@
 [data-theme='kitt']
   :is(
     [data-slot='dropdown-menu-shortcut'],
-    [data-slot='menubar-shortcut']
+    [data-slot='menubar-shortcut'],
+    [data-slot='context-menu-shortcut']
   ):has(> kbd) {
   opacity: 1;
 }
