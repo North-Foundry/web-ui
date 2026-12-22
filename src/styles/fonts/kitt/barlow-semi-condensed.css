@@ -1,0 +1,16 @@
+/* Barlow Semi Condensed, for the KITT theme. */
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('./barlow-semi-condensed-medium.woff2') format('woff2');
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('./barlow-semi-condensed-semibold.woff2') format('woff2');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}

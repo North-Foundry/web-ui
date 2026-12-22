@@ -920,7 +920,7 @@
 
 /*
  * Spinners: the Windows XP theme's hourglass, the pointer Windows 98 already showed, running on the
- * XP chrome's `xp-spinner-*` keyframes. With reduced motion it rests full at the top.
+ * `xp-spinner-*` keyframes of `hourglass.css`. With reduced motion it rests full at the top.
  */
 [data-theme='windows-98'] [data-slot='spinner'] {
   position: relative;

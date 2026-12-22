@@ -1,0 +1,16 @@
+/* ChiKareGo2 and FindersKeepers, for the System theme. */
+@font-face {
+  font-family: ChiKareGo2;
+  src: url('./chikarego2.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: FindersKeepers;
+  src: url('./finders-keepers.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

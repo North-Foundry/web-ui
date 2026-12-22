@@ -1,5 +1,6 @@
 /*
- * North Foundry theme for shadcn-vue.
+ * North Foundry theme for shadcn-vue, with every other theme. An application that needs only some
+ * of them imports `base.css` and their stylesheets instead.
  *
  *   @import 'tailwindcss';
  *   @import '@north-foundry/web-ui/styles.css';
@@ -17,8 +18,9 @@
 @import './tailwind.css';
 /* vue-sonner's toasts, under the utilities so the Toaster's classes and the chrome restyle them. */
 @import 'vue-sonner/style.css' layer(components);
-@import './base.css';
+@import './elements.css';
 @import './utilities.css';
+@import './hourglass.css';
 @import './themes/windows-xp-chrome.css';
 @import './themes/vista-chrome.css';
 @import './themes/7-chrome.css';

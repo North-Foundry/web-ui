@@ -108,6 +108,8 @@
       "default": "./src/components/calendar/index.ts"
     },
     "./styles.css": "./src/styles/index.css",
+    "./base.css": "./src/styles/base.css",
+    "./themes/*.css": "./src/styles/bundles/*.css",
     "./tokens.css": "./src/styles/tokens.css",
     "./package.json": "./package.json"
   },

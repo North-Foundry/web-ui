@@ -1,0 +1,38 @@
+/*
+ * The hourglass's sand and turn: the keyframes the Windows XP and Windows 98 themes' spinners
+ * share.
+ */
+@keyframes xp-spinner-sand {
+  0% {
+    mask-position: 0 0;
+    animation-timing-function: steps(8, jump-none);
+  }
+
+  75%,
+  100% {
+    mask-position: 100% 0;
+  }
+}
+
+@keyframes xp-spinner-turn {
+  0%,
+  80% {
+    rotate: 0deg;
+  }
+
+  85% {
+    rotate: 45deg;
+  }
+
+  90% {
+    rotate: 90deg;
+  }
+
+  95% {
+    rotate: 135deg;
+  }
+
+  100% {
+    rotate: 180deg;
+  }
+}

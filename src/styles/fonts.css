@@ -17,68 +17,11 @@
  * The KITT theme prints its labels in Barlow Semi Condensed by Jeremy Tribby (SIL Open Font
  * License 1.1, see `fonts/kitt/LICENSE`), in two weights that cover the lighter and bolder ranges.
  *
- * A browser downloads a face only when a page uses it, so other themes pay nothing for them.
+ * Each family has its own stylesheet beside its files, so a theme imported on its own brings only
+ * the faces it uses. A browser downloads a face only when a page uses it.
  */
-@font-face {
-  font-family: 'Pixelated MS Sans Serif';
-  src: url('./fonts/windows-xp/ms-sans-serif.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pixelated MS Sans Serif';
-  src: url('./fonts/windows-xp/ms-sans-serif-bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Perfect DOS VGA 437';
-  src: url('./fonts/windows-xp/perfect-dos-vga-437.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: ChiKareGo2;
-  src: url('./fonts/system/chikarego2.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: FindersKeepers;
-  src: url('./fonts/system/finders-keepers.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'NF Segment';
-  src: url('./fonts/minidisc/nf-segment.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Barlow Semi Condensed';
-  src: url('./fonts/kitt/barlow-semi-condensed-medium.woff2') format('woff2');
-  font-weight: 100 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Barlow Semi Condensed';
-  src: url('./fonts/kitt/barlow-semi-condensed-semibold.woff2') format('woff2');
-  font-weight: 600 900;
-  font-style: normal;
-  font-display: swap;
-}
+@import './fonts/windows-xp/ms-sans-serif.css';
+@import './fonts/windows-xp/perfect-dos-vga-437.css';
+@import './fonts/system/system.css';
+@import './fonts/minidisc/nf-segment.css';
+@import './fonts/kitt/barlow-semi-condensed.css';
