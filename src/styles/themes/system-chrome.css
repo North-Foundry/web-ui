@@ -1636,6 +1636,21 @@
 }
 
 /*
+ * A window keeps its buttons in a row at its end and its text to the left however narrow the
+ * screen, where shadcn stacks the buttons and centres the text.
+ */
+[data-theme='system']
+  :is([data-slot='alert-dialog-header'], [data-slot='dialog-header']) {
+  text-align: start;
+}
+
+[data-theme='system']
+  :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+/*
  * Dialogs are document windows, after system.css's `window`: a white body in a one-pixel ink frame
  * with a hard shadow, under a title bar of six thin stripes with the title centred in a white gap
  * and the close box at its left end. Alert dialogs are the Mac's modal dialogs instead, after

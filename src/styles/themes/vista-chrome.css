@@ -2074,6 +2074,21 @@
 }
 
 /*
+ * A window keeps its buttons in a row at its end and its text to the left however narrow the
+ * screen, where shadcn stacks the buttons and centres the text.
+ */
+:is([data-theme='vista'], [data-theme='7'])
+  :is([data-slot='alert-dialog-header'], [data-slot='dialog-header']) {
+  text-align: start;
+}
+
+:is([data-theme='vista'], [data-theme='7'])
+  :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+/*
  * A dialog's close button is the window's, after Windows Vista's: a wide glossy red button that
  * hangs from the top of the frame at its right, with rounded lower corners and a white X traced in
  * dark red. It glows under the pointer, fading as Vista's caption buttons did, and darkens while
