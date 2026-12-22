@@ -107,6 +107,7 @@
   --metal-edge: var(--nf-alloy-750);
   --metal-ink: var(--nf-graphite-850);
   --metal-ink-soft: var(--nf-alloy-700);
+  --metal-ink-disabled: var(--nf-alloy-500);
   /* The LCD: its face, highlight, shadow, segments, secondary text, alerts, unlit and selection. */
   --lcd-face: var(--nf-olive-200);
   --lcd-glow: var(--nf-olive-100);
@@ -208,6 +209,7 @@
   --metal-edge: var(--nf-graphite-850);
   --metal-ink: var(--nf-graphite-50);
   --metal-ink-soft: var(--nf-silver-300);
+  --metal-ink-disabled: var(--nf-silver-200);
   /* The LCD: its face, highlight, shadow, segments, secondary text, alerts, unlit and selection. */
   --lcd-face: var(--nf-amber-500);
   --lcd-glow: var(--nf-amber-300);
@@ -309,6 +311,7 @@
   --metal-edge: var(--nf-graphite-600);
   --metal-ink: var(--nf-graphite-850);
   --metal-ink-soft: var(--nf-graphite-600);
+  --metal-ink-disabled: var(--nf-steel-575);
   /* The LCD: its face, highlight, shadow, segments, secondary text, alerts, unlit and selection. */
   --lcd-face: var(--nf-steel-200);
   --lcd-glow: var(--nf-blue-200);

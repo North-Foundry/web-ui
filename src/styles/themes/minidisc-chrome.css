@@ -983,7 +983,7 @@
   }
 
   &[data-disabled] {
-    color: var(--metal-shadow);
+    color: var(--metal-ink-disabled);
     opacity: 1;
   }
 }
@@ -1868,7 +1868,7 @@
   }
 
   &[data-disabled] {
-    color: var(--metal-shadow);
+    color: var(--metal-ink-disabled);
     opacity: 1;
   }
 }
