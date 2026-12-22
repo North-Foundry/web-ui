@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 
-import { Button } from '../button';
+import { Button } from '../../components/button';
 import {
   christmasTreeDefaults,
   createChristmasTree,

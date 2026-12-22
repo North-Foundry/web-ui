@@ -11,12 +11,12 @@ Shared UI components for North Foundry frontends.
 - [Calendar](src/components/calendar/) — An extensible event calendar with editable entries, custom views and templates.
 - [ChatInput](src/components/chat-input/) — A message composer that grows with its text and hosts send, stop and custom controls.
 - [Checkbox](src/components/checkbox/) — Controls for toggling individual options and showing partial selections.
-- [ChristmasTree](src/components/christmas-tree/) — A decorative animated Christmas tree.
+- [ChristmasTree](src/easter-eggs/christmas-tree/) — A decorative animated Christmas tree.
 - [Combobox](src/components/combobox/) — A searchable select over a fixed list or a remote search, with custom option templates.
 - [ContextMenu](src/components/context-menu/) — A menu of actions and options opened by a right click on an area.
 - [DatePicker](src/components/date-picker/) — A field that opens a month calendar to pick a date.
 - [Dialog](src/components/dialog/) — A modal window for a task or details, closed with its X, Escape or a click outside.
-- [DitherUnderlay](src/components/dither-underlay/) — Decorative dithered textures and gradients.
+- [DitherUnderlay](src/brand/dither-underlay/) — Decorative dithered textures and gradients.
 - [DropdownMenu](src/components/dropdown-menu/) — A menu of actions, options and submenus opened from a trigger.
 - [Field](src/components/field/) — Field sets, groups and fields that join a label, a control, its help and its errors.
 - [Icon](src/components/icon/) — Lucide glyphs at the theme's size steps.
@@ -26,7 +26,7 @@ Shared UI components for North Foundry frontends.
 - [Label](src/components/label/) — Accessible labels for form controls.
 - [Menubar](src/components/menubar/) — A row of menus for the commands of a desktop-style application.
 - [MessageScroller](src/components/message-scroller/) — A chat thread that follows new messages and keeps the reading position.
-- [NorthArrow](src/components/north-arrow/) — The North Foundry brand mark.
+- [NorthArrow](src/brand/north-arrow/) — The North Foundry brand mark.
 - [NumberField](src/components/number-field/) — A text box for a number, stepped with buttons, the keyboard, the wheel or a numpad.
 - [Numpad](src/components/numpad/) — A numeric keypad with keys to delete, clear and step.
 - [Popover](src/components/popover/) — A floating panel opened from a control, for content that needs room.

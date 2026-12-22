@@ -3,7 +3,7 @@ import { useArgs } from 'storybook/preview-api';
 import { ChristmasTree, christmasTreeDefaults, type ChristmasTreeProps } from '@north-foundry/web-ui/christmas-tree';
 
 const meta = {
-  title: 'Effects/Christmas Tree',
+  title: 'Easter Eggs/Christmas Tree',
   component: ChristmasTree,
   parameters: { layout: 'fullscreen' },
   args: { ...christmasTreeDefaults },

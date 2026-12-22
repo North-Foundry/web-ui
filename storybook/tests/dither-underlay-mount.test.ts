@@ -59,7 +59,7 @@ test('mounts the underlay, reacts to visibility and cleans up', async () => {
       mountDitherOverlay,
       DITHER_UNDERLAY_DEFAULTS,
       DITHER_OVERLAY_DEFAULTS,
-    } = await server.ssrLoadModule('/src/components/dither-underlay/index.ts');
+    } = await server.ssrLoadModule('/src/brand/dither-underlay/index.ts');
     assert.ok('reactionThickness' in DitherUnderlay.props, 'The Vue component must accept reaction thickness as a prop');
     assert.equal(DitherCorner, DitherUnderlay, 'The legacy name must use the same component');
     assert.equal(DitherOverlay, DitherUnderlay, 'The overlay alias must use the same component');

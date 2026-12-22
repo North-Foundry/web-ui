@@ -3,7 +3,7 @@ import { DitherUnderlay } from '@north-foundry/web-ui';
 import DitherUnderlayGallery from './DitherUnderlayGallery.vue';
 
 const meta = {
-  title: 'Effects/Dither Underlay',
+  title: 'Brand/Dither Underlay',
   component: DitherUnderlay,
   parameters: { layout: 'fullscreen' },
   args: {

@@ -4,18 +4,18 @@
  * @packageDocumentation
  */
 
-export { default as NorthArrow } from './components/north-arrow/NorthArrow.vue';
+export { default as NorthArrow } from './brand/north-arrow/NorthArrow.vue';
 export {
   NORTH_ARROW_DEFAULTS,
   gridSide,
   mountNorthArrow,
   type NorthArrowHandle,
   type NorthArrowOptions,
-} from './components/north-arrow/mount';
-export type { Ground } from './components/north-arrow/engine';
+} from './brand/north-arrow/mount';
+export type { Ground } from './brand/north-arrow/engine';
 export { cn } from './lib/utils';
 export { type Scheme, useScheme } from './lib/scheme';
-export * from './components/dither-underlay';
+export * from './brand/dither-underlay';
 export * from './components/badge';
 export * from './components/breadcrumb';
 export * from './components/button';
@@ -23,7 +23,7 @@ export * from './components/button-group';
 export * from './components/calendar';
 export * from './components/chat-input';
 export * from './components/checkbox';
-export * from './components/christmas-tree';
+export * from './easter-eggs/christmas-tree';
 export * from './components/combobox';
 export * from './components/context-menu';
 export * from './components/progress';

@@ -12,12 +12,12 @@
       "default": "./src/index.ts"
     },
     "./north-arrow": {
-      "types": "./src/components/north-arrow/index.ts",
-      "default": "./src/components/north-arrow/index.ts"
+      "types": "./src/brand/north-arrow/index.ts",
+      "default": "./src/brand/north-arrow/index.ts"
     },
     "./dither-underlay": {
-      "types": "./src/components/dither-underlay/index.ts",
-      "default": "./src/components/dither-underlay/index.ts"
+      "types": "./src/brand/dither-underlay/index.ts",
+      "default": "./src/brand/dither-underlay/index.ts"
     },
     "./badge": {
       "types": "./src/components/badge/index.ts",
@@ -40,8 +40,8 @@
       "default": "./src/components/checkbox/index.ts"
     },
     "./christmas-tree": {
-      "types": "./src/components/christmas-tree/index.ts",
-      "default": "./src/components/christmas-tree/index.ts"
+      "types": "./src/easter-eggs/christmas-tree/index.ts",
+      "default": "./src/easter-eggs/christmas-tree/index.ts"
     },
     "./progress": {
       "types": "./src/components/progress/index.ts",

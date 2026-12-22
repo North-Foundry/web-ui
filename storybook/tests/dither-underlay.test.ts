@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, test } from 'vitest';
 import { createServer, type ViteDevServer } from 'vite';
-import type { renderDither as renderDitherFunction } from '../../src/components/dither-underlay/render.ts';
+import type { renderDither as renderDitherFunction } from '../../src/brand/dither-underlay/render.ts';
 
 type RenderDither = typeof renderDitherFunction;
 type Frame = Parameters<RenderDither>[0];
@@ -37,7 +37,7 @@ afterAll(async () => {
 });
 
 test('preserves dither effects, edges, motion, particles and loops', async () => {
-  const { renderDither } = await server.ssrLoadModule('/src/components/dither-underlay/render.ts') as { renderDither: RenderDither };
+  const { renderDither } = await server.ssrLoadModule('/src/brand/dither-underlay/render.ts') as { renderDither: RenderDither };
   /** Creates the mutable frame buffer used by the renderer. */
   const image = (): Frame => ({ width: 120, height: 80, data: new Uint8ClampedArray(120 * 80 * 4) }) as Frame;
   /** Counts pixels with nonzero alpha. */
@@ -54,7 +54,7 @@ test('preserves dither effects, edges, motion, particles and loops', async () =>
    * at phase 0.17 with a 120x80 buffer and 0.9 coverage. These lock the original output.
    */
   const references = JSON.parse(readFileSync(new URL('./fixtures/dither-underlay-frames.json', import.meta.url), 'utf8')) as Record<string, Record<string, string>>;
-  const { effects } = await server.ssrLoadModule('/src/components/dither-underlay/effects/index.ts') as { effects: Record<string, unknown> };
+  const { effects } = await server.ssrLoadModule('/src/brand/dither-underlay/effects/index.ts') as { effects: Record<string, unknown> };
   assert.deepEqual(Object.keys(effects).sort(), [...Object.keys(references), 'snowing', 'fireworks', 'chladni', 'voronoi', 'reaction-diffusion', 'kuramoto'].sort(),
     'Every effect needs original reference frames or dedicated behavior checks');
   for (const [animation, placements] of Object.entries(references)) {
