@@ -8,7 +8,10 @@ const styles = fileURLToPath(new URL('../../src/styles', import.meta.url));
 const defaultTheme = 'north-foundry';
 
 /** Themes whose rules name each other: Windows 7 is built on Vista and shares its selectors. */
-const sharedWith: Record<string, string[]> = { 7: ['vista'], vista: ['7'] };
+const sharedWith: Record<string, string[]> = {
+  'windows-7': ['windows-vista'],
+  'windows-vista': ['windows-7'],
+};
 
 /** Reads a stylesheet with its relative imports inlined, dropping comments and package imports. */
 function readStylesheet(file: string): string {

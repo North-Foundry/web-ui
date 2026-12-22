@@ -100,7 +100,7 @@ test('every framed theme draws the panel of its menus', () => {
   const chromes = readdirSync(themes).filter((file) => file.endsWith('-chrome.css'));
   for (const file of chromes) {
     // Windows 7 is drawn by the Vista chrome.
-    if (file === '7-chrome.css') {
+    if (file === 'windows-7-chrome.css') {
       continue;
     }
     assert.match(readFileSync(themes + file, 'utf8'), /data-slot='context-menu-content'/, file);

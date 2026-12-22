@@ -1,8 +1,9 @@
 /**
  * The spinner: a busy indicator for work whose length is unknown, drawn at the icon size steps.
  *
- * North Foundry turns Lucide's loader circle, as shadcn-vue does. The Vista theme hides the glyph
- * and paints Windows 7's busy ring on the spinner itself, so the root is a box the glyph fills.
+ * North Foundry turns Lucide's loader circle, as shadcn-vue does. The Windows Vista theme hides the
+ * glyph and paints Windows 7's busy ring on the spinner itself, so the root is a box the glyph
+ * fills.
  */
 import { type VariantProps, cva } from 'class-variance-authority';
 

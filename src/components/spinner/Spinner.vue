@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * A busy indicator for work whose length is unknown, announced as a status with its label. The
- * Vista theme draws it as Windows 7's busy ring.
+ * Windows Vista theme draws it as Windows 7's busy ring.
  */
 import { LoaderCircle } from '@lucide/vue';
 import type { HTMLAttributes } from 'vue';

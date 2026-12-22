@@ -3,8 +3,8 @@
 @import './primitives.css';
 @import './themes/north-foundry.css';
 @import './themes/windows-xp.css';
-@import './themes/vista.css';
-@import './themes/7.css';
+@import './themes/windows-vista.css';
+@import './themes/windows-7.css';
 @import './themes/windows-98.css';
 @import './themes/system.css';
 @import './themes/windows-phone.css';

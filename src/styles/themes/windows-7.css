@@ -1,16 +1,17 @@
 /*
- * Windows 7 theme — Aero as Windows 7 shipped it, after 7.css. The Vista theme is already built
- * on 7.css, so this theme shares its tokens and chrome: `vista.css` and `vista-chrome.css` apply
- * to `data-theme="7"` too, and this file only changes what Windows 7 changed from Vista:
+ * Windows 7 theme — Aero as Windows 7 shipped it, after 7.css. The Windows Vista theme is already
+ * built on 7.css, so this theme shares its tokens and chrome: `windows-vista.css` and
+ * `windows-vista-chrome.css` apply to `data-theme="windows-7"` too, and this file only changes what
+ * Windows 7 changed from Vista:
  *
  * - the dark scheme's window and menu glass takes Windows 7's default Sky blue, as its taskbar and
  *   Start menu did, in place of Vista's smoked black;
  * - the caption close button is 7.css's: wider, red with shaded ends under a white gloss, with a
  *   yellow glow at its foot and an orange halo under the pointer, and deep red while pressed.
  *
- * Active on any element with `data-theme="7"`, usually `<html>`, in the Vista theme's two colour
- * schemes. It must come after `vista.css`, whose rules it overrides at the same specificity. Like
- * it, this file only refers to primitives.
+ * Active on any element with `data-theme="windows-7"`, usually `<html>`, in the Windows Vista
+ * theme's two colour schemes. It must come after `windows-vista.css`, whose rules it overrides at
+ * the same specificity. Like it, this file only refers to primitives.
  *
  * Credits: the close button and the Sky blue are 7.css's, by Khang Nguyen Duy
  * (https://github.com/khang-nd/7.css), MIT licence, copyright 2021 Khang Nguyen Duy; the notice
@@ -18,7 +19,7 @@
  */
 
 /* Shared by both schemes. */
-[data-theme='7'] {
+[data-theme='windows-7'] {
   /*
    * The caption close button, the same on either ground: a white gloss, pale above the middle
    * and shaded below, over red that darkens at both ends. Under the pointer it brightens, gains a
@@ -86,9 +87,9 @@
 }
 
 /* Dark: the Sky-blue glass of Windows 7's taskbar and Start menu, on windows and menus. */
-[data-theme='7'],
-[data-theme='7'].dark,
-[data-theme='7'] .dark {
+[data-theme='windows-7'],
+[data-theme='windows-7'].dark,
+[data-theme='windows-7'] .dark {
   --window-glass:
     linear-gradient(
       180deg,

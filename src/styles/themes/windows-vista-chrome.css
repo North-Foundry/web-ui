@@ -1,14 +1,15 @@
 /*
- * Vista theme chrome: the shapes that colour tokens cannot carry — two-tone glossy buttons that
- * light up blue, sunken fields with a darker top edge, glass windows with a wide shadow, soft-
+ * Windows Vista theme chrome: the shapes that colour tokens cannot carry — two-tone glossy buttons
+ * that light up blue, sunken fields with a darker top edge, glass windows with a wide shadow, soft-
  * shadowed menus with pill highlights, jewel radio buttons and glossy scroll bars.
  *
- * Applies only inside `[data-theme='vista']` and the Windows 7 theme's `[data-theme='7']`, which
- * shares it (`7-chrome.css` adds its few differences), and finds components by their `data-slot`
- * (and, for buttons, `data-variant`). It reads the chrome tokens of `vista.css`, so it follows the
- * scheme it is placed in. The rules are deliberately outside any cascade layer: they must win over
- * the components' Tailwind utilities, which live in the `utilities` layer. Like the Windows XP
- * chrome, it changes shapes and colours, never the control scale.
+ * Applies only inside `[data-theme='windows-vista']` and the Windows 7 theme's
+ * `[data-theme='windows-7']`, which shares it (`windows-7-chrome.css` adds its few differences),
+ * and finds components by their `data-slot` (and, for buttons, `data-variant`). It reads the chrome
+ * tokens of `windows-vista.css`, so it follows the scheme it is placed in. The rules are
+ * deliberately outside any cascade layer: they must win over the components' Tailwind utilities,
+ * which live in the `utilities` layer. Like the Windows XP chrome, it changes shapes and colours,
+ * never the control scale.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
@@ -27,7 +28,7 @@
  * hover face quickly under the pointer and slowly back out, the pressed face quickly both ways.
  * The edge fades along with them.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -35,8 +36,9 @@
     [data-slot='message-scroller-button'],
     [data-slot$='-trigger']
   ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']),
-:is([data-theme='vista'], [data-theme='7']) [data-slot='dropdown-menu-trigger']:not([data-variant]),
-:is([data-theme='vista'], [data-theme='7']) [data-slot='select-trigger'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='dropdown-menu-trigger']:not([data-variant]),
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='select-trigger'] {
   position: relative;
   z-index: 0;
   border: 1px solid var(--control-edge);
@@ -103,11 +105,11 @@
  * and pulses with a cyan inner glow, with a steel-blue edge at rest. A push button with focus does
  * the same; drop-down triggers, which are fields in 7.css, keep their resting look.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='button'], [data-slot='alert-dialog-action'])[data-variant='default']:not(
     :disabled
   ),
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -136,14 +138,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is([data-theme='vista'], [data-theme='7'])
+  :is([data-theme='windows-vista'], [data-theme='windows-7'])
     :is([data-slot='button'], [data-slot='alert-dialog-action'], [data-slot$='-trigger']) {
     animation: none;
   }
 }
 
 /* Destructive keeps its fill under the push button's gloss and takes its shape. */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -166,7 +168,8 @@
 }
 
 /* Ghost buttons are Explorer's toolbar buttons: flat at rest, a glossy blue pill on hover. */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='button'][data-variant='ghost'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='button'][data-variant='ghost'] {
   border: 1px solid transparent;
   border-radius: 3px;
 
@@ -185,7 +188,8 @@
 }
 
 /* Links underline only under the pointer, as Vista's command links do. */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='button'][data-variant='link'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='button'][data-variant='link'] {
   color: var(--link);
   text-decoration: none;
 
@@ -198,7 +202,7 @@
  * Keyboard focus, after 7.css: a dotted rectangle four pixels inside every button, over a two-pixel
  * pale blue inner ring that the default button's pulse takes over while it runs.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -206,14 +210,14 @@
     [data-slot='message-scroller-button'],
     [data-slot$='-trigger'][data-variant]
   ):focus-visible,
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='dropdown-menu-trigger']:not([data-variant]):focus-visible {
   box-shadow: var(--control-rim-focus);
   outline: 1px dotted currentColor;
   outline-offset: -4px;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='button'][data-variant='link']:focus-visible {
   outline-offset: 1px;
 }
@@ -222,7 +226,7 @@
  * Button proportions: Vista's 75-pixel minimum width for a 23-pixel button, following the
  * button's height, and smaller glyphs. Buttons inside a field group shrink to their content.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -245,7 +249,8 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='input-group'] [data-slot='button'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='input-group'] [data-slot='button'] {
   min-width: 0;
 
   &:is([data-size='xs'], [data-size='sm']) {
@@ -257,7 +262,7 @@
  * Fields, after 7.css: white and sunken, with a darker top edge and paler sides. The edges turn
  * blue under the pointer and a deeper blue with focus, fading slowly back.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='input'],
     [data-slot='number-field-input'],
@@ -286,12 +291,12 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='input'], [data-slot='number-field-input'], [data-slot='textarea']) {
   padding: 3px 5px;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='input-group'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='input-group'] {
   & [data-slot='input-group-control'] {
     padding: 3px 5px;
   }
@@ -319,7 +324,7 @@
  * inner ring and the dotted rectangle. The combobox takes the same triangle on its own button,
  * below.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='select-trigger'],
     [data-slot='combobox-trigger'],
@@ -361,7 +366,7 @@
  * under the pointer and deeper blue while its list is open; the button lights up blue under the
  * pointer, fading as a push button does, and looks pressed while the list is open.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='combobox-trigger'], [data-slot='date-picker-trigger']) {
   position: relative;
   z-index: 0;
@@ -463,7 +468,7 @@
  * that reaches the box or the label, and the line that drops from an open box to its children. As
  * in 7.css, root rows have no lines of their own. Only the label of the selected row turns blue.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='tree-view'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='tree-view'] {
   gap: 0;
   padding: 6px;
   border: 1px solid var(--control-edge);
@@ -472,7 +477,7 @@
   color: var(--foreground);
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='tree-view-item'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='tree-view-item'] {
   gap: 0;
   height: calc(var(--control-leading) + 4px);
   padding-right: 0;
@@ -506,15 +511,15 @@
  * The columns sit edge to edge so the lines run unbroken; the label keeps 7.css's few pixels
  * between the end of a line and the text, and the blue of a selected label pads its text.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='tree-view-toggle'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='tree-view-toggle'] {
   margin-right: 2px;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='tree-view-label'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='tree-view-label'] {
   padding-inline: 2px;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='tree-view-icon'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='tree-view-icon'] {
   display: none;
 }
 
@@ -524,7 +529,7 @@
  * meeting end to end can put two dots side by side. Columns are 20 pixels wide and rows an even
  * height, and every piece starts at an edge or the centre, so the dots of all pieces stay in step.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
   position: relative;
 
@@ -535,7 +540,7 @@
 }
 
 /* A vertical line through the column's centre: the whole row, or its top half on an elbow. */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tree-view-guide']:is(
     [data-guide='line'],
     [data-guide='tee'],
@@ -549,13 +554,13 @@
   background: linear-gradient(var(--tree-line) 50%, transparent 0) 0 0 / 1px 2px repeat-y;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tree-view-guide'][data-guide='elbow']::before {
   bottom: 50%;
 }
 
 /* The row's own connector leaves the centre for the toggle column. */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tree-view-guide']:is([data-guide='tee'], [data-guide='elbow'])::after {
   content: '';
   top: 50%;
@@ -569,7 +574,7 @@
  * Below the root, the connector carries on into the toggle column: under the box to its centre on
  * a branch, or across the whole column on a leaf.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tree-view-item']:not([data-indent='1'])
   [data-slot='tree-view-toggle']::before {
   content: '';
@@ -580,14 +585,14 @@
   background: linear-gradient(to right, var(--tree-line) 50%, transparent 0) 0 0 / 2px 1px repeat-x;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tree-view-item']:not([data-indent='1'])
   [data-slot='tree-view-toggle'][data-branch]::before {
   right: 50%;
 }
 
 /* An open branch drops a line from its box to its first child. */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tree-view-item'][data-expanded]
   [data-slot='tree-view-toggle']::after {
   content: '';
@@ -604,7 +609,7 @@
  * ten-pixel box; here it is drawn in pixels in a nine-pixel box, so the sign sits exactly in the
  * middle. The minus is a bar; a closed branch adds the upright of the plus.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='tree-view-chevron'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='tree-view-chevron'] {
   z-index: 1;
   box-sizing: border-box;
   width: 9px;
@@ -634,7 +639,7 @@
  * follows the square box and the round button alike, and eases to blue under the pointer. Disabled
  * boxes keep full opacity and turn flat; disabled radio buttons fade to grey.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
   border: 1px solid var(--check-edge);
   background: var(--check-face);
@@ -657,7 +662,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='radio-group-item'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='radio-group-item'] {
   box-shadow: var(--radio-well);
 
   &:not(:disabled):hover {
@@ -666,7 +671,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='checkbox']:disabled {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='checkbox']:disabled {
   border-color: var(--check-disabled-edge);
   background: var(--check-disabled-face);
   color: var(--check-mark-disabled);
@@ -674,12 +679,13 @@
   opacity: 1;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='radio-group-item']:disabled {
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='radio-group-item']:disabled {
   filter: grayscale(1);
   opacity: 0.6;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='checkbox'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='checkbox'] {
   border-radius: 0;
 }
 
@@ -691,13 +697,13 @@
  * The mixed state, which 7.css leaves out, is a square in the same colour. A consumer's own
  * indicator, passed through the slot, keeps its look.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
   width: 14px;
   height: 14px;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='checkbox-check-mark'],
     [data-slot='checkbox-mixed-mark'],
@@ -710,11 +716,11 @@
   display: none;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='checkbox-check-mark'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='checkbox-check-mark'] {
   display: none;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='checkbox']:has([data-slot='checkbox-check-mark']) {
   position: relative;
   overflow: visible;
@@ -732,13 +738,13 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='checkbox-mixed-mark'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='checkbox-mixed-mark'] {
   width: 6px;
   height: 6px;
   background: currentColor;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='radio-group-dot'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='radio-group-dot'] {
   width: 8px;
   height: 8px;
   border: 1.5px solid var(--radio-dot-edge);
@@ -753,7 +759,7 @@
  * push-button knob that lights up blue under the pointer and looks pressed while held. When on,
  * the capsule fills with Aero blue split like a push button, a shade deeper than its hover blue.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='switch'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='switch'] {
   padding: 1px;
   border: 1px solid var(--progress-edge);
   background: var(--progress-well);
@@ -775,7 +781,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='switch-thumb'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='switch-thumb'] {
   border: 1px solid var(--control-edge);
   background: var(--control-face);
   box-shadow: var(--control-rim);
@@ -804,12 +810,12 @@
  * widens over its neighbours and takes the panel's colour with no bottom edge. The list keeps no
  * stacking context of its own, so the panel can sit between resting tabs and the chosen one.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tabs']:not([data-variant='box'], [data-variant='border']) {
   gap: 0;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border']) {
   position: relative;
   align-items: flex-end;
@@ -820,7 +826,7 @@
   background: none;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border'])
   [data-slot='tabs-trigger'] {
   position: relative;
@@ -870,7 +876,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tabs-content']:not([data-variant='box'], [data-variant='border']) {
   position: relative;
   z-index: 2;
@@ -884,7 +890,7 @@
  * In a tray the tabs are flat like a toolbar's: a glossy button under the pointer, and the hovered
  * button's blue face once chosen.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tabs-list'][data-variant='box'] {
   height: auto;
   padding: 2px;
@@ -893,7 +899,7 @@
   background: color-mix(in oklab, var(--tab-panel-edge) 14%, transparent);
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tabs-list'][data-variant='box']
   [data-slot='tabs-trigger'] {
   height: auto;
@@ -918,12 +924,12 @@
 }
 
 /* On a line the chosen tab has an Aero blue bar under it, pale under the pointer. */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tabs-list'][data-variant='border'] {
   border-bottom-color: var(--tab-panel-edge);
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tabs-list'][data-variant='border']
   [data-slot='tabs-trigger'] {
   padding: 2px 10px 3px;
@@ -938,7 +944,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='tabs-list']:is([data-variant='box'], [data-variant='border'])
   [data-slot='tabs-trigger'] {
   font-weight: 400;
@@ -963,7 +969,7 @@
  * paused bar turns yellow and a failed one red, and both stand still, as in Windows; a bar without
  * a value keeps its green band whatever its status.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='progress'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='progress'] {
   box-sizing: border-box;
   height: 15px;
   border: 1px solid var(--progress-edge);
@@ -972,7 +978,7 @@
   box-shadow: var(--progress-rim);
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='progress-indicator'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='progress-indicator'] {
   position: relative;
   overflow: hidden;
   width: var(--progress-value);
@@ -1023,7 +1029,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is([data-theme='vista'], [data-theme='7']) [data-slot='progress-indicator'] {
+  :is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='progress-indicator'] {
     animation: none;
 
     &::before {
@@ -1040,7 +1046,7 @@
  * over both; the ring's mask cuts all three. With reduced motion the glint rests at lower left,
  * as in 7.css's still image.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='spinner'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='spinner'] {
   position: relative;
   isolation: isolate;
   border-radius: 50%;
@@ -1082,7 +1088,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is([data-theme='vista'], [data-theme='7']) [data-slot='spinner']::before {
+  :is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='spinner']::before {
     animation: none;
   }
 }
@@ -1094,7 +1100,7 @@
  * rounded like the others. As a link, a badge brightens under the pointer; focus draws a dotted
  * rectangle, as on buttons; an invalid one keeps its face and takes the destructive edge.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='badge'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='badge'] {
   padding: 1px 6px;
   border-radius: 3px;
   font-weight: 400;
@@ -1147,7 +1153,7 @@
  * right. Vista's tooltips had no arrow and faded in without moving, so the arrow is hidden and the
  * label only fades.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='tooltip-content'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='tooltip-content'] {
   --tw-enter-scale: 1;
   --tw-exit-scale: 1;
   --tw-enter-translate-x: 0;
@@ -1176,7 +1182,7 @@
  * edge points 7.css's balloon tail there, its long side away from the corner. vue-sonner's parts
  * carry its own attributes rather than `data-slot`.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-sonner-toast] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-sonner-toast] {
   gap: 0.625rem;
   padding: 0.75rem 0.875rem;
   border: 1px solid var(--tooltip-edge);
@@ -1324,7 +1330,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is([data-theme='vista'], [data-theme='7']) [data-sonner-toast]::before {
+  :is([data-theme='windows-vista'], [data-theme='windows-7']) [data-sonner-toast]::before {
     transition: none;
   }
 }
@@ -1339,11 +1345,11 @@
  * arrows and zooms out, as Windows 7's does, to the months and years, which grow into place. The
  * panel itself only fades in.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='date-picker-icon'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='date-picker-icon'] {
   display: none;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='date-picker-content'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='date-picker-content'] {
   --tw-enter-scale: 1;
   --tw-exit-scale: 1;
   --tw-enter-translate-y: 0;
@@ -1356,11 +1362,11 @@
   font-size: var(--control-text);
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='date-picker-calendar'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='date-picker-calendar'] {
   padding: 0.25rem 0.5rem 0.5rem;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='date-picker-header'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='date-picker-header'] {
   padding-bottom: 0.25rem;
 
   & [data-slot='date-picker-heading'] {
@@ -1409,19 +1415,19 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='date-picker-body'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='date-picker-body'] {
   margin-top: 0.25rem;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='date-picker-grid'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='date-picker-grid'] {
   width: auto;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='date-picker-periods'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='date-picker-periods'] {
   gap: 3px;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='date-picker-weekday'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='date-picker-weekday'] {
   width: auto;
   padding: 0 0 2px;
   border-bottom: 1px solid color-mix(in oklab, var(--foreground) 15%, transparent);
@@ -1430,11 +1436,11 @@
 }
 
 /* Days stand a pixel apart, so neighbouring hover and selection cells never touch. */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='date-picker-cell'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='date-picker-cell'] {
   padding: 1px;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='date-picker-day'], [data-slot='date-picker-period']) {
   width: 1.75rem;
   height: 1.25rem;
@@ -1475,19 +1481,19 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='date-picker-period'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='date-picker-period'] {
   width: auto;
   height: auto;
   margin: 0;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='date-picker-footer'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='date-picker-footer'] {
   margin-top: 0.375rem;
   padding: 0;
   border: 0;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='date-picker-today'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='date-picker-today'] {
   padding: 1px 2px;
   color: var(--link);
   font-size: var(--control-text);
@@ -1509,12 +1515,12 @@
  * upper one raising the value. Each carries the drop-down's pixel triangle, pointing its way, and
  * lights up under the pointer and presses like a push button.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='number-field-input'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='number-field-input'] {
   padding-right: 1.375rem;
   text-align: left;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='number-field-increment'], [data-slot='number-field-decrement']) {
   right: 0;
   left: auto;
@@ -1558,7 +1564,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='number-field-increment'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='number-field-increment'] {
   top: 0;
   bottom: 50%;
   border-radius: 0 3px 0 0;
@@ -1568,7 +1574,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='number-field-decrement'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='number-field-decrement'] {
   top: calc(50% - 1px);
   bottom: 0;
   border-radius: 0 0 3px 0;
@@ -1582,10 +1588,10 @@
  * Sliders, after 7.css's track bar: a three-pixel channel shaded along its top and right, with no
  * fill, and 7.css's pointer thumb pointing down at it, or right on a vertical slider; with
  * `indicator="box"` the thumb is 7.css's box indicator. The thumbs are 7.css's artwork in
- * `images/vista/` (MIT), blue under the pointer and while dragged. Focus draws the dotted rectangle
- * around the whole control.
+ * `images/windows-vista/` (MIT), blue under the pointer and while dragged. Focus draws the dotted
+ * rectangle around the whole control.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='slider'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='slider'] {
   &:has([data-slot='slider-thumb']:focus-visible) {
     outline: 1px dotted var(--foreground);
     outline-offset: 2px;
@@ -1600,7 +1606,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='slider-track'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='slider-track'] {
   box-sizing: border-box;
   overflow: visible;
   border: 0;
@@ -1625,15 +1631,15 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='slider-range'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='slider-range'] {
   display: none;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='slider-thumb'] {
-  --vista-thumb: url('../images/vista/slider-thumb.png');
-  --vista-thumb-hover: url('../images/vista/slider-thumb-hover.png');
-  --vista-thumb-pressed: url('../images/vista/slider-thumb-pressed.png');
-  --vista-thumb-disabled: url('../images/vista/slider-thumb-disabled.png');
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='slider-thumb'] {
+  --vista-thumb: url('../images/windows-vista/slider-thumb.png');
+  --vista-thumb-hover: url('../images/windows-vista/slider-thumb-hover.png');
+  --vista-thumb-pressed: url('../images/windows-vista/slider-thumb-pressed.png');
+  --vista-thumb-disabled: url('../images/windows-vista/slider-thumb-disabled.png');
 
   width: 10px;
   height: 18px;
@@ -1659,28 +1665,28 @@
 
   &[data-orientation='vertical'],
   [data-orientation='vertical'] > & {
-    --vista-thumb: url('../images/vista/slider-thumb-vertical.png');
-    --vista-thumb-hover: url('../images/vista/slider-thumb-vertical-hover.png');
-    --vista-thumb-pressed: url('../images/vista/slider-thumb-vertical-pressed.png');
-    --vista-thumb-disabled: url('../images/vista/slider-thumb-vertical-disabled.png');
+    --vista-thumb: url('../images/windows-vista/slider-thumb-vertical.png');
+    --vista-thumb-hover: url('../images/windows-vista/slider-thumb-vertical-hover.png');
+    --vista-thumb-pressed: url('../images/windows-vista/slider-thumb-vertical-pressed.png');
+    --vista-thumb-disabled: url('../images/windows-vista/slider-thumb-vertical-disabled.png');
 
     width: 18px;
     height: 10px;
   }
 
   &[data-indicator='box'] {
-    --vista-thumb: url('../images/vista/slider-thumb-box.png');
-    --vista-thumb-hover: url('../images/vista/slider-thumb-box-hover.png');
-    --vista-thumb-pressed: url('../images/vista/slider-thumb-box-pressed.png');
-    --vista-thumb-disabled: url('../images/vista/slider-thumb-box-disabled.png');
+    --vista-thumb: url('../images/windows-vista/slider-thumb-box.png');
+    --vista-thumb-hover: url('../images/windows-vista/slider-thumb-box-hover.png');
+    --vista-thumb-pressed: url('../images/windows-vista/slider-thumb-box-pressed.png');
+    --vista-thumb-disabled: url('../images/windows-vista/slider-thumb-box-disabled.png');
   }
 
   &[data-indicator='box'][data-orientation='vertical'],
   [data-orientation='vertical'] > &[data-indicator='box'] {
-    --vista-thumb: url('../images/vista/slider-thumb-box-vertical.png');
-    --vista-thumb-hover: url('../images/vista/slider-thumb-box-vertical-hover.png');
-    --vista-thumb-pressed: url('../images/vista/slider-thumb-box-vertical-pressed.png');
-    --vista-thumb-disabled: url('../images/vista/slider-thumb-box-vertical-disabled.png');
+    --vista-thumb: url('../images/windows-vista/slider-thumb-box-vertical.png');
+    --vista-thumb-hover: url('../images/windows-vista/slider-thumb-box-vertical-hover.png');
+    --vista-thumb-pressed: url('../images/windows-vista/slider-thumb-box-vertical-pressed.png');
+    --vista-thumb-disabled: url('../images/windows-vista/slider-thumb-box-vertical-disabled.png');
   }
 }
 
@@ -1690,7 +1696,7 @@
  * column, and every row's text starts after it; an item's leading icon sits in the column.
  * Highlighted rows are rounded glassy pills with the text keeping its colour.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='select-content'],
     [data-slot='dropdown-menu-content'],
@@ -1711,7 +1717,7 @@
   backdrop-filter: var(--menu-backdrop);
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-content'],
     [data-slot='menubar-content'],
@@ -1732,7 +1738,7 @@
   pointer-events: none;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='select-viewport'], [data-slot='combobox-viewport']) {
   padding: 0;
 }
@@ -1741,7 +1747,7 @@
  * Vista's menus fade in and out where they open, without growing or sliding. A submenu opens over
  * the edge of its menu, its first row level with the row that opened it, as Windows places one.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-content'],
     [data-slot='menubar-content'],
@@ -1758,7 +1764,7 @@
   --tw-exit-translate-y: 0;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-sub-content'],
     [data-slot='menubar-sub-content'],
@@ -1777,7 +1783,7 @@
  * Rows keep room on the right for a submenu arrow, so all labels end in line. A row whose submenu
  * is open stays highlighted while the pointer moves into the submenu.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-item'],
     [data-slot='menubar-item'],
@@ -1813,7 +1819,7 @@
 }
 
 /* An item's leading icon sits centred in the icon column. */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-item'],
     [data-slot='menubar-item'],
@@ -1830,13 +1836,13 @@
 }
 
 /* Headings and the consumer's own rows also start after the icon column. */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-label'],
     [data-slot='menubar-label'],
     [data-slot='context-menu-label']
   ),
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-content'],
     [data-slot='menubar-content'],
@@ -1849,7 +1855,7 @@
  * The chosen radio row, after 7.css: a framed glass cell fills the icon column's square with an
  * indigo jewel at its centre. A checked option takes the same cell around a tick.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
     [data-slot='menubar-radio-item'],
@@ -1870,7 +1876,7 @@
   translate: 0 -50%;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-radio-indicator'],
     [data-slot='menubar-radio-indicator'],
@@ -1887,7 +1893,7 @@
  * The tick is Windows' menu check, seven pixels square, and a submenu's arrow is Windows' small
  * solid triangle. Both are masks in the row's text colour.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-check'],
     [data-slot='menubar-check'],
@@ -1904,7 +1910,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-sub-arrow'],
     [data-slot='menubar-sub-arrow'],
@@ -1926,7 +1932,7 @@
 }
 
 /* Shortcuts are plain text in the row's colour, in their own column after the label. */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-shortcut'],
     [data-slot='menubar-shortcut'],
@@ -1938,7 +1944,7 @@
   letter-spacing: normal;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-radio-dot'],
     [data-slot='menubar-radio-dot'],
@@ -1952,7 +1958,7 @@
 }
 
 /* Group headings read as Vista's main-instruction blue. */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-label'],
     [data-slot='menubar-label'],
@@ -1969,7 +1975,7 @@
  * A heading that carries an avatar is the account the menu belongs to: it becomes a glass band,
  * like the top of the Start menu, with glowing text and a framed picture.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
   position: relative;
   margin: -2px -2px 2px;
@@ -1995,7 +2001,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='dropdown-menu-label']:has([data-slot='avatar'])
   + [data-slot='dropdown-menu-separator'] {
   display: none;
@@ -2005,7 +2011,7 @@
  * Separators are etched, after 7.css: a shaded line over a lit one, starting after the icon
  * column.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='dropdown-menu-separator'],
     [data-slot='menubar-separator'],
@@ -2021,7 +2027,7 @@
   );
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='select-separator'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='select-separator'] {
   margin-left: 0;
 }
 
@@ -2031,7 +2037,7 @@
  * groups, so a separator before a labelled group is dropped, and the heading keeps a little more
  * room above than below.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='select-label'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='select-label'] {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -2045,18 +2051,18 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='select-group']:not(:first-child) > [data-slot='select-label'] {
   padding-top: 6px;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='select-separator']:has(+ [data-slot='select-group'] > [data-slot='select-label']) {
   display: none;
 }
 
 /* Segments are toolbar buttons: flat at rest, a blue pill on hover, pressed when chosen. */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='dropdown-menu-radio-item'][data-appearance='segment'] {
   border: 1px solid transparent;
   border-radius: 3px;
@@ -2082,7 +2088,7 @@
  * list box: white, with a thin grey-blue edge, a short shadow, no padding, and rows highlighted in
  * solid selection blue.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='select-content'], [data-slot='combobox-content']) {
   padding: 1px;
   border-color: var(--dropdown-list-edge);
@@ -2096,7 +2102,7 @@
  * The combobox places its list four pixels off the field rather than shifting it, so `translate`
  * cannot take the gap back: a negative margin on the field's side does.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='combobox-content'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='combobox-content'] {
   &[data-side='bottom'] {
     margin-top: -4px;
   }
@@ -2106,7 +2112,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='select-item'], [data-slot='combobox-item']) {
   min-height: 0;
   padding: 2px;
@@ -2133,17 +2139,17 @@
 }
 
 /* A long list scrolls with the Vista scroll bar instead of scroll arrows. */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='select-scroll-up-button'], [data-slot='select-scroll-down-button']) {
   display: none;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-reka-select-viewport] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-reka-select-viewport] {
   scrollbar-width: auto;
 }
 
-[data-theme='vista'] [data-reka-select-viewport]::-webkit-scrollbar,
-[data-theme='7'] [data-reka-select-viewport]::-webkit-scrollbar {
+[data-theme='windows-vista'] [data-reka-select-viewport]::-webkit-scrollbar,
+[data-theme='windows-7'] [data-reka-select-viewport]::-webkit-scrollbar {
   display: block;
 }
 
@@ -2151,7 +2157,7 @@
  * The combobox's search box is a 7.css text box at the top of the list, with the magnifier
  * inside it.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='combobox-search'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='combobox-search'] {
   margin: 2px 2px 3px;
   padding-inline: 4px;
   border: 1px solid;
@@ -2181,7 +2187,7 @@
  * bar for the buttons, and a wide shadow all round. The glass is painted under the frame's
  * borders, the body in the padding box.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
   --vista-frame: 0.4375rem;
   --vista-caption: 1.875rem;
@@ -2206,7 +2212,7 @@
  * capsule rather than a halo around each letter. The title shrinks to its text, padded by the
  * glow's reach and pulled back by as much, and the capsule is blurred inside that padding.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
   --vista-glow-reach: 10px;
 
@@ -2239,7 +2245,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
   margin: 0.5rem calc(1px - 1.5rem) calc(1px - 1.5rem);
   padding: 0.75rem calc(1.5rem - 1px);
@@ -2251,12 +2257,12 @@
  * A window keeps its buttons in a row at its end and its text to the left however narrow the
  * screen, where shadcn stacks the buttons and centres the text.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='alert-dialog-header'], [data-slot='dialog-header']) {
   text-align: start;
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
   flex-direction: row;
   justify-content: flex-end;
@@ -2268,7 +2274,7 @@
  * dark red. It glows under the pointer, fading as Vista's caption buttons did, and darkens while
  * pressed.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='dialog-close-button'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='dialog-close-button'] {
   top: calc(0px - var(--vista-caption));
   right: calc(5px - var(--vista-frame));
   width: 43px;
@@ -2313,7 +2319,7 @@
  * size and regular weight. Nested sets nest their boxes; a set without a legend stays an open
  * column. Fields stack as densely as in 7.css's group.
  */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='field-set']:has(> [data-slot='field-legend']) {
   padding: 0.5rem 0.625rem 0.625rem;
   border: 1px solid var(--groupbox-edge);
@@ -2321,11 +2327,11 @@
   box-shadow: var(--groupbox-rim);
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='field-set'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='field-set'] {
   gap: 0.375rem;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='field-legend'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='field-legend'] {
   margin-bottom: 0.25rem;
   padding-inline: 2px;
   font-size: var(--control-text);
@@ -2334,7 +2340,7 @@
 }
 
 /* Separators and rules between fields take the group box's edge. */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='field-separator-line'], [data-slot='separator']) {
   background: var(--groupbox-edge);
 }
@@ -2345,106 +2351,106 @@
  * only their arrows at rest and become buttons under the pointer. Chrome ignores a scroll bar
  * part's state (`:vertical`, `:start`, `:hover`…) behind `:is()`, so these rules name each theme.
  */
-[data-theme='vista']::-webkit-scrollbar,
-[data-theme='vista'] ::-webkit-scrollbar,
-[data-theme='7']::-webkit-scrollbar,
-[data-theme='7'] ::-webkit-scrollbar {
+[data-theme='windows-vista']::-webkit-scrollbar,
+[data-theme='windows-vista'] ::-webkit-scrollbar,
+[data-theme='windows-7']::-webkit-scrollbar,
+[data-theme='windows-7'] ::-webkit-scrollbar {
   width: 16px;
   height: 17px;
 }
 
-[data-theme='vista']::-webkit-scrollbar-track:vertical,
-[data-theme='7']::-webkit-scrollbar-track:vertical,
-[data-theme='vista'] ::-webkit-scrollbar-track:vertical,
-[data-theme='7'] ::-webkit-scrollbar-track:vertical {
+[data-theme='windows-vista']::-webkit-scrollbar-track:vertical,
+[data-theme='windows-7']::-webkit-scrollbar-track:vertical,
+[data-theme='windows-vista'] ::-webkit-scrollbar-track:vertical,
+[data-theme='windows-7'] ::-webkit-scrollbar-track:vertical {
   background: var(--scrollbar-track);
 }
 
-[data-theme='vista']::-webkit-scrollbar-track:horizontal,
-[data-theme='7']::-webkit-scrollbar-track:horizontal,
-[data-theme='vista'] ::-webkit-scrollbar-track:horizontal,
-[data-theme='7'] ::-webkit-scrollbar-track:horizontal {
+[data-theme='windows-vista']::-webkit-scrollbar-track:horizontal,
+[data-theme='windows-7']::-webkit-scrollbar-track:horizontal,
+[data-theme='windows-vista'] ::-webkit-scrollbar-track:horizontal,
+[data-theme='windows-7'] ::-webkit-scrollbar-track:horizontal {
   background: var(--scrollbar-track-horizontal);
 }
 
-[data-theme='vista']::-webkit-scrollbar-thumb,
-[data-theme='7']::-webkit-scrollbar-thumb,
-[data-theme='vista'] ::-webkit-scrollbar-thumb,
-[data-theme='7'] ::-webkit-scrollbar-thumb {
+[data-theme='windows-vista']::-webkit-scrollbar-thumb,
+[data-theme='windows-7']::-webkit-scrollbar-thumb,
+[data-theme='windows-vista'] ::-webkit-scrollbar-thumb,
+[data-theme='windows-7'] ::-webkit-scrollbar-thumb {
   border: 1px solid var(--scrollbar-edge);
   border-radius: 3px;
   box-shadow: var(--control-rim);
 }
 
-[data-theme='vista']::-webkit-scrollbar-thumb:vertical,
-[data-theme='7']::-webkit-scrollbar-thumb:vertical,
-[data-theme='vista'] ::-webkit-scrollbar-thumb:vertical,
-[data-theme='7'] ::-webkit-scrollbar-thumb:vertical {
+[data-theme='windows-vista']::-webkit-scrollbar-thumb:vertical,
+[data-theme='windows-7']::-webkit-scrollbar-thumb:vertical,
+[data-theme='windows-vista'] ::-webkit-scrollbar-thumb:vertical,
+[data-theme='windows-7'] ::-webkit-scrollbar-thumb:vertical {
   background: var(--scrollbar-grip), var(--scrollbar-thumb);
 }
 
-[data-theme='vista']::-webkit-scrollbar-thumb:vertical:hover,
-[data-theme='7']::-webkit-scrollbar-thumb:vertical:hover,
-[data-theme='vista'] ::-webkit-scrollbar-thumb:vertical:hover,
-[data-theme='7'] ::-webkit-scrollbar-thumb:vertical:hover {
+[data-theme='windows-vista']::-webkit-scrollbar-thumb:vertical:hover,
+[data-theme='windows-7']::-webkit-scrollbar-thumb:vertical:hover,
+[data-theme='windows-vista'] ::-webkit-scrollbar-thumb:vertical:hover,
+[data-theme='windows-7'] ::-webkit-scrollbar-thumb:vertical:hover {
   border-color: var(--control-edge-hover);
   background: var(--scrollbar-grip), var(--scrollbar-thumb-hover);
 }
 
-[data-theme='vista']::-webkit-scrollbar-thumb:vertical:active,
-[data-theme='7']::-webkit-scrollbar-thumb:vertical:active,
-[data-theme='vista'] ::-webkit-scrollbar-thumb:vertical:active,
-[data-theme='7'] ::-webkit-scrollbar-thumb:vertical:active {
+[data-theme='windows-vista']::-webkit-scrollbar-thumb:vertical:active,
+[data-theme='windows-7']::-webkit-scrollbar-thumb:vertical:active,
+[data-theme='windows-vista'] ::-webkit-scrollbar-thumb:vertical:active,
+[data-theme='windows-7'] ::-webkit-scrollbar-thumb:vertical:active {
   border-color: var(--control-edge-pressed);
   background: var(--scrollbar-grip), var(--scrollbar-thumb-pressed);
 }
 
-[data-theme='vista']::-webkit-scrollbar-thumb:horizontal,
-[data-theme='7']::-webkit-scrollbar-thumb:horizontal,
-[data-theme='vista'] ::-webkit-scrollbar-thumb:horizontal,
-[data-theme='7'] ::-webkit-scrollbar-thumb:horizontal {
+[data-theme='windows-vista']::-webkit-scrollbar-thumb:horizontal,
+[data-theme='windows-7']::-webkit-scrollbar-thumb:horizontal,
+[data-theme='windows-vista'] ::-webkit-scrollbar-thumb:horizontal,
+[data-theme='windows-7'] ::-webkit-scrollbar-thumb:horizontal {
   background: var(--scrollbar-grip-horizontal), var(--scrollbar-thumb-horizontal);
 }
 
-[data-theme='vista']::-webkit-scrollbar-thumb:horizontal:hover,
-[data-theme='7']::-webkit-scrollbar-thumb:horizontal:hover,
-[data-theme='vista'] ::-webkit-scrollbar-thumb:horizontal:hover,
-[data-theme='7'] ::-webkit-scrollbar-thumb:horizontal:hover {
+[data-theme='windows-vista']::-webkit-scrollbar-thumb:horizontal:hover,
+[data-theme='windows-7']::-webkit-scrollbar-thumb:horizontal:hover,
+[data-theme='windows-vista'] ::-webkit-scrollbar-thumb:horizontal:hover,
+[data-theme='windows-7'] ::-webkit-scrollbar-thumb:horizontal:hover {
   border-color: var(--control-edge-hover);
   background: var(--scrollbar-grip-horizontal), var(--scrollbar-thumb-hover-horizontal);
 }
 
-[data-theme='vista']::-webkit-scrollbar-thumb:horizontal:active,
-[data-theme='7']::-webkit-scrollbar-thumb:horizontal:active,
-[data-theme='vista'] ::-webkit-scrollbar-thumb:horizontal:active,
-[data-theme='7'] ::-webkit-scrollbar-thumb:horizontal:active {
+[data-theme='windows-vista']::-webkit-scrollbar-thumb:horizontal:active,
+[data-theme='windows-7']::-webkit-scrollbar-thumb:horizontal:active,
+[data-theme='windows-vista'] ::-webkit-scrollbar-thumb:horizontal:active,
+[data-theme='windows-7'] ::-webkit-scrollbar-thumb:horizontal:active {
   border-color: var(--control-edge-pressed);
   background: var(--scrollbar-grip-horizontal), var(--scrollbar-thumb-pressed-horizontal);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button,
-[data-theme='7']::-webkit-scrollbar-button,
-[data-theme='vista'] ::-webkit-scrollbar-button,
-[data-theme='7'] ::-webkit-scrollbar-button {
+[data-theme='windows-vista']::-webkit-scrollbar-button,
+[data-theme='windows-7']::-webkit-scrollbar-button,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button,
+[data-theme='windows-7'] ::-webkit-scrollbar-button {
   display: none;
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:vertical:start:decrement,
-[data-theme='7']::-webkit-scrollbar-button:vertical:start:decrement,
-[data-theme='vista'] ::-webkit-scrollbar-button:vertical:start:decrement,
-[data-theme='7'] ::-webkit-scrollbar-button:vertical:start:decrement,
-[data-theme='vista']::-webkit-scrollbar-button:vertical:end:increment,
-[data-theme='7']::-webkit-scrollbar-button:vertical:end:increment,
-[data-theme='vista'] ::-webkit-scrollbar-button:vertical:end:increment,
-[data-theme='7'] ::-webkit-scrollbar-button:vertical:end:increment,
-[data-theme='vista']::-webkit-scrollbar-button:horizontal:start:decrement,
-[data-theme='7']::-webkit-scrollbar-button:horizontal:start:decrement,
-[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:start:decrement,
-[data-theme='7'] ::-webkit-scrollbar-button:horizontal:start:decrement,
-[data-theme='vista']::-webkit-scrollbar-button:horizontal:end:increment,
-[data-theme='7']::-webkit-scrollbar-button:horizontal:end:increment,
-[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:end:increment,
-[data-theme='7'] ::-webkit-scrollbar-button:horizontal:end:increment {
+[data-theme='windows-vista']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-7']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-vista']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-7']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-vista']::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-7']::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-vista']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='windows-7']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:horizontal:end:increment {
   display: block;
   width: 16px;
   height: 17px;
@@ -2452,133 +2458,133 @@
   border-radius: 3px;
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:hover,
-[data-theme='7']::-webkit-scrollbar-button:hover,
-[data-theme='vista'] ::-webkit-scrollbar-button:hover,
-[data-theme='7'] ::-webkit-scrollbar-button:hover {
+[data-theme='windows-vista']::-webkit-scrollbar-button:hover,
+[data-theme='windows-7']::-webkit-scrollbar-button:hover,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:hover,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:hover {
   border-color: var(--control-edge-hover);
   box-shadow: var(--control-rim);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:active,
-[data-theme='7']::-webkit-scrollbar-button:active,
-[data-theme='vista'] ::-webkit-scrollbar-button:active,
-[data-theme='7'] ::-webkit-scrollbar-button:active {
+[data-theme='windows-vista']::-webkit-scrollbar-button:active,
+[data-theme='windows-7']::-webkit-scrollbar-button:active,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:active,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:active {
   border-color: var(--control-edge-pressed);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:vertical:start:decrement,
-[data-theme='7']::-webkit-scrollbar-button:vertical:start:decrement,
-[data-theme='vista'] ::-webkit-scrollbar-button:vertical:start:decrement,
-[data-theme='7'] ::-webkit-scrollbar-button:vertical:start:decrement {
+[data-theme='windows-vista']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-7']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:vertical:start:decrement {
   background:
     var(--scrollbar-arrow-up) center no-repeat,
     var(--scrollbar-track);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:vertical:start:decrement:hover,
-[data-theme='7']::-webkit-scrollbar-button:vertical:start:decrement:hover,
-[data-theme='vista'] ::-webkit-scrollbar-button:vertical:start:decrement:hover,
-[data-theme='7'] ::-webkit-scrollbar-button:vertical:start:decrement:hover {
+[data-theme='windows-vista']::-webkit-scrollbar-button:vertical:start:decrement:hover,
+[data-theme='windows-7']::-webkit-scrollbar-button:vertical:start:decrement:hover,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:vertical:start:decrement:hover,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:vertical:start:decrement:hover {
   background:
     var(--scrollbar-arrow-up) center no-repeat,
     var(--scrollbar-thumb-hover);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:vertical:start:decrement:active,
-[data-theme='7']::-webkit-scrollbar-button:vertical:start:decrement:active,
-[data-theme='vista'] ::-webkit-scrollbar-button:vertical:start:decrement:active,
-[data-theme='7'] ::-webkit-scrollbar-button:vertical:start:decrement:active {
+[data-theme='windows-vista']::-webkit-scrollbar-button:vertical:start:decrement:active,
+[data-theme='windows-7']::-webkit-scrollbar-button:vertical:start:decrement:active,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:vertical:start:decrement:active,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:vertical:start:decrement:active {
   background:
     var(--scrollbar-arrow-up) center no-repeat,
     var(--scrollbar-thumb-pressed);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:vertical:end:increment,
-[data-theme='7']::-webkit-scrollbar-button:vertical:end:increment,
-[data-theme='vista'] ::-webkit-scrollbar-button:vertical:end:increment,
-[data-theme='7'] ::-webkit-scrollbar-button:vertical:end:increment {
+[data-theme='windows-vista']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-7']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:vertical:end:increment {
   background:
     var(--scrollbar-arrow-down) center no-repeat,
     var(--scrollbar-track);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:vertical:end:increment:hover,
-[data-theme='7']::-webkit-scrollbar-button:vertical:end:increment:hover,
-[data-theme='vista'] ::-webkit-scrollbar-button:vertical:end:increment:hover,
-[data-theme='7'] ::-webkit-scrollbar-button:vertical:end:increment:hover {
+[data-theme='windows-vista']::-webkit-scrollbar-button:vertical:end:increment:hover,
+[data-theme='windows-7']::-webkit-scrollbar-button:vertical:end:increment:hover,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:vertical:end:increment:hover,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:vertical:end:increment:hover {
   background:
     var(--scrollbar-arrow-down) center no-repeat,
     var(--scrollbar-thumb-hover);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:vertical:end:increment:active,
-[data-theme='7']::-webkit-scrollbar-button:vertical:end:increment:active,
-[data-theme='vista'] ::-webkit-scrollbar-button:vertical:end:increment:active,
-[data-theme='7'] ::-webkit-scrollbar-button:vertical:end:increment:active {
+[data-theme='windows-vista']::-webkit-scrollbar-button:vertical:end:increment:active,
+[data-theme='windows-7']::-webkit-scrollbar-button:vertical:end:increment:active,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:vertical:end:increment:active,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:vertical:end:increment:active {
   background:
     var(--scrollbar-arrow-down) center no-repeat,
     var(--scrollbar-thumb-pressed);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:horizontal:start:decrement,
-[data-theme='7']::-webkit-scrollbar-button:horizontal:start:decrement,
-[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:start:decrement,
-[data-theme='7'] ::-webkit-scrollbar-button:horizontal:start:decrement {
+[data-theme='windows-vista']::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-7']::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:horizontal:start:decrement {
   background:
     var(--scrollbar-arrow-left) center no-repeat,
     var(--scrollbar-track-horizontal);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:horizontal:start:decrement:hover,
-[data-theme='7']::-webkit-scrollbar-button:horizontal:start:decrement:hover,
-[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:start:decrement:hover,
-[data-theme='7'] ::-webkit-scrollbar-button:horizontal:start:decrement:hover {
+[data-theme='windows-vista']::-webkit-scrollbar-button:horizontal:start:decrement:hover,
+[data-theme='windows-7']::-webkit-scrollbar-button:horizontal:start:decrement:hover,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:horizontal:start:decrement:hover,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:horizontal:start:decrement:hover {
   background:
     var(--scrollbar-arrow-left) center no-repeat,
     var(--scrollbar-thumb-hover-horizontal);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:horizontal:start:decrement:active,
-[data-theme='7']::-webkit-scrollbar-button:horizontal:start:decrement:active,
-[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:start:decrement:active,
-[data-theme='7'] ::-webkit-scrollbar-button:horizontal:start:decrement:active {
+[data-theme='windows-vista']::-webkit-scrollbar-button:horizontal:start:decrement:active,
+[data-theme='windows-7']::-webkit-scrollbar-button:horizontal:start:decrement:active,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:horizontal:start:decrement:active,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:horizontal:start:decrement:active {
   background:
     var(--scrollbar-arrow-left) center no-repeat,
     var(--scrollbar-thumb-pressed-horizontal);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:horizontal:end:increment,
-[data-theme='7']::-webkit-scrollbar-button:horizontal:end:increment,
-[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:end:increment,
-[data-theme='7'] ::-webkit-scrollbar-button:horizontal:end:increment {
+[data-theme='windows-vista']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='windows-7']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:horizontal:end:increment {
   background:
     var(--scrollbar-arrow-right) center no-repeat,
     var(--scrollbar-track-horizontal);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:horizontal:end:increment:hover,
-[data-theme='7']::-webkit-scrollbar-button:horizontal:end:increment:hover,
-[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:end:increment:hover,
-[data-theme='7'] ::-webkit-scrollbar-button:horizontal:end:increment:hover {
+[data-theme='windows-vista']::-webkit-scrollbar-button:horizontal:end:increment:hover,
+[data-theme='windows-7']::-webkit-scrollbar-button:horizontal:end:increment:hover,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:horizontal:end:increment:hover,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:horizontal:end:increment:hover {
   background:
     var(--scrollbar-arrow-right) center no-repeat,
     var(--scrollbar-thumb-hover-horizontal);
 }
 
-[data-theme='vista']::-webkit-scrollbar-button:horizontal:end:increment:active,
-[data-theme='7']::-webkit-scrollbar-button:horizontal:end:increment:active,
-[data-theme='vista'] ::-webkit-scrollbar-button:horizontal:end:increment:active,
-[data-theme='7'] ::-webkit-scrollbar-button:horizontal:end:increment:active {
+[data-theme='windows-vista']::-webkit-scrollbar-button:horizontal:end:increment:active,
+[data-theme='windows-7']::-webkit-scrollbar-button:horizontal:end:increment:active,
+[data-theme='windows-vista'] ::-webkit-scrollbar-button:horizontal:end:increment:active,
+[data-theme='windows-7'] ::-webkit-scrollbar-button:horizontal:end:increment:active {
   background:
     var(--scrollbar-arrow-right) center no-repeat,
     var(--scrollbar-thumb-pressed-horizontal);
 }
 
-[data-theme='vista']::-webkit-scrollbar-corner,
-[data-theme='7']::-webkit-scrollbar-corner,
-[data-theme='vista'] ::-webkit-scrollbar-corner,
-[data-theme='7'] ::-webkit-scrollbar-corner {
+[data-theme='windows-vista']::-webkit-scrollbar-corner,
+[data-theme='windows-7']::-webkit-scrollbar-corner,
+[data-theme='windows-vista'] ::-webkit-scrollbar-corner,
+[data-theme='windows-7'] ::-webkit-scrollbar-corner {
   background: var(--background);
 }
 
@@ -2588,11 +2594,13 @@
  * with it for a jump to the first message.
  */
 /* It keeps floating over the thread, which the push buttons' own positioning would undo. */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='message-scroller-button'][data-direction] {
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='message-scroller-button'][data-direction] {
   position: absolute;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='message-scroller-button'] svg {
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='message-scroller-button'] svg {
   width: 17px;
   height: 17px;
   background: var(--scrollbar-arrow-down) center / 17px 17px no-repeat;
@@ -2604,7 +2612,7 @@
  * comes back in place of the scroll area's drawn one, which reka hides, and of the message
  * scroller's thin one.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='scroll-area-viewport'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='scroll-area-viewport'] {
   scrollbar-width: auto;
 
   &::-webkit-scrollbar {
@@ -2612,18 +2620,19 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='scroll-area-scrollbar'], [data-slot='scroll-area-corner']) {
   display: none;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='message-scroller-viewport'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='message-scroller-viewport'] {
   scrollbar-width: auto;
   scrollbar-color: auto;
 }
 
 /* Button groups: neighbours share one edge, as on Vista's split buttons. */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='button-group'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='button-group'] {
   --button-group-overlap: 1px;
 
   /* The gloss and its fades are drawn on layers of their own, which follow the joined corners. */
@@ -2635,7 +2644,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='button-group-text'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='button-group-text'] {
   border: 1px solid var(--rule);
   font-weight: 400;
   box-shadow: none;
@@ -2645,7 +2654,7 @@
  * Keys, after the caps of Vista's on-screen keyboard: the push button's two-tone gloss with its
  * white rim, standing on a short shadow.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='kbd'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='kbd'] {
   height: 1.25rem;
   min-width: 1.375rem;
   padding: 0 5px 1px;
@@ -2673,7 +2682,7 @@
 }
 
 /* A key at the end of a field stays inside its edge. */
-:is([data-theme='vista'], [data-theme='7'])
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='input-group']
   [data-slot='input-group-addon']:has(> kbd) {
   margin-inline: 0;
@@ -2686,7 +2695,7 @@
  * hangs from its title; its margins take back the gap and the shift that the component leaves for
  * floating panels.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='menubar'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='menubar'] {
   gap: 0;
   height: auto;
   padding: 1px;
@@ -2695,7 +2704,7 @@
   background: var(--menu-bar-face);
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='menubar-trigger'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='menubar-trigger'] {
   min-height: 1.375rem;
   padding: 0.0625rem 0.5rem;
   border: 1px solid transparent;
@@ -2710,7 +2719,7 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='menubar-content'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='menubar-content'] {
   margin-block: -8px;
   margin-inline-start: 4px;
 }

@@ -1995,10 +1995,10 @@
 }
 
 /*
- * A select's groups take the group headers of the Vista theme, which the native drop-down never
- * had: the heading in the heading blue, flush with the rows below it, runs on into a thin blue
- * line. XP draws the line solid, without Vista's fade. The headings divide the groups, so there is
- * no rule between them, and a later group keeps a little more room above its heading.
+ * A select's groups take the group headers of the Windows Vista theme, which the native drop-down
+ * never had: the heading in the heading blue, flush with the rows below it, runs on into a thin
+ * blue line. XP draws the line solid, without Vista's fade. The headings divide the groups, so
+ * there is no rule between them, and a later group keeps a little more room above its heading.
  */
 [data-theme='windows-xp'] [data-slot='select-label'] {
   display: flex;

@@ -1,14 +1,14 @@
 # Third-party notices
 
-`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its Windows XP, Vista, Windows
-7, Windows 98 and System themes are recreations built on the work of the projects below, whose
-authors we thank. Each project is MIT licensed and its notice follows, as its licence requires; the
-fonts the System theme bundles are under Creative Commons Attribution and are credited in its
-section. The Windows Phone theme is North Foundry's own recreation, drawn after Windows Phone 8's
-published theme resources, and contains no third-party code or artwork; it bundles no font and names
-Segoe WP only as a font an app may already have. The MiniDisc theme is North Foundry's own design,
-after the industrial design of portable MiniDisc recorders; its seven-segment face, NF Segment, was
-drawn for North Foundry. Its display is set in Perfect DOS VGA 437 by Zeh Fernando
+`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its Windows XP, Windows Vista,
+Windows 7, Windows 98 and System themes are recreations built on the work of the projects below,
+whose authors we thank. Each project is MIT licensed and its notice follows, as its licence
+requires; the fonts the System theme bundles are under Creative Commons Attribution and are credited
+in its section. The Windows Phone theme is North Foundry's own recreation, drawn after Windows Phone
+8's published theme resources, and contains no third-party code or artwork; it bundles no font and
+names Segoe WP only as a font an app may already have. The MiniDisc theme is North Foundry's own
+design, after the industrial design of portable MiniDisc recorders; its seven-segment face, NF
+Segment, was drawn for North Foundry. Its display is set in Perfect DOS VGA 437 by Zeh Fernando
 ([zeh.dev](http://zeh.dev)), offered as a free font on
 [dafont](https://www.dafont.com/perfect-dos-vga-437.font); the package bundles the copy that comes
 with XP.css, whose notice is below. The KITT theme is North Foundry's own design, after the
@@ -61,15 +61,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   whose notice is above.
 - Project: [7.css](https://github.com/khang-nd/7.css) 0.21.1,
   [khang-nd.github.io/7.css](https://khang-nd.github.io/7.css/).
-- Used in: `src/styles/themes/vista.css` and `src/styles/themes/vista-chrome.css`, whose push
-  buttons, fields, check boxes, radio buttons, drop-downs, combo boxes, lists, menus, sliders,
-  scroll bars, tabs, progress bars and dialogs copy its values, as tooltips and toasts copy its
-  balloon's; the Vista families and shadows in `src/styles/primitives.css`; and its slider thumbs,
-  scroll-bar grips and scroll-bar arrows in `src/styles/images/vista/`, copied or turned for
-  vertical use, with its licence beside them. The Windows 7 theme shares all of this, and
-  `src/styles/themes/7.css` and `src/styles/themes/7-chrome.css` copy the values of its caption
-  close button and its Sky glass blue; the reds and yellows of that button are the `ember`,
-  `citron` and `red-750` steps in `src/styles/primitives.css`.
+- Used in: `src/styles/themes/windows-vista.css` and `src/styles/themes/windows-vista-chrome.css`,
+  whose push buttons, fields, check boxes, radio buttons, drop-downs, combo boxes, lists, menus,
+  sliders, scroll bars, tabs, progress bars and dialogs copy its values, as tooltips and toasts copy
+  its balloon's; the Vista families and shadows in `src/styles/primitives.css`; and its slider
+  thumbs, scroll-bar grips and scroll-bar arrows in `src/styles/images/windows-vista/`, copied or
+  turned for vertical use, with its licence beside them. The Windows 7 theme shares all of this, and
+  `src/styles/themes/windows-7.css` and `src/styles/themes/windows-7-chrome.css` copy the values of
+  its caption close button and its Sky glass blue; the reds and yellows of that button are the
+  `ember`, `citron` and `red-750` steps in `src/styles/primitives.css`.
 - Not from 7.css: the Vista switch, which neither 7.css nor Windows Vista has, is North Foundry's
   own design. The Vista spinner is North Foundry's own drawing, in CSS gradients, of Windows 7's
   busy pointer: its colours are sampled from 7.css's copy of the pointer, but none of its artwork

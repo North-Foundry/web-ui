@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * A progress bar: how much of a task is done, or a sweeping bar while the amount is unknown.
- * `status` marks a paused or failed task; the Vista theme paints those bars yellow and red.
+ * `status` marks a paused or failed task; the Windows Vista theme paints those bars yellow and red.
  */
 import { reactiveOmit } from '@vueuse/core';
 import type { ProgressRootProps } from 'reka-ui';

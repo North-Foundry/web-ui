@@ -63,9 +63,10 @@
   --nf-pencil: #a7b6c6;
 
   /*
-   * Red: error states only. 400 on dark grounds, 600 on paper; 500 is the Vista theme's failed
-   * progress bar, after 7.css, and 750 the foot of the Windows 7 theme's pressed close button.
-   * 525 is the MiniDisc theme's record red, 200 and 700 its error text on dark and pale metal.
+   * Red: error states only. 400 on dark grounds, 600 on paper; 500 is the Windows Vista theme's
+   * failed progress bar, after 7.css, and 750 the foot of the Windows 7 theme's pressed close
+   * button. 525 is the MiniDisc theme's record red, 200 and 700 its error text on dark and pale
+   * metal.
    */
   --nf-red-200: #ffccc7;
   --nf-red-400: #e8877d;
@@ -157,9 +158,9 @@
   --nf-green-600: #21a121;
 
   /*
-   * Vista theme families, used only by `themes/vista.css`, which takes its colours from 7.css. Its
-   * neutral greys lie within 2.5 ΔE of graphite and sand steps, its pale hover blues of blue steps
-   * and its list selection blue of `--nf-luna-450`, so the theme reuses those.
+   * Windows Vista theme families, used only by `themes/windows-vista.css`, which takes its colours
+   * from 7.css. Its neutral greys lie within 2.5 ΔE of graphite and sand steps, its pale hover
+   * blues of blue steps and its list selection blue of `--nf-luna-450`, so the theme reuses those.
    */
 
   /*

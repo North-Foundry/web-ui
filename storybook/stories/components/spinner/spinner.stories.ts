@@ -1,5 +1,6 @@
 /**
- * Stories for the spinner, the busy indicator the Vista theme draws as Windows 7's busy ring.
+ * Stories for the spinner, the busy indicator the Windows Vista theme draws as Windows 7's busy
+ * ring.
  */
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 

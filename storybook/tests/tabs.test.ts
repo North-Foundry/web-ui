@@ -84,7 +84,7 @@ test('every framed theme draws the three kinds of tabs', () => {
   const chromes = readdirSync(themes).filter((file) => file.endsWith('-chrome.css'));
   for (const file of chromes) {
     // Windows 7 is drawn by the Vista chrome.
-    if (file === '7-chrome.css') {
+    if (file === 'windows-7-chrome.css') {
       continue;
     }
     const css = readFileSync(`${themes}${file}`, 'utf8');

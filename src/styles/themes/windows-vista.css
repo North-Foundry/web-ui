@@ -1,26 +1,27 @@
 /*
- * Vista theme — a nostalgic desktop skin after Windows Vista's Aero: translucent, blurred glass
- * frames with diagonal reflections, two-tone glossy buttons that light up blue, sunken fields with
- * a darker top edge, soft menu shadows and wide window shadows. The paper scheme copies 7.css's
- * values as closely as our components allow; the dark scheme carries them over to black glass.
+ * Windows Vista theme — a nostalgic desktop skin after Windows Vista's Aero: translucent, blurred
+ * glass frames with diagonal reflections, two-tone glossy buttons that light up blue, sunken fields
+ * with a darker top edge, soft menu shadows and wide window shadows. The paper scheme copies
+ * 7.css's values as closely as our components allow; the dark scheme carries them over to black
+ * glass.
  *
- * Active on any element with `data-theme="vista"`, usually `<html>`. It defines the same semantic
- * contract as `north-foundry.css`, in the same two colour schemes:
+ * Active on any element with `data-theme="windows-vista"`, usually `<html>`. It defines the same
+ * semantic contract as `north-foundry.css`, in the same two colour schemes:
  *
  * - dark, the black glass of Vista's taskbar and Start menu, on the themed element and on any
  *   `.dark` element inside it;
  * - paper, the classic Aero window in daylight, on any `.paper` element inside it or on the themed
  *   element itself.
  *
- * Every selector carries `[data-theme='vista']`, so each one outranks its North Foundry counterpart
- * and the scheme classes nest as they do there. Every selector also matches `[data-theme='7']`: the
- * Windows 7 theme shares these tokens, and `7.css` changes the few in which it differs. Besides the
- * shared contract, control scale included, it adds chrome tokens (`--control-*` faces, edges and
- * rims, `--badge-*`, `--check-*`, `--radio-*`, `--switch-on`, `--field-*`, `--window-*`, `--menu-*`
- * (check cell and radio jewel included), `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`,
- * `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`, `--groupbox-*`, `--toast-*`, `--tooltip-*`)
- * that only `vista-chrome.css` reads. This file only refers to primitives and to 7.css's artwork in
- * `images/vista/`.
+ * Every selector carries `[data-theme='windows-vista']`, so each one outranks its North Foundry
+ * counterpart and the scheme classes nest as they do there. Every selector also matches
+ * `[data-theme='windows-7']`: the Windows 7 theme shares these tokens, and `windows-7.css` changes
+ * the few in which it differs. Besides the shared contract, control scale included, it adds chrome
+ * tokens (`--control-*` faces, edges and rims, `--badge-*`, `--check-*`, `--radio-*`,
+ * `--switch-on`, `--field-*`, `--window-*`, `--menu-*` (check cell and radio jewel included),
+ * `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--tree-*`, `--progress-*`, `--spinner-*`,
+ * `--tab-*`, `--groupbox-*`, `--toast-*`, `--tooltip-*`) that only `windows-vista-chrome.css`
+ * reads. This file only refers to primitives and to 7.css's artwork in `images/windows-vista/`.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
@@ -31,7 +32,7 @@
  */
 
 /* Shared by both schemes. */
-:is([data-theme='vista'], [data-theme='7']) {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) {
   --radius: var(--nf-radius-md);
 
   /*
@@ -237,9 +238,9 @@
 }
 
 /* Dark scheme. */
-:is([data-theme='vista'], [data-theme='7']),
-:is([data-theme='vista'], [data-theme='7']).dark,
-:is([data-theme='vista'], [data-theme='7']) .dark {
+:is([data-theme='windows-vista'], [data-theme='windows-7']),
+:is([data-theme='windows-vista'], [data-theme='windows-7']).dark,
+:is([data-theme='windows-vista'], [data-theme='windows-7']) .dark {
   color-scheme: dark;
 
   /* Surfaces and text. */
@@ -582,8 +583,8 @@
  * Paper scheme: the Aero window in daylight. The page takes Vista's light grey dialog face; fields,
  * cards and dialog bodies are white.
  */
-:is([data-theme='vista'], [data-theme='7']).paper,
-:is([data-theme='vista'], [data-theme='7']) .paper {
+:is([data-theme='windows-vista'], [data-theme='windows-7']).paper,
+:is([data-theme='windows-vista'], [data-theme='windows-7']) .paper {
   color-scheme: light;
 
   /* Surfaces and text. */
@@ -910,7 +911,7 @@
    * Scroll bars, after 7.css: a pale channel shaded along its left or top edge, and a push-button
    * thumb with 7.css's ribbed grip, two flat blues under the pointer and pressed. Arrow buttons
    * show only their arrows at rest, the thumb's blues under the pointer and pressed. The grips and
-   * arrows are 7.css's artwork in `images/vista/`.
+   * arrows are 7.css's artwork in `images/windows-vista/`.
    */
   --scrollbar-track: linear-gradient(90deg, var(--nf-graphite-75), var(--nf-graphite-50) 20%);
   --scrollbar-track-horizontal: linear-gradient(
@@ -942,11 +943,11 @@
     var(--nf-blue-350) 45%
   );
   --scrollbar-edge: var(--nf-steel-500);
-  --scrollbar-grip: url('../images/vista/scroll-grip.png') center / 9px 10px no-repeat;
-  --scrollbar-grip-horizontal: url('../images/vista/scroll-grip-horizontal.png') center / 10px 9px
-    no-repeat;
-  --scrollbar-arrow-up: url('../images/vista/scroll-arrow-up.svg');
-  --scrollbar-arrow-down: url('../images/vista/scroll-arrow-down.svg');
-  --scrollbar-arrow-left: url('../images/vista/scroll-arrow-left.svg');
-  --scrollbar-arrow-right: url('../images/vista/scroll-arrow-right.svg');
+  --scrollbar-grip: url('../images/windows-vista/scroll-grip.png') center / 9px 10px no-repeat;
+  --scrollbar-grip-horizontal: url('../images/windows-vista/scroll-grip-horizontal.png') center /
+    10px 9px no-repeat;
+  --scrollbar-arrow-up: url('../images/windows-vista/scroll-arrow-up.svg');
+  --scrollbar-arrow-down: url('../images/windows-vista/scroll-arrow-down.svg');
+  --scrollbar-arrow-left: url('../images/windows-vista/scroll-arrow-left.svg');
+  --scrollbar-arrow-right: url('../images/windows-vista/scroll-arrow-right.svg');
 }
