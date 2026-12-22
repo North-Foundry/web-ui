@@ -899,7 +899,9 @@
 [data-theme='minidisc']
   :is(
     [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
     [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
     [data-slot='popover-content'],
     [data-slot='date-picker-content'],
     [data-slot='select-content'],
@@ -917,7 +919,9 @@
 [data-theme='minidisc']
   :is(
     [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
     [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
     [data-slot='popover-content'],
     [data-slot='date-picker-content']
   ) {
@@ -952,9 +956,13 @@
 [data-theme='minidisc']
   :is(
     [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
     [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='menubar-checkbox-item'],
     [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
-    [data-slot='dropdown-menu-sub-trigger']
+    [data-slot='menubar-radio-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger']
   ) {
   border-radius: 2px;
   font-weight: 700;
@@ -1014,7 +1022,11 @@
 }
 
 [data-theme='minidisc']
-  :is([data-slot='dropdown-menu-separator'], [data-slot='select-separator']) {
+  :is(
+    [data-slot='dropdown-menu-separator'],
+    [data-slot='menubar-separator'],
+    [data-slot='select-separator']
+  ) {
   height: 2px;
   background: linear-gradient(180deg, var(--metal-shadow) 50%, var(--metal-highlight) 50%);
 
@@ -1024,14 +1036,19 @@
   }
 }
 
-[data-theme='minidisc'] :is([data-slot='dropdown-menu-label'], [data-slot='select-label']) {
+[data-theme='minidisc']
+  :is(
+    [data-slot='dropdown-menu-label'],
+    [data-slot='menubar-label'],
+    [data-slot='select-label']
+  ) {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-[data-theme='minidisc'] [data-slot='dropdown-menu-label'] {
+[data-theme='minidisc'] :is([data-slot='dropdown-menu-label'], [data-slot='menubar-label']) {
   color: var(--metal-ink-soft);
 }
 
@@ -1040,7 +1057,7 @@
   font-family: var(--font-family-sans);
 }
 
-[data-theme='minidisc'] [data-slot='dropdown-menu-shortcut'] {
+[data-theme='minidisc'] :is([data-slot='dropdown-menu-shortcut'], [data-slot='menubar-shortcut']) {
   color: inherit;
   font-family: var(--font-family-mono);
   letter-spacing: 0;
@@ -1049,7 +1066,12 @@
 
 /* Menu checks and radios are small lights. */
 [data-theme='minidisc']
-  :is([data-slot='dropdown-menu-checkbox-indicator'], [data-slot='dropdown-menu-radio-indicator'])
+  :is(
+    [data-slot='dropdown-menu-checkbox-indicator'],
+    [data-slot='menubar-checkbox-indicator'],
+    [data-slot='dropdown-menu-radio-indicator'],
+    [data-slot='menubar-radio-indicator']
+  )
   svg {
   color: var(--led);
   filter: drop-shadow(0 0 2px color-mix(in oklab, var(--led-glow) 70%, transparent));
@@ -1777,6 +1799,53 @@
 }
 
 /* A shortcut written as text is dimmed; one drawn as keys is not, or the row would show through. */
-[data-theme='minidisc'] [data-slot='dropdown-menu-shortcut']:has(> kbd) {
+[data-theme='minidisc']
+  :is(
+    [data-slot='dropdown-menu-shortcut'],
+    [data-slot='menubar-shortcut']
+  ):has(> kbd) {
   opacity: 1;
+}
+
+/*
+ * The menu bar is a strip of the brushed plate with engraved titles; a title rises into a key
+ * under the pointer and stays pressed while its menu is open.
+ */
+[data-theme='minidisc'] [data-slot='menubar'] {
+  gap: 2px;
+  height: auto;
+  padding: 3px;
+  border: 1px solid var(--metal-edge);
+  border-radius: var(--radius);
+  background: var(--md-sheen), var(--md-brush), var(--md-plate);
+  box-shadow: var(--md-key-shadow);
+}
+
+[data-theme='minidisc'] [data-slot='menubar-trigger'] {
+  min-height: 1.5rem;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--metal-ink);
+  font-family: var(--font-family-sans);
+  font-weight: 700;
+
+  &:is(:hover, [data-highlighted]) {
+    border-color: var(--metal-edge);
+    background: var(--md-key);
+    color: var(--metal-ink);
+    box-shadow: var(--md-key-shadow);
+  }
+
+  &[data-state='open'] {
+    border-color: var(--metal-edge);
+    background: var(--md-key-down);
+    color: var(--metal-ink);
+    box-shadow: var(--md-key-down-shadow);
+  }
+
+  &[data-disabled] {
+    color: var(--metal-shadow);
+    opacity: 1;
+  }
 }

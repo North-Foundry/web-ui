@@ -1,1 +1,1 @@
-export { DropdownMenuContent } from 'reka-ui';
+export { DropdownMenuContent, MenubarContent } from 'reka-ui';

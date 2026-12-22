@@ -1506,7 +1506,9 @@
   :is(
     [data-slot='select-content'],
     [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
     [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
     [data-slot='combobox-content'],
     [data-slot='popover-content']
   ) {
@@ -1535,7 +1537,9 @@
 [data-theme='windows-98']
   :is(
     [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
     [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
     [data-slot='popover-content']
   ) {
   --tw-enter-scale: 1;
@@ -1546,7 +1550,11 @@
   --tw-exit-translate-y: 0;
 }
 
-[data-theme='windows-98'] [data-slot='dropdown-menu-sub-content'] {
+[data-theme='windows-98']
+  :is(
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content']
+  ) {
   &[data-side='right'] {
     translate: -3px -3px;
   }
@@ -1563,9 +1571,13 @@
 [data-theme='windows-98']
   :is(
     [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
     [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='menubar-checkbox-item'],
     [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
-    [data-slot='dropdown-menu-sub-trigger']
+    [data-slot='menubar-radio-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger']
   ) {
   position: relative;
   min-height: 1.375rem;
@@ -1606,7 +1618,12 @@
 
 /* An item's leading icon sits centred in the check column. */
 [data-theme='windows-98']
-  :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'])
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger']
+  )
   > svg:first-child {
   position: absolute;
   top: 50%;
@@ -1618,7 +1635,9 @@
 [data-theme='windows-98']
   :is(
     [data-slot='dropdown-menu-radio-indicator'],
-    [data-slot='dropdown-menu-checkbox-indicator']
+    [data-slot='menubar-radio-indicator'],
+    [data-slot='dropdown-menu-checkbox-indicator'],
+    [data-slot='menubar-checkbox-indicator']
   ) {
   left: 0;
   width: 1.625rem;
@@ -1628,7 +1647,11 @@
  * A chosen radio row shows Windows' round menu bullet instead of the Lucide circle. It is a mask,
  * so it takes the row's text colour and turns white on a highlighted row.
  */
-[data-theme='windows-98'] [data-slot='dropdown-menu-radio-dot'] {
+[data-theme='windows-98']
+  :is(
+    [data-slot='dropdown-menu-radio-dot'],
+    [data-slot='menubar-radio-dot']
+  ) {
   width: 6px;
   height: 6px;
   background: currentColor;
@@ -1643,7 +1666,7 @@
  * A checked option shows the menu tick of Windows, seven pixels square, and a submenu's arrow is
  * Windows' small solid triangle. Both are masks in the row's text colour.
  */
-[data-theme='windows-98'] [data-slot='dropdown-menu-check'] {
+[data-theme='windows-98'] :is([data-slot='dropdown-menu-check'], [data-slot='menubar-check']) {
   width: 7px;
   height: 7px;
   background: currentColor;
@@ -1655,7 +1678,11 @@
   }
 }
 
-[data-theme='windows-98'] [data-slot='dropdown-menu-sub-arrow'] {
+[data-theme='windows-98']
+  :is(
+    [data-slot='dropdown-menu-sub-arrow'],
+    [data-slot='menubar-sub-arrow']
+  ) {
   position: absolute;
   top: 50%;
   right: 7px;
@@ -1672,7 +1699,11 @@
 }
 
 /* Shortcuts are plain text in the row's colour, in their own column after the label. */
-[data-theme='windows-98'] [data-slot='dropdown-menu-shortcut'] {
+[data-theme='windows-98']
+  :is(
+    [data-slot='dropdown-menu-shortcut'],
+    [data-slot='menubar-shortcut']
+  ) {
   padding-left: 2rem;
   color: inherit;
   font-size: inherit;
@@ -1680,12 +1711,16 @@
 }
 
 /* The consumer's own rows also start after the check column. */
-[data-theme='windows-98'] [data-slot='dropdown-menu-content'] > :not([data-slot]) {
+[data-theme='windows-98']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content']
+  ) > :not([data-slot]) {
   padding-left: 1.625rem;
 }
 
 /* Group headings read as bold captions, in line with the rows' labels. */
-[data-theme='windows-98'] [data-slot='dropdown-menu-label'] {
+[data-theme='windows-98'] :is([data-slot='dropdown-menu-label'], [data-slot='menubar-label']) {
   padding-block: 0.25rem 0.125rem;
   padding-left: 1.625rem;
   color: var(--foreground);
@@ -1727,7 +1762,11 @@
 }
 
 /* Separators are etched: a grey line over a highlight. */
-[data-theme='windows-98'] [data-slot='dropdown-menu-separator'] {
+[data-theme='windows-98']
+  :is(
+    [data-slot='dropdown-menu-separator'],
+    [data-slot='menubar-separator']
+  ) {
   margin: 3px 1px 4px;
   background: var(--bevel-shadow);
   box-shadow: 0 1px var(--bevel-highlight);
@@ -2174,4 +2213,57 @@
   [data-slot='input-group-addon']:has(> kbd) {
   margin-inline: 0;
   padding-inline: 5px;
+}
+
+/*
+ * The menu bar, after Explorer's: silver like the window, its titles flat until the pointer
+ * raises them by a one-pixel edge, and sunken while their menu is open. The menu hangs from its
+ * title; its margins take back the gap and the shift that the component leaves for floating
+ * panels.
+ */
+[data-theme='windows-98'] [data-slot='menubar'] {
+  gap: 0;
+  height: auto;
+  padding: 1px;
+  border: 0;
+  border-radius: 0;
+  background: var(--popover);
+}
+
+[data-theme='windows-98'] [data-slot='menubar-trigger'] {
+  min-height: 1.375rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0;
+  color: var(--popover-foreground);
+  font-family: var(--font-family-sans);
+  font-weight: 400;
+
+  &:is(:hover, [data-highlighted]) {
+    background: none;
+    color: var(--popover-foreground);
+    box-shadow:
+      inset -1px -1px var(--bevel-shadow),
+      inset 1px 1px var(--bevel-highlight);
+  }
+
+  /* The title goes down with its edge, one pixel to the lower right. */
+  &[data-state='open'] {
+    padding: calc(0.125rem + 1px) calc(0.5rem - 1px) calc(0.125rem - 1px) calc(0.5rem + 1px);
+    background: none;
+    color: var(--popover-foreground);
+    box-shadow:
+      inset -1px -1px var(--bevel-highlight),
+      inset 1px 1px var(--bevel-shadow);
+  }
+
+  &[data-disabled] {
+    color: var(--faint-foreground);
+    text-shadow: 1px 1px var(--bevel-highlight);
+    opacity: 1;
+  }
+}
+
+[data-theme='windows-98'] [data-slot='menubar-content'] {
+  margin-block: -8px;
+  margin-inline-start: 4px;
 }

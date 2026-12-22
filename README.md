@@ -23,6 +23,7 @@ Shared UI components for North Foundry frontends.
 - [InputGroup](src/components/input-group/) — A field that joins an input or textarea with icons, text and buttons.
 - [Kbd](src/components/kbd/) — Keyboard keys and shortcuts drawn as key caps.
 - [Label](src/components/label/) — Accessible labels for form controls.
+- [Menubar](src/components/menubar/) — A row of menus for the commands of a desktop-style application.
 - [MessageScroller](src/components/message-scroller/) — A chat thread that follows new messages and keeps the reading position.
 - [NorthArrow](src/components/north-arrow/) — The North Foundry brand mark.
 - [NumberField](src/components/number-field/) — A text box for a number, stepped with buttons, the keyboard or the wheel.

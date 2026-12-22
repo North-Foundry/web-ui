@@ -1354,7 +1354,9 @@
   :is(
     [data-slot='select-content'],
     [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
     [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
     [data-slot='combobox-content'],
     [data-slot='popover-content']
   ) {
@@ -1385,7 +1387,11 @@
 }
 
 /* A submenu opens over the edge of its menu, its first row level with the row that opened it. */
-[data-theme='system'] [data-slot='dropdown-menu-sub-content'] {
+[data-theme='system']
+  :is(
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content']
+  ) {
   &[data-side='right'] {
     translate: -2px -1px;
   }
@@ -1402,9 +1408,13 @@
 [data-theme='system']
   :is(
     [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
     [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='menubar-checkbox-item'],
     [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
+    [data-slot='menubar-radio-item'],
     [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger'],
     [data-slot='select-item'],
     [data-slot='combobox-item']
   ) {
@@ -1438,7 +1448,12 @@
 }
 
 [data-theme='system']
-  :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'])
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger']
+  )
   > svg:first-child {
   position: absolute;
   top: 50%;
@@ -1449,14 +1464,16 @@
 [data-theme='system']
   :is(
     [data-slot='dropdown-menu-radio-indicator'],
-    [data-slot='dropdown-menu-checkbox-indicator']
+    [data-slot='menubar-radio-indicator'],
+    [data-slot='dropdown-menu-checkbox-indicator'],
+    [data-slot='menubar-checkbox-indicator']
   ) {
   left: 0;
   width: 1.375rem;
 }
 
 /* A chosen radio row shows a small round dot in the mark column. */
-[data-theme='system'] [data-slot='dropdown-menu-radio-dot'] {
+[data-theme='system'] :is([data-slot='dropdown-menu-radio-dot'], [data-slot='menubar-radio-dot']) {
   width: 6px;
   height: 6px;
   background: currentColor;
@@ -1471,7 +1488,7 @@
  * A checked row, and the chosen row of a pop-up menu, shows the Mac's check mark; a submenu's
  * arrow is its small solid triangle. Both are masks in the row's text colour.
  */
-[data-theme='system'] [data-slot='dropdown-menu-check'] {
+[data-theme='system'] :is([data-slot='dropdown-menu-check'], [data-slot='menubar-check']) {
   width: 7px;
   height: 6px;
   background: currentColor;
@@ -1501,7 +1518,7 @@
   }
 }
 
-[data-theme='system'] [data-slot='dropdown-menu-sub-arrow'] {
+[data-theme='system'] :is([data-slot='dropdown-menu-sub-arrow'], [data-slot='menubar-sub-arrow']) {
   position: absolute;
   top: 50%;
   right: 6px;
@@ -1517,19 +1534,28 @@
 }
 
 /* Shortcuts are plain text in the row's colour, in their own column after the label. */
-[data-theme='system'] [data-slot='dropdown-menu-shortcut'] {
+[data-theme='system'] :is([data-slot='dropdown-menu-shortcut'], [data-slot='menubar-shortcut']) {
   padding-left: 2rem;
   color: inherit;
   font-size: inherit;
   letter-spacing: normal;
 }
 
-[data-theme='system'] [data-slot='dropdown-menu-content'] > :not([data-slot]) {
+[data-theme='system']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content']
+  ) > :not([data-slot]) {
   padding-left: 1.375rem;
 }
 
 /* Group headings, which the Mac's menus lack, are dimmed captions in Geneva. */
-[data-theme='system'] :is([data-slot='dropdown-menu-label'], [data-slot='select-label']) {
+[data-theme='system']
+  :is(
+    [data-slot='dropdown-menu-label'],
+    [data-slot='menubar-label'],
+    [data-slot='select-label']
+  ) {
   padding: 2px 0.5rem 1px 1.375rem;
   color: var(--muted-foreground);
   font-family: var(--caption-font);
@@ -1563,7 +1589,11 @@
 
 /* Separators are the Mac's dotted grey line. */
 [data-theme='system']
-  :is([data-slot='dropdown-menu-separator'], [data-slot='select-separator']) {
+  :is(
+    [data-slot='dropdown-menu-separator'],
+    [data-slot='menubar-separator'],
+    [data-slot='select-separator']
+  ) {
   height: 1px;
   margin: 2px 0;
   background: repeating-linear-gradient(90deg, var(--control-edge) 0 1px, transparent 1px 2px);
@@ -2006,4 +2036,43 @@
   [data-slot='input-group-addon']:has(> kbd) {
   margin-inline: 0;
   padding-inline: 5px;
+}
+
+/*
+ * The menu bar, after the Mac's: a white strip over a one-pixel ink line, its titles in Chicago.
+ * An open menu inverts its title and hangs from the bar, sharing the line. The panel's margins
+ * take back the gap and the shift that the component leaves for floating panels.
+ */
+[data-theme='system'] [data-slot='menubar'] {
+  gap: 0;
+  height: auto;
+  padding: 0 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--popover);
+  color: var(--popover-foreground);
+}
+
+[data-theme='system'] [data-slot='menubar-trigger'] {
+  min-height: 1.5rem;
+  padding: 1px 0.625rem;
+  border-radius: 0;
+  font-family: var(--font-family-sans);
+  font-weight: 400;
+
+  &:is([data-highlighted], [data-state='open']) {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  &[data-disabled] {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+[data-theme='system'] [data-slot='menubar-content'] {
+  margin-block: -8px;
+  margin-inline-start: 4px;
 }

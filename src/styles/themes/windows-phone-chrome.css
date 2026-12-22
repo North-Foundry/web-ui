@@ -890,7 +890,9 @@
 [data-theme='windows-phone']
   :is(
     [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
     [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
     [data-slot='select-content'],
     [data-slot='combobox-content'],
     [data-slot='popover-content'],
@@ -924,7 +926,9 @@
   :is(
     [data-slot='select-content'],
     [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
     [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
     [data-slot='combobox-content']
   ) {
   padding: 0.25rem 0;
@@ -933,9 +937,13 @@
 [data-theme='windows-phone']
   :is(
     [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
     [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='menubar-checkbox-item'],
     [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
+    [data-slot='menubar-radio-item'],
     [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger'],
     [data-slot='select-item'],
     [data-slot='combobox-item']
   ) {
@@ -980,17 +988,30 @@
 }
 
 [data-theme='windows-phone']
-  :is([data-slot='dropdown-menu-separator'], [data-slot='select-separator']) {
+  :is(
+    [data-slot='dropdown-menu-separator'],
+    [data-slot='menubar-separator'],
+    [data-slot='select-separator']
+  ) {
   margin: 0.25rem 0;
   background: var(--menu-rule);
 }
 
-[data-theme='windows-phone'] :is([data-slot='dropdown-menu-label'], [data-slot='select-label']) {
+[data-theme='windows-phone']
+  :is(
+    [data-slot='dropdown-menu-label'],
+    [data-slot='menubar-label'],
+    [data-slot='select-label']
+  ) {
   color: var(--menu-subtle);
   font-weight: 400;
 }
 
-[data-theme='windows-phone'] [data-slot='dropdown-menu-shortcut'] {
+[data-theme='windows-phone']
+  :is(
+    [data-slot='dropdown-menu-shortcut'],
+    [data-slot='menubar-shortcut']
+  ) {
   color: inherit;
   opacity: 0.7;
 }
@@ -1011,6 +1032,7 @@
 [data-theme='windows-phone']
   :is(
     [data-slot='dropdown-menu-label'],
+    [data-slot='menubar-label'],
     [data-slot='dropdown-menu-trigger'][data-state='open']
   )
   [data-slot='avatar']
@@ -1433,7 +1455,8 @@
     a,
     [data-slot='input-group'],
     [data-slot='tooltip-content'],
-    [data-slot='dropdown-menu-item']
+    [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item']
   ) & {
     border: 1px solid currentColor;
     background: none;
@@ -1446,6 +1469,47 @@
 }
 
 /* A shortcut written as text is dimmed; one drawn as keys is not, or the row would show through. */
-[data-theme='windows-phone'] [data-slot='dropdown-menu-shortcut']:has(> kbd) {
+[data-theme='windows-phone']
+  :is(
+    [data-slot='dropdown-menu-shortcut'],
+    [data-slot='menubar-shortcut']
+  ):has(> kbd) {
   opacity: 1;
+}
+
+/*
+ * The menu bar, which the phone lacked, is drawn as its application bar: a flat strip in the
+ * bar's grey with semibold titles, the open one filled with the accent. The menu hangs from its
+ * title; its margins take back the gap and the shift that the component leaves for floating
+ * panels.
+ */
+[data-theme='windows-phone'] [data-slot='menubar'] {
+  gap: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--window-body);
+}
+
+[data-theme='windows-phone'] [data-slot='menubar-trigger'] {
+  min-height: 2.5rem;
+  padding: 0.25rem 0.875rem;
+  border-radius: 0;
+  font-family: var(--font-family-sans);
+  font-weight: 600;
+
+  &:hover {
+    background: color-mix(in oklab, var(--foreground) 12%, transparent);
+  }
+
+  &:is([data-highlighted], [data-state='open']) {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='menubar-content'] {
+  margin-block: -8px;
+  margin-inline-start: 4px;
 }

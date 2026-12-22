@@ -701,7 +701,8 @@
     [data-slot='checkbox-check-mark'],
     [data-slot='checkbox-mixed-mark'],
     [data-slot='radio-group-dot'],
-    [data-slot='dropdown-menu-radio-dot']
+    [data-slot='dropdown-menu-radio-dot'],
+    [data-slot='menubar-radio-dot']
   )
   * {
   display: none;
@@ -1609,7 +1610,9 @@
   :is(
     [data-slot='select-content'],
     [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
     [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
     [data-slot='combobox-content']
   ) {
   position: relative;
@@ -1623,7 +1626,12 @@
 }
 
 :is([data-theme='vista'], [data-theme='7'])
-  :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'])::before {
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content']
+  )::before {
   content: '';
   position: absolute;
   top: 2px;
@@ -1646,7 +1654,12 @@
  * the edge of its menu, its first row level with the row that opened it, as Windows places one.
  */
 :is([data-theme='vista'], [data-theme='7'])
-  :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content']) {
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content']
+  ) {
   --tw-enter-scale: 1;
   --tw-exit-scale: 1;
   --tw-enter-translate-x: 0;
@@ -1655,7 +1668,11 @@
   --tw-exit-translate-y: 0;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='dropdown-menu-sub-content'] {
+:is([data-theme='vista'], [data-theme='7'])
+  :is(
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content']
+  ) {
   &[data-side='right'] {
     translate: -3px -3px;
   }
@@ -1672,9 +1689,13 @@
 :is([data-theme='vista'], [data-theme='7'])
   :is(
     [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
     [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='menubar-checkbox-item'],
     [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
-    [data-slot='dropdown-menu-sub-trigger']
+    [data-slot='menubar-radio-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger']
   ) {
   position: relative;
   min-height: 1.375rem;
@@ -1698,7 +1719,12 @@
 
 /* An item's leading icon sits centred in the icon column. */
 :is([data-theme='vista'], [data-theme='7'])
-  :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'])
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger']
+  )
   > svg:first-child {
   position: absolute;
   top: 50%;
@@ -1707,9 +1733,13 @@
 }
 
 /* Headings and the consumer's own rows also start after the icon column. */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='dropdown-menu-label'],
 :is([data-theme='vista'], [data-theme='7'])
-  [data-slot='dropdown-menu-content'] > :not([data-slot]) {
+  :is(
+    [data-slot='dropdown-menu-label'],
+    [data-slot='menubar-label']
+  ),
+:is([data-theme='vista'], [data-theme='7'])
+  :is([data-slot='dropdown-menu-content'], [data-slot='menubar-content']) > :not([data-slot]) {
   padding-left: 33px;
 }
 
@@ -1720,7 +1750,9 @@
 :is([data-theme='vista'], [data-theme='7'])
   :is(
     [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
-    [data-slot='dropdown-menu-checkbox-item']
+    [data-slot='menubar-radio-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='menubar-checkbox-item']
   )[data-state='checked']::before {
   content: '';
   position: absolute;
@@ -1735,7 +1767,12 @@
 }
 
 :is([data-theme='vista'], [data-theme='7'])
-  :is([data-slot='dropdown-menu-radio-indicator'], [data-slot='dropdown-menu-checkbox-indicator']) {
+  :is(
+    [data-slot='dropdown-menu-radio-indicator'],
+    [data-slot='menubar-radio-indicator'],
+    [data-slot='dropdown-menu-checkbox-indicator'],
+    [data-slot='menubar-checkbox-indicator']
+  ) {
   left: 0;
   width: 22px;
 }
@@ -1744,7 +1781,11 @@
  * The tick is Windows' menu check, seven pixels square, and a submenu's arrow is Windows' small
  * solid triangle. Both are masks in the row's text colour.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='dropdown-menu-check'] {
+:is([data-theme='vista'], [data-theme='7'])
+  :is(
+    [data-slot='dropdown-menu-check'],
+    [data-slot='menubar-check']
+  ) {
   width: 7px;
   height: 7px;
   background: currentColor;
@@ -1756,7 +1797,11 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='dropdown-menu-sub-arrow'] {
+:is([data-theme='vista'], [data-theme='7'])
+  :is(
+    [data-slot='dropdown-menu-sub-arrow'],
+    [data-slot='menubar-sub-arrow']
+  ) {
   position: absolute;
   top: 50%;
   right: 8px;
@@ -1773,14 +1818,22 @@
 }
 
 /* Shortcuts are plain text in the row's colour, in their own column after the label. */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='dropdown-menu-shortcut'] {
+:is([data-theme='vista'], [data-theme='7'])
+  :is(
+    [data-slot='dropdown-menu-shortcut'],
+    [data-slot='menubar-shortcut']
+  ) {
   padding-left: 2rem;
   color: inherit;
   font-size: inherit;
   letter-spacing: normal;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='dropdown-menu-radio-dot'] {
+:is([data-theme='vista'], [data-theme='7'])
+  :is(
+    [data-slot='dropdown-menu-radio-dot'],
+    [data-slot='menubar-radio-dot']
+  ) {
   width: 8px;
   height: 8px;
   border: 1px solid var(--menu-radio-dot-edge);
@@ -1790,7 +1843,7 @@
 
 /* Group headings read as Vista's main-instruction blue. */
 :is([data-theme='vista'], [data-theme='7'])
-  :is([data-slot='dropdown-menu-label'], [data-slot='select-label']) {
+  :is([data-slot='dropdown-menu-label'], [data-slot='menubar-label'], [data-slot='select-label']) {
   padding-block: 0.25rem 0.125rem;
   color: var(--menu-heading);
   font-size: var(--control-text);
@@ -1838,7 +1891,11 @@
  * column.
  */
 :is([data-theme='vista'], [data-theme='7'])
-  :is([data-slot='dropdown-menu-separator'], [data-slot='select-separator']) {
+  :is(
+    [data-slot='dropdown-menu-separator'],
+    [data-slot='menubar-separator'],
+    [data-slot='select-separator']
+  ) {
   height: 2px;
   margin: 3px 0 2px 28px;
   background: linear-gradient(
@@ -2504,4 +2561,39 @@
   [data-slot='input-group-addon']:has(> kbd) {
   margin-inline: 0;
   padding-inline: 4px;
+}
+
+/*
+ * The menu bar, after 7.css's: a glossy strip, pale blue on paper and black in the dark, whose
+ * titles take the menus' glassy highlight under the pointer and while their menu is open. The menu
+ * hangs from its title; its margins take back the gap and the shift that the component leaves for
+ * floating panels.
+ */
+:is([data-theme='vista'], [data-theme='7']) [data-slot='menubar'] {
+  gap: 0;
+  height: auto;
+  padding: 1px;
+  border: 0;
+  border-radius: 0;
+  background: var(--menu-bar-face);
+}
+
+:is([data-theme='vista'], [data-theme='7']) [data-slot='menubar-trigger'] {
+  min-height: 1.375rem;
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-family: var(--font-family-sans);
+  font-weight: 400;
+
+  &:is(:hover, [data-highlighted], [data-state='open']) {
+    border-color: var(--menu-highlight-edge);
+    background: var(--menu-highlight);
+    color: var(--menu-highlight-foreground);
+  }
+}
+
+:is([data-theme='vista'], [data-theme='7']) [data-slot='menubar-content'] {
+  margin-block: -8px;
+  margin-inline-start: 4px;
 }
