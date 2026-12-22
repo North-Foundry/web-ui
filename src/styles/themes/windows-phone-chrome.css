@@ -1,10 +1,8 @@
 /*
- * Windows Phone theme chrome: the shapes that colour tokens cannot carry, so far its push buttons
- * — square frames in the text colour that fill with the accent while pressed — its square grey
- * text boxes and chat inputs, its field sets, its number fields, its selects, comboboxes and date
- * pickers, its dropdown menus and popovers, its tooltips, its badges and avatars, its tree views,
- * its tabs, its toasts, its dialogs, its check boxes, radio buttons and switches, its progress
- * bars, its spinners, its sliders and its scroll bars.
+ * Windows Phone theme chrome: the shapes that colour tokens cannot carry — square buttons framed
+ * in the text colour that fill with the accent while pressed, light grey text boxes, menus and
+ * lists framed on the page, the pivot's large lowercase headers, the moving dots of a busy bar,
+ * dialogs as a band across the screen and toasts as an accent band.
  *
  * Applies only inside `[data-theme='windows-phone']` and finds components by their `data-slot`
  * (and, for buttons, `data-variant`). It reads the chrome tokens of `windows-phone.css`, so it
@@ -225,8 +223,8 @@
  * Text boxes, after the phone's: square and light grey on the dark theme, pale grey on the light
  * one, with dark text. Focused, the box turns white, framed in white on the dark theme and in the
  * text colour on the light one, as the phone's edit border was; invalid, the frame is red;
- * disabled, it empties to a grey frame. A field's own colours apply to whatever it holds, so the
- * text and control tokens are remapped inside it and around a number field.
+ * disabled, it empties to a grey frame. A field's own colours apply to whatever
+ * it holds, so the text and control tokens are remapped inside it and around a number field.
  */
 [data-theme='windows-phone']
   :is(
@@ -871,16 +869,6 @@
   font-family: var(--font-family-sans);
 }
 
-/* Tooltips are small inverse labels with no tail. */
-[data-theme='windows-phone'] [data-slot='tooltip-content'] {
-  padding: 4px 8px 5px;
-  font-size: var(--control-text);
-
-  [data-slot='tooltip-arrow'] {
-    visibility: hidden;
-  }
-}
-
 /*
  * Menus, lists and the calendar, after the phone's list picker, which opened in the page's own
  * colours: a square panel on the page's ground, framed in the text colour, whose rows fill with
@@ -1082,6 +1070,16 @@
 
 [data-theme='windows-phone'] [data-slot='popover-content'] {
   padding: 1rem;
+}
+
+/* Tooltips are small inverse labels with no tail. */
+[data-theme='windows-phone'] [data-slot='tooltip-content'] {
+  padding: 4px 8px 5px;
+  font-size: var(--control-text);
+
+  [data-slot='tooltip-arrow'] {
+    visibility: hidden;
+  }
 }
 
 /*

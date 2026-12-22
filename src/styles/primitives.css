@@ -233,8 +233,9 @@
 
   /*
    * Silver: the face of windows and buttons, and the pale end of an inactive title bar. The 900
-   * step is the Windows Phone theme's chrome grey. That theme's other greys, cobalt accent and red
-   * lie within 2.5 ΔE of graphite, sand, silver, luna and red steps, which it reuses.
+   * step is the Windows Phone theme's chrome: its dark dialogs and the paper scheme's tooltips.
+   * That theme's other greys, cobalt accent and red lie within 2.5 ΔE of graphite, sand, silver,
+   * luna and red steps, which it reuses.
    */
   --nf-silver-200: #c0c0c0;
   --nf-silver-300: #b5b5b5;
