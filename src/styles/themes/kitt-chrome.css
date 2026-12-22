@@ -2061,3 +2061,45 @@
   letter-spacing: 0.04em;
   box-shadow: none;
 }
+
+/*
+ * Keys are small gloss black caps with their legend lit from behind in amber. In a tooltip, which
+ * is a pane of glass, a key is only its lit outline.
+ */
+[data-theme='kitt'] [data-slot='kbd'] {
+  height: 1.25rem;
+  min-width: 1.375rem;
+  padding: 0 0.375rem;
+  border: 1px solid var(--plastic-edge);
+  border-radius: 3px;
+  background: var(--kt-key);
+  color: var(--lamp-amber-bright);
+  font-family: var(--font-family-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 0 6px color-mix(in oklab, var(--lamp-amber) 45%, transparent);
+  box-shadow: var(--kt-key-shadow);
+
+  :disabled & {
+    border-color: var(--plastic-light);
+    background: var(--plastic-face);
+    color: var(--plastic-ink-off);
+    text-shadow: none;
+    box-shadow: none;
+  }
+
+  [data-slot='tooltip-content'] & {
+    border-color: currentColor;
+    background: none;
+    color: var(--glass-ink);
+    text-shadow: none;
+    box-shadow: none;
+  }
+}
+
+/* A shortcut written as text is dimmed; one drawn as keys is not, or the row would show through. */
+[data-theme='kitt'] [data-slot='dropdown-menu-shortcut']:has(> kbd) {
+  opacity: 1;
+}

@@ -1966,3 +1966,44 @@
   font-weight: 400;
   box-shadow: none;
 }
+
+/*
+ * Keys, after the caps of the Macintosh keyboard: a white cap in an ink line that leaves out the
+ * corner pixels, standing on a two-pixel side. The frame is four hard shadows, so the corners stay
+ * open, and the margin keeps it inside the key's own box.
+ */
+[data-theme='system'] [data-slot='kbd'] {
+  height: 1.125rem;
+  min-width: 1.25rem;
+  margin: 1px 1px 2px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: var(--control-face);
+  color: var(--control-foreground);
+  font-family: var(--caption-font);
+  font-size: var(--control-text);
+  font-weight: 400;
+  box-shadow:
+    -1px 0 var(--control-edge),
+    1px 0 var(--control-edge),
+    0 -1px var(--control-edge),
+    0 2px var(--control-edge);
+
+  :disabled & {
+    color: var(--faint-foreground);
+    box-shadow:
+      -1px 0 var(--control-edge-disabled),
+      1px 0 var(--control-edge-disabled),
+      0 -1px var(--control-edge-disabled),
+      0 2px var(--control-edge-disabled);
+  }
+}
+
+/* A key at the end of a field stays inside its edge. */
+[data-theme='system']
+  [data-slot='input-group']
+  [data-slot='input-group-addon']:has(> kbd) {
+  margin-inline: 0;
+  padding-inline: 5px;
+}

@@ -2274,3 +2274,40 @@
   font-weight: 400;
   box-shadow: none;
 }
+
+/*
+ * Keys are small Luna caps: the push button's plastic in its edge, rounded, with the lower side of
+ * the cap in shade.
+ */
+[data-theme='windows-xp'] [data-slot='kbd'] {
+  height: 1.25rem;
+  min-width: 1.375rem;
+  padding: 0 5px 1px;
+  border: 1px solid var(--control-edge);
+  border-radius: 3px;
+  background: var(--control-face);
+  color: var(--control-foreground);
+  font-size: var(--control-text);
+  font-weight: 400;
+  box-shadow: inset 0 -2px color-mix(in oklab, var(--control-edge) 35%, transparent);
+
+  :disabled & {
+    opacity: 0.5;
+  }
+
+  /* On the pale label of a tooltip, a key is only its outline. */
+  [data-slot='tooltip-content'] & {
+    border: 1px solid color-mix(in oklab, currentColor 55%, transparent);
+    background: none;
+    color: inherit;
+    box-shadow: none;
+  }
+}
+
+/* A key at the end of a field stays inside its edge. */
+[data-theme='windows-xp']
+  [data-slot='input-group']
+  [data-slot='input-group-addon']:has(> kbd) {
+  margin-inline: 0;
+  padding-inline: 4px;
+}

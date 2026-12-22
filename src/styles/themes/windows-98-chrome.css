@@ -2138,3 +2138,40 @@
     inset 1px 1px var(--bevel-shadow),
     inset -1px -1px var(--bevel-highlight);
 }
+
+/*
+ * Keys are the beige caps of the period's keyboards in 98's parts: a button face under the full
+ * two-pixel raised bevel, standing on a dark line.
+ */
+[data-theme='windows-98'] [data-slot='kbd'] {
+  height: 1.25rem;
+  min-width: 1.375rem;
+  padding: 0 5px 1px;
+  border: 0;
+  border-radius: 0;
+  background: var(--control-face);
+  color: var(--control-foreground);
+  font-size: var(--control-text);
+  font-weight: 400;
+  box-shadow: var(--bevel-raised);
+
+  :disabled & {
+    color: var(--faint-foreground);
+  }
+
+  /* On the pale label of a tooltip, a key is only its outline. */
+  [data-slot='tooltip-content'] & {
+    border: 1px solid color-mix(in oklab, currentColor 55%, transparent);
+    background: none;
+    color: inherit;
+    box-shadow: none;
+  }
+}
+
+/* A key at the end of a field stays inside its edge. */
+[data-theme='windows-98']
+  [data-slot='input-group']
+  [data-slot='input-group-addon']:has(> kbd) {
+  margin-inline: 0;
+  padding-inline: 5px;
+}

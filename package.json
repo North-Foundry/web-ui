@@ -83,6 +83,10 @@
       "types": "./src/components/input-group/index.ts",
       "default": "./src/components/input-group/index.ts"
     },
+    "./kbd": {
+      "types": "./src/components/kbd/index.ts",
+      "default": "./src/components/kbd/index.ts"
+    },
     "./message-scroller": {
       "types": "./src/components/message-scroller/index.ts",
       "default": "./src/components/message-scroller/index.ts"

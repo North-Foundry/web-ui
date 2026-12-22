@@ -1739,3 +1739,44 @@
   font-weight: 700;
   box-shadow: none;
 }
+
+/*
+ * Keys are the smallest of the recorder's metal keys, with a printed legend. In a tooltip, which is
+ * a display, a key is a block of lit characters: the display's colours turned round.
+ */
+[data-theme='minidisc'] [data-slot='kbd'] {
+  height: 1.25rem;
+  min-width: 1.375rem;
+  padding: 0 0.3125rem;
+  border: 1px solid var(--metal-edge);
+  border-radius: 3px;
+  background: var(--md-brush), var(--md-key);
+  color: var(--metal-ink);
+  font-family: var(--font-family-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-shadow: 0 1px 0 color-mix(in oklab, var(--metal-highlight) 55%, transparent);
+  box-shadow: var(--md-key-shadow);
+
+  :disabled & {
+    background: var(--md-brush), var(--md-plate);
+    color: var(--metal-shadow);
+  }
+
+  [data-slot='tooltip-content'] & {
+    border-color: var(--lcd-ink);
+    border-radius: 1px;
+    background: var(--lcd-ink);
+    color: var(--lcd-lit);
+    font-family: var(--font-family-mono);
+    font-size: 0.875rem;
+    font-weight: 400;
+    text-shadow: none;
+    box-shadow: none;
+  }
+}
+
+/* A shortcut written as text is dimmed; one drawn as keys is not, or the row would show through. */
+[data-theme='minidisc'] [data-slot='dropdown-menu-shortcut']:has(> kbd) {
+  opacity: 1;
+}

@@ -37,6 +37,7 @@ export * from './components/textarea';
 export * from './components/input-group';
 export * from './components/field';
 export * from './components/message-scroller';
+export * from './components/kbd';
 export * from './components/label';
 export * from './components/alert-dialog';
 export * from './components/avatar';
