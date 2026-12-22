@@ -115,6 +115,8 @@
       transparent 1px 3px
     ),
     var(--lcd-lit);
+  /* Disabled characters: between secondary text and the unlit segments. */
+  --md-lcd-disabled: color-mix(in oklab, var(--lcd-ink-soft) 50%, var(--lcd-unlit));
   --md-lcd-shadow:
     inset 0 2px 3px color-mix(in oklab, var(--lcd-shadow) 80%, transparent),
     inset 0 0 0 1px color-mix(in oklab, var(--lcd-shadow) 55%, transparent),
@@ -234,7 +236,7 @@
     --md-anodised: var(--led-record);
     --md-anodised-light: color-mix(in oklab, var(--led-record) 60%, var(--metal-highlight));
     --md-anodised-deep: color-mix(in oklab, var(--led-record) 60%, var(--metal-edge));
-    --md-anodised-ink: var(--destructive-foreground);
+    --md-anodised-ink: var(--led-record-ink);
   }
 
   &:not(:disabled):hover {
@@ -278,7 +280,7 @@
 
   &:not(:disabled):hover {
     background: var(--md-brush), var(--md-plate);
-    color: var(--foreground);
+    color: var(--metal-ink);
     box-shadow:
       inset 0 0 0 1px color-mix(in oklab, var(--metal-shadow) 70%, transparent),
       inset 0 1px 0 var(--metal-highlight);
@@ -287,6 +289,7 @@
   &:not(:disabled):is(:active, [data-state='open']) {
     padding-top: 2px;
     background: var(--md-brush), var(--md-key-down);
+    color: var(--metal-ink);
     box-shadow:
       inset 0 0 0 1px var(--metal-edge),
       var(--md-key-down-shadow);
@@ -333,10 +336,10 @@
 }
 
 /*
- * Text boxes are LCD panels: the display's pale face recessed into the metal, lit unevenly over
- * a faint pixel matrix, with dark bitmap characters. The caret and the selection are inverted
- * segments. Focused, the bezel lights in the indicator colour; invalid, in record red. Disabled,
- * the display goes blank and its characters fade to unlit segments.
+ * Text boxes are LCD panels: the display's pale face recessed into the metal, lit unevenly over a
+ * faint pixel matrix, with dark bitmap characters, a placeholder a shade lighter. The caret and
+ * the selection are inverted segments. Focused, the bezel lights in the indicator colour; invalid,
+ * in record red. Disabled, the display goes blank and its characters fade.
  */
 [data-theme='minidisc']
   :is(
@@ -346,7 +349,9 @@
     [data-slot='chat-input'],
     [data-slot='number-field-content']
   ) {
-  --muted-foreground: var(--lcd-unlit);
+  --foreground: var(--lcd-ink);
+  --muted-foreground: var(--lcd-ink-soft);
+  --destructive: var(--lcd-alert);
   border: 1px solid var(--metal-edge);
   border-radius: calc(var(--radius) - 1px);
   background: var(--md-lcd);
@@ -359,7 +364,7 @@
   transition: box-shadow calc(100ms * var(--md-motion)) linear;
 
   &::placeholder {
-    color: var(--lcd-unlit);
+    color: var(--lcd-ink-soft);
     opacity: 1;
   }
 
@@ -381,10 +386,17 @@
       0 0 0 2px color-mix(in oklab, var(--led-record) 75%, transparent);
   }
 
-  &:is(:disabled, [data-disabled], :has(:disabled:only-child)) {
+  /* A disabled button inside, such as an empty message's send key, leaves the display on. */
+  &:is(:disabled, [data-disabled], :has(:is(input, textarea):disabled)) {
+    --foreground: var(--md-lcd-disabled);
+    --muted-foreground: var(--md-lcd-disabled);
     background: var(--lcd-face);
-    color: var(--lcd-unlit);
+    color: var(--md-lcd-disabled);
     opacity: 1;
+  }
+
+  &:disabled::placeholder {
+    color: var(--md-lcd-disabled);
   }
 }
 
@@ -399,7 +411,7 @@
   }
 
   & [data-slot='input-group-addon'] {
-    color: var(--lcd-ink);
+    color: var(--foreground);
     font-family: var(--font-family-mono);
   }
 }
@@ -414,7 +426,9 @@
  * Number fields: the readout is the LCD, the step keys are small metal keys set into its ends.
  */
 [data-theme='minidisc'] [data-slot='number-field-input'] {
-  color: var(--lcd-ink);
+  background: none;
+  color: var(--foreground);
+  opacity: 1;
   font-family: var(--font-family-mono);
   font-variant-numeric: tabular-nums;
 }
@@ -898,7 +912,9 @@
 
 [data-theme='minidisc']
   :is([data-slot='select-content'], [data-slot='combobox-content']) {
-  --muted-foreground: var(--lcd-unlit);
+  --foreground: var(--lcd-ink);
+  --muted-foreground: var(--lcd-ink-soft);
+  --destructive: var(--lcd-alert);
   --accent: var(--lcd-select);
   --accent-foreground: var(--lcd-select-ink);
   border: 2px solid var(--metal-edge);
@@ -957,7 +973,7 @@
   }
 
   &[data-disabled] {
-    color: var(--lcd-unlit);
+    color: var(--md-lcd-disabled);
     opacity: 1;
   }
 }
@@ -1000,7 +1016,7 @@
 }
 
 [data-theme='minidisc'] [data-slot='select-label'] {
-  color: var(--lcd-unlit);
+  color: var(--lcd-ink-soft);
   font-family: var(--font-family-sans);
 }
 
@@ -1280,7 +1296,9 @@
  * Tree views are LCD lists: dark bitmap characters on the display, the chosen row inverted.
  */
 [data-theme='minidisc'] [data-slot='tree-view'] {
-  --muted-foreground: var(--lcd-unlit);
+  --foreground: var(--lcd-ink);
+  --muted-foreground: var(--lcd-ink-soft);
+  --destructive: var(--lcd-alert);
   padding: 0.25rem;
   border: 1px solid var(--metal-edge);
   border-radius: calc(var(--radius) - 1px);
@@ -1341,7 +1359,7 @@
 }
 
 [data-theme='minidisc'] [data-slot='date-picker-weekday'] {
-  color: var(--lcd-unlit);
+  color: var(--lcd-ink-soft);
   font-family: var(--font-family-sans);
   font-size: 0.625rem;
   font-weight: 700;
@@ -1360,7 +1378,7 @@
   }
 
   &[data-outside-view] {
-    color: var(--lcd-unlit);
+    color: var(--lcd-ink-soft);
   }
 
   &[data-today]:not([data-selected]) {
@@ -1376,7 +1394,7 @@
   }
 
   &[data-disabled] {
-    color: var(--lcd-unlit);
+    color: var(--md-lcd-disabled);
     opacity: 1;
   }
 }
@@ -1626,7 +1644,9 @@
  * seven-segment face, with the unlit segments of its `data-ghost` text faintly behind it.
  */
 [data-theme='minidisc'] [data-lcd] {
-  --muted-foreground: var(--lcd-unlit);
+  --foreground: var(--lcd-ink);
+  --muted-foreground: var(--lcd-ink-soft);
+  --destructive: var(--lcd-alert);
   border: 1px solid var(--metal-edge);
   border-radius: calc(var(--radius) - 1px);
   background: var(--md-lcd);

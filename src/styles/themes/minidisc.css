@@ -68,7 +68,7 @@
   --secondary-foreground: var(--nf-graphite-850);
   --accent: var(--nf-cobalt-550);
   --accent-foreground: var(--nf-graphite-25);
-  --destructive: var(--nf-red-525);
+  --destructive: var(--nf-red-700);
   --destructive-foreground: var(--nf-graphite-25);
   /* Lines and focus. */
   --border: var(--nf-alloy-500);
@@ -107,11 +107,13 @@
   --metal-edge: var(--nf-alloy-750);
   --metal-ink: var(--nf-graphite-850);
   --metal-ink-soft: var(--nf-alloy-700);
-  /* The LCD: its face, highlight, shadow, segments, unlit segments and selection. */
+  /* The LCD: its face, highlight, shadow, segments, secondary text, alerts, unlit and selection. */
   --lcd-face: var(--nf-olive-200);
   --lcd-glow: var(--nf-olive-100);
   --lcd-shadow: var(--nf-olive-400);
   --lcd-ink: var(--nf-olive-900);
+  --lcd-ink-soft: color-mix(in srgb, var(--nf-olive-900) 78%, var(--nf-olive-200));
+  --lcd-alert: var(--nf-red-700);
   --lcd-unlit: var(--nf-olive-300);
   --lcd-select: var(--nf-olive-900);
   --lcd-select-ink: var(--nf-olive-100);
@@ -121,6 +123,7 @@
   --led-deep: var(--nf-cobalt-800);
   --led-ink: var(--nf-graphite-25);
   --led-record: var(--nf-red-525);
+  --led-record-ink: var(--nf-graphite-25);
   --led-amber: var(--nf-amber-450);
   --progress-paused: var(--nf-amber-450);
   --progress-error: var(--nf-red-525);
@@ -166,8 +169,8 @@
   --secondary-foreground: var(--nf-graphite-50);
   --accent: var(--nf-orange-500);
   --accent-foreground: var(--nf-ochre-950);
-  --destructive: var(--nf-red-525);
-  --destructive-foreground: var(--nf-graphite-25);
+  --destructive: var(--nf-red-200);
+  --destructive-foreground: var(--nf-ochre-950);
   /* Lines and focus. */
   --border: var(--nf-alloy-850);
   --input: var(--nf-graphite-850);
@@ -205,11 +208,13 @@
   --metal-edge: var(--nf-graphite-850);
   --metal-ink: var(--nf-graphite-50);
   --metal-ink-soft: var(--nf-silver-300);
-  /* The LCD: its face, highlight, shadow, segments, unlit segments and selection. */
+  /* The LCD: its face, highlight, shadow, segments, secondary text, alerts, unlit and selection. */
   --lcd-face: var(--nf-amber-500);
   --lcd-glow: var(--nf-amber-300);
   --lcd-shadow: var(--nf-ochre-700);
   --lcd-ink: var(--nf-ochre-950);
+  --lcd-ink-soft: color-mix(in srgb, var(--nf-ochre-950) 78%, var(--nf-amber-500));
+  --lcd-alert: var(--nf-red-800);
   --lcd-unlit: var(--nf-ochre-500);
   --lcd-select: var(--nf-ochre-950);
   --lcd-select-ink: var(--nf-amber-300);
@@ -219,6 +224,7 @@
   --led-deep: var(--nf-orange-800);
   --led-ink: var(--nf-ochre-950);
   --led-record: var(--nf-red-525);
+  --led-record-ink: var(--nf-graphite-25);
   --led-amber: var(--nf-amber-450);
   --progress-paused: var(--nf-amber-450);
   --progress-error: var(--nf-red-525);
@@ -264,7 +270,7 @@
   --secondary-foreground: var(--nf-graphite-850);
   --accent: var(--nf-cobalt-650);
   --accent-foreground: var(--nf-graphite-25);
-  --destructive: var(--nf-red-525);
+  --destructive: var(--nf-red-700);
   --destructive-foreground: var(--nf-graphite-25);
   /* Lines and focus. */
   --border: var(--nf-steel-575);
@@ -303,11 +309,13 @@
   --metal-edge: var(--nf-graphite-600);
   --metal-ink: var(--nf-graphite-850);
   --metal-ink-soft: var(--nf-graphite-600);
-  /* The LCD: its face, highlight, shadow, segments, unlit segments and selection. */
+  /* The LCD: its face, highlight, shadow, segments, secondary text, alerts, unlit and selection. */
   --lcd-face: var(--nf-steel-200);
   --lcd-glow: var(--nf-blue-200);
   --lcd-shadow: var(--nf-aero-500);
   --lcd-ink: var(--nf-glacier-900);
+  --lcd-ink-soft: color-mix(in srgb, var(--nf-glacier-900) 78%, var(--nf-steel-200));
+  --lcd-alert: var(--nf-red-700);
   --lcd-unlit: var(--nf-glacier-300);
   --lcd-select: var(--nf-glacier-850);
   --lcd-select-ink: var(--nf-blue-200);
@@ -317,6 +325,7 @@
   --led-deep: var(--nf-cobalt-850);
   --led-ink: var(--nf-graphite-25);
   --led-record: var(--nf-red-525);
+  --led-record-ink: var(--nf-graphite-25);
   --led-amber: var(--nf-amber-450);
   --progress-paused: var(--nf-amber-450);
   --progress-error: var(--nf-red-525);
