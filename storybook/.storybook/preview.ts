@@ -2,6 +2,8 @@ import './preview.css';
 
 import type { Decorator, Preview } from '@storybook/vue3-vite';
 
+import { accentFor } from './accents';
+
 /**
  * Backgrounds offered in the toolbar, one per colour scheme of the theme. Both paint the canvas
  * with `--background`, which `withScheme` resolves to the picked scheme's ground.
@@ -39,9 +41,24 @@ const withTheme: Decorator = (story, context) => {
   return story();
 };
 
+/**
+ * Puts the accent picked in the toolbar on `<html>` as `data-accent`, for a theme that has any.
+ * The menu itself is in `manager.ts`, since it changes with the theme.
+ */
+const withAccent: Decorator = (story, context) => {
+  const accent = accentFor(context.globals.theme, context.globals.accent);
+  const root = document.documentElement;
+  if (accent) {
+    root.dataset.accent = accent;
+  } else {
+    delete root.dataset.accent;
+  }
+  return story();
+};
+
 /** Global settings shared by every story: marks are small, so they read better centred. */
 const preview: Preview = {
-  decorators: [withScheme, withTheme],
+  decorators: [withScheme, withTheme, withAccent],
   globalTypes: {
     theme: {
       description: 'Theme of the shared UI',
@@ -56,9 +73,13 @@ const preview: Preview = {
           { value: 'vista', title: 'Vista', right: 'after 7.css' },
           { value: '7', title: '7', right: 'after 7.css' },
           { value: 'windows-phone', title: 'Windows Phone', right: 'Metro' },
+          { value: 'minidisc', title: 'MiniDisc' },
         ],
         dynamicTitle: true,
       },
+    },
+    accent: {
+      description: 'Accent of the picked theme, for themes that have any',
     },
   },
   parameters: {
@@ -70,6 +91,7 @@ const preview: Preview = {
   },
   initialGlobals: {
     theme: 'north-foundry',
+    accent: '',
     backgrounds: { value: 'dark' },
   },
 };
