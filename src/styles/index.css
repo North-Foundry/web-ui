@@ -4,13 +4,13 @@
  *   @import 'tailwindcss';
  *   @import '@north-foundry/web-ui/styles.css';
  *
- * Primitives, semantic tokens, the Tailwind bridge and the XP, Vista, Windows 7, 98, System,
- * Windows Phone and MiniDisc themes' chrome. It has to come after `tailwindcss` so the theme's
- * utilities are part of the same build. Set `data-theme="xp"`, `data-theme="vista"`,
- * `data-theme="7"`, `data-theme="98"`, `data-theme="system"`, `data-theme="windows-phone"` or
- * `data-theme="minidisc"` on `<html>` to switch to the XP, Vista, Windows 7, 98, System, Windows
- * Phone or MiniDisc theme. A theme with accents takes one from `data-accent` on the same element:
- * MiniDisc has `silver` (the default), `titanium` and `ice-blue`.
+ * Primitives, semantic tokens, the Tailwind bridge and the XP, Vista, Windows 7, Windows 98,
+ * System, Windows Phone and MiniDisc themes' chrome. It has to come after `tailwindcss` so the
+ * theme's utilities are part of the same build. Set `data-theme="xp"`, `data-theme="vista"`,
+ * `data-theme="7"`, `data-theme="windows-98"`, `data-theme="system"`, `data-theme="windows-phone"`
+ * or `data-theme="minidisc"` on `<html>` to switch to the XP, Vista, Windows 7, Windows 98, System,
+ * Windows Phone or MiniDisc theme. A theme with accents takes one from `data-accent` on the same
+ * element: MiniDisc has `silver` (the default), `titanium` and `ice-blue`.
  */
 @import './tokens.css';
 @import './tailwind.css';
@@ -21,7 +21,7 @@
 @import './themes/xp-chrome.css';
 @import './themes/vista-chrome.css';
 @import './themes/7-chrome.css';
-@import './themes/98-chrome.css';
+@import './themes/windows-98-chrome.css';
 @import './themes/system-chrome.css';
 @import './themes/windows-phone-chrome.css';
 @import './themes/minidisc-chrome.css';

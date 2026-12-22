@@ -1,14 +1,14 @@
 # Third-party notices
 
-`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its XP, Vista, Windows 7, 98
-and System themes are recreations built on the work of the projects below, whose authors we thank.
-Each project is MIT licensed and its notice follows, as its licence requires; the fonts the System
-theme bundles are under Creative Commons Attribution and are credited in its section. The Windows
-Phone theme is North Foundry's own recreation, drawn after Windows Phone 8's published theme
+`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its XP, Vista, Windows 7,
+Windows 98 and System themes are recreations built on the work of the projects below, whose authors
+we thank. Each project is MIT licensed and its notice follows, as its licence requires; the fonts
+the System theme bundles are under Creative Commons Attribution and are credited in its section. The
+Windows Phone theme is North Foundry's own recreation, drawn after Windows Phone 8's published theme
 resources, and contains no third-party code or artwork; it bundles no font and names Segoe WP only
 as a font an app may already have. The MiniDisc theme is North Foundry's own design, after the
-industrial design of portable MiniDisc recorders; its seven-segment face, NF Segment, was drawn
-for North Foundry. Its display is set in Perfect DOS VGA 437 by Zeh Fernando
+industrial design of portable MiniDisc recorders; its seven-segment face, NF Segment, was drawn for
+North Foundry. Its display is set in Perfect DOS VGA 437 by Zeh Fernando
 ([zeh.dev](http://zeh.dev)), offered as a free font on
 [dafont](https://www.dafont.com/perfect-dos-vga-437.font); the package bundles the copy that comes
 with XP.css, whose notice is below.
@@ -106,11 +106,11 @@ SOFTWARE.
 - Author: Jordan Scales ([jdan](https://github.com/jdan)).
 - Project: [98.css](https://github.com/jdan/98.css) 0.1.21,
   [jdan.github.io/98.css](https://jdan.github.io/98.css/).
-- Used in: `src/styles/themes/98.css` and `src/styles/themes/98-chrome.css`, whose bevels and
-  push buttons copy its values, and the 98 families in `src/styles/primitives.css`. The theme sets
-  its text in the pixelated MS Sans Serif and Perfect DOS VGA 437 that the XP theme bundles from
-  XP.css, whose notice is above.
-- Not from 98.css: the 98 dark scheme, which neither 98.css nor Windows 98 has, is North
+- Used in: `src/styles/themes/windows-98.css` and `src/styles/themes/windows-98-chrome.css`, whose
+  bevels and push buttons copy its values, and the Windows 98 families in
+  `src/styles/primitives.css`. The theme sets its text in the pixelated MS Sans Serif and Perfect
+  DOS VGA 437 that the XP theme bundles from XP.css, whose notice is above.
+- Not from 98.css: the Windows 98 dark scheme, which neither 98.css nor Windows 98 has, is North
   Foundry's own design from 98.css's bevels.
 
 ```text

@@ -219,10 +219,11 @@
   --nf-teal-900: #1e4d50;
 
   /*
-   * 98 theme families, used only by `themes/98.css`, which takes its colours from 98.css. Its
-   * bevel greys lie within 2.5 ΔE of graphite and sand steps and its link blue is `--nf-luna-700`,
-   * so the theme reuses those. Its silver face does not: at 2.4 ΔE from `--nf-graphite-200`, that
-   * step's blue tint shows across a whole window, so the face has a neutral step of its own.
+   * Windows 98 theme families, used only by `themes/windows-98.css`, which takes its colours from
+   * 98.css. Its bevel greys lie within 2.5 ΔE of graphite and sand steps and its link blue is
+   * `--nf-luna-700`, so the theme reuses those. Its silver face does not: at 2.4 ΔE from
+   * `--nf-graphite-200`, that step's blue tint shows across a whole window, so the face has a
+   * neutral step of its own.
    */
 
   /* Marine: the navy and sky blue of the title bar, which actions and the selection take. */

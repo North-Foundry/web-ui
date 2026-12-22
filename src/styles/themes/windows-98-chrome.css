@@ -1,11 +1,11 @@
 /*
- * 98 theme chrome: the shapes that colour tokens cannot carry, so far the square push buttons
- * raised by a two-pixel bevel.
+ * Windows 98 theme chrome: the shapes that colour tokens cannot carry, so far the square push
+ * buttons raised by a two-pixel bevel.
  *
- * Applies only inside `[data-theme='98']` and finds components by their `data-slot` (and, for
- * buttons, `data-variant`). It reads the chrome tokens of `98.css`, so it follows the scheme it is
- * placed in. The rules are deliberately outside any cascade layer: they must win over the
- * components' Tailwind utilities, which live in the `utilities` layer.
+ * Applies only inside `[data-theme='windows-98']` and finds components by their `data-slot` (and,
+ * for buttons, `data-variant`). It reads the chrome tokens of `windows-98.css`, so it follows the
+ * scheme it is placed in. The rules are deliberately outside any cascade layer: they must win over
+ * the components' Tailwind utilities, which live in the `utilities` layer.
  *
  * Credits: built on 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence,
  * copyright 2020 Jordan Scales; the notice is in the package's `THIRD_PARTY_NOTICES.md`.
@@ -18,7 +18,7 @@
  * used as a menu trigger through `as-child` carries the trigger's `data-slot`, so any `*-trigger`
  * with a button variant counts too.
  */
-[data-theme='98']
+[data-theme='windows-98']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -30,7 +30,7 @@
     [data-variant='outline'],
     [data-variant='secondary']
   ),
-[data-theme='98'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
+[data-theme='windows-98'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
   border: 0;
   border-radius: 0;
   background: var(--control-face);
@@ -43,7 +43,7 @@
   }
 }
 
-[data-theme='98']
+[data-theme='windows-98']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action']
@@ -56,7 +56,7 @@
 }
 
 /* Destructive keeps its fill but takes the bevel. */
-[data-theme='98']
+[data-theme='windows-98']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -76,7 +76,7 @@
  * Ghost buttons are 98's flat toolbar buttons: a one-pixel raised edge under the pointer, sunken
  * while pressed.
  */
-[data-theme='98'] [data-slot='button'][data-variant='ghost'] {
+[data-theme='windows-98'] [data-slot='button'][data-variant='ghost'] {
   border-radius: 0;
 
   &:not(:disabled):hover {
@@ -95,7 +95,7 @@
 }
 
 /* Links are the classic underlined blue. */
-[data-theme='98'] [data-slot='button'][data-variant='link'] {
+[data-theme='windows-98'] [data-slot='button'][data-variant='link'] {
   color: var(--link);
   text-decoration: underline;
 }
@@ -104,7 +104,7 @@
  * 98 changes a button's state at once, and a disabled one keeps full opacity: its text turns grey
  * and is embossed with the highlight one pixel below and to the right.
  */
-[data-theme='98']
+[data-theme='windows-98']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -112,7 +112,7 @@
     [data-slot='message-scroller-button'],
     [data-slot$='-trigger'][data-variant]
   ),
-[data-theme='98'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
+[data-theme='windows-98'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
   transition: none;
 
   &:disabled {
@@ -126,7 +126,7 @@
  * Focus, by keyboard or by mouse, draws 98.css's dotted rectangle four pixels inside every button,
  * in the button's own text colour; a link takes it just outside its text.
  */
-[data-theme='98']
+[data-theme='windows-98']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -134,13 +134,13 @@
     [data-slot='message-scroller-button'],
     [data-slot$='-trigger'][data-variant]
   ):focus,
-[data-theme='98']
+[data-theme='windows-98']
   [data-slot='dropdown-menu-trigger']:not([data-variant]):focus {
   outline: 1px dotted currentColor;
   outline-offset: -4px;
 }
 
-[data-theme='98'] [data-slot='button'][data-variant='link']:focus {
+[data-theme='windows-98'] [data-slot='button'][data-variant='link']:focus {
   outline-offset: 1px;
 }
 
@@ -150,7 +150,7 @@
  * button's height, its padding and smaller glyphs. The padding lives in `--button-padding`, so a
  * pressed button can move its content one pixel right and down without changing its size.
  */
-[data-theme='98']
+[data-theme='windows-98']
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action'],
@@ -198,7 +198,7 @@
 }
 
 /* Links and flat buttons keep still when pressed. */
-[data-theme='98']
+[data-theme='windows-98']
   [data-slot='button']:is([data-variant='link'], [data-variant='ghost']) {
   &:not(:disabled):active {
     padding-block: 0;
@@ -206,7 +206,7 @@
   }
 }
 
-[data-theme='98'] [data-slot='input-group'] [data-slot='button'] {
+[data-theme='windows-98'] [data-slot='input-group'] [data-slot='button'] {
   min-width: 0;
 
   &:is([data-size='xs'], [data-size='sm']) {
@@ -220,11 +220,11 @@
  * which turns with it for a jump to the first message.
  */
 /* It keeps floating over the thread, which the push buttons' own positioning would undo. */
-[data-theme='98'] [data-slot='message-scroller-button'][data-direction] {
+[data-theme='windows-98'] [data-slot='message-scroller-button'][data-direction] {
   position: absolute;
 }
 
-[data-theme='98'] [data-slot='message-scroller-button'] svg {
+[data-theme='windows-98'] [data-slot='message-scroller-button'] svg {
   width: 7px;
   height: 4px;
   background: var(--glyph-down) center / 7px 4px no-repeat;

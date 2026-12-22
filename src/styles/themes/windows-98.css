@@ -1,19 +1,19 @@
 /*
- * 98 theme — the classic desktop skin after 98.css: silver faces drawn with two-pixel bevels and
- * navy selections.
+ * Windows 98 theme — the classic desktop skin after 98.css: silver faces drawn with two-pixel
+ * bevels and navy selections.
  *
- * Active on any element with `data-theme="98"`, usually `<html>`. It defines the same semantic
- * contract as `north-foundry.css`, in the same two colour schemes:
+ * Active on any element with `data-theme="windows-98"`, usually `<html>`. It defines the same
+ * semantic contract as `north-foundry.css`, in the same two colour schemes:
  *
  * - dark, a night variant with the same bevels cast in graphite, on the themed element and on any
  *   `.dark` element inside it;
  * - paper, the classic silver look, on any `.paper` element inside it or on the themed element
  *   itself.
  *
- * Every selector carries `[data-theme='98']`, so each one outranks its North Foundry counterpart
- * and the scheme classes nest as they do there. Besides the shared contract, control scale
- * included, it adds chrome tokens (`--bevel-*`, `--control-face`, `--control-foreground`) that only
- * `98-chrome.css` reads. This file only refers to primitives.
+ * Every selector carries `[data-theme='windows-98']`, so each one outranks its North Foundry
+ * counterpart and the scheme classes nest as they do there. Besides the shared contract, control
+ * scale included, it adds chrome tokens (`--bevel-*`, `--control-face`, `--control-foreground`)
+ * that only `windows-98-chrome.css` reads. This file only refers to primitives.
  *
  * The bevels are 98.css's: four greys, from the highlight to the frame, laid as inset shadows two
  * pixels deep. Each scheme names its four greys and builds the bevels from them in the same block,
@@ -25,7 +25,7 @@
  */
 
 /* Shared by both schemes. */
-[data-theme='98'] {
+[data-theme='windows-98'] {
   /* 98 draws every corner square. */
   --radius: 0;
 
@@ -48,9 +48,9 @@
 }
 
 /* Dark scheme. */
-[data-theme='98'],
-[data-theme='98'].dark,
-[data-theme='98'] .dark {
+[data-theme='windows-98'],
+[data-theme='windows-98'].dark,
+[data-theme='windows-98'] .dark {
   color-scheme: dark;
 
   /* Surfaces and text. */
@@ -153,8 +153,8 @@
 }
 
 /* Paper scheme: the classic desktop, the page and its push buttons on the silver face. */
-[data-theme='98'].paper,
-[data-theme='98'] .paper {
+[data-theme='windows-98'].paper,
+[data-theme='windows-98'] .paper {
   color-scheme: light;
 
   /* Surfaces and text. */
