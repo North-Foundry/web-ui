@@ -683,11 +683,11 @@
  * Tabs, which System 6 lacks: our own design from its frames, a row of framed white tabs standing
  * on a framed panel. The chosen tab is taller and open at its foot, so it joins the panel.
  */
-[data-theme='system'] [data-slot='tabs'] {
+[data-theme='system'] [data-slot='tabs']:not([data-variant='box'], [data-variant='border']) {
   gap: 0;
 }
 
-[data-theme='system'] [data-slot='tabs-list'] {
+[data-theme='system'] [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border']) {
   position: relative;
   align-items: flex-end;
   gap: 0;
@@ -698,7 +698,8 @@
   background: none;
 }
 
-[data-theme='system'] [data-slot='tabs-trigger'] {
+[data-theme='system'] [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border'])
+  [data-slot='tabs-trigger'] {
   position: relative;
   z-index: 1;
   flex: none;
@@ -734,13 +735,73 @@
   }
 }
 
-[data-theme='system'] [data-slot='tabs-content'] {
+[data-theme='system']
+  [data-slot='tabs-content']:not([data-variant='box'], [data-variant='border']) {
   position: relative;
   z-index: 2;
   border: 1px solid var(--control-edge);
   border-radius: 0;
   background: var(--window-body);
   box-shadow: var(--float-shadow);
+}
+
+/* In a tray the tabs are one framed strip cut by ink lines, the chosen part inverted. */
+[data-theme='system'] [data-slot='tabs-list'][data-variant='box'] {
+  height: auto;
+  padding: 0;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--control-face);
+}
+
+[data-theme='system'] [data-slot='tabs-list'][data-variant='box']
+  [data-slot='tabs-trigger'] {
+  height: auto;
+  padding: 2px 12px;
+  border: 0;
+  border-radius: 0;
+  color: var(--foreground);
+  box-shadow: none;
+
+  &:not(:first-child) {
+    border-inline-start: 1px solid var(--control-edge);
+  }
+
+  &[data-state='active'] {
+    background: var(--foreground);
+    color: var(--background);
+  }
+}
+
+/* On a line the chosen tab has a thick ink bar under it. */
+[data-theme='system'] [data-slot='tabs-list'][data-variant='border']
+  [data-slot='tabs-trigger'] {
+  padding: 2px 10px 3px;
+  border-bottom-width: 3px;
+  color: var(--foreground);
+
+  &[data-state='active'] {
+    border-bottom-color: var(--control-edge);
+  }
+}
+
+[data-theme='system']
+  [data-slot='tabs-list']:is([data-variant='box'], [data-variant='border'])
+  [data-slot='tabs-trigger'] {
+  font-weight: 400;
+  line-height: var(--control-leading);
+  transition: none;
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -3px;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
 }
 
 /*

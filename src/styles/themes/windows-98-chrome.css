@@ -433,7 +433,7 @@
     [data-slot='alert-dialog-content'],
     [data-slot='dialog-content'],
     [data-slot='popover-content'],
-    [data-slot='tabs-content']
+    [data-slot='tabs-content']:not([data-variant='box'], [data-variant='border'])
   )
   [data-slot='field-legend'] {
   background: var(--control-face);
@@ -807,11 +807,12 @@
  * its neighbours and has no bottom edge, so it reads as the front sheet. The list keeps no
  * stacking context of its own, so the panel can sit between resting tabs and the chosen one.
  */
-[data-theme='windows-98'] [data-slot='tabs'] {
+[data-theme='windows-98'] [data-slot='tabs']:not([data-variant='box'], [data-variant='border']) {
   gap: 0;
 }
 
-[data-theme='windows-98'] [data-slot='tabs-list'] {
+[data-theme='windows-98']
+  [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border']) {
   position: relative;
   align-items: flex-end;
   height: auto;
@@ -821,7 +822,8 @@
   background: none;
 }
 
-[data-theme='windows-98'] [data-slot='tabs-trigger'] {
+[data-theme='windows-98'] [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border'])
+  [data-slot='tabs-trigger'] {
   position: relative;
   z-index: 1;
   flex: none;
@@ -857,13 +859,69 @@
   }
 }
 
-[data-theme='windows-98'] [data-slot='tabs-content'] {
+[data-theme='windows-98']
+  [data-slot='tabs-content']:not([data-variant='box'], [data-variant='border']) {
   position: relative;
   z-index: 2;
   border: 0;
   border-radius: 0;
   background: var(--window-body);
   box-shadow: var(--bevel-window);
+}
+
+/* In a tray the tabs lie flat in a sunken well, and the chosen one is a raised button. */
+[data-theme='windows-98'] [data-slot='tabs-list'][data-variant='box'] {
+  height: auto;
+  padding: 3px;
+  border-radius: 0;
+  background: color-mix(in oklab, var(--control-face) 80%, var(--bevel-shadow));
+  box-shadow: var(--bevel-field);
+}
+
+[data-theme='windows-98'] [data-slot='tabs-list'][data-variant='box']
+  [data-slot='tabs-trigger'] {
+  height: auto;
+  padding: 3px 12px;
+  border: 0;
+  border-radius: 0;
+  color: var(--foreground);
+
+  &[data-state='active'] {
+    background: var(--control-face);
+    box-shadow: var(--bevel-raised);
+  }
+}
+
+/* On a line the row stands on an etched rule, and the chosen tab has a navy bar under it. */
+[data-theme='windows-98'] [data-slot='tabs-list'][data-variant='border'] {
+  border-bottom-color: var(--bevel-highlight);
+  background: linear-gradient(var(--bevel-shadow), var(--bevel-shadow)) bottom / 100% 1px no-repeat;
+}
+
+[data-theme='windows-98'] [data-slot='tabs-list'][data-variant='border']
+  [data-slot='tabs-trigger'] {
+  padding: 3px 10px;
+  color: var(--foreground);
+}
+
+[data-theme='windows-98']
+  [data-slot='tabs-list']:is([data-variant='box'], [data-variant='border'])
+  [data-slot='tabs-trigger'] {
+  font-weight: 400;
+  line-height: var(--control-leading);
+  transition: none;
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -4px;
+    --tw-ring-shadow: 0 0 transparent;
+  }
+
+  &:disabled {
+    color: var(--faint-foreground);
+    text-shadow: 1px 1px var(--bevel-highlight);
+    opacity: 1;
+  }
 }
 
 /*

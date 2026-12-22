@@ -585,7 +585,7 @@
  * visible bar, while the content below stays put, and each header snaps to the row's start. The
  * row only scrolls sideways, and keeps a little room around its headers for the focus ring.
  */
-[data-theme='windows-phone'] [data-slot='tabs-list'] {
+[data-theme='windows-phone'] [data-slot='tabs-list']:not([data-variant]) {
   justify-content: flex-start;
   gap: 1.25rem;
   max-width: calc(100% + 0.5rem);
@@ -606,7 +606,8 @@
   }
 }
 
-[data-theme='windows-phone'] [data-slot='tabs-trigger'] {
+[data-theme='windows-phone'] [data-slot='tabs-list']:not([data-variant])
+  [data-slot='tabs-trigger'] {
   flex: none;
   scroll-snap-align: start;
   height: auto;
@@ -644,12 +645,98 @@
   }
 }
 
-[data-theme='windows-phone'] [data-slot='tabs-content'] {
+[data-theme='windows-phone'] [data-slot='tabs-content']:not([data-variant]) {
   padding-top: 0.5rem;
   border: 0;
   border-radius: 0;
   background: none;
   box-shadow: none;
+}
+
+/* The other kinds are flat shapes in the phone's frames; a tray's chosen tab fills with accent. */
+[data-theme='windows-phone'] [data-slot='tabs-list'][data-variant='box'] {
+  height: auto;
+  padding: 0;
+  border: 2px solid var(--control-edge);
+  border-radius: 0;
+  background: none;
+}
+
+[data-theme='windows-phone'] [data-slot='tabs-list'][data-variant='box']
+  [data-slot='tabs-trigger'] {
+  height: auto;
+  padding: 0.25rem 1rem 0.375rem;
+  border: 0;
+  border-radius: 0;
+  color: var(--foreground);
+  box-shadow: none;
+
+  &:not(:disabled):hover {
+    background: var(--control-hover);
+  }
+
+  &[data-state='active'],
+  &[data-state='active']:hover {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+/* On a line the chosen tab has a thick accent bar under it. */
+[data-theme='windows-phone'] [data-slot='tabs-list'][data-variant='border'] {
+  border-bottom-width: 2px;
+}
+
+[data-theme='windows-phone'] [data-slot='tabs-list'][data-variant='border']
+  [data-slot='tabs-trigger'] {
+  margin-bottom: -2px;
+  padding: 0.25rem 1rem 0.375rem;
+  border-bottom-width: 4px;
+}
+
+/* Folder tabs and their panel share one frame in the text colour. */
+[data-theme='windows-phone'] [data-slot='tabs-list'][data-variant='lift'] {
+  margin-bottom: -2px;
+  padding: 0;
+}
+
+[data-theme='windows-phone'] [data-slot='tabs-list'][data-variant='lift']
+  [data-slot='tabs-trigger'] {
+  padding: 0.25rem 1rem 0.375rem;
+  border-width: 2px;
+  border-radius: 0;
+
+  &[data-state='active'] {
+    border-color: var(--control-edge);
+    border-bottom-color: var(--background);
+    background: var(--background);
+    color: var(--foreground);
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='tabs-content'][data-variant='lift'] {
+  border: 2px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+[data-theme='windows-phone'] [data-slot='tabs-list'][data-variant]
+  [data-slot='tabs-trigger'] {
+  font-weight: 400;
+  text-transform: lowercase;
+  transition: none;
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -5px;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
 }
 
 /*

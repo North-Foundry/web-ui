@@ -804,11 +804,13 @@
  * widens over its neighbours and takes the panel's colour with no bottom edge. The list keeps no
  * stacking context of its own, so the panel can sit between resting tabs and the chosen one.
  */
-:is([data-theme='vista'], [data-theme='7']) [data-slot='tabs'] {
+:is([data-theme='vista'], [data-theme='7'])
+  [data-slot='tabs']:not([data-variant='box'], [data-variant='border']) {
   gap: 0;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='tabs-list'] {
+:is([data-theme='vista'], [data-theme='7'])
+  [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border']) {
   position: relative;
   align-items: flex-end;
   height: auto;
@@ -818,7 +820,9 @@
   background: none;
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='tabs-trigger'] {
+:is([data-theme='vista'], [data-theme='7'])
+  [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border'])
+  [data-slot='tabs-trigger'] {
   position: relative;
   z-index: 1;
   flex: none;
@@ -849,6 +853,7 @@
     z-index: 3;
     margin: 0 -1px 0 -2px;
     padding-top: 4px;
+    border-color: var(--tab-panel-edge);
     border-bottom-color: transparent;
     background: var(--tab-panel);
     box-shadow: none;
@@ -865,13 +870,90 @@
   }
 }
 
-:is([data-theme='vista'], [data-theme='7']) [data-slot='tabs-content'] {
+:is([data-theme='vista'], [data-theme='7'])
+  [data-slot='tabs-content']:not([data-variant='box'], [data-variant='border']) {
   position: relative;
   z-index: 2;
   border: 1px solid var(--tab-panel-edge);
   border-radius: 0;
   background: var(--tab-panel);
   box-shadow: none;
+}
+
+/*
+ * In a tray the tabs are flat like a toolbar's: a glossy button under the pointer, and the hovered
+ * button's blue face once chosen.
+ */
+:is([data-theme='vista'], [data-theme='7'])
+  [data-slot='tabs-list'][data-variant='box'] {
+  height: auto;
+  padding: 2px;
+  border: 1px solid var(--tab-panel-edge);
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--tab-panel-edge) 14%, transparent);
+}
+
+:is([data-theme='vista'], [data-theme='7'])
+  [data-slot='tabs-list'][data-variant='box']
+  [data-slot='tabs-trigger'] {
+  height: auto;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--foreground);
+
+  &:not(:disabled):not([data-state='active']):hover {
+    border-color: var(--control-edge);
+    background: var(--control-face);
+    color: var(--control-foreground);
+    box-shadow: var(--control-rim);
+  }
+
+  &[data-state='active'] {
+    border-color: var(--control-edge-hover);
+    background: var(--control-face-hover);
+    color: var(--control-foreground);
+    box-shadow: var(--control-rim);
+  }
+}
+
+/* On a line the chosen tab has an Aero blue bar under it, pale under the pointer. */
+:is([data-theme='vista'], [data-theme='7'])
+  [data-slot='tabs-list'][data-variant='border'] {
+  border-bottom-color: var(--tab-panel-edge);
+}
+
+:is([data-theme='vista'], [data-theme='7'])
+  [data-slot='tabs-list'][data-variant='border']
+  [data-slot='tabs-trigger'] {
+  padding: 2px 10px 3px;
+  color: var(--foreground);
+
+  &:not(:disabled):hover {
+    border-bottom-color: color-mix(in oklab, var(--control-edge-hover) 45%, transparent);
+  }
+
+  &[data-state='active'] {
+    border-bottom-color: var(--control-edge-hover);
+  }
+}
+
+:is([data-theme='vista'], [data-theme='7'])
+  [data-slot='tabs-list']:is([data-variant='box'], [data-variant='border'])
+  [data-slot='tabs-trigger'] {
+  font-weight: 400;
+  line-height: var(--control-leading);
+  transition: none;
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -4px;
+    --tw-ring-shadow: 0 0 transparent;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
 }
 
 /*

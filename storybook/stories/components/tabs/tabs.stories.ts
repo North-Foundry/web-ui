@@ -15,21 +15,24 @@ import {
 } from '@north-foundry/web-ui';
 
 interface TabsStoryArgs {
+  variant?: 'box' | 'border' | 'lift';
   disabled: boolean;
   activationMode: 'automatic' | 'manual';
 }
 
 /**
- * shadcn-vue's account form in two tabs, with a disabled tab and the activation mode as controls,
- * on the scheme picked in the Backgrounds toolbar.
+ * shadcn-vue's account form in two tabs, with the kind of tabs, a disabled tab and the activation
+ * mode as controls, on the scheme picked in the Backgrounds toolbar.
  */
 const meta = {
   title: 'Components/Tabs',
   args: {
+    variant: undefined,
     disabled: false,
     activationMode: 'automatic',
   },
   argTypes: {
+    variant: { control: 'inline-radio', options: [undefined, 'box', 'border', 'lift'] },
     disabled: { control: 'boolean' },
     activationMode: { control: 'inline-radio', options: ['automatic', 'manual'] },
   },
@@ -46,7 +49,11 @@ const meta = {
     },
     template: `
       <div class="mx-auto grid min-h-96 w-full max-w-sm content-center p-6 sm:p-8">
-        <Tabs default-value="account" :activation-mode="args.activationMode">
+        <Tabs
+          default-value="account"
+          :variant="args.variant"
+          :activation-mode="args.activationMode"
+        >
           <TabsList>
             <TabsTrigger value="account">Account</TabsTrigger>
             <TabsTrigger value="password">Password</TabsTrigger>
@@ -142,7 +149,48 @@ export const PropertySheet: Story = {
   }),
 };
 
-/** The same tabs on dark and paper. */
+/** The three kinds of tabs on dark and paper; every theme draws all of them. */
+export const Variants: Story = {
+  parameters: { layout: 'fullscreen', controls: { disable: true } },
+  /**
+   * Repeats one tab set in each kind, in both schemes.
+   */
+  render: () => ({
+    components: { Tabs, TabsContent, TabsList, TabsTrigger },
+    /**
+     * Exposes the kinds and the scheme names to the comparison template.
+     */
+    setup() {
+      return { schemes: ['dark', 'paper'], variants: ['box', 'border', 'lift'] };
+    },
+    template: `
+      <div class="grid min-h-dvh md:grid-cols-2">
+        <section
+          v-for="scheme in schemes"
+          :key="scheme"
+          :class="scheme"
+          class="flex flex-col gap-8 p-6 md:p-10"
+        >
+          <p class="label">.{{ scheme }}</p>
+          <div v-for="variant in variants" :key="variant" class="grid max-w-sm gap-3">
+            <p class="text-xs text-muted-foreground">{{ variant }}</p>
+            <Tabs default-value="general" :variant="variant">
+              <TabsList>
+                <TabsTrigger value="general">General</TabsTrigger>
+                <TabsTrigger value="sharing">Sharing</TabsTrigger>
+                <TabsTrigger value="security" disabled>Security</TabsTrigger>
+              </TabsList>
+              <TabsContent value="general" class="p-4 text-sm">General properties.</TabsContent>
+              <TabsContent value="sharing" class="p-4 text-sm">Sharing properties.</TabsContent>
+            </Tabs>
+          </div>
+        </section>
+      </div>
+    `,
+  }),
+};
+
+/** The same tabs on dark and paper, in the kind that is the theme's own. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**

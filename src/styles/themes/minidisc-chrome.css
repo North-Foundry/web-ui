@@ -1157,11 +1157,11 @@
  * Tabs are metal keys standing on a plate. The chosen one rises, takes the plate's face with no
  * lower edge so it joins the panel below, and lights a blue line along its top.
  */
-[data-theme='minidisc'] [data-slot='tabs'] {
+[data-theme='minidisc'] [data-slot='tabs']:not([data-variant='box'], [data-variant='border']) {
   gap: 0;
 }
 
-[data-theme='minidisc'] [data-slot='tabs-list'] {
+[data-theme='minidisc'] [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border']) {
   position: relative;
   align-items: flex-end;
   height: auto;
@@ -1171,7 +1171,8 @@
   background: none;
 }
 
-[data-theme='minidisc'] [data-slot='tabs-trigger'] {
+[data-theme='minidisc'] [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border'])
+  [data-slot='tabs-trigger'] {
   position: relative;
   z-index: 1;
   flex: none;
@@ -1226,7 +1227,8 @@
   }
 }
 
-[data-theme='minidisc'] [data-slot='tabs-content'] {
+[data-theme='minidisc']
+  [data-slot='tabs-content']:not([data-variant='box'], [data-variant='border']) {
   position: relative;
   z-index: 2;
   padding: 0.75rem;
@@ -1236,6 +1238,89 @@
   box-shadow:
     inset 0 1px 0 var(--metal-highlight),
     0 1px 2px color-mix(in oklab, var(--metal-edge) 35%, transparent);
+}
+
+/* In a tray the tabs are metal keys side by side in a slot, and the chosen one is anodised. */
+[data-theme='minidisc'] [data-slot='tabs-list'][data-variant='box'] {
+  gap: 1px;
+  height: auto;
+  padding: 2px;
+  border: 1px solid var(--metal-edge);
+  border-radius: calc(var(--radius) + 1px);
+  background: var(--md-well);
+  box-shadow: var(--md-well-shadow);
+}
+
+[data-theme='minidisc'] [data-slot='tabs-list'][data-variant='box']
+  [data-slot='tabs-trigger'] {
+  height: auto;
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--md-brush), var(--md-key);
+  box-shadow: inset 0 1px 0 var(--metal-highlight);
+
+  &:not(:disabled):hover {
+    background: var(--md-sheen), var(--md-brush), var(--md-key);
+    color: var(--metal-ink);
+  }
+
+  &[data-state='active'],
+  &[data-state='active']:hover {
+    background: linear-gradient(180deg, var(--led-deep), var(--led) 35%);
+    color: var(--led-ink);
+    box-shadow: inset 0 1px 2px color-mix(in oklab, var(--metal-edge) 60%, transparent);
+  }
+
+  /* The lamp-coloured ring would not show on the lit key. */
+  &[data-state='active']:focus-visible {
+    outline-color: var(--led-ink);
+    outline-offset: -4px;
+  }
+}
+
+/* On a line the row stands on a groove, and a lamp lights along it under the chosen tab. */
+[data-theme='minidisc'] [data-slot='tabs-list'][data-variant='border'] {
+  border-bottom-color: var(--metal-highlight);
+  background: linear-gradient(var(--metal-shadow), var(--metal-shadow)) bottom / 100% 1px no-repeat;
+}
+
+[data-theme='minidisc'] [data-slot='tabs-list'][data-variant='border']
+  [data-slot='tabs-trigger'] {
+  padding: 0.25rem 0.75rem;
+
+  &:not(:disabled):hover {
+    color: var(--metal-ink);
+  }
+
+  &[data-state='active'] {
+    border-bottom-color: var(--led);
+    color: var(--metal-ink);
+    box-shadow: 0 5px 4px -4px color-mix(in oklab, var(--led-glow) 80%, transparent);
+  }
+}
+
+[data-theme='minidisc']
+  [data-slot='tabs-list']:is([data-variant='box'], [data-variant='border'])
+  [data-slot='tabs-trigger'] {
+  color: var(--metal-ink-soft);
+  font-family: var(--font-family-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: none;
+
+  &:focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--led) 75%, transparent);
+    outline-offset: 1px;
+    --tw-ring-shadow: 0 0 transparent;
+  }
+
+  &:disabled {
+    color: var(--metal-tab-disabled);
+    opacity: 1;
+  }
 }
 
 /*

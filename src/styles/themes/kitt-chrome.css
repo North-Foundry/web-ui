@@ -1294,11 +1294,11 @@
  * Tabs are a bank of push keys in one sunken frame; the chosen one is down with its red lamp on.
  * The panel below is a moulded plate.
  */
-[data-theme='kitt'] [data-slot='tabs'] {
+[data-theme='kitt'] [data-slot='tabs']:not([data-variant='border'], [data-variant='lift']) {
   gap: 0.375rem;
 }
 
-[data-theme='kitt'] [data-slot='tabs-list'] {
+[data-theme='kitt'] [data-slot='tabs-list']:not([data-variant='border'], [data-variant='lift']) {
   flex-wrap: wrap;
   justify-content: flex-start;
   gap: 3px;
@@ -1311,7 +1311,8 @@
   box-shadow: var(--kt-slot-shadow);
 }
 
-[data-theme='kitt'] [data-slot='tabs-trigger'] {
+[data-theme='kitt'] [data-slot='tabs-list']:not([data-variant='border'], [data-variant='lift'])
+  [data-slot='tabs-trigger'] {
   flex: none;
   height: auto;
   min-height: calc(var(--control-size) - 8px);
@@ -1359,12 +1360,84 @@
   }
 }
 
-[data-theme='kitt'] [data-slot='tabs-content'] {
+[data-theme='kitt'] [data-slot='tabs-content']:not([data-variant]) {
   padding: 0.875rem;
   border: 1px solid var(--plastic-edge);
   border-radius: calc(var(--radius) + 1px);
   background: var(--kt-plastic);
   box-shadow: var(--kt-plastic-shadow);
+}
+
+/* On a line the row stands on a groove, and a red lamp lights along it under the chosen tab. */
+[data-theme='kitt'] [data-slot='tabs-list'][data-variant='border'] {
+  border-bottom-color: color-mix(in oklab, var(--plastic-rim) 40%, transparent);
+  background: linear-gradient(var(--plastic-shadow), var(--plastic-shadow)) bottom / 100% 1px
+    no-repeat;
+}
+
+[data-theme='kitt'] [data-slot='tabs-list'][data-variant='border']
+  [data-slot='tabs-trigger'] {
+  padding: 0.25rem 0.75rem;
+
+  &[data-state='active'] {
+    border-bottom-color: var(--lamp-red-bright);
+    box-shadow: 0 7px 6px -6px color-mix(in oklab, var(--lamp-red) 90%, transparent);
+  }
+}
+
+/*
+ * Folder tabs are moulded with the plate they stand on: the chosen one has no lower edge and a
+ * red lamp along its top.
+ */
+[data-theme='kitt'] [data-slot='tabs-list'][data-variant='lift']
+  [data-slot='tabs-trigger'] {
+  margin-inline-end: 2px;
+  padding: 0.25rem 0.75rem;
+  border-color: var(--plastic-edge);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--kt-key);
+
+  &[data-state='active'] {
+    border-bottom-color: var(--plastic-light);
+    background:
+      linear-gradient(var(--lamp-red-bright), var(--lamp-red-bright)) top / 100% 2px no-repeat,
+      var(--plastic-light);
+  }
+}
+
+[data-theme='kitt'] [data-slot='tabs-content'][data-variant='lift'] {
+  padding: 0.875rem;
+  border: 1px solid var(--plastic-edge);
+  border-radius: calc(var(--radius) + 1px);
+  background: var(--kt-strip);
+  color: var(--plastic-ink);
+}
+
+[data-theme='kitt']
+  [data-slot='tabs-list']:is([data-variant='border'], [data-variant='lift'])
+  [data-slot='tabs-trigger'] {
+  color: var(--plastic-ink-soft);
+  font-family: var(--font-family-sans);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: none;
+
+  &:not(:disabled):hover,
+  &[data-state='active'] {
+    color: var(--plastic-ink-bright);
+  }
+
+  &:focus-visible {
+    outline: var(--kt-focus);
+    outline-offset: -2px;
+    --tw-ring-shadow: 0 0 transparent;
+  }
+
+  &:disabled {
+    color: var(--plastic-ink-off);
+    opacity: 1;
+  }
 }
 
 /*

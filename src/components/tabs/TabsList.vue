@@ -8,15 +8,23 @@ import { TabsList } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 
 import { cn } from '../../lib/utils';
-import { tabsListClasses } from './TabsList';
+import { injectTabsSettings } from './Tabs';
+import { tabsListVariants } from './TabsList';
 
 const props = defineProps<TabsListProps & { class?: HTMLAttributes['class'] }>();
 
 const delegatedProps = reactiveOmit(props, 'class');
+
+const { variant } = injectTabsSettings();
 </script>
 
 <template>
-  <TabsList data-slot="tabs-list" v-bind="delegatedProps" :class="cn(tabsListClasses, props.class)">
+  <TabsList
+    data-slot="tabs-list"
+    :data-variant="variant"
+    v-bind="delegatedProps"
+    :class="cn(tabsListVariants({ variant }), props.class)"
+  >
     <slot />
   </TabsList>
 </template>
