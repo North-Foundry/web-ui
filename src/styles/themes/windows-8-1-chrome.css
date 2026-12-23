@@ -1,0 +1,2262 @@
+/*
+ * Windows 8.1 theme chrome: the shapes that colour tokens cannot carry — flat push buttons with a
+ * thin edge, plain fields, square lists with sky blue rows, windows with a solid frame and a
+ * centred caption, flat scroll bars, coloured toast tiles and the ring of dots.
+ *
+ * Applies only inside `[data-theme='windows-8-1']` and finds components by their `data-slot` (and,
+ * for buttons, `data-variant`). It reads the chrome tokens of `windows-8-1.css`, so it follows the
+ * scheme it is placed in. The rules are deliberately outside any cascade layer: they must win over
+ * the components' Tailwind utilities, which live in the `utilities` layer. Like the Windows XP
+ * chrome, it changes shapes and colours, never the control scale.
+ *
+ * Credits: measurements, check mark and chevrons after WPF's Aero2 theme
+ * (https://github.com/dotnet/wpf), copyright .NET Foundation and Contributors, MIT licence; the
+ * notice is in the package's `THIRD_PARTY_NOTICES.md`. The parts Aero2 lacks are North Foundry's
+ * own drawings after Windows 8.1: windows, switches, toasts, the ring of dots, the month calendar
+ * and the up-down control; badges, keys, the chat input, the numpad and the large calendar are its
+ * own designs.
+ */
+
+/* Glyphs, used as masks so they take a token's colour: Aero2's chevrons, tick and menu arrow. */
+[data-theme='windows-8-1'] {
+  --win8-chevron-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6'%3E%3Cpath d='M0 3.5v2L3.5 2 7 5.5v-2L3.5 0z'/%3E%3C/svg%3E");
+  --win8-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6'%3E%3Cpath d='M0 2V0l3.5 3.5L7 0v2L3.5 5.5z'/%3E%3C/svg%3E");
+  --win8-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 9.1'%3E%3Cpath d='M9.975 1.223 4.698 9.098H4.522L0 5.193l1.277-1.671 2.978 2.566L8.333 0z'/%3E%3C/svg%3E");
+  --win8-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 7'%3E%3Cpath d='M0 0l4 3.5L0 7z'/%3E%3C/svg%3E");
+}
+
+/*
+ * Buttons: the default, outline and secondary variants share the push button. A button used as a
+ * menu trigger through `as-child` carries the trigger's `data-slot`, so any `*-trigger` with a
+ * button variant counts too; drop-down triggers are push buttons as well. The face changes at once,
+ * without the fades of Vista and Windows 7.
+ */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger']
+  ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']),
+[data-theme='windows-8-1'] [data-slot='dropdown-menu-trigger']:not([data-variant]),
+[data-theme='windows-8-1'] [data-slot='select-trigger'] {
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--control-face);
+  color: var(--control-foreground);
+  font-weight: 400;
+  box-shadow: none;
+  transition: none;
+
+  &:not(:disabled):hover {
+    border-color: var(--control-edge-hover);
+    background: var(--control-face-hover);
+  }
+
+  /* Quiet text inside, such as a placeholder or a second line, would fade into the blue face. */
+  &:not(:disabled):is(:active, [data-state='open']) {
+    --muted-foreground: var(--control-foreground);
+
+    border-color: var(--control-edge-pressed);
+    background: var(--control-face-pressed);
+  }
+
+  &[aria-invalid='true']:not(:disabled) {
+    border-color: var(--destructive);
+  }
+
+  &:disabled {
+    border-color: var(--control-edge-disabled);
+    background: var(--control-face-disabled);
+    color: var(--control-foreground-disabled);
+    opacity: 1;
+  }
+}
+
+/*
+ * The three variants look the same at rest, as push buttons do in Windows. The one with focus takes
+ * a bright blue edge.
+ */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger']
+  ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):focus:not(
+    :disabled,
+    :hover,
+    :active,
+    [data-state='open'],
+    [aria-invalid='true']
+  ) {
+  border-color: var(--control-edge-default);
+}
+
+/* Destructive is a flat red block with white text. */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger']
+  )[data-variant='destructive'] {
+  border: 1px solid var(--control-alert-pressed);
+  border-radius: 0;
+  background: var(--control-alert);
+  color: var(--control-alert-foreground);
+  font-weight: 400;
+  box-shadow: none;
+  transition: none;
+
+  &:not(:disabled):hover {
+    background: var(--control-alert-hover);
+  }
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    background: var(--control-alert-pressed);
+  }
+}
+
+/* Ghost buttons are toolbar buttons: nothing at rest, a list row's sky blue under the pointer. */
+[data-theme='windows-8-1']
+  :is([data-slot='button'], [data-slot$='-trigger'])[data-variant='ghost'] {
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-weight: 400;
+  transition: none;
+
+  &:not(:disabled):hover {
+    border-color: var(--item-hover-edge);
+    background: var(--item-hover);
+    color: var(--foreground);
+  }
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    border-color: var(--item-selected-edge);
+    background: var(--item-selected);
+    color: var(--foreground);
+  }
+}
+
+/* Links underline only under the pointer. */
+[data-theme='windows-8-1'] [data-slot='button'][data-variant='link'] {
+  color: var(--link);
+  font-weight: 400;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Keyboard focus draws Windows' dotted rectangle just inside the edge. */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger'][data-variant]
+  ):focus-visible,
+[data-theme='windows-8-1'] [data-slot='dropdown-menu-trigger']:not([data-variant]):focus-visible,
+[data-theme='windows-8-1'] [data-slot='select-trigger']:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: -4px;
+  --tw-ring-shadow: 0 0 transparent;
+}
+
+[data-theme='windows-8-1'] [data-slot='button'][data-variant='link']:focus-visible {
+  outline-offset: 1px;
+}
+
+/* A numpad's keys leave the focus in the field, so they draw the rectangle while pressed. */
+[data-theme='windows-8-1']
+  :is([data-slot='numpad'], [data-slot='numpad-actions'])
+  [data-slot='button']:not([aria-disabled='true']):active {
+  outline: 1px dotted currentColor;
+  outline-offset: -4px;
+}
+
+/*
+ * Button proportions: Windows' 75-pixel minimum width for a 23-pixel button, following the button's
+ * height, and smaller glyphs. Buttons inside a field group shrink to their content.
+ */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger'][data-variant]
+  ) {
+  &:is([data-size='default'], [data-size='lg']) {
+    min-width: calc(var(--control-size) * 75 / 23);
+    padding-inline: 0.75rem;
+  }
+
+  &[data-size='sm'] {
+    padding-inline: 0.5rem;
+  }
+
+  & svg:not([class*='size-']) {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='input-group'] [data-slot='button'] {
+  min-width: 0;
+
+  &:is([data-size='xs'], [data-size='sm']) {
+    padding-inline: 0.375rem;
+  }
+}
+
+/* Fields: flat, in one thin edge that turns sky blue under the pointer and bluer with focus. */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='input'],
+    [data-slot='number-field-input'],
+    [data-slot='textarea'],
+    [data-slot='numpad-readout'],
+    [data-slot='input-group'],
+    [data-slot='chat-input']
+  ) {
+  border: 1px solid var(--field-edge);
+  border-radius: 0;
+  background: var(--field);
+  box-shadow: none;
+  transition: none;
+
+  &:hover {
+    border-color: var(--field-edge-hover);
+  }
+
+  &:is(:focus-visible, :has(:focus-visible)) {
+    border-color: var(--field-edge-focus);
+  }
+
+  &:is([aria-invalid='true'], :has([aria-invalid='true'])) {
+    border-color: var(--destructive);
+  }
+
+  &:is(:disabled, :has(> :disabled)) {
+    border-color: var(--control-edge-disabled);
+    background: var(--field-disabled);
+    color: var(--control-foreground-disabled);
+    opacity: 1;
+  }
+}
+
+[data-theme='windows-8-1']
+  :is([data-slot='input'], [data-slot='number-field-input'], [data-slot='textarea']) {
+  padding: 3px 5px;
+}
+
+[data-theme='windows-8-1'] [data-slot='input-group'] {
+  & [data-slot='input-group-control'] {
+    padding: 3px 5px;
+  }
+
+  & [data-slot='input-group-addon'] {
+    padding-block: 1px;
+    padding-inline: 5px;
+  }
+
+  /* An addon holding a button keeps it one pixel inside the field's edge. */
+  & [data-slot='input-group-addon']:has(> [data-slot='button']) {
+    margin-inline: 0;
+    padding-inline-end: 1px;
+  }
+
+  & [data-slot='input-group-addon'] svg:not([class*='size-']) {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+/*
+ * Drop-downs: a select is a push button with Aero2's chevron at its right edge. The combobox and
+ * the date picker are editable ones, a white field whose chevron stands alone at rest and gets a
+ * push button of its own under the pointer and while the list is open.
+ */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='select-trigger'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  ) {
+  padding-inline: 5px;
+
+  & > svg:last-child {
+    width: 7px;
+    height: 6px;
+    background: var(--glyph);
+    opacity: 1;
+    mask: var(--win8-chevron-down) center / 100% 100% no-repeat;
+
+    & * {
+      display: none;
+    }
+  }
+
+  &:not(:disabled):is(:hover, [data-state='open']) > svg:last-child {
+    background: var(--glyph-hover);
+  }
+
+  &:disabled > svg:last-child {
+    background: var(--glyph-disabled);
+  }
+
+  &[data-placeholder]:not(:disabled) {
+    color: var(--muted-foreground);
+  }
+}
+
+[data-theme='windows-8-1']
+  :is([data-slot='combobox-trigger'], [data-slot='date-picker-trigger']) {
+  position: relative;
+  z-index: 0;
+  padding-inline-end: 22px;
+  border: 1px solid var(--field-edge);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--foreground);
+  font-weight: 400;
+  box-shadow: none;
+  transition: none;
+
+  & > svg:last-child {
+    position: absolute;
+    inset-inline-end: 5px;
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  &:not(:disabled):hover {
+    border-color: var(--field-edge-hover);
+    background: var(--field);
+  }
+
+  &:not(:disabled):is(:focus-visible, [data-state='open']) {
+    border-color: var(--field-edge-focus);
+    background: var(--field);
+    outline: none;
+    --tw-ring-shadow: 0 0 transparent;
+  }
+
+  &:not(:disabled):is(:hover, [data-state='open'])::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: -1;
+    width: 17px;
+    border-inline-start: 1px solid var(--control-edge-hover);
+    background: var(--control-face-hover);
+    pointer-events: none;
+  }
+
+  &:not(:disabled)[data-state='open']::before {
+    border-color: var(--control-edge-pressed);
+    background: var(--control-face-pressed);
+  }
+
+  &[aria-invalid='true']:not(:disabled) {
+    border-color: var(--destructive);
+  }
+
+  &:disabled {
+    border-color: var(--control-edge-disabled);
+    background: var(--field-disabled);
+    color: var(--control-foreground-disabled);
+    opacity: 1;
+  }
+}
+
+/*
+ * Tree views, after Explorer's navigation pane: a white field without lines, whose rows light up
+ * from edge to edge. A closed branch has an outlined arrow, an open one a solid arrow turned to the
+ * corner; both turn sky blue under the pointer.
+ */
+[data-theme='windows-8-1'] [data-slot='tree-view'] {
+  gap: 0;
+  padding: 2px;
+  border: 1px solid var(--field-edge);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--foreground);
+  box-shadow: none;
+}
+
+[data-theme='windows-8-1'] [data-slot='tree-view-item'] {
+  height: 1.375rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-weight: 400;
+  box-shadow: none;
+  transition: none;
+
+  &:hover {
+    border-color: var(--item-hover-edge);
+    background: var(--item-hover);
+    color: inherit;
+  }
+
+  &[data-selected] {
+    border-color: var(--item-selected-edge);
+    background: var(--item-selected);
+    color: inherit;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -3px;
+  }
+
+  &[data-disabled] {
+    border-color: transparent;
+    background: none;
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='tree-view-chevron'] {
+  width: 9px;
+  height: 9px;
+  background: var(--tree-arrow);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath d='M2.5 1l4 3.5-4 3.5z' fill='none' stroke='%23000'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  rotate: none;
+  transition: none;
+
+  & * {
+    display: none;
+  }
+
+  [data-expanded] > * > & {
+    background: var(--tree-arrow-open);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath d='M7 2v5H2z'/%3E%3C/svg%3E");
+  }
+
+  [data-slot='tree-view-toggle']:hover > & {
+    background: var(--item-selected-edge);
+  }
+}
+
+/* Check boxes and radio buttons, after Aero2: thirteen pixels, flat, with a plain dark mark. */
+[data-theme='windows-8-1'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--check-edge);
+  background: var(--check-face);
+  color: var(--check-mark);
+  box-shadow: none;
+  transition: none;
+
+  &:not(:disabled):hover {
+    border-color: var(--check-edge-hover);
+    background: var(--check-face-hover);
+  }
+
+  &:not(:disabled):active {
+    border-color: var(--check-edge-pressed);
+    background: var(--check-face-pressed);
+  }
+
+  &[aria-invalid='true']:not(:disabled) {
+    border-color: var(--destructive);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    border-color: var(--check-edge-disabled);
+    background: var(--check-face-disabled);
+    color: var(--check-mark-disabled);
+    opacity: 1;
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='checkbox'] {
+  border-radius: 0;
+}
+
+/* A consumer's own indicator, passed through the slot, keeps its look. */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='checkbox-check-mark'],
+    [data-slot='checkbox-mixed-mark'],
+    [data-slot='radio-group-dot'],
+    [data-slot='dropdown-menu-radio-dot'],
+    [data-slot='menubar-radio-dot'],
+    [data-slot='context-menu-radio-dot']
+  )
+  * {
+  display: none;
+}
+
+[data-theme='windows-8-1'] [data-slot='checkbox-check-mark'] {
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  mask: var(--win8-tick) center / contain no-repeat;
+}
+
+[data-theme='windows-8-1'] [data-slot='checkbox-mixed-mark'] {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+}
+
+[data-theme='windows-8-1'] [data-slot='radio-group-dot'] {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/*
+ * Switches, after the toggles of Windows 8's PC settings: a two-pixel grey frame, a well inside a
+ * gap of the ground that fills with the accent once on, and a solid bar for a thumb, as tall as the
+ * frame, that stands at the frame's very end.
+ */
+[data-theme='windows-8-1'] [data-slot='switch'] {
+  width: 46px;
+  height: 18px;
+  padding: 1px;
+  border: 2px solid var(--switch-edge);
+  border-radius: 0;
+  background: linear-gradient(var(--switch-off), var(--switch-off)) content-box;
+  box-shadow: none;
+  transition: none;
+
+  &[data-state='checked'] {
+    background-image: linear-gradient(var(--switch-on), var(--switch-on));
+  }
+
+  &:not(:disabled):hover {
+    border-color: var(--check-edge-hover);
+  }
+
+  &[aria-invalid='true']:not(:disabled) {
+    border-color: var(--destructive);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+    --tw-ring-shadow: 0 0 transparent;
+  }
+}
+
+/*
+ * The thumb starts three pixels before the content box, the frame and its gap, and ends as far
+ * past.
+ */
+[data-theme='windows-8-1'] [data-slot='switch-thumb'] {
+  width: 11px;
+  height: 18px;
+  border-radius: 0;
+  background: var(--switch-thumb);
+  box-shadow: none;
+  transition: translate 0.12s ease-out;
+
+  &[data-state='unchecked'] {
+    translate: -3px 0;
+  }
+
+  &[data-state='checked'] {
+    translate: 32px 0;
+  }
+
+  &[data-state='unchecked']:dir(rtl) {
+    translate: 3px 0;
+  }
+
+  &[data-state='checked']:dir(rtl) {
+    translate: -32px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='windows-8-1'] [data-slot='switch-thumb'] {
+    transition: none;
+  }
+}
+
+/*
+ * Tabs, after Aero2: flat push buttons standing on a white panel. The panel covers the bottom of
+ * the tabs at rest; the chosen tab rises two pixels, widens over its neighbours and takes the
+ * panel's colour with no bottom edge. The list keeps no stacking context of its own, so the panel
+ * can sit between resting tabs and the chosen one.
+ */
+[data-theme='windows-8-1'] [data-slot='tabs']:not([data-variant='box'], [data-variant='border']) {
+  gap: 0;
+}
+
+[data-theme='windows-8-1']
+  [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border']) {
+  position: relative;
+  align-items: flex-end;
+  height: auto;
+  margin-bottom: -2px;
+  padding: 0 0 0 2px;
+  border-radius: 0;
+  background: none;
+}
+
+[data-theme='windows-8-1']
+  [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border'])
+  [data-slot='tabs-trigger'] {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: auto;
+  margin: 0 0 0 -1px;
+  padding: 2px 8px 4px;
+  border: 1px solid var(--tab-panel-edge);
+  background: var(--control-face);
+  color: var(--control-foreground);
+
+  &:not(:disabled):not([data-state='active']):hover {
+    border-color: var(--control-edge-hover);
+    background: var(--control-face-hover);
+  }
+
+  &[data-state='active'] {
+    z-index: 3;
+    margin: 0 -2px 0 -3px;
+    padding-inline: 10px;
+    padding-top: 4px;
+    border-bottom-color: transparent;
+    background: var(--tab-panel);
+  }
+}
+
+[data-theme='windows-8-1']
+  [data-slot='tabs-content']:not([data-variant='box'], [data-variant='border']) {
+  position: relative;
+  z-index: 2;
+  border: 1px solid var(--tab-panel-edge);
+  border-radius: 0;
+  background: var(--tab-panel);
+  box-shadow: none;
+}
+
+/*
+ * In a tray the tabs are toolbar buttons: the hovered row's blue, and the selected one's once
+ * chosen.
+ */
+[data-theme='windows-8-1'] [data-slot='tabs-list'][data-variant='box'] {
+  height: auto;
+  padding: 2px;
+  border: 1px solid var(--tab-panel-edge);
+  border-radius: 0;
+  background: var(--tab-panel);
+}
+
+[data-theme='windows-8-1']
+  [data-slot='tabs-list'][data-variant='box']
+  [data-slot='tabs-trigger'] {
+  height: auto;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--foreground);
+
+  &:not(:disabled):not([data-state='active']):hover {
+    border-color: var(--item-hover-edge);
+    background: var(--item-hover);
+  }
+
+  &[data-state='active'] {
+    border-color: var(--item-selected-edge);
+    background: var(--item-selected);
+  }
+}
+
+/* On a line the chosen tab has a blue bar under it, pale under the pointer. */
+[data-theme='windows-8-1'] [data-slot='tabs-list'][data-variant='border'] {
+  border-bottom-color: var(--tab-panel-edge);
+}
+
+[data-theme='windows-8-1']
+  [data-slot='tabs-list'][data-variant='border']
+  [data-slot='tabs-trigger'] {
+  padding: 2px 10px 3px;
+  color: var(--foreground);
+
+  &:not(:disabled):hover {
+    border-bottom-color: var(--item-hover-edge);
+  }
+
+  &[data-state='active'] {
+    border-bottom-color: var(--item-selected-edge);
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='tabs-list'] [data-slot='tabs-trigger'] {
+  border-radius: 0;
+  font-weight: 400;
+  line-height: var(--control-leading);
+  box-shadow: none;
+  transition: none;
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -4px;
+    --tw-ring-shadow: 0 0 transparent;
+  }
+
+  &:disabled {
+    color: var(--control-foreground-disabled);
+    opacity: 1;
+  }
+}
+
+/*
+ * Progress bars, after Aero2: a flat grey well in a thin edge and a flat green bar, sized by width.
+ * A paused bar turns yellow and a failed one red. Without a value, a green block crosses the well,
+ * whatever the status.
+ */
+[data-theme='windows-8-1'] [data-slot='progress'] {
+  box-sizing: border-box;
+  height: 15px;
+  border: 1px solid var(--progress-edge);
+  border-radius: 0;
+  background: var(--progress-well);
+}
+
+[data-theme='windows-8-1'] [data-slot='progress-indicator'] {
+  position: relative;
+  width: var(--progress-value);
+  border-radius: 0;
+  background: var(--progress-fill);
+  translate: none;
+  transition: width 0.2s linear;
+
+  [data-status='paused'] > &:not([data-state='indeterminate']) {
+    background: var(--progress-fill-paused);
+  }
+
+  [data-status='error'] > &:not([data-state='indeterminate']) {
+    background: var(--progress-fill-error);
+  }
+
+  &[data-state='indeterminate'] {
+    left: -30%;
+    width: 30%;
+    animation: win8-progress 2s linear infinite;
+  }
+}
+
+@keyframes win8-progress {
+  to {
+    left: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='windows-8-1'] [data-slot='progress-indicator'] {
+    transition: none;
+
+    &[data-state='indeterminate'] {
+      left: 35%;
+      animation: none;
+    }
+  }
+}
+
+/*
+ * Spinners, after Windows 8's progress ring: five dots that chase one another round a circle,
+ * spreading as they speed up and bunching as they slow. The glyph's own arc draws them, as a dashed
+ * line whose dashes have no length and round ends. With reduced motion the dots stand still.
+ */
+[data-theme='windows-8-1'] [data-slot='spinner'] {
+  color: var(--primary);
+
+  & > svg {
+    stroke-width: 3.25;
+    animation: win8-ring 1.6s cubic-bezier(0.4, 0.15, 0.6, 0.85) infinite;
+  }
+
+  & > svg * {
+    stroke-dasharray: 0 5 0 5 0 5 0 5 0 100;
+    animation: win8-ring-spread 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes win8-ring {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes win8-ring-spread {
+  from,
+  to {
+    stroke-dasharray: 0 4 0 4 0 4 0 4 0 100;
+  }
+
+  50% {
+    stroke-dasharray: 0 8 0 8 0 8 0 8 0 100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='windows-8-1'] [data-slot='spinner'] > svg {
+    animation: none;
+
+    & * {
+      animation: none;
+    }
+  }
+}
+
+/*
+ * Badges, which Windows lacks: flat square labels, solid blue or red with white text, a push
+ * button's face or a field's. As a link, a badge brightens under the pointer.
+ */
+[data-theme='windows-8-1'] [data-slot='badge'] {
+  padding: 1px 6px;
+  border-radius: 0;
+  font-weight: 400;
+  box-shadow: none;
+  transition: none;
+
+  &[data-variant='default'] {
+    border-color: var(--toast-face);
+    background: var(--toast-face);
+    color: var(--toast-foreground);
+  }
+
+  &[data-variant='destructive'] {
+    border-color: var(--control-alert);
+    background: var(--control-alert);
+    color: var(--control-alert-foreground);
+  }
+
+  &[data-variant='secondary'] {
+    border-color: var(--control-edge);
+    background: var(--control-face);
+    color: var(--control-foreground);
+  }
+
+  &[data-variant='outline'] {
+    border-color: var(--field-edge);
+    background: var(--field);
+    color: var(--foreground);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 1px;
+  }
+
+  :is(a&):hover {
+    filter: brightness(1.1);
+  }
+}
+
+/* Avatars are square, like Windows 8's account pictures. */
+[data-theme='windows-8-1'] [data-slot='avatar'] {
+  border-radius: 0;
+
+  & * {
+    border-radius: 0;
+  }
+}
+
+/* The fallback, which carries no slot of its own, is everything in the avatar but its image. */
+[data-theme='windows-8-1'] [data-slot='avatar'] > :not(img) {
+  background: var(--toast-face);
+  color: var(--toast-foreground);
+}
+
+/* Tooltips: grey text on a plain square label with a thin edge, no arrow, and only a fade. */
+[data-theme='windows-8-1'] [data-slot='tooltip-content'] {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+
+  padding: 2px 7px 3px;
+  border: 1px solid var(--tooltip-edge);
+  border-radius: 0;
+  background: var(--tooltip);
+  color: var(--tooltip-foreground);
+  font-size: var(--control-text);
+  line-height: var(--control-leading);
+  box-shadow: var(--float-shadow);
+
+  /* Reka sets the arrow's display inline, so it is hidden rather than removed. */
+  [data-slot='tooltip-arrow'] {
+    visibility: hidden;
+  }
+}
+
+/*
+ * Toasts, which Windows 8 introduced: solid tiles in the app's colour with white text, a bold first
+ * line, a bare X at the corner and flat outlined buttons. The tile takes the colour of its type.
+ * vue-sonner's parts carry its own attributes rather than `data-slot`.
+ */
+[data-theme='windows-8-1'] [data-sonner-toast] {
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--toast-face);
+  color: var(--toast-foreground);
+  font-size: var(--control-text);
+  line-height: var(--control-leading);
+  box-shadow: 0 2px 8px color-mix(in oklab, var(--nf-black) 30%, transparent);
+
+  &:has([data-close-button]) {
+    padding-right: 2.5rem;
+  }
+
+  &[data-type='success'] {
+    background: var(--toast-success);
+  }
+
+  &[data-type='warning'] {
+    background: var(--toast-warning);
+  }
+
+  &[data-type='error'] {
+    background: var(--toast-error);
+  }
+
+  & :is([data-title], [data-description], [data-icon]) {
+    color: inherit;
+    line-height: var(--control-leading);
+  }
+
+  & [data-title] {
+    font-weight: 600;
+  }
+
+  /* The icons name their own colours, which would be lost on a tile of the same one. */
+  & [data-icon] {
+    --primary: currentColor;
+    --destructive: currentColor;
+
+    margin-top: 0;
+  }
+
+  & :is([data-button], [data-cancel]) {
+    justify-content: center;
+    height: auto;
+    min-width: 4.5rem;
+    margin-block: -0.25rem;
+    padding: 2px 10px;
+    border: 1px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: var(--control-text);
+    font-weight: 400;
+    box-shadow: none;
+
+    &:hover {
+      background: color-mix(in oklab, currentColor 20%, transparent);
+    }
+
+    &:active {
+      background: color-mix(in oklab, currentColor 35%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 1px dotted currentColor;
+      outline-offset: -4px;
+      box-shadow: none;
+    }
+  }
+
+  & [data-close-button] {
+    top: 0.6875rem;
+    right: 0.6875rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+
+    &:hover {
+      background: color-mix(in oklab, currentColor 20%, transparent);
+      color: inherit;
+    }
+
+    &:focus-visible {
+      outline: 1px dotted currentColor;
+      outline-offset: -2px;
+      box-shadow: none;
+    }
+  }
+}
+
+/*
+ * Date pickers, after Windows 8.1's date box and month calendar. The field is the combo box,
+ * without the calendar icon. The calendar opens on the drop-down list's panel: the month between
+ * two arrow buttons, weekday names over a faint rule, and days that take the list rows' sky blue
+ * cell, deeper when chosen, while today keeps a link-blue edge; a "Today" link sits at the foot.
+ * The panel only fades in.
+ */
+[data-theme='windows-8-1'] [data-slot='date-picker-icon'] {
+  display: none;
+}
+
+[data-theme='windows-8-1'] [data-slot='date-picker-content'] {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-y: 0;
+
+  padding: 0;
+  border: 1px solid var(--menu-edge);
+  border-radius: 0;
+  background: var(--popover);
+  box-shadow: var(--float-shadow);
+  font-size: var(--control-text);
+}
+
+[data-theme='windows-8-1'] [data-slot='date-picker-calendar'] {
+  padding: 0.25rem 0.5rem 0.5rem;
+}
+
+[data-theme='windows-8-1'] [data-slot='date-picker-header'] {
+  padding-bottom: 0.25rem;
+
+  & :is([data-slot='button'], [data-slot='date-picker-heading']) {
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+
+    &:not(:disabled):hover {
+      border-color: var(--item-hover-edge);
+      background: var(--item-hover);
+      color: var(--foreground);
+    }
+
+    &:focus-visible {
+      outline: 1px dotted currentColor;
+      outline-offset: -3px;
+      box-shadow: none;
+    }
+  }
+
+  & [data-slot='date-picker-heading'] {
+    padding: 1px 0.5rem;
+    font-size: var(--control-text);
+    font-weight: 400;
+
+    &:disabled {
+      opacity: 1;
+    }
+  }
+
+  & [data-slot='button'] {
+    width: 1.25rem;
+    height: 1.25rem;
+
+    & svg {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='date-picker-body'] {
+  margin-top: 0.25rem;
+}
+
+[data-theme='windows-8-1'] [data-slot='date-picker-grid'] {
+  width: auto;
+}
+
+[data-theme='windows-8-1'] [data-slot='date-picker-periods'] {
+  gap: 3px;
+}
+
+[data-theme='windows-8-1'] [data-slot='date-picker-weekday'] {
+  width: auto;
+  padding: 0 0 2px;
+  border-bottom: 1px solid var(--groupbox-edge);
+  color: var(--muted-foreground);
+  font-size: var(--control-text);
+}
+
+/* Days stand a pixel apart, so neighbouring hover and selection cells never touch. */
+[data-theme='windows-8-1'] [data-slot='date-picker-cell'] {
+  padding: 1px;
+}
+
+[data-theme='windows-8-1'] :is([data-slot='date-picker-day'], [data-slot='date-picker-period']) {
+  width: 1.75rem;
+  height: 1.25rem;
+  margin-top: 1px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: var(--foreground);
+  font-size: var(--control-text);
+  transition: none;
+
+  &:hover {
+    border-color: var(--item-hover-edge);
+    background: var(--item-hover);
+    color: var(--foreground);
+  }
+
+  &[data-outside-view] {
+    color: var(--faint-foreground);
+  }
+
+  &[data-today] {
+    border-color: var(--link);
+    background: none;
+    color: var(--foreground);
+  }
+
+  &[data-selected] {
+    border-color: var(--item-selected-edge);
+    background: var(--item-selected);
+    color: var(--foreground);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -3px;
+    box-shadow: none;
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='date-picker-period'] {
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+[data-theme='windows-8-1'] [data-slot='date-picker-footer'] {
+  margin-top: 0.375rem;
+  padding: 0;
+  border: 0;
+}
+
+[data-theme='windows-8-1'] [data-slot='date-picker-today'] {
+  padding: 1px 2px;
+  color: var(--link);
+  font-size: var(--control-text);
+
+  &:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    box-shadow: none;
+  }
+}
+
+/*
+ * Number fields, after Windows 8.1's up-down control: the text box with its value at the left, and
+ * two narrow push buttons stacked against its right edge, sharing their middle line, each with a
+ * chevron pointing its way.
+ */
+[data-theme='windows-8-1'] [data-slot='number-field-input'] {
+  padding-right: 1.375rem;
+  text-align: left;
+}
+
+[data-theme='windows-8-1']
+  :is([data-slot='number-field-increment'], [data-slot='number-field-decrement']) {
+  right: 0;
+  left: auto;
+  width: 17px;
+  height: auto;
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  background: var(--control-face);
+  box-shadow: none;
+  translate: none;
+  transition: none;
+
+  & svg {
+    width: 7px;
+    height: 6px;
+    background: var(--glyph);
+
+    & * {
+      display: none;
+    }
+  }
+
+  &:not(:disabled):hover {
+    z-index: 1;
+    border-color: var(--control-edge-hover);
+    background: var(--control-face-hover);
+
+    & svg {
+      background: var(--glyph-hover);
+    }
+  }
+
+  &:not(:disabled):active {
+    border-color: var(--control-edge-pressed);
+    background: var(--control-face-pressed);
+  }
+
+  &:disabled {
+    border-color: var(--control-edge-disabled);
+    background: var(--control-face-disabled);
+    opacity: 1;
+
+    & svg {
+      background: var(--glyph-disabled);
+    }
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='number-field-increment'] {
+  top: 0;
+  bottom: 50%;
+
+  & svg {
+    mask: var(--win8-chevron-up) center / 100% 100% no-repeat;
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='number-field-decrement'] {
+  top: calc(50% - 1px);
+  bottom: 0;
+
+  & svg {
+    mask: var(--win8-chevron-down) center / 100% 100% no-repeat;
+  }
+}
+
+/*
+ * Sliders, after Aero2: a four-pixel channel without a fill, and a flat pointer aimed down at it,
+ * or right on a vertical slider; with `indicator="box"` the thumb is a plain block. The thumb is
+ * its edge's colour, clipped to shape, with the face clipped to the same shape a pixel inside.
+ */
+[data-theme='windows-8-1'] [data-slot='slider'] {
+  &:has([data-slot='slider-thumb']:focus-visible) {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+  }
+
+  &[data-orientation='horizontal'] {
+    min-height: 1.375rem;
+  }
+
+  &[data-orientation='vertical'] {
+    min-width: 1.375rem;
+  }
+
+  &[data-disabled] {
+    opacity: 1;
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='slider-track'] {
+  box-sizing: border-box;
+  border: 1px solid var(--trackbar-edge);
+  border-radius: 0;
+  background: var(--trackbar-groove);
+
+  &[data-orientation='horizontal'] {
+    height: 4px;
+  }
+
+  &[data-orientation='vertical'] {
+    width: 4px;
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='slider-range'] {
+  display: none;
+}
+
+[data-theme='windows-8-1'] [data-slot='slider-thumb'] {
+  --win8-thumb: polygon(0 0, 100% 0, 100% 66%, 50% 100%, 0 66%);
+
+  position: relative;
+  width: 11px;
+  height: 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--control-edge);
+  clip-path: var(--win8-thumb);
+  box-shadow: none;
+  outline: none;
+  transition: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 1px 1px 1.5px;
+    background: var(--control-face);
+    clip-path: var(--win8-thumb);
+  }
+
+  &:hover {
+    background: var(--control-edge-hover);
+
+    &::before {
+      background: var(--control-face-hover);
+    }
+  }
+
+  &:active {
+    background: var(--control-edge-pressed);
+
+    &::before {
+      background: var(--control-face-pressed);
+    }
+  }
+
+  &[data-disabled] {
+    background: var(--control-edge-disabled);
+
+    &::before {
+      background: var(--control-face-disabled);
+    }
+  }
+
+  &[data-orientation='vertical'],
+  [data-orientation='vertical'] > & {
+    --win8-thumb: polygon(0 0, 66% 0, 100% 50%, 66% 100%, 0 100%);
+
+    width: 18px;
+    height: 11px;
+
+    &::before {
+      inset: 1px 1.5px 1px 1px;
+    }
+  }
+
+  &[data-indicator='box'] {
+    --win8-thumb: none;
+
+    &::before {
+      inset: 1px;
+    }
+  }
+}
+
+/*
+ * Menus, after Aero2: a square light grey panel in a grey edge with a short shadow, two pixels of
+ * padding, and one thin line beside the icon column. Every row's text starts after that line; an
+ * item's leading icon sits in the column. The highlighted row is a flat sky blue strip in an edge
+ * of the same colour. Panels fade in where they open, without growing or sliding.
+ */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='select-content'],
+    [data-slot='combobox-content']
+  ) {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+  --tw-exit-translate-x: 0;
+  --tw-exit-translate-y: 0;
+
+  position: relative;
+  padding: 2px;
+  border: 1px solid var(--menu-edge);
+  border-radius: 0;
+  background: var(--menu-face);
+  box-shadow: var(--float-shadow);
+  font-family: var(--font-family-sans);
+}
+
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
+    [data-slot='context-menu-sub-content']
+  )::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 28px;
+  width: 1px;
+  background: var(--menu-separator);
+  pointer-events: none;
+}
+
+/* A submenu opens over the edge of its menu, its first row level with the row that opened it. */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
+    [data-slot='context-menu-sub-content']
+  ) {
+  &[data-side='right'] {
+    translate: -3px -3px;
+  }
+
+  &[data-side='left'] {
+    translate: 3px -3px;
+  }
+}
+
+/*
+ * Rows keep room on the right for a submenu arrow, so all labels end in line. A row whose submenu
+ * is open stays highlighted while the pointer moves into the submenu.
+ */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
+    [data-slot='context-menu-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='menubar-checkbox-item'],
+    [data-slot='context-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
+    [data-slot='menubar-radio-item'],
+    [data-slot='context-menu-radio-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger'],
+    [data-slot='context-menu-sub-trigger']
+  ) {
+  position: relative;
+  min-height: 1.375rem;
+  padding: 0.1875rem 22px 0.1875rem 34px;
+  border: 1px solid transparent;
+  border-radius: 0;
+
+  &[data-highlighted],
+  &[data-state='open'] {
+    border-color: var(--item-selected-edge);
+    background: var(--item-selected);
+    color: var(--foreground);
+  }
+
+  &[data-disabled] {
+    color: var(--faint-foreground);
+    opacity: 0.75;
+  }
+}
+
+/* An item's leading icon sits centred in the icon column. */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
+    [data-slot='context-menu-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger'],
+    [data-slot='context-menu-sub-trigger']
+  )
+  > svg:first-child {
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  translate: 0 -50%;
+}
+
+/* Headings and the consumer's own rows also start after the icon column. */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-label'],
+    [data-slot='menubar-label'],
+    [data-slot='context-menu-label']
+  ),
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
+    [data-slot='context-menu-content']
+  ) > :not([data-slot]) {
+  padding-left: 35px;
+}
+
+/* A checked option and the chosen radio row fill the icon column's square with a blue cell. */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='menubar-checkbox-item'],
+    [data-slot='context-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
+    [data-slot='menubar-radio-item'],
+    [data-slot='context-menu-radio-item']
+  )[data-state='checked']::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 1px;
+  width: 22px;
+  height: 20px;
+  border: 1px solid var(--item-selected-edge);
+  background: var(--item-selected);
+  translate: 0 -50%;
+}
+
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-radio-indicator'],
+    [data-slot='menubar-radio-indicator'],
+    [data-slot='context-menu-radio-indicator'],
+    [data-slot='dropdown-menu-checkbox-indicator'],
+    [data-slot='menubar-checkbox-indicator'],
+    [data-slot='context-menu-checkbox-indicator']
+  ) {
+  left: 1px;
+  width: 22px;
+}
+
+/* The tick, the dot and a submenu's arrow are plain glyphs in the row's text colour. */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-check'],
+    [data-slot='menubar-check'],
+    [data-slot='context-menu-check']
+  ) {
+  width: 10px;
+  height: 9px;
+  background: currentColor;
+  mask: var(--win8-tick) center / contain no-repeat;
+
+  & * {
+    display: none;
+  }
+}
+
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-radio-dot'],
+    [data-slot='menubar-radio-dot'],
+    [data-slot='context-menu-radio-dot']
+  ) {
+  width: 6px;
+  height: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-sub-arrow'],
+    [data-slot='menubar-sub-arrow'],
+    [data-slot='context-menu-sub-arrow']
+  ) {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 4px;
+  height: 7px;
+  background: currentColor;
+  mask: var(--win8-arrow) center / 100% 100% no-repeat;
+  translate: 0 -50%;
+
+  & * {
+    display: none;
+  }
+}
+
+/* Shortcuts are plain text in the row's colour, in their own column after the label. */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-shortcut'],
+    [data-slot='menubar-shortcut'],
+    [data-slot='context-menu-shortcut']
+  ) {
+  padding-left: 2rem;
+  color: inherit;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+
+/* Group headings read as Windows' main-instruction blue. */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-label'],
+    [data-slot='menubar-label'],
+    [data-slot='context-menu-label'],
+    [data-slot='select-label']
+  ) {
+  padding-block: 0.25rem 0.125rem;
+  color: var(--menu-heading);
+  font-size: var(--control-text);
+  font-weight: 400;
+}
+
+/*
+ * A heading that carries an avatar is the account the menu belongs to: a solid tile, like the
+ * account's corner of the Start screen.
+ */
+[data-theme='windows-8-1'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
+  position: relative;
+  margin: -2px -2px 2px;
+  padding: 0.5rem 0.625rem;
+  background: var(--toast-face);
+  color: var(--toast-foreground);
+
+  & * {
+    color: inherit;
+  }
+
+  & [data-slot='avatar'] > :not(img) {
+    background: var(--toast-foreground);
+    color: var(--toast-face);
+  }
+}
+
+[data-theme='windows-8-1']
+  [data-slot='dropdown-menu-label']:has([data-slot='avatar'])
+  + [data-slot='dropdown-menu-separator'] {
+  display: none;
+}
+
+/* Separators are one thin line, starting after the icon column. */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dropdown-menu-separator'],
+    [data-slot='menubar-separator'],
+    [data-slot='context-menu-separator'],
+    [data-slot='select-separator']
+  ) {
+  height: 1px;
+  margin: 3px 0 3px 29px;
+  background: var(--menu-separator);
+}
+
+[data-theme='windows-8-1'] [data-slot='select-separator'] {
+  margin-left: 0;
+}
+
+/*
+ * A select's groups take the group headers of Explorer: the heading, flush with the rows below it,
+ * runs on into a thin line. A heading already divides the groups, so a separator before a labelled
+ * group is dropped, and the heading keeps a little more room above than below.
+ */
+[data-theme='windows-8-1'] [data-slot='select-label'] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px 1px;
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--menu-separator);
+  }
+}
+
+[data-theme='windows-8-1']
+  [data-slot='select-group']:not(:first-child) > [data-slot='select-label'] {
+  padding-top: 6px;
+}
+
+[data-theme='windows-8-1']
+  [data-slot='select-separator']:has(+ [data-slot='select-group'] > [data-slot='select-label']) {
+  display: none;
+}
+
+/* Segments are toolbar buttons: flat at rest, blue under the pointer, deeper blue when chosen. */
+[data-theme='windows-8-1'] [data-slot='dropdown-menu-radio-item'][data-appearance='segment'] {
+  border: 1px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--foreground);
+
+  &[data-highlighted] {
+    border-color: var(--item-hover-edge);
+    background: var(--item-hover);
+  }
+
+  &[data-state='checked'] {
+    border-color: var(--item-selected-edge);
+    background: var(--item-selected);
+  }
+}
+
+/*
+ * The open list of a drop-down hangs straight off the button: white, with no padding, the row under
+ * the pointer in sky blue and the chosen one in a deeper one.
+ */
+[data-theme='windows-8-1'] :is([data-slot='select-content'], [data-slot='combobox-content']) {
+  padding: 1px;
+  background: var(--popover);
+  translate: none;
+}
+
+[data-theme='windows-8-1'] :is([data-slot='select-viewport'], [data-slot='combobox-viewport']) {
+  padding: 0;
+}
+
+/*
+ * The combobox places its list four pixels off the field rather than shifting it, so `translate`
+ * cannot take the gap back: a negative margin on the field's side does.
+ */
+[data-theme='windows-8-1'] [data-slot='combobox-content'] {
+  &[data-side='bottom'] {
+    margin-top: -4px;
+  }
+
+  &[data-side='top'] {
+    margin-bottom: -4px;
+  }
+}
+
+[data-theme='windows-8-1'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
+  min-height: 0;
+  padding: 1px 4px;
+  border: 1px solid transparent;
+  border-radius: 0;
+
+  &[data-state='checked'] {
+    background: var(--item-selected);
+  }
+
+  &[data-highlighted] {
+    border-color: var(--item-selected-edge);
+    background: var(--item-selected);
+    color: var(--foreground);
+  }
+
+  &[data-disabled] {
+    color: var(--faint-foreground);
+    opacity: 0.75;
+  }
+
+  /* The check mark of the select's item indicator: the row's own blue marks the choice. */
+  & > span.absolute {
+    display: none;
+  }
+}
+
+/* A long list scrolls with the scroll bar instead of scroll arrows. */
+[data-theme='windows-8-1']
+  :is([data-slot='select-scroll-up-button'], [data-slot='select-scroll-down-button']) {
+  display: none;
+}
+
+[data-theme='windows-8-1'] [data-reka-select-viewport] {
+  scrollbar-width: auto;
+
+  &::-webkit-scrollbar {
+    display: block;
+  }
+}
+
+/* The combobox's search box is a text box at the top of the list, with the magnifier inside it. */
+[data-theme='windows-8-1'] [data-slot='combobox-search'] {
+  margin: 2px 2px 3px;
+  padding-inline: 4px;
+  border: 1px solid var(--field-edge);
+  background: var(--field);
+
+  &:hover {
+    border-color: var(--field-edge-hover);
+  }
+
+  &:focus-within {
+    border-color: var(--field-edge-focus);
+  }
+
+  & svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+/*
+ * Dialogs are Windows 8.1's windows: square, in a plain coloured frame whose top band holds the
+ * caption, centred and without glow, over a white body and a light grey command bar.
+ */
+[data-theme='windows-8-1'] :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
+  --win8-frame: 0.4375rem;
+  --win8-caption: 1.875rem;
+
+  border: var(--win8-frame) solid var(--window-frame);
+  border-top-width: var(--win8-caption);
+  border-radius: 0;
+  background: var(--window-body);
+  box-shadow: var(--window-shadow);
+  outline: 1px solid var(--window-frame-edge);
+  outline-offset: -1px;
+}
+
+/* The caption leaves room for the close button on both sides, so it stays in the true middle. */
+[data-theme='windows-8-1'] :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
+  height: var(--win8-caption);
+  margin: calc(-1.5rem - var(--win8-caption)) -1.5rem 0.75rem;
+  padding-inline: 3rem;
+  overflow: hidden;
+  color: var(--window-title-foreground);
+  font-family: var(--font-family-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: var(--win8-caption);
+  letter-spacing: 0;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-theme='windows-8-1'] :is([data-slot='alert-dialog-header'], [data-slot='dialog-header']) {
+  text-align: start;
+}
+
+/*
+ * A window keeps its buttons in a row at its end however narrow the screen, where shadcn stacks
+ * them.
+ */
+[data-theme='windows-8-1'] :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
+  flex-direction: row;
+  justify-content: flex-end;
+  margin: 0.5rem -1.5rem -1.5rem;
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid var(--window-footer-edge);
+  background: var(--window-footer);
+}
+
+/*
+ * The close button is the window's: a flat red block hanging from the top of the frame at its
+ * right, with a white X.
+ */
+[data-theme='windows-8-1'] [data-slot='dialog-close-button'] {
+  top: calc(0px - var(--win8-caption));
+  right: 0;
+  width: 45px;
+  height: 20px;
+  border: 0;
+  border-radius: 0;
+  background: var(--window-close);
+  opacity: 1;
+  transition: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--window-close-foreground);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 9'%3E%3Cpath d='M1 .5l8 8M9 .5l-8 8' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")
+      center / 10px 9px no-repeat;
+  }
+
+  & svg {
+    display: none;
+  }
+
+  &:hover {
+    background: var(--window-close-hover);
+  }
+
+  &:active {
+    background: var(--window-close-pressed);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--window-close-foreground);
+    outline-offset: -3px;
+    box-shadow: none;
+  }
+}
+
+/* Popovers and the calendar's entry panels are plain square panels that only fade in. */
+[data-theme='windows-8-1'] [data-slot='popover-content'],
+[data-theme='windows-8-1'] :has(> [data-slot='calendar-surface-body']) {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+
+  padding: 0.75rem;
+  border: 1px solid var(--menu-edge);
+  border-radius: 0;
+  background: var(--popover);
+  box-shadow: var(--float-shadow);
+}
+
+/*
+ * Field sets with a legend are group boxes: a thin square edge with the legend set into its top
+ * line at the control text size and regular weight. A set without a legend stays an open column.
+ */
+[data-theme='windows-8-1'] [data-slot='field-set'] {
+  gap: 0.375rem;
+}
+
+[data-theme='windows-8-1'] [data-slot='field-set']:has(> [data-slot='field-legend']) {
+  padding: 0.5rem 0.625rem 0.625rem;
+  border: 1px solid var(--groupbox-edge);
+  border-radius: 0;
+}
+
+[data-theme='windows-8-1'] [data-slot='field-legend'] {
+  margin-bottom: 0.25rem;
+  padding-inline: 2px;
+  font-size: var(--control-text);
+  font-weight: 400;
+  line-height: var(--control-leading);
+}
+
+/* A choice card is a list row: a thin edge, and the selected row's blue once its control is on. */
+[data-theme='windows-8-1'] [data-slot='field-label']:has(> [data-slot='field']) {
+  border-color: var(--groupbox-edge);
+  border-radius: 0;
+
+  &:has([data-state='checked']) {
+    border-color: var(--item-selected-edge);
+    background: var(--item-selected);
+  }
+}
+
+/* Separators and rules between fields take the group box's edge. */
+[data-theme='windows-8-1'] :is([data-slot='field-separator-line'], [data-slot='separator']) {
+  background: var(--groupbox-edge);
+}
+
+/* A chat input's send button is a flat blue block, a grey one with nothing to send. */
+[data-theme='windows-8-1'] [data-slot='chat-input'] [data-slot='button'] {
+  min-width: 0;
+  border-radius: 0;
+}
+
+[data-theme='windows-8-1'] [data-slot='chat-input-submit'] {
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: var(--toast-face);
+  color: var(--toast-foreground);
+  box-shadow: none;
+  transition: none;
+
+  &:not(:disabled):hover {
+    background: color-mix(in oklab, var(--toast-face) 85%, var(--toast-foreground));
+  }
+
+  &:not(:disabled):active {
+    background: color-mix(in oklab, var(--toast-face) 80%, var(--nf-black));
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -4px;
+    --tw-ring-shadow: 0 0 transparent;
+  }
+
+  &:disabled {
+    border-color: var(--control-edge-disabled);
+    background: var(--control-face-disabled);
+    color: var(--control-foreground-disabled);
+    opacity: 1;
+  }
+}
+
+/*
+ * The large calendar is a white sheet in a thin edge under a plain toolbar, with a list view's
+ * column headers. Today stays a filled block and entries are square.
+ */
+[data-theme='windows-8-1'] [data-slot='calendar'] {
+  border: 1px solid var(--tab-panel-edge);
+  border-radius: 0;
+  background: var(--tab-panel);
+}
+
+[data-theme='windows-8-1'] [data-slot='calendar-toolbar'] {
+  min-height: 0;
+  padding: 0.375rem;
+  border-bottom: 1px solid var(--window-footer-edge);
+  background: var(--window-footer);
+
+  & h2 {
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='calendar-month-view'] > :first-child > * {
+  border-inline-end: 1px solid var(--border);
+  font-weight: 400;
+
+  &:last-child {
+    border-inline-end: 0;
+  }
+}
+
+[data-theme='windows-8-1']
+  :is([data-slot='calendar-month-view'], [data-slot='calendar-time-grid']) {
+  & button:not([data-slot]),
+  & button:not([data-slot]) > span {
+    border-radius: 0;
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='calendar-event'] {
+  border-radius: 0;
+}
+
+/*
+ * An all-day bar is the entry's colour at a quarter, on which that same colour reads too faintly.
+ */
+[data-theme='windows-8-1'] [data-slot='calendar-event'][data-variant='bar'] {
+  color: var(--foreground);
+}
+
+/*
+ * Scroll bars, after Aero2: seventeen flat pixels, a plain thumb without a grip and chevrons at
+ * both ends, all in greys that deepen under the pointer and more while pressed. Chrome ignores a
+ * scroll bar part's state behind `:is()`, so these rules spell each selector out.
+ */
+[data-theme='windows-8-1']::-webkit-scrollbar,
+[data-theme='windows-8-1'] ::-webkit-scrollbar {
+  width: 17px;
+  height: 17px;
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-track,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-track,
+[data-theme='windows-8-1']::-webkit-scrollbar-corner,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-thumb,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-thumb:hover,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-thumb:active,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-thumb:active {
+  background: var(--scrollbar-thumb-pressed);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button {
+  display: none;
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-8-1']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-8-1']::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-8-1']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:horizontal:end:increment {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button:vertical:start:decrement,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:vertical:start:decrement {
+  background: var(--scrollbar-arrow-up) center no-repeat var(--scrollbar-track);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button:vertical:start:decrement:hover,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:vertical:start:decrement:hover {
+  background-color: var(--scrollbar-hover);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button:vertical:start:decrement:active,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:vertical:start:decrement:active {
+  background: var(--scrollbar-arrow-up-pressed) center no-repeat var(--scrollbar-pressed);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:vertical:end:increment {
+  background: var(--scrollbar-arrow-down) center no-repeat var(--scrollbar-track);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button:vertical:end:increment:hover,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:vertical:end:increment:hover {
+  background-color: var(--scrollbar-hover);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button:vertical:end:increment:active,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:vertical:end:increment:active {
+  background: var(--scrollbar-arrow-down-pressed) center no-repeat var(--scrollbar-pressed);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button:horizontal:start:decrement,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:horizontal:start:decrement {
+  background: var(--scrollbar-arrow-left) center no-repeat var(--scrollbar-track);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button:horizontal:start:decrement:hover,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:horizontal:start:decrement:hover {
+  background-color: var(--scrollbar-hover);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button:horizontal:start:decrement:active,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:horizontal:start:decrement:active {
+  background: var(--scrollbar-arrow-left-pressed) center no-repeat var(--scrollbar-pressed);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:horizontal:end:increment {
+  background: var(--scrollbar-arrow-right) center no-repeat var(--scrollbar-track);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button:horizontal:end:increment:hover,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:horizontal:end:increment:hover {
+  background-color: var(--scrollbar-hover);
+}
+
+[data-theme='windows-8-1']::-webkit-scrollbar-button:horizontal:end:increment:active,
+[data-theme='windows-8-1'] ::-webkit-scrollbar-button:horizontal:end:increment:active {
+  background: var(--scrollbar-arrow-right-pressed) center no-repeat var(--scrollbar-pressed);
+}
+
+/*
+ * The message scroller's jump button is a push button holding the chevron in place of Lucide's
+ * arrow: the icon's strokes turn transparent over the glyph, which turns with it for a jump to the
+ * first message. It keeps floating over the thread.
+ */
+[data-theme='windows-8-1'] [data-slot='message-scroller-button'][data-direction] {
+  position: absolute;
+}
+
+[data-theme='windows-8-1'] [data-slot='message-scroller-button'] svg {
+  width: 17px;
+  height: 17px;
+  background: var(--scrollbar-arrow-down) center / 17px 17px no-repeat;
+  stroke: transparent;
+}
+
+/*
+ * Scroll areas and the message scroller scroll with these bars too: the browser's bar comes back in
+ * place of the scroll area's drawn one, which reka hides, and of the message scroller's thin one.
+ */
+[data-theme='windows-8-1'] [data-slot='scroll-area-viewport'] {
+  scrollbar-width: auto;
+
+  &::-webkit-scrollbar {
+    display: block;
+  }
+}
+
+[data-theme='windows-8-1']
+  :is([data-slot='scroll-area-scrollbar'], [data-slot='scroll-area-corner']) {
+  display: none;
+}
+
+[data-theme='windows-8-1'] [data-slot='message-scroller-viewport'] {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+/* Button groups: neighbours share one edge, and the one under the pointer shows its own whole. */
+[data-theme='windows-8-1'] [data-slot='button-group'] {
+  --button-group-overlap: 1px;
+}
+
+[data-theme='windows-8-1'] [data-slot='button-group-text'] {
+  border: 1px solid var(--control-edge);
+  border-radius: 0;
+  font-weight: 400;
+  box-shadow: none;
+}
+
+/* Keys are flat caps, a push button's face with a thicker foot. */
+[data-theme='windows-8-1'] [data-slot='kbd'] {
+  height: 1.25rem;
+  min-width: 1.375rem;
+  padding: 0 5px;
+  border: 1px solid var(--control-edge);
+  border-bottom-width: 2px;
+  border-radius: 0;
+  background: var(--control-face);
+  color: var(--control-foreground);
+  font-size: 0.75rem;
+  font-weight: 400;
+  box-shadow: none;
+
+  :disabled & {
+    opacity: 0.5;
+  }
+
+  /* On a tooltip, a key is only its outline. */
+  [data-slot='tooltip-content'] & {
+    border: 1px solid color-mix(in oklab, currentColor 55%, transparent);
+    background: none;
+    color: inherit;
+  }
+}
+
+/* A key at the end of a field stays inside its edge. */
+[data-theme='windows-8-1'] [data-slot='input-group'] [data-slot='input-group-addon']:has(> kbd) {
+  margin-inline: 0;
+  padding-inline: 4px;
+}
+
+/*
+ * The menu bar is a plain strip whose titles take the menus' blue row under the pointer and while
+ * their menu is open. The menu hangs from its title; its margins take back the gap and the shift
+ * that the component leaves for floating panels.
+ */
+[data-theme='windows-8-1'] [data-slot='menubar'] {
+  gap: 0;
+  height: auto;
+  padding: 1px;
+  border: 0;
+  border-radius: 0;
+  background: var(--menu-bar-face);
+  box-shadow: none;
+}
+
+[data-theme='windows-8-1'] [data-slot='menubar-trigger'] {
+  min-height: 1.375rem;
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-family: var(--font-family-sans);
+  font-weight: 400;
+
+  &:is(:hover, [data-highlighted]) {
+    border-color: var(--item-hover-edge);
+    background: var(--item-hover);
+    color: var(--foreground);
+  }
+
+  &[data-state='open'] {
+    border-color: var(--item-selected-edge);
+    background: var(--item-selected);
+    color: var(--foreground);
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='menubar-content'] {
+  margin-block: -8px;
+  margin-inline-start: 4px;
+}

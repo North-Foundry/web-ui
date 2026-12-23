@@ -1,0 +1,6 @@
+/*
+ * The Windows 8.1 theme on its own: its tokens and chrome. Import it after `base.css` and set
+ * `data-theme="windows-8-1"` on `<html>`.
+ */
+@import '../themes/windows-8-1.css';
+@import '../themes/windows-8-1-chrome.css';

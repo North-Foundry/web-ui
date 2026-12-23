@@ -1,25 +1,25 @@
 # Third-party notices
 
 `@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its Windows XP, Windows Vista,
-Windows 7, Windows 98 and System themes are recreations built on the work of the projects below,
-whose authors we thank. Each project is MIT licensed and its notice follows, as its licence
-requires; the fonts the System theme bundles are under Creative Commons Attribution and are credited
-in its section. The Windows Phone theme is North Foundry's own recreation, drawn after Windows Phone
-8's published theme resources, and contains no third-party code or artwork; it bundles no font and
-names Segoe WP only as a font an app may already have. The MiniDisc theme is North Foundry's own
-design, after the industrial design of portable MiniDisc recorders; its seven-segment face, NF
-Segment, was drawn for North Foundry. Its display is set in Perfect DOS VGA 437 by Zeh Fernando
-([zeh.dev](http://zeh.dev)), offered as a free font on
+Windows 7, Windows 8.1, Windows 98 and System themes are recreations built on the work of the
+projects below, whose authors we thank. Each project is MIT licensed and its notice follows, as its
+licence requires; the fonts the System theme bundles are under Creative Commons Attribution and are
+credited in its section. The Windows Phone theme is North Foundry's own recreation, drawn after
+Windows Phone 8's published theme resources, and contains no third-party code or artwork; it bundles
+no font and names Segoe WP only as a font an app may already have. The MiniDisc theme is North
+Foundry's own design, after the industrial design of portable MiniDisc recorders; its seven-segment
+face, NF Segment, was drawn for North Foundry. Its display is set in Perfect DOS VGA 437 by Zeh
+Fernando ([zeh.dev](http://zeh.dev)), offered as a free font on
 [dafont](https://www.dafont.com/perfect-dos-vga-437.font); the package bundles the copy that comes
 with XP.css, whose notice is below. The KITT theme is North Foundry's own design, after the
 dashboard of the car in the 1982 television series Knight Rider, and contains no third-party code,
 artwork or logo; it bundles the Barlow Semi Condensed fonts, credited below.
 
-Windows, Windows 98, Windows XP, Windows Vista, Windows 7 and Windows Phone are trademarks of
-Microsoft Corporation. Apple, Macintosh, Chicago and Geneva are trademarks of Apple Inc. MiniDisc
-is a trademark of Sony Group Corporation. Knight Rider and KITT are trademarks of their respective
-owners. These themes are unofficial recreations and are not affiliated with or endorsed by
-Microsoft, Apple, Sony or the makers of Knight Rider.
+Windows, Windows 98, Windows XP, Windows Vista, Windows 7, Windows 8.1 and Windows Phone are
+trademarks of Microsoft Corporation. Apple, Macintosh, Chicago and Geneva are trademarks of Apple
+Inc. MiniDisc is a trademark of Sony Group Corporation. Knight Rider and KITT are trademarks of
+their respective owners. These themes are unofficial recreations and are not affiliated with or
+endorsed by Microsoft, Apple, Sony or the makers of Knight Rider.
 
 ## XP.css
 
@@ -85,6 +85,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 MIT License
 
 Copyright (c) 2021 Khang Nguyen Duy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## WPF Aero2
+
+- Author: .NET Foundation and Contributors ([dotnet](https://github.com/dotnet)).
+- Project: [WPF](https://github.com/dotnet/wpf), whose Aero2 theme is what WPF apps look like on
+  Windows 8 and later.
+- Used in: `src/styles/themes/windows-8-1.css` and `src/styles/themes/windows-8-1-chrome.css`, whose
+  push buttons, fields, check boxes, radio buttons, combo boxes, lists, menus, sliders, scroll bars,
+  tabs, progress bars and tooltips take its colours and measurements, and whose tick, chevrons and
+  submenu arrow follow its glyphs; and the `ash` and `azure` families, `red-550`, `citron-250` and
+  `green-550` in `src/styles/primitives.css`.
+- Not from Aero2: the dark scheme, which Windows 8.1 does not have; the windows, with their coloured
+  frame, centred caption and red close button, the tree view, the date picker's calendar and the
+  number field's step buttons, North Foundry's own drawings of Windows 8.1's; the switch, the ring
+  of dots and the toasts, its own drawings after Windows 8's settings toggle, progress ring and
+  toast notifications; and the badges, avatars, keys, chat input, numpad and large calendar, its own
+  designs.
+
+```text
+The MIT License (MIT)
+
+Copyright (c) .NET Foundation and Contributors
+
+All rights reserved.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

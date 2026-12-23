@@ -72,6 +72,7 @@ const preview: Preview = {
           { value: 'windows-xp', title: 'Windows XP', right: 'after XP.css' },
           { value: 'windows-vista', title: 'Windows Vista', right: 'after 7.css' },
           { value: 'windows-7', title: 'Windows 7', right: 'after 7.css' },
+          { value: 'windows-8-1', title: 'Windows 8.1', right: 'after Aero2' },
           { value: 'windows-phone', title: 'Windows Phone', right: 'Metro' },
           { value: 'minidisc', title: 'MiniDisc' },
           { value: 'kitt', title: 'KITT', right: '1982' },

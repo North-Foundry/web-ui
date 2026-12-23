@@ -1,0 +1,419 @@
+/*
+ * Windows 8.1 theme — the flat desktop Windows 8 brought in and Windows 8.1 kept: square corners,
+ * thin grey edges, pale two-tone push buttons that turn sky blue, plain coloured window frames with
+ * a centred caption, and no glass. The controls are the same in both versions, so one theme covers
+ * them. The paper scheme copies the values of WPF's Aero2 theme, Microsoft's own description of
+ * these controls. Windows 8.1 has no dark desktop: the dark scheme is North Foundry's own, the same
+ * shapes on neutral charcoal.
+ *
+ * Active on any element with `data-theme="windows-8-1"`, usually `<html>`. It defines the same
+ * semantic contract as `north-foundry.css`, in the same two colour schemes:
+ *
+ * - dark, on the themed element and on any `.dark` element inside it;
+ * - paper, on any `.paper` element inside it or on the themed element itself.
+ *
+ * Every selector carries `[data-theme='windows-8-1']`, so each one outranks its North Foundry
+ * counterpart and the scheme classes nest as they do there. Besides the shared contract, control
+ * scale included, it adds chrome tokens (`--control-*` faces and edges, `--check-*`, `--switch-*`,
+ * `--field-*`, `--item-*`, `--window-*`, `--menu-*`, `--glyph*`, `--scrollbar-*`, `--trackbar-*`,
+ * `--tree-*`, `--progress-*`, `--tab-*`, `--groupbox-edge`, `--toast-*`, `--tooltip-*`) that only
+ * `windows-8-1-chrome.css` reads. This file only refers to primitives.
+ *
+ * Credits: colours and glyphs after WPF's Aero2 theme (https://github.com/dotnet/wpf), copyright
+ * .NET Foundation and Contributors, MIT licence; the notice is in the package's
+ * `THIRD_PARTY_NOTICES.md`.
+ */
+
+/* Shared by both schemes. */
+[data-theme='windows-8-1'] {
+  --radius: 0rem;
+
+  /* Control scale: the desktop kept XP's 23-pixel push button, so it shares that compact scale. */
+  --control-size-xs: var(--nf-control-xp-xs);
+  --control-size-sm: var(--nf-control-xp-sm);
+  --control-size: var(--nf-control-xp-md);
+  --control-size-lg: var(--nf-control-xp-lg);
+  --control-text: var(--nf-text-caption);
+  --control-leading: var(--nf-leading-xp);
+
+  /* Field text stays compact on small screens too; iOS may zoom in on focus. */
+  --control-text-touch: var(--nf-text-caption);
+  --control-leading-touch: var(--nf-leading-xp);
+
+  --font-family-sans: var(--nf-font-segoe-ui);
+  --font-family-mono: var(--nf-font-consolas);
+  --font-family-serif: var(--nf-font-cambria);
+  --font-family-hand: var(--nf-font-segoe-print);
+
+  /* Destructive buttons and badges: a flat red with white text. */
+  --control-alert: var(--nf-red-600);
+  --control-alert-hover: var(--nf-red-550);
+  --control-alert-pressed: var(--nf-red-700);
+  --control-alert-foreground: var(--nf-graphite-25);
+
+  /* The window's close button: a flat brick red block, brighter under the pointer. */
+  --window-close: var(--nf-brick-500);
+  --window-close-hover: var(--nf-brick-400);
+  --window-close-pressed: var(--nf-brick-600);
+  --window-close-foreground: var(--nf-graphite-25);
+
+  /* Progress bars are flat: green while running, yellow while paused, red once failed. */
+  --progress-fill: var(--nf-green-550);
+  --progress-fill-paused: var(--nf-citron-250);
+  --progress-fill-error: var(--nf-red-550);
+
+  /* Toasts are Windows 8's coloured tiles, in the app's blue or the colour of their type. */
+  --toast-face: var(--nf-blue-700);
+  --toast-success: var(--nf-green-700);
+  --toast-warning: var(--nf-orange-800);
+  --toast-error: var(--nf-red-600);
+  --toast-foreground: var(--nf-graphite-25);
+
+  /* The pressed parts of a scroll bar carry a white arrow, `--nf-graphite-25`. */
+  --scrollbar-arrow-up-pressed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%23f9fafc' d='M5 10V8l3.5-3.5L12 8v2L8.5 6.5z'/%3E%3C/svg%3E");
+  --scrollbar-arrow-down-pressed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%23f9fafc' d='M5 7v2l3.5 3.5L12 9V7l-3.5 3.5z'/%3E%3C/svg%3E");
+  --scrollbar-arrow-left-pressed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%23f9fafc' d='M10 5H8L4.5 8.5 8 12h2L6.5 8.5z'/%3E%3C/svg%3E");
+  --scrollbar-arrow-right-pressed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%23f9fafc' d='M7 5h2l3.5 3.5L9 12H7l3.5-3.5z'/%3E%3C/svg%3E");
+}
+
+/* Dark scheme. */
+[data-theme='windows-8-1'],
+[data-theme='windows-8-1'].dark,
+[data-theme='windows-8-1'] .dark {
+  color-scheme: dark;
+
+  /* Surfaces and text. */
+  --background: var(--nf-silver-900);
+  --foreground: var(--nf-ash-50);
+
+  --card: var(--nf-ash-850);
+  --card-foreground: var(--nf-ash-50);
+
+  --popover: var(--nf-ash-850);
+  --popover-foreground: var(--nf-ash-50);
+
+  --muted: var(--nf-ash-800);
+  --muted-foreground: var(--nf-silver-300);
+
+  --faint-foreground: var(--nf-sand-500);
+
+  /* Actions. */
+  --primary: var(--nf-aero-350);
+  --primary-foreground: var(--nf-graphite-950);
+
+  --secondary: var(--nf-ash-800);
+  --secondary-foreground: var(--nf-ash-50);
+
+  --accent: var(--nf-ash-750);
+  --accent-foreground: var(--nf-graphite-25);
+
+  --destructive: var(--nf-red-400);
+  --destructive-foreground: var(--nf-graphite-950);
+
+  /* Lines and focus. */
+  --border: var(--nf-ash-750);
+  --input: var(--nf-ash-600);
+  --ring: var(--nf-azure-500);
+
+  --rule: var(--nf-ash-750);
+  --rule-strong: var(--nf-ash-500);
+
+  /* Editorial. */
+  --signal: var(--nf-aero-350);
+  --signal-soft: color-mix(in oklab, var(--nf-aero-350) 16%, transparent);
+
+  --link: var(--nf-aero-350);
+  --link-decoration: color-mix(in oklab, var(--nf-aero-350) 70%, transparent);
+
+  --selection: var(--nf-blue-700);
+  --selection-foreground: var(--nf-graphite-25);
+
+  --annotation: var(--nf-aero-350);
+  --float-shadow: var(--nf-shadow-float-xp);
+
+  --scrim: color-mix(in oklab, var(--nf-black) 55%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nf-ash-750);
+  --tone-ink-2: var(--nf-ash-600);
+  --tone-ink-3: var(--nf-sand-550);
+  --tone-ink-4: var(--nf-silver-200);
+  --tone-ink-5: var(--nf-ash-50);
+
+  --tone-signal-1: var(--nf-navy-700);
+  --tone-signal-2: var(--nf-blue-800);
+  --tone-signal-3: var(--nf-blue-700);
+  --tone-signal-4: var(--nf-aero-350);
+  --tone-signal-5: var(--nf-azure-100);
+
+  /* Push buttons: two close charcoals, tinted with the accent under the pointer. */
+  --control-face: linear-gradient(var(--nf-ash-750), var(--nf-ash-800));
+  --control-face-hover: linear-gradient(
+    color-mix(in oklab, var(--nf-azure-500) 30%, var(--nf-ash-750)),
+    color-mix(in oklab, var(--nf-azure-500) 30%, var(--nf-ash-800))
+  );
+  --control-face-pressed: linear-gradient(
+    color-mix(in oklab, var(--nf-azure-500) 50%, var(--nf-ash-800)),
+    color-mix(in oklab, var(--nf-azure-500) 50%, var(--nf-ash-750))
+  );
+  --control-face-disabled: var(--nf-ash-850);
+  --control-edge: var(--nf-ash-500);
+  --control-edge-hover: var(--nf-azure-500);
+  --control-edge-pressed: var(--nf-aero-350);
+  --control-edge-default: var(--nf-luna-450);
+  --control-edge-disabled: var(--nf-ash-750);
+  --control-foreground: var(--nf-graphite-25);
+  --control-foreground-disabled: var(--nf-sand-550);
+
+  /* Check boxes and radio buttons: a flat box with a plain mark. */
+  --check-face: var(--nf-silver-900);
+  --check-face-hover: color-mix(in oklab, var(--nf-azure-500) 18%, var(--nf-silver-900));
+  --check-face-pressed: color-mix(in oklab, var(--nf-azure-500) 36%, var(--nf-silver-900));
+  --check-face-disabled: var(--nf-ash-850);
+  --check-edge: var(--nf-sand-500);
+  --check-edge-hover: var(--nf-azure-500);
+  --check-edge-pressed: var(--nf-aero-350);
+  --check-edge-disabled: var(--nf-ash-600);
+  --check-mark: var(--nf-graphite-25);
+  --check-mark-disabled: var(--nf-sand-550);
+
+  /* Switches: a grey frame around a well, and a solid bar for a thumb. */
+  --switch-edge: var(--nf-sand-550);
+  --switch-off: var(--nf-ash-600);
+  --switch-on: var(--nf-azure-500);
+  --switch-thumb: var(--nf-graphite-25);
+
+  /* Fields. */
+  --field: var(--nf-silver-900);
+  --field-disabled: var(--nf-ash-850);
+  --field-edge: var(--nf-ash-500);
+  --field-edge-hover: var(--nf-aero-350);
+  --field-edge-focus: var(--nf-azure-500);
+
+  /* Rows of lists, trees and calendars: a translucent sky blue in an edge of the same colour. */
+  --item-hover: color-mix(in srgb, var(--nf-azure-550) 18%, transparent);
+  --item-hover-edge: color-mix(in srgb, var(--nf-azure-550) 55%, transparent);
+  --item-selected: color-mix(in srgb, var(--nf-azure-550) 34%, transparent);
+  --item-selected-edge: var(--nf-azure-550);
+
+  /* Windows: a plain deep blue frame around a charcoal body and a darker command bar. */
+  --window-frame: var(--nf-blue-800);
+  --window-frame-edge: var(--nf-black);
+  --window-title-foreground: var(--nf-graphite-25);
+  --window-body: var(--nf-ash-850);
+  --window-footer: var(--nf-silver-900);
+  --window-footer-edge: var(--nf-ash-750);
+  --window-shadow: 0 2px 14px color-mix(in oklab, var(--nf-black) 65%, transparent);
+
+  /* Menus. */
+  --menu-bar-face: var(--nf-ash-800);
+  --menu-face: var(--nf-ash-850);
+  --menu-edge: var(--nf-ash-600);
+  --menu-separator: var(--nf-ash-750);
+  --menu-heading: var(--nf-aero-350);
+
+  /* Glyphs: chevrons, menu arrows and the grey of a disabled one. */
+  --glyph: var(--nf-silver-200);
+  --glyph-hover: var(--nf-graphite-25);
+  --glyph-disabled: var(--nf-ash-500);
+
+  /* The slider's channel; its thumb is a push button. */
+  --trackbar-groove: var(--nf-ash-800);
+  --trackbar-edge: var(--nf-ash-600);
+
+  /* Tree views: an outlined arrow on a closed branch, a solid one on an open branch. */
+  --tree-arrow: var(--nf-sand-500);
+  --tree-arrow-open: var(--nf-silver-200);
+
+  --progress-well: var(--nf-ash-800);
+  --progress-edge: var(--nf-ash-600);
+
+  --tab-panel: var(--nf-ash-850);
+  --tab-panel-edge: var(--nf-ash-600);
+
+  --groupbox-edge: var(--nf-ash-750);
+
+  --tooltip: var(--nf-ash-850);
+  --tooltip-edge: var(--nf-ash-500);
+  --tooltip-foreground: var(--nf-ash-150);
+
+  /* Scroll bars: flat blocks, lighter under the pointer. Arrows are `--nf-silver-200`. */
+  --scrollbar-track: var(--nf-ash-850);
+  --scrollbar-hover: var(--nf-ash-750);
+  --scrollbar-pressed: var(--nf-ash-500);
+  --scrollbar-thumb: var(--nf-ash-600);
+  --scrollbar-thumb-hover: var(--nf-sand-550);
+  --scrollbar-thumb-pressed: var(--nf-ash-300);
+  --scrollbar-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%23c0c0c0' d='M5 10V8l3.5-3.5L12 8v2L8.5 6.5z'/%3E%3C/svg%3E");
+  --scrollbar-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%23c0c0c0' d='M5 7v2l3.5 3.5L12 9V7l-3.5 3.5z'/%3E%3C/svg%3E");
+  --scrollbar-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%23c0c0c0' d='M10 5H8L4.5 8.5 8 12h2L6.5 8.5z'/%3E%3C/svg%3E");
+  --scrollbar-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%23c0c0c0' d='M7 5h2l3.5 3.5L9 12H7l3.5-3.5z'/%3E%3C/svg%3E");
+}
+
+/* Paper scheme: the desktop as it shipped, a light grey dialog face with white fields and lists. */
+[data-theme='windows-8-1'].paper,
+[data-theme='windows-8-1'] .paper {
+  color-scheme: light;
+
+  /* Surfaces and text. */
+  --background: var(--nf-ash-50);
+  --foreground: var(--nf-black);
+
+  --card: var(--nf-graphite-25);
+  --card-foreground: var(--nf-black);
+
+  --popover: var(--nf-graphite-25);
+  --popover-foreground: var(--nf-black);
+
+  --muted: var(--nf-ash-100);
+  --muted-foreground: var(--nf-alloy-600);
+
+  --faint-foreground: var(--nf-sand-650);
+
+  /* Actions. */
+  --primary: var(--nf-blue-700);
+  --primary-foreground: var(--nf-graphite-25);
+
+  --secondary: var(--nf-ash-100);
+  --secondary-foreground: var(--nf-black);
+
+  --accent: var(--nf-azure-100);
+  --accent-foreground: var(--nf-black);
+
+  --destructive: var(--nf-red-600);
+  --destructive-foreground: var(--nf-graphite-25);
+
+  /* Lines and focus. */
+  --border: var(--nf-ash-150);
+  --input: var(--nf-steel-400);
+  --ring: var(--nf-azure-500);
+
+  --rule: var(--nf-ash-150);
+  --rule-strong: var(--nf-sand-500);
+
+  /* Editorial. */
+  --signal: var(--nf-blue-700);
+  --signal-soft: color-mix(in oklab, var(--nf-blue-700) 12%, transparent);
+
+  --link: var(--nf-blue-700);
+  --link-decoration: color-mix(in oklab, var(--nf-blue-700) 70%, transparent);
+
+  --selection: var(--nf-luna-450);
+  --selection-foreground: var(--nf-graphite-25);
+
+  --annotation: var(--nf-aero-900);
+  --float-shadow: var(--nf-shadow-float-xp);
+
+  --scrim: color-mix(in oklab, var(--nf-black) 25%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nf-ash-150);
+  --tone-ink-2: var(--nf-silver-200);
+  --tone-ink-3: var(--nf-sand-550);
+  --tone-ink-4: var(--nf-ash-600);
+  --tone-ink-5: var(--nf-silver-900);
+
+  --tone-signal-1: var(--nf-azure-100);
+  --tone-signal-2: var(--nf-aero-350);
+  --tone-signal-3: var(--nf-azure-500);
+  --tone-signal-4: var(--nf-blue-700);
+  --tone-signal-5: var(--nf-blue-800);
+
+  /*
+   * Push buttons, after Aero2's combo box, which carries the native button's face: two close
+   * greys, two pale blues under the pointer and two deeper ones while pressed. A button with focus
+   * takes a bright blue edge.
+   */
+  --control-face: linear-gradient(var(--nf-ash-50), var(--nf-ash-100));
+  --control-face-hover: linear-gradient(var(--nf-azure-50), var(--nf-azure-100));
+  --control-face-pressed: linear-gradient(var(--nf-azure-100), var(--nf-blue-200));
+  --control-face-disabled: var(--nf-ash-50);
+  --control-edge: var(--nf-silver-300);
+  --control-edge-hover: var(--nf-aero-350);
+  --control-edge-pressed: var(--nf-azure-500);
+  --control-edge-default: var(--nf-luna-450);
+  --control-edge-disabled: var(--nf-ash-150);
+  --control-foreground: var(--nf-black);
+  --control-foreground-disabled: var(--nf-sand-550);
+
+  /* Check boxes and radio buttons, after Aero2: white in a mid grey edge, with a dark mark. */
+  --check-face: var(--nf-graphite-25);
+  --check-face-hover: var(--nf-azure-50);
+  --check-face-pressed: var(--nf-azure-100);
+  --check-face-disabled: var(--nf-ash-100);
+  --check-edge: var(--nf-ash-500);
+  --check-edge-hover: var(--nf-cobalt-400);
+  --check-edge-pressed: var(--nf-azure-600);
+  --check-edge-disabled: var(--nf-silver-200);
+  --check-mark: var(--nf-silver-900);
+  --check-mark-disabled: var(--nf-ash-500);
+
+  /* Switches, after the toggles of PC settings: a grey frame and well, and a black thumb. */
+  --switch-edge: var(--nf-ash-300);
+  --switch-off: var(--nf-ash-300);
+  --switch-on: var(--nf-blue-700);
+  --switch-thumb: var(--nf-black);
+
+  /* Fields, after Aero2: white, in a grey edge that turns blue. */
+  --field: var(--nf-graphite-25);
+  --field-disabled: var(--nf-ash-50);
+  --field-edge: var(--nf-steel-400);
+  --field-edge-hover: var(--nf-aero-350);
+  --field-edge-focus: var(--nf-azure-500);
+
+  /* Rows of lists, trees, menus and calendars, after Aero2's list items. */
+  --item-hover: color-mix(in srgb, var(--nf-azure-550) 12%, transparent);
+  --item-hover-edge: color-mix(in srgb, var(--nf-azure-550) 66%, transparent);
+  --item-selected: color-mix(in srgb, var(--nf-azure-550) 24%, transparent);
+  --item-selected-edge: var(--nf-azure-550);
+
+  /* Windows: a plain sky blue frame around a white body and a light grey command bar. */
+  --window-frame: var(--nf-aero-350);
+  --window-frame-edge: color-mix(in oklab, var(--nf-aero-350) 72%, var(--nf-black));
+  --window-title-foreground: var(--nf-black);
+  --window-body: var(--nf-graphite-25);
+  --window-footer: var(--nf-ash-50);
+  --window-footer-edge: var(--nf-ash-150);
+  --window-shadow: 0 2px 14px color-mix(in oklab, var(--nf-black) 35%, transparent);
+
+  /* Menus, after Aero2. */
+  --menu-bar-face: var(--nf-graphite-25);
+  --menu-face: var(--nf-ash-50);
+  --menu-edge: var(--nf-sand-500);
+  --menu-separator: var(--nf-ash-150);
+  --menu-heading: var(--nf-aero-900);
+
+  --glyph: var(--nf-ash-600);
+  --glyph-hover: var(--nf-black);
+  --glyph-disabled: var(--nf-silver-200);
+
+  --trackbar-groove: var(--nf-ash-100);
+  --trackbar-edge: var(--nf-ash-150);
+
+  --tree-arrow: var(--nf-sand-550);
+  --tree-arrow-open: var(--nf-alloy-600);
+
+  --progress-well: var(--nf-ash-100);
+  --progress-edge: var(--nf-silver-200);
+
+  --tab-panel: var(--nf-graphite-25);
+  --tab-panel-edge: var(--nf-silver-300);
+
+  --groupbox-edge: var(--nf-ash-150);
+
+  --tooltip: var(--nf-graphite-25);
+  --tooltip-edge: var(--nf-ash-500);
+  --tooltip-foreground: var(--nf-alloy-600);
+
+  /* Scroll bars, after Aero2: flat blocks, darker under the pointer. Arrows are `--nf-ash-600`. */
+  --scrollbar-track: var(--nf-ash-50);
+  --scrollbar-hover: var(--nf-ash-150);
+  --scrollbar-pressed: var(--nf-ash-600);
+  --scrollbar-thumb: var(--nf-ash-200);
+  --scrollbar-thumb-hover: var(--nf-ash-300);
+  --scrollbar-thumb-pressed: var(--nf-ash-600);
+  --scrollbar-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%23606060' d='M5 10V8l3.5-3.5L12 8v2L8.5 6.5z'/%3E%3C/svg%3E");
+  --scrollbar-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%23606060' d='M5 7v2l3.5 3.5L12 9V7l-3.5 3.5z'/%3E%3C/svg%3E");
+  --scrollbar-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%23606060' d='M10 5H8L4.5 8.5 8 12h2L6.5 8.5z'/%3E%3C/svg%3E");
+  --scrollbar-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%23606060' d='M7 5h2l3.5 3.5L9 12H7l3.5-3.5z'/%3E%3C/svg%3E");
+}
