@@ -14,6 +14,14 @@ export {
 } from './brand/north-arrow/mount';
 export type { Ground } from './brand/north-arrow/engine';
 export { cn } from './lib/utils';
+export {
+  MessageError,
+  type MessageParams,
+  provideUiI18n,
+  type Translate,
+  type UiI18n,
+  useUiI18n,
+} from './lib/i18n';
 export { type Scheme, useScheme } from './lib/scheme';
 export * from './brand/dither-underlay';
 export * from './components/badge';
@@ -34,6 +42,7 @@ export * from './components/slider';
 export * from './components/spinner';
 export * from './components/switch';
 export * from './components/table';
+export * from './components/data-table';
 export * from './components/tabs';
 export * from './components/accordion';
 export * from './components/input';

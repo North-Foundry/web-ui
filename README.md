@@ -15,6 +15,7 @@ Shared UI components for North Foundry frontends.
 - [ChristmasTree](src/easter-eggs/christmas-tree/) — A decorative animated Christmas tree.
 - [Combobox](src/components/combobox/) — A searchable select over a fixed list or a remote search, with custom option templates.
 - [ContextMenu](src/components/context-menu/) — A menu of actions and options opened by a right click on an area.
+- [DataTable](src/components/data-table/) — A table built from a list of columns, sorted in the browser or by a backend.
 - [DatePicker](src/components/date-picker/) — A field that opens a month calendar to pick a date.
 - [Dialog](src/components/dialog/) — A modal window for a task or details, closed with its X, Escape or a click outside.
 - [DitherUnderlay](src/brand/dither-underlay/) — Decorative dithered textures and gradients.

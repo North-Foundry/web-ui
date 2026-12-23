@@ -1,0 +1,344 @@
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { afterAll, beforeAll, test } from 'vitest';
+import { createServer, type ViteDevServer } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import { createSSRApp, h, type VNode } from 'vue';
+import { renderToString } from 'vue/server-renderer';
+
+import type {
+  DataTableColumn,
+  DataTableLoad,
+  SortState,
+} from '../../src/components/data-table/core/model';
+
+type DataTableModule = typeof import('../../src/components/data-table/index.ts');
+type RowsModule =
+  typeof import('../../src/components/data-table/composables/useDataTableRows.ts');
+type I18nModule = typeof import('../../src/lib/i18n.ts');
+type VueModule = typeof import('vue');
+
+interface Item {
+  id: number;
+  name: string | null;
+  size: number;
+}
+
+const items: readonly Item[] = [
+  { id: 1, name: 'b', size: 10 },
+  { id: 2, name: null, size: 9 },
+  { id: 3, name: 'É', size: 10 },
+  { id: 4, name: 'a', size: 9 },
+];
+
+const columns: readonly DataTableColumn<Item>[] = [
+  { id: 'id', header: 'Id', rowHeader: true },
+  { id: 'name', header: 'Name', sortable: true },
+  { id: 'size', header: 'Size', numeric: true, sortable: { first: 'desc' } },
+];
+const name = columns[1]!;
+const size = columns[2]!;
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+let server: ViteDevServer;
+let ui: DataTableModule;
+let rowsModule: RowsModule;
+let i18n: I18nModule;
+let runtime: VueModule;
+
+/**
+ * Starts Vite so the tests can load the data table and render it through Vue SSR.
+ */
+beforeAll(async () => {
+  server = await createServer({
+    root,
+    configFile: false,
+    plugins: [vue()],
+    server: { middlewareMode: true, hmr: false, ws: false },
+  });
+  const path = '/src/components/data-table';
+  ui = await server.ssrLoadModule(`${path}/index.ts`) as DataTableModule;
+  rowsModule = await server.ssrLoadModule(
+    `${path}/composables/useDataTableRows.ts`,
+  ) as RowsModule;
+  i18n = await server.ssrLoadModule('/src/lib/i18n.ts') as I18nModule;
+  runtime = await import('vue');
+});
+
+/**
+ * Closes the Vite server used by the tests.
+ */
+afterAll(async () => {
+  await server.close();
+});
+
+/**
+ * Lists the ids of the items in the order of a sort.
+ */
+function order(sort: SortState): number[] {
+  return ui.sortItems(items, sort, columns).map(({ id }) => id);
+}
+
+/**
+ * Renders a data table with the given props and slots.
+ */
+function render(props: object, slots: Record<string, (scope: never) => unknown> = {}) {
+  const component = ui.DataTable as unknown as Parameters<typeof h>[0];
+  return renderToString(createSSRApp({
+    render: (): VNode => h(component, { columns, itemKey: 'id', ...props }, slots as never),
+  }));
+}
+
+/**
+ * Lets the promises already settled run their callbacks.
+ */
+function settle(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve));
+}
+
+test('text sorts by language and missing values stay last both ways', () => {
+  assert.deepEqual(order({ name: 'asc' }), [4, 1, 3, 2]);
+  assert.deepEqual(order({ name: 'desc' }), [3, 1, 4, 2]);
+});
+
+test('later columns settle ties, and what is left keeps its order', () => {
+  assert.deepEqual(order({ size: 'asc' }), [2, 4, 1, 3]);
+  assert.deepEqual(
+    order({ size: 'asc', name: 'desc' }),
+    [4, 2, 3, 1],
+  );
+  assert.deepEqual(order({ unknown: 'asc' }), [1, 2, 3, 4]);
+});
+
+test('sorting leaves the given list alone', () => {
+  order({ size: 'asc' });
+  assert.deepEqual(items.map(({ id }) => id), [1, 2, 3, 4]);
+});
+
+test('dates sort by time and a column can bring its own order', () => {
+  const dates = [new Date(2026, 1, 1), new Date(NaN), new Date(2025, 1, 1)].map((at) => ({ at }));
+  const sorted = ui.sortItems(dates, { at: 'asc' }, [
+    { id: 'at', header: 'At' },
+  ]);
+  assert.deepEqual(sorted, [dates[2], dates[0], dates[1]]);
+
+  const byParity = ui.sortItems(items, { id: 'desc' }, [
+    { id: 'id', header: 'Id', sortable: { compare: (a, b) => (a.id % 2) - (b.id % 2) } },
+  ]);
+  assert.deepEqual(byParity.map(({ id }) => id), [1, 3, 2, 4]);
+});
+
+test('a click goes through both directions and then to none', () => {
+  const first = ui.nextSort({}, size);
+  assert.deepEqual(first, { size: 'desc' });
+  const second = ui.nextSort(first, size);
+  assert.deepEqual(second, { size: 'asc' });
+  assert.deepEqual(ui.nextSort(second, size), {});
+  assert.deepEqual(ui.nextSort(second, size, { required: true }), first);
+});
+
+test('an additive click keeps the other rules and their places', () => {
+  const both = ui.nextSort({ name: 'asc' }, size, { additive: true });
+  assert.deepEqual(Object.keys(both), ['name', 'size']);
+  const turned = ui.nextSort(both, name, { additive: true });
+  assert.deepEqual(Object.entries(turned), [['name', 'desc'], ['size', 'desc']]);
+  assert.deepEqual(ui.nextSort(turned, name, { additive: true, required: true }), { size: 'desc' });
+  assert.deepEqual(ui.nextSort(both, size), { size: 'asc' });
+});
+
+test('a sort lists its columns by importance, and a complete one names the rest as null', () => {
+  const sort = { name: null, size: 'desc' } as const;
+  assert.deepEqual(ui.readSort(sort), [{ column: 'size', direction: 'desc' }]);
+  assert.deepEqual(Object.entries(ui.completeSort(sort, columns)), [['size', 'desc'], ['name', null]]);
+
+  const added = ui.nextSort(sort, name, { additive: true });
+  assert.deepEqual(Object.entries(added), [['size', 'desc'], ['name', 'asc']]);
+});
+
+test('the icon of a heading tells its direction', async () => {
+  /**
+   * Counts the sort icons of each kind in the headings.
+   */
+  async function icons(sort: SortState) {
+    const html = await render({ items, sort });
+    return ['arrow-up-narrow-wide', 'arrow-down-wide-narrow', 'arrow-up-down'].map(
+      (icon) => html.match(new RegExp(`lucide-${icon}[ "]`, 'g'))?.length ?? 0,
+    );
+  }
+
+  assert.deepEqual(await icons({}), [0, 0, 2]);
+  assert.deepEqual(await icons({ size: 'desc', name: null }), [0, 1, 1]);
+  assert.deepEqual(await icons({ size: 'desc', name: 'asc' }), [1, 1, 0]);
+});
+
+test('headings are buttons, and only the first column sets aria-sort', async () => {
+  const html = await render({
+    items,
+    multiSort: true,
+    sort: { size: 'desc', name: 'asc' },
+  });
+  assert.equal(html.match(/data-slot="data-table-sort"/g)?.length, 2);
+  assert.deepEqual(html.match(/aria-sort="\w+"/g), ['aria-sort="descending"']);
+  assert.match(html, /dataTable\.positionAscending/);
+});
+
+test('presenters draw cells and headings, and a missing value has words', async () => {
+  const html = await render({ items }, {
+    'cell-size': ({ item, value }: { item: Item; value: number }) => `${item.id}:${value} kg`,
+    'head-size': () => 'Weight',
+  });
+  assert.match(html, /1:10 kg/);
+  assert.match(html, /Weight/);
+  assert.doesNotMatch(html, /Size/);
+  assert.equal(html.match(/dataTable\.noValue/g)?.length, 1);
+});
+
+test('a table that loads starts busy, and one without rows says so', async () => {
+  const loading = await render({ load: async () => items });
+  assert.match(loading, /aria-busy="true"/);
+  assert.match(loading, /aria-label="dataTable\.loading"/);
+  assert.match(await render({ items: [] }), /dataTable\.empty/);
+});
+
+/**
+ * Runs the rows' composable on a load function, with the sort in a ref.
+ */
+function loadRows(load: DataTableLoad<Item>, mode: 'client' | 'server') {
+  const sort = runtime.ref<SortState>({});
+  const scope = runtime.effectScope();
+  const table = scope.run(() =>
+    rowsModule.useDataTableRows<Item>({
+      items: () => undefined,
+      load: () => load,
+      columns: () => columns,
+      sort: () => sort.value,
+      mode: () => mode,
+      locale: () => 'en-US',
+    }),
+  )!;
+  return { ...table, scope, sort };
+}
+
+test('a server sort sends its columns, drops the old request and keeps the order it gets', async () => {
+  const calls: { sort: SortState; signal: AbortSignal; answer: (rows: Item[]) => void }[] = [];
+  const table = loadRows(
+    ({ sort }, { signal }) =>
+      new Promise((answer) => {
+        calls.push({ sort, signal, answer });
+      }),
+    'server',
+  );
+  void table.reload();
+  table.sort.value = { name: 'asc' };
+  await settle();
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0]!.signal.aborted, true);
+  assert.deepEqual(calls[1]!.sort, { name: 'asc', size: null });
+
+  calls[1]!.answer([items[1]!, items[0]!]);
+  calls[0]!.answer([items[2]!]);
+  await settle();
+  assert.deepEqual(table.rows.value.map(({ id }) => id), [2, 1]);
+  assert.equal(table.status.value, 'success');
+
+  table.sort.value = { name: 'asc' };
+  await settle();
+  table.sort.value = { name: 'asc', size: null };
+  await settle();
+  assert.equal(calls.length, 2, 'equal sorts ask for nothing');
+  void table.reload();
+  table.scope.stop();
+  assert.equal(calls[2]!.signal.aborted, true);
+});
+
+test('a server multi-sort sends every column in the order the columns were added', async () => {
+  const sent: SortState[] = [];
+  const table = loadRows(async ({ sort }) => {
+    sent.push(sort);
+    return items;
+  }, 'server');
+
+  const id: DataTableColumn<Item> = { id: 'id', header: 'Id', sortable: true };
+  for (const column of [id, name, size]) {
+    table.sort.value = ui.nextSort(table.sort.value, column, { additive: true });
+    await settle();
+  }
+  assert.deepEqual(Object.entries(sent.at(-1)!), [['id', 'asc'], ['name', 'asc'], ['size', 'desc']]);
+  assert.equal(sent.length, 3);
+  table.scope.stop();
+});
+
+test('a client sort loads once and sorts what it got', async () => {
+  let calls = 0;
+  const table = loadRows(async () => {
+    calls += 1;
+    return items;
+  }, 'client');
+  await table.reload();
+  table.sort.value = { name: 'asc' };
+  await settle();
+  assert.equal(calls, 1);
+  assert.deepEqual(table.rows.value.map(({ id }) => id), [4, 1, 3, 2]);
+  table.scope.stop();
+});
+
+test('a failed load says why and a reload recovers', async () => {
+  let fail = true;
+  const table = loadRows(async () => {
+    if (fail) {
+      throw new Error('asleep');
+    }
+    return items;
+  }, 'server');
+  await table.reload();
+  assert.equal(table.status.value, 'error');
+  assert.equal((table.error.value as Error).message, 'asleep');
+  fail = false;
+  await table.reload();
+  assert.equal(table.status.value, 'success');
+  assert.equal(table.rows.value.length, 4);
+  table.scope.stop();
+});
+
+test('a translator gets every code with its parameters', async () => {
+  const html = await render({
+    items,
+    multiSort: true,
+    sort: { size: 'desc', name: 'asc' },
+    translate: (code: string, params: object) => `<${code} ${JSON.stringify(params)}>`,
+  });
+  assert.match(html, /dataTable\.positionDescending {&quot;position&quot;:1}/);
+  assert.match(html, /dataTable\.positionAscending {&quot;position&quot;:2}/);
+  assert.match(html, /dataTable\.multiSortHint {}/);
+});
+
+test('a provided translator speaks for every table, and a table can have its own', async () => {
+  /**
+   * Renders an empty table below a provider of the given settings.
+   */
+  function renderBelow(provided: Parameters<I18nModule['provideUiI18n']>[0], props: object = {}) {
+    const component = ui.DataTable as unknown as Parameters<typeof h>[0];
+    const app = createSSRApp({
+      render: () => h(component, { columns, itemKey: 'id', items: [], ...props }),
+    });
+    i18n.provideUiI18n(provided, app);
+    return renderToString(app);
+  }
+
+  const translate = (code: string) => `app ${code}`;
+  assert.match(await renderBelow({ translate }), /app dataTable\.empty/);
+  const own = await renderBelow({ translate }, { translate: () => 'mine' });
+  assert.match(own, /mine/);
+  assert.doesNotMatch(own, /app dataTable/);
+});
+
+test('the locale writes dates, and names can be functions', async () => {
+  const html = await render({
+    columns: [{ id: 'at', header: () => 'When' }],
+    itemKey: 'at',
+    items: [{ at: new Date(2026, 11, 4) }],
+    locale: 'it-IT',
+  });
+  assert.match(html, /When/);
+  assert.match(html, /4 dic 2026/);
+});
