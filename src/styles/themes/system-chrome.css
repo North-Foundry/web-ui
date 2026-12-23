@@ -2314,3 +2314,26 @@
     color: var(--foreground);
   }
 }
+
+/**
+ * A step takes the focus and the press of this theme's buttons, on its mark.
+ */
+[data-theme='system']
+  [data-slot='stepper-item'][data-state]
+  [data-slot='stepper-trigger']:not(:disabled):active
+  [data-slot='stepper-indicator'] {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+[data-theme='system'] [data-slot='stepper-trigger']:focus-visible {
+  box-shadow: none;
+}
+
+[data-theme='system']
+  [data-slot='stepper-item'][data-state]
+  [data-slot='stepper-trigger']:focus-visible
+  [data-slot='stepper-indicator'] {
+  outline: 1px dotted currentColor;
+  outline-offset: -5px;
+}

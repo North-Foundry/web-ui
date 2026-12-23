@@ -2840,3 +2840,64 @@
   background: none;
   box-shadow: none;
 }
+
+/**
+ * A stepper is a row of push buttons. The current step is the one that Enter presses, in pale blue;
+ * pointer, press and focus look as they do on every button.
+ */
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='stepper-indicator'] {
+  border: 1px solid var(--control-edge);
+  border-radius: 3px;
+  background: var(--control-face);
+  color: var(--control-foreground);
+  box-shadow: var(--control-rim);
+  font-weight: 400;
+  transition: none;
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='stepper-item'][data-state='active']
+  [data-slot='stepper-indicator'] {
+  border-color: var(--control-edge-default);
+  background: var(--control-face-hover);
+  box-shadow: inset 0 0 1px 1px var(--control-glow);
+  font-weight: 700;
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='stepper-item'][data-state]
+  [data-slot='stepper-trigger']:not(:disabled):hover
+  [data-slot='stepper-indicator'] {
+  border-color: var(--control-edge-hover);
+  background: var(--control-face-hover);
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='stepper-item'][data-state]
+  [data-slot='stepper-trigger']:not(:disabled):active
+  [data-slot='stepper-indicator'] {
+  border-color: var(--control-edge-pressed);
+  background: var(--control-face-pressed);
+  box-shadow: var(--control-rim-pressed);
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='stepper-trigger']:focus-visible {
+  box-shadow: none;
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='stepper-item'][data-state]
+  [data-slot='stepper-trigger']:focus-visible
+  [data-slot='stepper-indicator'] {
+  outline: 1px dotted currentColor;
+  outline-offset: -4px;
+  box-shadow: var(--control-rim-focus);
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='stepper-separator'] {
+  background: var(--control-edge-disabled);
+
+  &[data-state='completed'] {
+    background: var(--control-edge-default);
+  }
+}

@@ -2441,3 +2441,78 @@
   background: none;
   box-shadow: none;
 }
+
+/**
+ * A stepper is a row of backlit keys: black while a step is to come, amber once it is done and red for
+ * the current one.
+ */
+[data-theme='kitt'] [data-slot='stepper-indicator'] {
+  border: 1px solid var(--plastic-edge);
+  border-radius: var(--radius);
+  background: var(--kt-key);
+  color: var(--plastic-ink);
+  font-weight: 600;
+  box-shadow: var(--kt-key-shadow);
+  transition: none;
+}
+
+[data-theme='kitt']
+  [data-slot='stepper-item']:not([data-state='active'])
+  [data-slot='stepper-trigger']:not(:disabled):hover
+  [data-slot='stepper-indicator'] {
+  border-color: var(--plastic-rim);
+}
+
+[data-theme='kitt']
+  [data-slot='stepper-item'][data-state='active']
+  [data-slot='stepper-indicator'] {
+  border-color: var(--lamp-red);
+  background: linear-gradient(180deg, var(--lamp-red-deep), var(--lamp-red-dark));
+  color: var(--lamp-red-core);
+  box-shadow: inset 0 0 9px color-mix(in oklab, var(--lamp-red) 60%, transparent);
+}
+
+[data-theme='kitt']
+  [data-slot='stepper-item'][data-state='completed']
+  [data-slot='stepper-indicator'] {
+  border-color: color-mix(in oklab, var(--lamp-amber) 70%, var(--lamp-amber-deep));
+  background: linear-gradient(180deg, var(--lamp-amber-dark), var(--lamp-amber-deep));
+  color: var(--lamp-amber-bright);
+  box-shadow: inset 0 0 8px color-mix(in oklab, var(--lamp-amber) 40%, transparent);
+}
+
+[data-theme='kitt'] [data-slot='stepper-separator'] {
+  background: var(--plastic-edge);
+
+  &[data-state='completed'] {
+    background: var(--lamp-amber);
+  }
+}
+
+[data-theme='kitt'] [data-slot='stepper-title'] {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/**
+ * A step takes the focus and the press of this theme's buttons, on its mark.
+ */
+[data-theme='kitt']
+  [data-slot='stepper-item'][data-state]
+  [data-slot='stepper-trigger']:not(:disabled):active
+  [data-slot='stepper-indicator'] {
+  box-shadow: var(--kt-key-down-shadow);
+  transform: translateY(1px);
+}
+
+[data-theme='kitt'] [data-slot='stepper-trigger']:focus-visible {
+  box-shadow: none;
+}
+
+[data-theme='kitt']
+  [data-slot='stepper-item'][data-state]
+  [data-slot='stepper-trigger']:focus-visible
+  [data-slot='stepper-indicator'] {
+  outline: var(--kt-focus);
+  outline-offset: 2px;
+}

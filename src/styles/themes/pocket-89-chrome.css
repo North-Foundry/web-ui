@@ -2024,3 +2024,18 @@
     );
   }
 }
+
+/**
+ * A step takes the focus of this theme's buttons, on its mark.
+ */
+[data-theme='pocket-89'] [data-slot='stepper-trigger']:focus-visible {
+  box-shadow: none;
+}
+
+[data-theme='pocket-89']
+  [data-slot='stepper-item'][data-state]
+  [data-slot='stepper-trigger']:focus-visible
+  [data-slot='stepper-indicator'] {
+  outline: 2px dashed var(--pocket-ink);
+  outline-offset: 2px;
+}

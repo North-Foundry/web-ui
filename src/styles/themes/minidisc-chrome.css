@@ -2111,3 +2111,77 @@
   background: none;
   box-shadow: none;
 }
+
+/**
+ * A stepper is a row of transport keys: raised while a step is to come, held down once it is done, and
+ * anodised in the indicator's colour for the current one.
+ */
+[data-theme='minidisc'] [data-slot='stepper-indicator'] {
+  border: 1px solid var(--metal-edge);
+  border-radius: var(--radius);
+  background: var(--md-brush), var(--md-key);
+  color: var(--metal-ink);
+  font-weight: 700;
+  box-shadow: var(--md-key-shadow);
+  transition: none;
+}
+
+[data-theme='minidisc']
+  [data-slot='stepper-item']:not([data-state='active'])
+  [data-slot='stepper-trigger']:not(:disabled):hover
+  [data-slot='stepper-indicator'] {
+  background: var(--md-sheen), var(--md-brush), var(--md-key);
+}
+
+[data-theme='minidisc']
+  [data-slot='stepper-item'][data-state='active']
+  [data-slot='stepper-indicator'] {
+  border-color: color-mix(in oklab, var(--led-deep) 70%, var(--metal-edge));
+  background:
+    var(--md-brush),
+    linear-gradient(180deg, var(--led-glow), var(--led) 50%, var(--led-deep));
+  color: var(--led-ink);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--led-glow) 90%, var(--metal-highlight));
+}
+
+[data-theme='minidisc']
+  [data-slot='stepper-item'][data-state='completed']
+  [data-slot='stepper-indicator'] {
+  background: var(--md-brush), var(--md-key-down);
+  color: var(--metal-ink);
+  box-shadow: var(--md-key-down-shadow);
+
+  & svg {
+    stroke-width: 3;
+  }
+}
+
+[data-theme='minidisc'] [data-slot='stepper-separator'] {
+  background: var(--metal-shadow);
+
+  &[data-state='completed'] {
+    background: var(--led);
+  }
+}
+
+/**
+ * A step takes the focus and the press of this theme's buttons, on its mark.
+ */
+[data-theme='minidisc']
+  [data-slot='stepper-item'][data-state]
+  [data-slot='stepper-trigger']:not(:disabled):active
+  [data-slot='stepper-indicator'] {
+  box-shadow: var(--md-key-down-shadow);
+}
+
+[data-theme='minidisc'] [data-slot='stepper-trigger']:focus-visible {
+  box-shadow: none;
+}
+
+[data-theme='minidisc']
+  [data-slot='stepper-item'][data-state]
+  [data-slot='stepper-trigger']:focus-visible
+  [data-slot='stepper-indicator'] {
+  outline: 2px solid color-mix(in oklab, var(--led) 75%, transparent);
+  outline-offset: 1px;
+}

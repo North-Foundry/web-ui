@@ -1721,13 +1721,6 @@
 }
 
 /**
- * The accent is too dark to read on black as a thin tick, so a step that is done has it in ink.
- */
-[data-theme='windows-phone'] [data-slot='stepper-item'][data-state='completed'] [data-slot='stepper-indicator'] {
-  color: var(--foreground);
-}
-
-/**
  * The muted grey is a little pale for small text on paper.
  */
 [data-theme='windows-phone'] [data-slot='stepper-item'] {
@@ -1735,4 +1728,84 @@
   [data-slot='stepper-description'] {
     color: color-mix(in oklab, var(--foreground) 75%, transparent);
   }
+}
+
+/**
+ * A stepper is Metro's: square tiles in a frame two pixels wide, the current one solid in the accent,
+ * and names in lowercase like the pivot's. The accent is too dark to read on black as a tick, so that
+ * is in ink.
+ */
+[data-theme='windows-phone'] [data-slot='stepper-indicator'] {
+  border: 2px solid var(--control-disabled);
+  border-radius: 0;
+  background: transparent;
+  font-weight: 600;
+  transition: none;
+}
+
+[data-theme='windows-phone']
+  [data-slot='stepper-item']:not([data-state='active'])
+  [data-slot='stepper-trigger']:not(:disabled):hover
+  [data-slot='stepper-indicator'] {
+  background: var(--control-hover);
+}
+
+[data-theme='windows-phone']
+  [data-slot='stepper-item'][data-state='active']
+  [data-slot='stepper-indicator'] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+[data-theme='windows-phone']
+  [data-slot='stepper-item'][data-state='completed']
+  [data-slot='stepper-indicator'] {
+  border-color: var(--control-edge);
+  color: var(--foreground);
+
+  & svg {
+    stroke-width: 3;
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='stepper-separator'] {
+  background: var(--control-disabled);
+
+  &[data-state='completed'] {
+    background: var(--control-edge);
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='stepper-title'] {
+  font-weight: 400;
+  text-transform: lowercase;
+
+  [data-state='active'] > [data-slot='stepper-trigger'] & {
+    font-weight: 600;
+  }
+}
+
+/**
+ * A step takes the focus and the press of this theme's buttons, on its mark.
+ */
+[data-theme='windows-phone']
+  [data-slot='stepper-item'][data-state]
+  [data-slot='stepper-trigger']:not(:disabled):active
+  [data-slot='stepper-indicator'] {
+  border-color: var(--control-pressed);
+  background: var(--control-pressed);
+  color: var(--control-pressed-foreground);
+}
+
+[data-theme='windows-phone'] [data-slot='stepper-trigger']:focus-visible {
+  box-shadow: none;
+}
+
+[data-theme='windows-phone']
+  [data-slot='stepper-item'][data-state]
+  [data-slot='stepper-trigger']:focus-visible
+  [data-slot='stepper-indicator'] {
+  outline: 1px dotted var(--foreground);
+  outline-offset: 2px;
 }
