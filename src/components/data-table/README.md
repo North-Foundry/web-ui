@@ -1,10 +1,10 @@
 # DataTable
 
-A table built from a list of columns, whose headings sort it, one page at a time or whole. It takes
-its rows as a list or from a function that fetches them, and sorts and pages them itself or leaves
-that to the backend. Live examples are in Storybook under **Components/DataTable** and
-**Components/DataTable/Bulk Actions**. For a table without logic, use [Table](../table/), which this
-one is made of.
+A table built from a list of columns, whose headings sort it, with filters and a search, one page at
+a time or whole. It takes its rows as a list or from a function that fetches them, and filters,
+sorts and pages them itself or leaves that to the backend. Live examples are in Storybook under
+**Components/DataTable**, with a section each for **Filters** and **Bulk Actions**. For a table
+without logic, use [Table](../table/), which this one is made of.
 
 ```vue
 <script setup lang="ts">
@@ -68,6 +68,47 @@ sorts.
 
 A new request aborts the one before it through `signal`. A new `load` function alone does not load
 again, so an inline one is safe; call `refresh()` on a template ref instead.
+
+## Filters
+
+A column with a `filter` can be filtered. `searchable` adds a search over every column above the
+table.
+
+```ts
+{ id: 'customer', header: 'Customer', filter: 'text' },
+{ id: 'status', header: 'Status', filter: { type: 'options', options: ['Due', 'Late', 'Paid'] } },
+```
+
+`filter-display` says where the filters are:
+
+| `filter-display` | Where |
+| --- | --- |
+| `menu`, the default | In a list behind one button above the table, which counts those in use |
+| `heading` | Behind an icon in the heading of each column, in sight when pointed at or in use |
+
+A compact table has them behind the one button either way, and gives the search a line of its own.
+
+`v-model:filters` holds a value for each column's `id`. A row has to pass all of them, and an empty
+one is left out.
+
+| `filter` | Value | Lets through |
+| --- | --- | --- |
+| `text` | `'finch'` | Text that contains it, whatever the case and the accents |
+| `options` | `['Due', 'Late']` | Any of them |
+| `number` | `{ from: 500, to: null }` | What is within the range, ends included |
+| `date` | `{ from: '2026-12-01' }` | The same, by the day |
+
+- `v-model:search` holds the text searched for. Every word has to be in some column; one with
+  `searchable: false` is left out.
+- `load` gets the `filters` and the `search` next to the sort and the page. A change goes back to
+  page 1 in the same request, and typing waits for a pause. A host that changes them itself sets
+  `page` too.
+- `options` can be a function, also one that fetches them; it is called each time the filter opens.
+  An option is a text, or a `{ value, label }`.
+- `match` replaces what a filter lets through, and only counts when the table does the filtering.
+- `format` writes the value where the filter is named, such as for options that are fetched and not known yet.
+- The `filter-<id>` slot draws a control of your own. Its value can be anything that JSON can write.
+- A row that a filter hides stays selected, like one on another page.
 
 ## Pages
 
@@ -196,7 +237,9 @@ a `class`. The `bulk` slot replaces the whole bar.
 | `bulk-<id>` | `id`, `label`, `icon`, `iconOnly`, `ids`, `count`, `busy`, `running`, `run` | The button of an action |
 | `bulk` | `actions`, `ids`, `count`, `busy`, `error`, `clear` | The bar while rows are selected |
 | `footer` | `items`, those of the page, `compact`, `span` | Rows of the foot |
-| `loading`, `empty` | | The message in place of the rows |
+| `filter-<id>` | `column`, `header`, `value`, `setValue` | The control of a column's filter |
+| `loading` | | The indicator in place of the first rows |
+| `empty` | `filtered`, `clearFilters` | The message in place of no rows |
 | `error` | `error`, `retry` | The message after a failed load |
 | `pagination` | `page`, `pageCount`, `total`, `hasNext`, `busy`, `setPage`, `setSize` | The bar under a table with pages |
 
@@ -230,7 +273,12 @@ its own with the `translate` and `locale` props. Without a translator the codes 
 | `dataTable.pageSize`, `dataTable.details`, `dataTable.sort` | |
 | `dataTable.selectPage`, `dataTable.unselected`, `dataTable.clearSelection` | |
 | `dataTable.bulkActions`, `dataTable.bulkError` | |
-| `dataTable.selected` | `count` |
+| `dataTable.filter`, `dataTable.filterFrom`, `dataTable.filterTo` | |
+| `dataTable.filterAny`, `dataTable.today` | |
+| `dataTable.clearFilter`, `dataTable.clearFilters`, `dataTable.noMatches` | |
+| `dataTable.filters`, `dataTable.search`, `dataTable.clearSearch` | |
+| `dataTable.filterColumn` | `column` |
+| `dataTable.selected`, `dataTable.filtered` | `count` |
 | `dataTable.detailsOf`, `dataTable.selectRow` | `row`, the value of its `rowHeader` column |
 | `pagination.label`, `pagination.previous`, `pagination.next`, `pagination.page` | |
 | `pagination.count` | `pageCount`, already formatted |

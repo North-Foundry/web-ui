@@ -7,7 +7,8 @@
  * calendar as their month calendar.
  *
  * Dates are `@internationalized/date` values, as in reka-ui; bind one with `v-model`, and whether
- * the panel is open with `v-model:open`.
+ * the panel is open with `v-model:open`. Other attributes, such as an `id` or a label, go to the
+ * field.
  */
 import type { DateValue } from '@internationalized/date';
 import { getLocalTimeZone } from '@internationalized/date';
@@ -22,6 +23,8 @@ import { Popover, PopoverContent } from '../popover';
 import { selectTriggerClasses } from '../select/SelectTrigger';
 import { datePickerTriggerClasses } from './DatePicker';
 import DatePickerCalendar from './DatePickerCalendar.vue';
+
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
   defineProps<
@@ -68,6 +71,7 @@ function pick(value: DateValue | undefined): void {
 <template>
   <Popover v-model:open="open">
     <PopoverTrigger
+      v-bind="$attrs"
       data-slot="date-picker-trigger"
       :data-size="size"
       :data-placeholder="label ? undefined : ''"

@@ -228,6 +228,8 @@ function loadRows(load: DataTableLoad<Item>, mode: 'client' | 'server', firstPag
       load: () => load,
       columns: () => columns,
       sort: () => sort.value,
+      filters: () => ({}),
+    search: () => '',
       page: () => page.value,
       total: () => undefined,
       mode: () => mode,
@@ -383,6 +385,8 @@ test('a change of page, size or sort asks the server once, with everything it ne
   assert.equal(queries.length, 3, 'changes made together make one request');
   assert.deepEqual(queries.at(-1), {
     sort: { size: 'desc', name: null },
+    filters: {},
+    search: '',
     page: { number: 1, size: 4 },
   });
 
@@ -600,4 +604,147 @@ test('actions bring the checkboxes, and a selection brings the bar', async () =>
 
   const some = await render({ items, selectable: (item: Item) => item.id > 2 });
   assert.equal(some.match(/<button[^>]*role="checkbox"[^>]*\sdisabled/g)?.length, 2);
+});
+
+test('each type of filter lets through what it says, and missing values never', () => {
+  const day = (date: number) => new Date(2026, 11, date, 23, 30);
+  const rows = [
+    { id: 1, name: 'Élan', kind: 'x', size: 5, when: day(1) },
+    { id: 2, name: 'Plan', kind: 'y', size: 0, when: day(2) },
+    { id: 3, name: null, kind: null, size: null, when: null },
+  ];
+  const typed: readonly DataTableColumn<(typeof rows)[number]>[] = [
+    { id: 'name', header: 'Name', filter: 'text' },
+    { id: 'kind', header: 'Kind', filter: { type: 'options', options: ['x', 'y'] } },
+    { id: 'size', header: 'Size', filter: 'number' },
+    { id: 'when', header: 'When', filter: 'date' },
+    { id: 'odd', header: 'Odd', filter: { match: (row, odd) => (row.id % 2 === 1) === odd } },
+  ];
+  const ids = (filters: object) =>
+    ui.filterItems(rows, { ...filters }, typed).map(({ id }) => id);
+
+  assert.deepEqual(ids({ name: ' elan ' }), [1]);
+  assert.deepEqual(ids({ name: 'LAN' }), [1, 2]);
+  assert.deepEqual(ids({ kind: ['y'] }), [2]);
+  assert.deepEqual(ids({ size: { from: 0 } }), [1, 2]);
+  assert.deepEqual(ids({ size: { from: null, to: 4 } }), [2]);
+  assert.deepEqual(ids({ when: { from: '2026-12-02', to: '2026-12-02' } }), [2]);
+  assert.deepEqual(ids({ odd: true }), [1, 3]);
+  assert.deepEqual(ids({ name: 'lan', kind: ['x'] }), [1]);
+  assert.deepEqual(ids({ name: ' ', kind: [], size: { from: null }, when: null }), [1, 2, 3]);
+  assert.deepEqual(ids({ unknown: 'x' }), [1, 2, 3]);
+});
+
+test('a filter and the page it resets reach the backend in one request', async () => {
+  const filters = runtime.ref<Record<string, unknown>>({});
+  const search = runtime.ref('');
+  const page = runtime.ref<PageState>({ number: 3, size: 2 });
+  const seen: DataTableQuery[] = [];
+  const scope = runtime.effectScope();
+  const table = scope.run(() => rowsModule.useDataTableRows<Item>({
+    items: () => undefined,
+    load: () => async (query) => {
+      seen.push(query);
+      return { items, total: 9 };
+    },
+    columns: () => columns,
+    sort: () => ({}),
+    filters: () => filters.value,
+    search: () => search.value,
+    page: () => page.value,
+    total: () => undefined,
+    mode: () => 'server',
+    locale: () => undefined,
+  }))!;
+  await table.refresh();
+
+  filters.value = { name: 'a', size: { from: null } };
+  page.value = { number: 1, size: 2 };
+  await settle();
+  assert.equal(seen.length, 2);
+  assert.deepEqual(seen[1]!.filters, { name: 'a' });
+  assert.equal(seen[1]!.page!.number, 1);
+
+  filters.value = { name: 'a', other: '' };
+  search.value = '  ';
+  await settle();
+  assert.equal(seen.length, 2, 'an empty filter or search asks for nothing');
+
+  search.value = ' b ';
+  await settle();
+  assert.equal(seen.length, 3);
+  assert.equal(seen[2]!.search, 'b');
+  scope.stop();
+});
+
+test('the search finds every word in any column, as it is written', () => {
+  const rows = [
+    { id: 1, name: 'Élan Atelier', when: new Date(2026, 11, 2), secret: 'fox' },
+    { id: 2, name: 'Moss Press', when: null, secret: 'owl' },
+  ];
+  const searched: readonly DataTableColumn<(typeof rows)[number]>[] = [
+    { id: 'name', header: 'Name' },
+    { id: 'when', header: 'When' },
+    { id: 'secret', header: 'Secret', searchable: false },
+  ];
+  const ids = (text: string) => ui.searchItems(rows, text, searched, 'en').map(({ id }) => id);
+
+  assert.deepEqual(ids('dec elan'), [1]);
+  assert.deepEqual(ids('elan press'), []);
+  assert.deepEqual(ids('owl'), []);
+  assert.deepEqual(ids('  '), [1, 2]);
+});
+
+test('a filter says in its name what it lets through', async () => {
+  const typed = [
+    { id: 'name', header: 'Name', filter: 'text' as const },
+    {
+      id: 'size',
+      header: 'Size',
+      filter: {
+        type: 'options' as const,
+        options: [{ value: 1, label: 'One' }, { value: 2, label: 'Two' }, { value: 3, label: 'Six' }],
+      },
+    },
+  ];
+  /**
+   * The table with an icon for each filter.
+   */
+  const show = (filters: object) =>
+    render({ items, columns: typed, filterDisplay: 'heading', filters });
+
+  assert.match(await show({ name: 'a' }), /"dataTable\.filterColumn: a"/);
+  assert.match(await show({ size: [2] }), /"dataTable\.filterColumn: Two"/);
+  assert.match(await show({ size: [1, 2, 3] }), /"dataTable\.filterColumn: One \+2"/);
+  assert.doesNotMatch(await show({}), /dataTable\.filterColumn: /);
+});
+
+test('the filters are behind one button that counts them, or in the headings', async () => {
+  const typed = [
+    { id: 'name', header: 'Name', filter: 'text' as const },
+    { id: 'size', header: 'Size', filter: 'number' as const },
+  ];
+  const parts = async (props: object) => {
+    const [bar, table] = (await render({ items, columns: typed, filters: { name: 'a' }, ...props }))
+      .split('<table');
+    return { bar: bar!.replace(/<[^>]*>/g, ' '), table: table! };
+  };
+
+  const menu = await parts({});
+  assert.match(menu.bar, /dataTable\.filter\s+1/);
+  assert.doesNotMatch(menu.bar, /Name|Size|clearFilters/);
+  assert.doesNotMatch(menu.table, /data-table-filter-icon/);
+
+  const heading = await parts({ filterDisplay: 'heading' });
+  assert.doesNotMatch(heading.bar, /Name|dataTable\.filter/);
+  assert.match(heading.table, /aria-label="dataTable\.filterColumn: a"/);
+});
+
+test('the bar has a search only when asked, and nothing matching offers a way back', async () => {
+  assert.doesNotMatch(await render({ items, columns }), /data-table-filters/);
+  assert.match(await render({ items, columns, searchable: true }), /role="search"/);
+
+  const none = await render({ items, columns, searchable: true, search: 'zzz' });
+  assert.match(none, /dataTable\.noMatches/);
+  assert.match(none, /dataTable\.clearFilters/);
 });

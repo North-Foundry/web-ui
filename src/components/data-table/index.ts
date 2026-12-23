@@ -1,6 +1,6 @@
 /**
- * A table built from a list of columns, sorted and paged in the browser or by a backend, with
- * actions on the rows selected.
+ * A table built from a list of columns, filtered, sorted and paged in the browser or by a
+ * backend, with actions on the rows selected.
  *
  * @packageDocumentation
  */
@@ -16,13 +16,26 @@ export {
 } from './core/bulk';
 export { type DataTableMessageCode, type DataTableMessages } from './core/messages';
 export {
+  type DataTableFilter,
+  type DataTableFilterOption,
+  type DataTableFilterType,
+  filterItems,
+  type FilterRange,
+  type FilterState,
+  readFilters,
+  searchItems,
+} from './core/filter';
+export {
   type DataTableAccessor,
   type DataTableAnswer,
   type DataTableCellScope,
   type DataTableColumn,
   type DataTableCompact,
   type DataTableDetailsScope,
+  type DataTableEmptyScope,
   type DataTableExposed,
+  type DataTableFilterDisplay,
+  type DataTableFilterScope,
   type DataTableFooterScope,
   type DataTableHeadScope,
   type DataTableLoad,

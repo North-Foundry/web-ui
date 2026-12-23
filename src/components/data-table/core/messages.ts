@@ -103,6 +103,58 @@ export interface DataTableMessages {
    * Says that an action failed, unless its error brings its own code.
    */
   'dataTable.bulkError': Record<never, never>;
+  /**
+   * Names the line above the table with the filters and the search.
+   */
+  'dataTable.filters': Record<never, never>;
+  /**
+   * Names the panel of a column's filter, and its control.
+   */
+  'dataTable.filterColumn': { column: string };
+  /**
+   * Names the search field, and shows in it while it is empty.
+   */
+  'dataTable.search': Record<never, never>;
+  /**
+   * The button that empties the search field.
+   */
+  'dataTable.clearSearch': Record<never, never>;
+  /**
+   * The button that opens every filter of a compact table.
+   */
+  'dataTable.filter': Record<never, never>;
+  /**
+   * The start of a range.
+   */
+  'dataTable.filterFrom': Record<never, never>;
+  /**
+   * The end of a range.
+   */
+  'dataTable.filterTo': Record<never, never>;
+  /**
+   * Stands in an end of a range that is open.
+   */
+  'dataTable.filterAny': Record<never, never>;
+  /**
+   * The button of the calendar that goes to today.
+   */
+  'dataTable.today': Record<never, never>;
+  /**
+   * The button that takes a column's filter away.
+   */
+  'dataTable.clearFilter': Record<never, never>;
+  /**
+   * The button that takes every filter away.
+   */
+  'dataTable.clearFilters': Record<never, never>;
+  /**
+   * Stands in place of the rows when the filters let none through; also announced.
+   */
+  'dataTable.noMatches': Record<never, never>;
+  /**
+   * Announced after a filter, with how many rows pass, on all pages.
+   */
+  'dataTable.filtered': { count: number };
 }
 
 /**

@@ -53,6 +53,183 @@ export const dataTableSortPositionClasses = `
 `;
 
 /**
+ * Classes that keep a heading and its filter side by side. Those of a numeric column run backwards,
+ * so its name stays over the figures.
+ */
+export const dataTableHeadClasses = `
+  flex
+  items-center
+  gap-1
+`;
+
+/**
+ * Classes of the filter in a heading. It keeps its place but stays out of sight until the headings
+ * are pointed at, it has the focus, or it filters; without a pointer that hovers it always shows.
+ */
+export const dataTableFilterIconClasses = `
+  size-control-xs
+
+  rounded-sm
+
+  opacity-0
+  transition-opacity
+
+  group-hover/headings:opacity-100
+  focus-visible:opacity-100
+  aria-expanded:opacity-100
+  data-filtered:opacity-100
+  pointer-coarse:opacity-100
+`;
+
+/**
+ * Classes of the line with the filters and the search. Its parts carry the space under it, so it
+ * takes none while it is empty.
+ */
+export const dataTableFilterBarClasses = `
+  flex
+  flex-wrap
+  items-center
+  gap-x-4
+
+  *:mb-2
+`;
+
+/**
+ * Classes of the sign that a filter opens.
+ */
+export const dataTableFilterChevronClasses = `
+  shrink-0
+
+  size-4
+
+  opacity-60
+`;
+
+/**
+ * Classes of the icon that opens the filters of a compact table while there are some: filled, so it
+ * does not rely on colour.
+ */
+export const dataTableFilterActiveClasses = `
+  text-signal
+
+  fill-current
+`;
+
+/**
+ * Classes of the panel of a filter. Its content scrolls and its foot does not; it takes the room
+ * there is on the screen, up to a height that is still easy to look over.
+ */
+export const dataTableFilterPanelClasses = `
+  flex
+  flex-col
+
+  w-72
+  max-h-[min(36rem,max(18rem,var(--reka-popover-content-available-height)))]
+  p-0
+
+  overflow-hidden
+`;
+
+/**
+ * Classes of what scrolls in the panel. It reaches both edges, so the scroll bar runs beside the
+ * controls and never over them.
+ */
+export const dataTableFilterListClasses = `
+  flex-1
+
+  min-h-0
+
+  overflow-y-auto
+  overscroll-contain
+`;
+
+/**
+ * Classes of the list of filters, in the panel that holds them all.
+ */
+export const dataTableFilterRowsClasses = `
+  flex
+  flex-col
+
+  p-1
+`;
+
+/**
+ * Classes of a filter's line in the list, which opens its control under it.
+ */
+export const dataTableFilterRowClasses = `
+  flex
+  items-center
+  gap-2
+
+  w-full
+  min-h-control
+  px-2
+
+  rounded-sm
+
+  text-start
+  text-control
+
+  outline-none
+
+  hover:bg-accent
+  hover:text-accent-foreground
+  focus-visible:ring-2
+  focus-visible:ring-ring
+  focus-visible:ring-inset
+`;
+
+/**
+ * Classes of the control of the open filter. The space around it is wider than a focus ring, so
+ * nothing cuts it.
+ */
+export const dataTableFilterOpenClasses = `
+  px-2
+  pt-1
+  pb-3
+`;
+
+/**
+ * Classes of the foot of the panel.
+ */
+export const dataTableFilterFootClasses = `
+  flex
+  shrink-0
+
+  p-1
+
+  border-t
+  border-rule
+`;
+
+/**
+ * Classes of a filter's two ends: a line each, with the names in a column of their own.
+ */
+export const dataTableFilterRangeClasses = `
+  grid
+  grid-cols-[auto_1fr]
+  items-center
+  gap-x-3
+  gap-y-2
+`;
+
+/**
+ * Classes of an option: the whole line can be pressed.
+ */
+export const dataTableFilterOptionClasses = `
+  flex
+  items-center
+  gap-2
+
+  min-h-control-sm
+
+  text-control
+
+  cursor-pointer
+  select-none
+`;
+
+/**
  * Classes of the bar under the table: what it shows at the start, where to go at the end. Its text
  * lines up with that of the cells above.
  */

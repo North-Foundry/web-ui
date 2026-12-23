@@ -1,3 +1,5 @@
+import type { DataTableFilter, DataTableFilterType, FilterState } from './filter';
+
 /**
  * Which end of a column comes first: the smallest value with `asc`, the largest with `desc`.
  */
@@ -35,8 +37,9 @@ export interface PageState {
 }
 
 /**
- * Who sorts the rows and cuts them into pages: the table itself, or the backend that the sort and
- * the page are sent to. It is one choice, since a page can only be cut from rows already sorted.
+ * Who filters and sorts the rows and cuts them into pages: the table itself, or the backend that the
+ * filters, the sort and the page are sent to. It is one choice, since a page can only be cut from
+ * rows already filtered and sorted.
  */
 export type DataTableMode = 'client' | 'server';
 
@@ -92,6 +95,15 @@ export interface DataTableColumn<T> {
   rowHeader?: boolean;
   sortable?: boolean | DataTableSorting<T>;
   /**
+   * Lets people filter by the column.
+   */
+  filter?: DataTableFilterType | DataTableFilter<T>;
+  /**
+   * Whether the search looks into the column, which it does unless this is `false`. Only counts when
+   * the table does the filtering.
+   */
+  searchable?: boolean;
+  /**
    * Where the column goes while the table is compact. Left out, the `rowHeader` column is `visible`
    * and the others are in the `details`.
    */
@@ -107,6 +119,16 @@ export interface DataTableQuery {
    * come first, by importance. Empty when the table does the sorting.
    */
   sort: SortState;
+  /**
+   * The filters that a row has to pass, without the empty ones. Empty when the table does the
+   * filtering.
+   */
+  filters: FilterState;
+  /**
+   * The text searched for, without the spaces around it. Empty when there is none, or when the table
+   * does the filtering.
+   */
+  search: string;
   /**
    * The page to answer with. Left out when the table has no pages, or cuts them itself.
    */
@@ -165,6 +187,38 @@ export interface DataTableHeadScope<T> {
    * The column's direction while the table is sorted by it.
    */
   direction: SortDirection | undefined;
+}
+
+/**
+ * Where the filters of a table are: behind one button above it, or behind an icon in each heading.
+ */
+export type DataTableFilterDisplay = 'menu' | 'heading';
+
+/**
+ * What the presenter of a column's filter receives.
+ */
+export interface DataTableFilterScope<T> {
+  column: DataTableColumn<T>;
+  header: string;
+  /**
+   * The filter's value. Its type depends on the column, so it is not checked.
+   */
+  value: any;
+  /**
+   * Filters by another value, or by none with `undefined`.
+   */
+  setValue: (value: unknown) => void;
+}
+
+/**
+ * What the presenter of an empty table receives.
+ */
+export interface DataTableEmptyScope {
+  /**
+   * Whether filters are what left no rows.
+   */
+  filtered: boolean;
+  clearFilters: () => void;
 }
 
 /**

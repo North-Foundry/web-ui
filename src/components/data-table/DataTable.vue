@@ -1,10 +1,12 @@
 <script setup lang="ts" generic="T">
 /**
  * A table built from a list of columns, whose headings sort it. Give it its rows with `items`, or
- * a `load` function that fetches them; either way the sorting and the paging are done here
- * or, with `mode="server"`, by the backend that receives them.
+ * a `load` function that fetches them; either way the filtering, the sorting and the
+ * paging are done here or, with `mode="server"`, by the backend that receives them.
  *
  * In a narrow place, with `compact-below`, a row keeps a few columns and opens to list the others.
+ *
+ * Columns with a `filter` can be filtered, and `searchable` adds a search over all of them.
  *
  * With `bulk-actions` each row has a checkbox, and a bar above the table runs an action on those
  * selected.
@@ -56,6 +58,7 @@ import {
 } from '../table';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip';
 import { useDataTableBulk } from './composables/useDataTableBulk';
+import { provideDataTableFilters } from './composables/useDataTableFilters';
 import { useDataTableRows } from './composables/useDataTableRows';
 import { useDataTableSelection } from './composables/useDataTableSelection';
 import type {
@@ -64,6 +67,7 @@ import type {
   DataTableBulkScope,
 } from './core/bulk';
 import { splitColumns } from './core/compact';
+import { type FilterState, readFilters } from './core/filter';
 import { formatValue } from './core/format';
 import type { DataTableMessageCode, DataTableMessages } from './core/messages';
 import {
@@ -71,7 +75,10 @@ import {
   type DataTableCellScope,
   type DataTableColumn,
   type DataTableDetailsScope,
+  type DataTableEmptyScope,
   type DataTableExposed,
+  type DataTableFilterDisplay,
+  type DataTableFilterScope,
   type DataTableFooterScope,
   type DataTableHeadScope,
   type DataTableLoad,
@@ -96,6 +103,8 @@ import {
   dataTableDetailsClasses,
   dataTableDetailsRowClasses,
   dataTablePageSizeListClasses,
+  dataTableFilterBarClasses,
+  dataTableHeadClasses,
   dataTablePaginationClasses,
   dataTableRangeClasses,
   dataTableRowClasses,
@@ -115,11 +124,14 @@ import {
   dataTableToolbarClasses,
 } from './DataTable';
 import DataTableBulkButton from './DataTableBulkButton.vue';
+import DataTableFilterControl from './DataTableFilterControl.vue';
+import DataTableFilterMenu from './DataTableFilterMenu.vue';
+import DataTableSearch from './DataTableSearch.vue';
 import DataTableValue from './DataTableValue.vue';
 
 defineOptions({ inheritAttrs: false });
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   columns: readonly DataTableColumn<T>[];
   /**
    * The rows. Ignored when there is a `load`.
@@ -127,7 +139,7 @@ const props = defineProps<{
   items?: readonly T[];
   /**
    * Fetches the rows; called on mount, on `refresh()` and, in `server` mode, whenever the
-   * sort or the page changes.
+   * sort, a filter, the search or the page changes.
    */
   load?: DataTableLoad<T>;
   /**
@@ -135,7 +147,7 @@ const props = defineProps<{
    */
   itemKey: DataTableAccessor<T, PropertyKey>;
   /**
-   * Who sorts and cuts the pages; `client` for `items` and `server` for `load` when left out.
+   * Who filters, sorts and cuts the pages; `client` for `items` and `server` for `load` when left out.
    */
   mode?: DataTableMode;
   /**
@@ -154,6 +166,15 @@ const props = defineProps<{
    * Leaves no way back to an unsorted table once it is sorted.
    */
   requiredSort?: boolean;
+  /**
+   * Where the filters are: behind one button that counts those in use (`menu`), or behind an icon in
+   * each heading (`heading`).
+   */
+  filterDisplay?: DataTableFilterDisplay;
+  /**
+   * Adds a search over every column, above the table.
+   */
+  searchable?: boolean;
   /**
    * Marks the table as busy while the host fetches `items` itself.
    */
@@ -182,13 +203,23 @@ const props = defineProps<{
    */
   translate?: Translate;
   class?: HTMLAttributes['class'];
-}>();
+}>(), { filterDisplay: 'menu' });
 
 /**
  * A direction for each column, by `id`. A click gives back every sortable column, with `null` for
  * those that do not sort.
  */
 const sort = defineModel<SortState>('sort', { default: () => ({}) });
+
+/**
+ * A value for each column to filter by, by `id`. The table only keeps those that filter.
+ */
+const filters = defineModel<FilterState>('filters', { default: () => ({}) });
+
+/**
+ * The text searched for in every column, from the field above the table.
+ */
+const search = defineModel<string>('search', { default: '' });
 
 /**
  * The page to show. Without it the table has no pages and shows every row.
@@ -224,6 +255,10 @@ const slots = defineSlots<{
    */
   bulk?: (scope: DataTableBulkBarScope) => unknown;
   /**
+   * Presenter of the control of a column's filter.
+   */
+  [name: `filter-${string}`]: ((scope: DataTableFilterScope<T>) => unknown) | undefined;
+  /**
    * Rows of the foot, such as totals.
    */
   footer?: (scope: DataTableFooterScope<T>) => unknown;
@@ -238,7 +273,7 @@ const slots = defineSlots<{
   /**
    * Shown when there are no rows.
    */
-  empty?: () => unknown;
+  empty?: (scope: DataTableEmptyScope) => unknown;
   /**
    * Shown when `load` failed.
    */
@@ -276,6 +311,8 @@ const {
   load: () => props.load,
   columns: () => props.columns,
   sort: () => sort.value,
+  filters: () => filters.value,
+  search: () => search.value,
   page: () => page.value,
   total: () => props.total,
   mode: () => mode.value,
@@ -517,6 +554,104 @@ function toggleSort(column: DataTableColumn<T>, additive: boolean): void {
 }
 
 /**
+ * The filters that do something, and how many there are.
+ */
+const activeFilters = computed(() => readFilters(filters.value));
+const activeCount = computed(() => Object.keys(activeFilters.value).length);
+
+/**
+ * Whether the filters or the search hold rows back.
+ */
+const isFiltered = computed(() => activeCount.value > 0 || search.value.trim() !== '');
+
+/**
+ * The columns that can be filtered.
+ */
+const filterHeadings = computed(() => headings.value.filter(({ column }) => column.filter));
+
+const hasFilterBar = computed(
+  () =>
+    props.searchable ||
+    (!compact.value && props.filterDisplay === 'menu' && filterHeadings.value.length > 0),
+);
+
+/**
+ * Whether a column's heading carries its filter. Those of a compact table are all in one panel.
+ */
+function hasHeadingFilter(column: DataTableColumn<T>): boolean {
+  return !compact.value && props.filterDisplay === 'heading' && !!column.filter;
+}
+
+/**
+ * Says how many rows the filters let through, or which are shown when nobody counted them.
+ */
+function describeMatches(): string {
+  if (rows.value.length === 0) {
+    return say('dataTable.noMatches');
+  }
+  const isWhole = !askedPage.value;
+  const count = total.value ?? (isWhole ? rows.value.length : undefined);
+  return count === undefined ? describeRange() : say('dataTable.filtered', { count });
+}
+
+/**
+ * Replaces the filters, the search or both, and goes back to the first page, in one request.
+ */
+function applyFilters(next: FilterState, text = search.value): void {
+  filters.value = readFilters(next);
+  search.value = text;
+  if (page.value) {
+    page.value = { ...page.value, number: 1 };
+  }
+  pending.value = describeMatches;
+}
+
+/**
+ * Filters by a column, or stops when the value is empty.
+ */
+function setFilter(column: string, value: unknown): void {
+  applyFilters({ ...filters.value, [column]: value });
+}
+
+/**
+ * Takes every filter away, and leaves the search unless told otherwise. The button that asked for
+ * it goes away with them, so the focus moves to the table rather than being lost.
+ */
+function clearFilters(text = search.value): void {
+  if (root.value?.contains(document.activeElement)) {
+    focusTable();
+  }
+  applyFilters({}, text);
+}
+
+/**
+ * Moves the focus to the table, when what had it goes away.
+ */
+function focusTable(): void {
+  root.value?.focus({ preventScroll: true });
+}
+
+/**
+ * Takes away the filters and the search, for a table that they left empty.
+ */
+function clearAll(): void {
+  clearFilters('');
+}
+
+provideDataTableFilters({
+  headings: filterHeadings,
+  values: activeFilters,
+  search,
+  compact,
+  locale,
+  translate,
+  presenter: (column) => slots[`filter-${column}`],
+  setFilter,
+  setSearch: (text) => applyFilters(filters.value, text),
+  clearFilters: () => clearFilters(),
+});
+
+/**
  * The rows shown, as their places among all of them; `undefined` when there are none.
  */
 const range = computed(() => {
@@ -726,7 +861,7 @@ defineExpose<DataTableExposed>(table);
 <template>
   <div ref="root" data-slot="data-table" tabindex="-1" class="w-full outline-none">
     <div
-      v-if="hasSelection || menuHeadings.length > 0"
+      v-if="hasSelection || menuHeadings.length > 0 || (compact && filterHeadings.length > 0)"
       ref="bulkBar"
       data-slot="data-table-toolbar"
       :data-state="hasBulkBar && !slots.bulk ? 'selected' : undefined"
@@ -781,52 +916,68 @@ defineExpose<DataTableExposed>(table);
           {{ describeError(bulkError, 'dataTable.bulkError') }}
         </p>
       </slot>
-      <DropdownMenu v-else-if="menuHeadings.length > 0">
-        <DropdownMenuTrigger as-child>
-          <Button type="button" variant="ghost" size="sm" data-slot="button" class="ms-auto">
-            <component :is="sortIcon(rules[0]?.direction)" aria-hidden="true" />
-            {{ say('dataTable.sort') }}
-            <span v-if="sortedBy" :class="dataTableSortedByClasses">{{ sortedBy }}</span>
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem
-            v-for="{ column, header, direction, position } in menuHeadings"
-            :key="column.id"
-            @select.prevent="toggleSort(column, true)"
-          >
-            {{ header }}
-            <span :class="dataTableSortItemStateClasses">
-              <template v-if="direction">
-                <span
-                  v-if="rules.length > 1"
+      <div v-else class="ms-auto flex gap-1">
+        <DataTableFilterMenu
+          v-if="compact && filterHeadings.length > 0"
+          in-toolbar
+        />
+        <DropdownMenu v-if="menuHeadings.length > 0">
+          <DropdownMenuTrigger as-child>
+            <Button type="button" variant="ghost" size="sm" data-slot="button">
+              <component :is="sortIcon(rules[0]?.direction)" aria-hidden="true" />
+              {{ say('dataTable.sort') }}
+              <span v-if="sortedBy" :class="dataTableSortedByClasses">{{ sortedBy }}</span>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem
+              v-for="{ column, header, direction, position } in menuHeadings"
+              :key="column.id"
+              @select.prevent="toggleSort(column, true)"
+            >
+              {{ header }}
+              <span :class="dataTableSortItemStateClasses">
+                <template v-if="direction">
+                  <span
+                    v-if="rules.length > 1"
+                    aria-hidden="true"
+                    :class="dataTableSortPositionClasses"
+                  >
+                    {{ position }}
+                  </span>
+                  <span class="sr-only">
+                    {{
+                      direction === 'asc'
+                        ? say('dataTable.positionAscending', { position })
+                        : say('dataTable.positionDescending', { position })
+                    }}
+                  </span>
+                </template>
+                <component
+                  :is="sortIcon(direction)"
                   aria-hidden="true"
-                  :class="dataTableSortPositionClasses"
-                >
-                  {{ position }}
-                </span>
-                <span class="sr-only">
-                  {{
-                    direction === 'asc'
-                      ? say('dataTable.positionAscending', { position })
-                      : say('dataTable.positionDescending', { position })
-                  }}
-                </span>
-              </template>
-              <component
-                :is="sortIcon(direction)"
-                aria-hidden="true"
-                :class="direction ? dataTableSortActiveClasses : dataTableSortIdleClasses"
-              />
-            </span>
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+                  :class="direction ? dataTableSortActiveClasses : dataTableSortIdleClasses"
+                />
+              </span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    </div>
+    <div
+      v-if="hasFilterBar"
+      role="group"
+      data-slot="data-table-filters"
+      :aria-label="say('dataTable.filters')"
+      :class="dataTableFilterBarClasses"
+    >
+      <DataTableFilterMenu v-if="!compact && props.filterDisplay === 'menu'" />
+      <DataTableSearch v-if="props.searchable" class="ms-auto" />
     </div>
     <Table v-bind="$attrs" :aria-busy="isWorking || undefined" :class="props.class">
       <TableCaption v-if="props.caption">{{ props.caption }}</TableCaption>
       <TableHeader>
-        <TableRow>
+        <TableRow class="group/headings">
           <TableHead
             v-if="hasSelection"
             :class="dataTableSelectCellClasses"
@@ -846,53 +997,57 @@ defineExpose<DataTableExposed>(table);
             :key="column.id"
             :numeric="column.numeric"
             :aria-sort="ariaSort"
+            :aria-label="hasHeadingFilter(column) ? header : undefined"
           >
-            <button
-              v-if="column.sortable"
-              type="button"
-              data-slot="data-table-sort"
-              :data-direction="direction"
-              :aria-describedby="props.multiSort ? hintId : undefined"
-              :class="[dataTableSortClasses, column.numeric && 'flex-row-reverse']"
-              @click="toggleSort(column, $event.shiftKey)"
-              @keydown.enter.shift.prevent="!$event.repeat && toggleSort(column, true)"
-            >
-              <span>
-                <slot
-                  :name="`head-${column.id}`"
-                  :column="column"
-                  :header="header"
-                  :direction="direction"
-                >
-                  {{ header }}
-                </slot>
-              </span>
-              <component
-                :is="sortIcon(direction)"
-                aria-hidden="true"
-                data-slot="data-table-sort-icon"
-                :class="direction ? dataTableSortActiveClasses : dataTableSortIdleClasses"
-              />
-              <template v-if="direction && rules.length > 1">
-                <span aria-hidden="true" :class="dataTableSortPositionClasses">{{ position }}</span>
-                <span class="sr-only">
-                  {{
-                    direction === 'asc'
-                      ? say('dataTable.positionAscending', { position })
-                      : say('dataTable.positionDescending', { position })
-                  }}
+            <div :class="[dataTableHeadClasses, column.numeric && 'flex-row-reverse']">
+              <button
+                v-if="column.sortable"
+                type="button"
+                data-slot="data-table-sort"
+                :data-direction="direction"
+                :aria-describedby="props.multiSort ? hintId : undefined"
+                :class="[dataTableSortClasses, column.numeric && 'flex-row-reverse']"
+                @click="toggleSort(column, $event.shiftKey)"
+                @keydown.enter.shift.prevent="!$event.repeat && toggleSort(column, true)"
+              >
+                <span>
+                  <slot
+                    :name="`head-${column.id}`"
+                    :column="column"
+                    :header="header"
+                    :direction="direction"
+                  >
+                    {{ header }}
+                  </slot>
                 </span>
-              </template>
-            </button>
-            <slot
-              v-else
-              :name="`head-${column.id}`"
-              :column="column"
-              :header="header"
-              :direction="direction"
-            >
-              {{ header }}
-            </slot>
+                <component
+                  :is="sortIcon(direction)"
+                  aria-hidden="true"
+                  data-slot="data-table-sort-icon"
+                  :class="direction ? dataTableSortActiveClasses : dataTableSortIdleClasses"
+                />
+                <template v-if="direction && rules.length > 1">
+                  <span aria-hidden="true" :class="dataTableSortPositionClasses">{{ position }}</span>
+                  <span class="sr-only">
+                    {{
+                      direction === 'asc'
+                        ? say('dataTable.positionAscending', { position })
+                        : say('dataTable.positionDescending', { position })
+                    }}
+                  </span>
+                </template>
+              </button>
+              <slot
+                v-else
+                :name="`head-${column.id}`"
+                :column="column"
+                :header="header"
+                :direction="direction"
+              >
+                {{ header }}
+              </slot>
+              <DataTableFilterControl v-if="hasHeadingFilter(column)" :column="column.id" />
+            </div>
           </TableHead>
         </TableRow>
       </TableHeader>
@@ -911,7 +1066,20 @@ defineExpose<DataTableExposed>(table);
           <slot v-if="busy" name="loading">
             <Spinner :label="say('dataTable.loading')" />
           </slot>
-          <slot v-else name="empty">{{ say('dataTable.empty') }}</slot>
+          <slot
+            v-else
+            name="empty"
+            :filtered="isFiltered"
+            :clear-filters="clearAll"
+          >
+            <template v-if="isFiltered">
+              <p>{{ say('dataTable.noMatches') }}</p>
+              <Button variant="outline" size="sm" class="mt-3 text-foreground" @click="clearAll">
+                {{ say('dataTable.clearFilters') }}
+              </Button>
+            </template>
+            <template v-else>{{ say('dataTable.empty') }}</template>
+          </slot>
         </TableEmpty>
         <template v-else>
           <template v-for="(item, index) in rows" :key="rowKey(item)">

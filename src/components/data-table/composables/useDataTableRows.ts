@@ -1,5 +1,6 @@
 import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue';
 
+import { filterItems, type FilterState, readFilters, searchItems } from '../core/filter';
 import type {
   DataTableColumn,
   DataTableLoad,
@@ -12,13 +13,15 @@ import { countPages, type PageFacts, readAnswer, readPage } from '../core/page';
 import { completeSort, readSort, sortItems } from '../core/sort';
 
 /**
- * Where the rows come from and who sorts and pages them, read again at every use.
+ * Where the rows come from and who filters, sorts and pages them, read again at every use.
  */
 interface DataTableRowsOptions<T> {
   items: () => readonly T[] | undefined;
   load: () => DataTableLoad<T> | undefined;
   columns: () => readonly DataTableColumn<T>[];
   sort: () => SortState;
+  filters: () => FilterState;
+  search: () => string;
   /**
    * The page asked for; `undefined` for a table without pages.
    */
@@ -40,10 +43,10 @@ interface Answer<T> extends PageFacts {
 }
 
 /**
- * The rows to show, given or loaded, in the order of the sort and cut to the page. Loaded rows are
- * asked for again when the backend sorts and pages them and either changes; both changing together
- * make one request. The request in flight is then aborted and its answer ignored. The rows of the
- * last answer stay until the next one arrives.
+ * The rows to show, given or loaded, filtered, in the order of the sort and cut to the page.
+ * Loaded rows are asked for again when that is the backend's job and what it is asked changes;
+ * changes made together make one request. The request in flight is then aborted and its answer
+ * ignored. The rows of the last answer stay until the next one arrives.
  *
  * The first load is left to the caller, so it runs in the browser and not on a server.
  */
@@ -59,14 +62,17 @@ export function useDataTableRows<T>(options: DataTableRowsOptions<T>) {
   });
 
   /**
-   * Every row the table has, sorted when that is its job.
+   * Every row the table has, filtered and sorted when that is its job.
    */
   const sorted = computed(() => {
     const items = options.load() ? (answer.value?.items ?? []) : (options.items() ?? []);
     if (options.mode() === 'server') {
       return items;
     }
-    return sortItems(items, options.sort(), options.columns(), options.locale());
+    const columns = options.columns();
+    const found = filterItems(items, options.filters(), columns);
+    const matched = searchItems(found, options.search(), columns, options.locale());
+    return sortItems(matched, options.sort(), columns, options.locale());
   });
 
   const total = computed(() => {
@@ -130,8 +136,10 @@ export function useDataTableRows<T>(options: DataTableRowsOptions<T>) {
     const asked = isServer ? page.value : undefined;
     try {
       const sort = isServer ? completeSort(options.sort(), options.columns()) : {};
+      const filters = isServer ? readFilters(options.filters()) : {};
+      const search = isServer ? options.search().trim() : '';
       const found = await load(
-        { sort, page: asked && { ...asked } },
+        { sort, filters, search, page: asked && { ...asked } },
         { signal: own.signal },
       );
       if (own.signal.aborted) {
@@ -153,12 +161,19 @@ export function useDataTableRows<T>(options: DataTableRowsOptions<T>) {
   }
 
   /**
-   * Compares what a request would carry, so a parent that passes an equal sort or page again, or
-   * only adds a `null`, asks for nothing.
+   * Compares what a request would carry, so a parent that passes an equal sort, filter or page
+   * again, or only adds an empty one, asks for nothing.
    */
   watch(
     () =>
-      options.mode() === 'server' ? JSON.stringify([readSort(options.sort()), page.value]) : '',
+      options.mode() === 'server'
+        ? JSON.stringify([
+            readSort(options.sort()),
+            readFilters(options.filters()),
+            options.search().trim(),
+            page.value,
+          ])
+        : '',
     () => {
       if (options.load()) {
         void refresh();

@@ -1709,3 +1709,13 @@
   background: none;
   box-shadow: none;
 }
+
+/**
+ * A filter button turns solid while it is open or pressed, in the accent its icon has while it
+ * filters: there the icon takes the button's own ink.
+ */
+[data-theme='windows-phone']
+  [data-slot='button']:is([aria-expanded='true'], :active)
+  [data-slot='data-table-filter-icon'] {
+  color: inherit;
+}
