@@ -1673,7 +1673,8 @@
 }
 
 /* A chosen table row takes more of the accent than other themes give it, to show on black. */
-[data-theme='windows-phone'] [data-slot='table-row'][data-state='selected'] {
+[data-theme='windows-phone']
+  :is([data-slot='table-row'], [data-slot='data-table-details'])[data-state='selected'] {
   background: color-mix(in oklab, var(--selection) 45%, transparent);
 }
 

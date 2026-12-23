@@ -223,13 +223,23 @@ export interface DataTableFooterScope<T> {
 }
 
 /**
- * What a template ref to the table offers.
+ * The controls of a table: what a template ref offers, and what an action gets as `table`.
  */
 export interface DataTableExposed {
   /**
-   * Loads the rows again, for instance after a change on the backend.
+   * Loads the rows again, for instance after a change on the backend, and waits for them. Only for
+   * a table with `load`: whoever passes `items` changes them instead.
    */
-  reload: () => Promise<void>;
+  refresh: () => Promise<void>;
+  /**
+   * Selects nothing, on any page.
+   */
+  clearSelection: () => void;
+  /**
+   * Whether the table is loading or an action is at work. Set it to `true` around work of your own:
+   * the rows dim and no action starts until it is `false` again.
+   */
+  busy: boolean;
 }
 
 /**

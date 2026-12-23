@@ -1,10 +1,19 @@
 /**
- * A table built from a list of columns, sorted and paged in the browser or by a backend.
+ * A table built from a list of columns, sorted and paged in the browser or by a backend, with
+ * actions on the rows selected.
  *
  * @packageDocumentation
  */
 
 export { default as DataTable } from './DataTable.vue';
+export { default as DataTableBulkButton } from './DataTableBulkButton.vue';
+export {
+  type DataTableBulkAction,
+  type DataTableBulkBarScope,
+  type DataTableBulkContext,
+  type DataTableBulkScope,
+  defineBulkAction,
+} from './core/bulk';
 export { type DataTableMessageCode, type DataTableMessages } from './core/messages';
 export {
   type DataTableAccessor,

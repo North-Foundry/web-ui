@@ -6,8 +6,8 @@ import type {
 } from '@north-foundry/web-ui';
 
 /**
- * The words of the stories themselves, beside those of the table: the columns, the caption and an
- * error of the pretend backend.
+ * The words of the stories themselves, beside those of the table: the columns, the caption, the
+ * actions on the selected invoices and the errors of the pretend backend.
  */
 type InvoiceMessageCode =
   | 'invoices.caption'
@@ -16,7 +16,10 @@ type InvoiceMessageCode =
   | 'invoices.status'
   | 'invoices.due'
   | 'invoices.amount'
-  | 'invoices.asleep';
+  | 'invoices.asleep'
+  | 'invoices.markPaid'
+  | 'invoices.delete'
+  | 'invoices.locked';
 
 /**
  * A sentence for every code. Leaving one out is a type error.
@@ -52,6 +55,13 @@ const catalogs: Record<Language, Catalog> = {
     'dataTable.details': 'Details',
     'dataTable.detailsOf': 'Details of {row}',
     'dataTable.sort': 'Sort',
+    'dataTable.selectRow': 'Select {row}',
+    'dataTable.selectPage': 'Select every row of the page',
+    'dataTable.selected': '{count} selected',
+    'dataTable.unselected': 'Nothing selected',
+    'dataTable.clearSelection': 'Clear the selection',
+    'dataTable.bulkActions': 'Actions on the selected rows',
+    'dataTable.bulkError': 'The action failed. The rows are still selected.',
     'pagination.label': 'Pages',
     'pagination.previous': 'Previous page',
     'pagination.next': 'Next page',
@@ -63,6 +73,9 @@ const catalogs: Record<Language, Catalog> = {
     'invoices.status': 'Status',
     'invoices.due': 'Due date',
     'invoices.amount': 'Amount',
+    'invoices.markPaid': 'Mark as paid',
+    'invoices.delete': 'Delete',
+    'invoices.locked': '{count} invoices are locked by the accountant. Try again later.',
     'invoices.asleep': 'The invoice service is asleep. It wakes up in {seconds} seconds.',
   },
   it: {
@@ -84,6 +97,13 @@ const catalogs: Record<Language, Catalog> = {
     'dataTable.details': 'Dettagli',
     'dataTable.detailsOf': 'Dettagli di {row}',
     'dataTable.sort': 'Ordina',
+    'dataTable.selectRow': 'Seleziona {row}',
+    'dataTable.selectPage': 'Seleziona tutte le righe della pagina',
+    'dataTable.selected': 'Selezionate: {count}',
+    'dataTable.unselected': 'Nessuna selezione',
+    'dataTable.clearSelection': 'Annulla la selezione',
+    'dataTable.bulkActions': 'Azioni sulle righe selezionate',
+    'dataTable.bulkError': 'Azione non riuscita. Le righe sono ancora selezionate.',
     'pagination.label': 'Pagine',
     'pagination.previous': 'Pagina precedente',
     'pagination.next': 'Pagina successiva',
@@ -95,6 +115,9 @@ const catalogs: Record<Language, Catalog> = {
     'invoices.status': 'Stato',
     'invoices.due': 'Scadenza',
     'invoices.amount': 'Importo',
+    'invoices.markPaid': 'Segna come pagate',
+    'invoices.delete': 'Elimina',
+    'invoices.locked': 'Fatture bloccate dal contabile: {count}. Riprova più tardi.',
     'invoices.asleep': 'Il servizio fatture dorme. Si sveglia tra {seconds} secondi.',
   },
 };

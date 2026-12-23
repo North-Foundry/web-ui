@@ -2369,6 +2369,11 @@
   }
 }
 
+[data-theme='windows-8-1']
+  :is([data-slot='data-table-details'], [data-slot='data-table-toolbar'])[data-state='selected'] {
+  background: var(--item-selected);
+}
+
 /*
  * The button that opens a table's row is Aero2's expander, as in the accordions: a round outline
  * with a chevron, which turns up once the row is open.

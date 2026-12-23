@@ -6,19 +6,33 @@
  *
  * In a narrow place, with `compact-below`, a row keeps a few columns and opens to list the others.
  *
+ * With `bulk-actions` each row has a checkbox, and a bar above the table runs an action on those
+ * selected.
+ *
  * Presenters are named slots: `cell-<id>` draws the cells of a column and `head-<id>` its heading.
  * Classes and other attributes go to the table.
  *
  * The table has no words of its own: it hands message codes to `translate`, or to the translator
  * given once with `provideUiI18n`.
  */
-import { ArrowDownWideNarrow, ArrowUpDown, ArrowUpNarrowWide, ChevronDown, Minus, Plus } from '@lucide/vue';
+import {
+  ArrowDownWideNarrow,
+  ArrowUpDown,
+  ArrowUpNarrowWide,
+  ChevronDown,
+  Minus,
+  Plus,
+  TriangleAlert,
+  X,
+} from '@lucide/vue';
 import { useResizeObserver } from '@vueuse/core';
 import { SelectTrigger } from 'reka-ui';
 import { computed, type HTMLAttributes, onMounted, ref, shallowRef, useId, useTemplateRef, watch } from 'vue';
 
 import { MessageError, type Translate, useUiI18n } from '../../lib/i18n';
+import { cn } from '../../lib/utils';
 import { Button } from '../button';
+import { Checkbox } from '../checkbox';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -40,7 +54,15 @@ import {
   TableRow,
   TableRowHeader,
 } from '../table';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip';
+import { useDataTableBulk } from './composables/useDataTableBulk';
 import { useDataTableRows } from './composables/useDataTableRows';
+import { useDataTableSelection } from './composables/useDataTableSelection';
+import type {
+  DataTableBulkAction,
+  DataTableBulkBarScope,
+  DataTableBulkScope,
+} from './core/bulk';
 import { splitColumns } from './core/compact';
 import { formatValue } from './core/format';
 import type { DataTableMessageCode, DataTableMessages } from './core/messages';
@@ -66,6 +88,10 @@ import { resizePage } from './core/page';
 import { slide } from './core/slide';
 import { completeSort, nextSort, readSort } from './core/sort';
 import {
+  dataTableBulkActionClasses,
+  dataTableBulkActionsClasses,
+  dataTableBulkBarClasses,
+  dataTableBulkErrorClasses,
   dataTableDetailClasses,
   dataTableDetailsClasses,
   dataTableDetailsRowClasses,
@@ -73,17 +99,22 @@ import {
   dataTablePaginationClasses,
   dataTableRangeClasses,
   dataTableRowClasses,
+  dataTableSelectableDetailsClasses,
+  dataTableSelectCellClasses,
+  dataTableSelectedClasses,
   dataTableSortActiveClasses,
   dataTableSortClasses,
   dataTableSortedByClasses,
   dataTableSortIdleClasses,
   dataTableSortItemStateClasses,
   dataTableSortPositionClasses,
+  dataTableToggleAfterSelectClasses,
   dataTableToggleCellClasses,
   dataTableToggleClasses,
   dataTableToggleIconClasses,
   dataTableToolbarClasses,
 } from './DataTable';
+import DataTableBulkButton from './DataTableBulkButton.vue';
 import DataTableValue from './DataTableValue.vue';
 
 defineOptions({ inheritAttrs: false });
@@ -95,7 +126,7 @@ const props = defineProps<{
    */
   items?: readonly T[];
   /**
-   * Fetches the rows; called on mount, on `reload()` and, in `server` mode, whenever the
+   * Fetches the rows; called on mount, on `refresh()` and, in `server` mode, whenever the
    * sort or the page changes.
    */
   load?: DataTableLoad<T>;
@@ -135,6 +166,14 @@ const props = defineProps<{
    */
   compactBelow?: number;
   /**
+   * What can be done to the selected rows. With at least one, every row has a checkbox.
+   */
+  bulkActions?: readonly DataTableBulkAction[];
+  /**
+   * Shows the checkboxes even without actions; a function also says which rows can be selected.
+   */
+  selectable?: boolean | ((item: T) => boolean);
+  /**
    * The language that text is sorted, and dates are written, in; the provided one when left out.
    */
   locale?: string;
@@ -161,6 +200,12 @@ const page = defineModel<PageState>('page');
  */
 const expanded = defineModel<readonly PropertyKey[]>('expanded', { default: () => [] });
 
+/**
+ * The keys of the selected rows, on any page. The table never takes out the key of a row that is
+ * gone: an action that deletes rows calls `clear`.
+ */
+const selected = defineModel<readonly PropertyKey[]>('selected', { default: () => [] });
+
 const slots = defineSlots<{
   /**
    * Presenter of a column's cells.
@@ -170,6 +215,14 @@ const slots = defineSlots<{
    * Presenter of a column's heading, inside its button when the column sorts.
    */
   [name: `head-${string}`]: ((scope: DataTableHeadScope<T>) => unknown) | undefined;
+  /**
+   * Presenter of the button of an action.
+   */
+  [name: `bulk-${string}`]: ((scope: DataTableBulkScope) => unknown) | undefined;
+  /**
+   * Presenter of the whole bar while rows are selected.
+   */
+  bulk?: (scope: DataTableBulkBarScope) => unknown;
   /**
    * Rows of the foot, such as totals.
    */
@@ -197,6 +250,7 @@ const slots = defineSlots<{
 }>();
 
 const root = useTemplateRef<HTMLDivElement>('root');
+const bulkBar = useTemplateRef<HTMLDivElement>('bulkBar');
 const hintId = useId();
 const sizeId = useId();
 const rangeId = useId();
@@ -211,7 +265,7 @@ const {
   rows,
   status,
   error,
-  reload,
+  refresh,
   page: askedPage,
   shownPage,
   pageCount,
@@ -232,7 +286,7 @@ const busy = computed(() => props.loading || status.value === 'loading');
 
 onMounted(() => {
   if (props.load) {
-    void reload();
+    void refresh();
   }
 });
 
@@ -300,7 +354,67 @@ const hasDetails = computed(
 /**
  * How many cells a row has.
  */
-const span = computed(() => shownColumns.value.visible.length + Number(hasDetails.value));
+const span = computed(
+  () =>
+    shownColumns.value.visible.length + Number(hasDetails.value) + Number(hasSelection.value),
+);
+
+const hasSelection = computed(() => !!props.selectable || !!props.bulkActions?.length);
+
+const toggleCellClasses = computed(() =>
+  cn(dataTableToggleCellClasses, hasSelection.value && dataTableToggleAfterSelectClasses),
+);
+
+const {
+  pageState,
+  isSelected,
+  toggle: toggleSelected,
+  togglePage,
+  clear: clearSelection,
+} = useDataTableSelection({
+  selected,
+  keys: () => rows.value.filter(isSelectable).map(rowKey),
+});
+
+const {
+  scopes: bulkScopes,
+  busy: isBulkBusy,
+  error: bulkError,
+} = useDataTableBulk({
+  actions: () => props.bulkActions ?? [],
+  selected,
+  table: () => table,
+  isHeld: () => isHeld.value,
+});
+
+/**
+ * Whether the bar shows: there is something selected to act on.
+ */
+const hasBulkBar = computed(() => hasSelection.value && selected.value.length > 0);
+
+/**
+ * Whether the host said that it is at work on the table.
+ */
+const isHeld = ref(false);
+
+/**
+ * Whether anything is changing the rows: a load, an action or the host.
+ */
+const isWorking = computed(() => busy.value || isBulkBusy.value);
+
+/**
+ * What a template ref and the actions get to work the table with.
+ */
+const table: DataTableExposed = {
+  refresh,
+  clearSelection,
+  get busy() {
+    return isWorking.value;
+  },
+  set busy(value) {
+    isHeld.value = value;
+  },
+};
 
 /**
  * The columns of the sort menu. A compact table needs it when a column that sorts has no heading to
@@ -343,13 +457,16 @@ function say<TCode extends DataTableMessageCode>(
 }
 
 /**
- * Says what went wrong with a load: the error's own message when it brings a code.
+ * Says what went wrong with a load or an action: the error's own message when it brings a code.
  */
-function describeError(reason: unknown): string {
+function describeError(
+  reason: unknown,
+  fallback: 'dataTable.error' | 'dataTable.bulkError' = 'dataTable.error',
+): string {
   if (reason instanceof MessageError) {
     return translate(reason.code, reason.params);
   }
-  return say('dataTable.error');
+  return say(fallback);
 }
 
 /**
@@ -538,6 +655,49 @@ function describeRow(item: T): string {
 }
 
 /**
+ * Whether a row can be selected.
+ */
+function isSelectable(item: T): boolean {
+  return typeof props.selectable !== 'function' || props.selectable(item);
+}
+
+/**
+ * Selects a row from anywhere in the cell of its checkbox. The press is caught on its way to the
+ * checkbox, which cannot tell whether Shift was down.
+ */
+function pressSelectCell(item: T, event: MouseEvent): void {
+  event.stopPropagation();
+  if (isSelectable(item) && !isBulkBusy.value) {
+    toggleSelected(rowKey(item), event.shiftKey);
+  }
+}
+
+/**
+ * Selects the page from anywhere in the cell of its checkbox.
+ */
+function pressSelectPage(event: MouseEvent): void {
+  event.stopPropagation();
+  if (!isBulkBusy.value) {
+    togglePage();
+  }
+}
+
+/**
+ * Says how many rows are selected. When there are none the bar goes away, and if the focus was in
+ * it, it moves to the table rather than being lost.
+ */
+watch(
+  () => selected.value.length,
+  (count) => {
+    if (count === 0 && bulkBar.value?.contains(document.activeElement)) {
+      root.value?.focus({ preventScroll: true });
+    }
+    announcement.value =
+      count === 0 ? say('dataTable.unselected') : say('dataTable.selected', { count });
+  },
+);
+
+/**
  * Closes the rows of the page left behind.
  */
 watch(
@@ -557,18 +717,73 @@ function retry(): void {
   if (root.value?.contains(document.activeElement)) {
     root.value.focus({ preventScroll: true });
   }
-  void reload();
+  void refresh();
 }
 
-defineExpose<DataTableExposed>({ reload });
+defineExpose<DataTableExposed>(table);
 </script>
 
 <template>
   <div ref="root" data-slot="data-table" tabindex="-1" class="w-full outline-none">
-    <div v-if="menuHeadings.length > 0" :class="dataTableToolbarClasses">
-      <DropdownMenu>
+    <div
+      v-if="hasSelection || menuHeadings.length > 0"
+      ref="bulkBar"
+      data-slot="data-table-toolbar"
+      :data-state="hasBulkBar && !slots.bulk ? 'selected' : undefined"
+      :class="cn(dataTableToolbarClasses, hasBulkBar && !slots.bulk && dataTableBulkBarClasses)"
+    >
+      <slot
+        v-if="hasBulkBar"
+        name="bulk"
+        :actions="bulkScopes.map(({ scope }) => scope)"
+        :ids="selected"
+        :count="selected.length"
+        :busy="isBulkBusy"
+        :error="bulkError"
+        :clear="clearSelection"
+      >
+        <div :class="dataTableSelectedClasses">
+          <Tooltip>
+            <TooltipTrigger as-child>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                data-slot="button"
+                :aria-label="say('dataTable.clearSelection')"
+                :aria-disabled="isBulkBusy || undefined"
+                :class="dataTableBulkActionClasses"
+                @click="!isBulkBusy && clearSelection()"
+              >
+                <X aria-hidden="true" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{{ say('dataTable.clearSelection') }}</TooltipContent>
+          </Tooltip>
+          {{ say('dataTable.selected', { count: selected.length }) }}
+        </div>
+        <div
+          v-if="bulkScopes.length > 0"
+          role="group"
+          :aria-label="say('dataTable.bulkActions')"
+          :aria-busy="isBulkBusy || undefined"
+          :class="dataTableBulkActionsClasses"
+        >
+          <template v-for="{ component, scope } in bulkScopes" :key="scope.id">
+            <slot :name="`bulk-${scope.id}`" v-bind="scope">
+              <component :is="component" v-if="component" v-bind="scope" />
+              <DataTableBulkButton v-else v-bind="scope" :busy-label="say('dataTable.loading')" />
+            </slot>
+          </template>
+        </div>
+        <p v-if="bulkError !== undefined" role="alert" :class="dataTableBulkErrorClasses">
+          <TriangleAlert aria-hidden="true" />
+          {{ describeError(bulkError, 'dataTable.bulkError') }}
+        </p>
+      </slot>
+      <DropdownMenu v-else-if="menuHeadings.length > 0">
         <DropdownMenuTrigger as-child>
-          <Button type="button" variant="ghost" size="sm" data-slot="button">
+          <Button type="button" variant="ghost" size="sm" data-slot="button" class="ms-auto">
             <component :is="sortIcon(rules[0]?.direction)" aria-hidden="true" />
             {{ say('dataTable.sort') }}
             <span v-if="sortedBy" :class="dataTableSortedByClasses">{{ sortedBy }}</span>
@@ -608,11 +823,22 @@ defineExpose<DataTableExposed>({ reload });
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
-    <Table v-bind="$attrs" :aria-busy="busy || undefined" :class="props.class">
+    <Table v-bind="$attrs" :aria-busy="isWorking || undefined" :class="props.class">
       <TableCaption v-if="props.caption">{{ props.caption }}</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead v-if="hasDetails" :class="dataTableToggleCellClasses">
+          <TableHead
+            v-if="hasSelection"
+            :class="dataTableSelectCellClasses"
+            @click.capture="pressSelectPage"
+          >
+            <Checkbox
+              :model-value="pageState"
+              :disabled="isBulkBusy || !rows.some(isSelectable)"
+              :aria-label="say('dataTable.selectPage')"
+            />
+          </TableHead>
+          <TableHead v-if="hasDetails" :class="toggleCellClasses">
             <span class="sr-only">{{ say('dataTable.details') }}</span>
           </TableHead>
           <TableHead
@@ -670,7 +896,7 @@ defineExpose<DataTableExposed>({ reload });
           </TableHead>
         </TableRow>
       </TableHeader>
-      <TableBody :class="busy && rows.length > 0 ? 'opacity-60' : undefined">
+      <TableBody :class="isWorking && rows.length > 0 ? 'opacity-60' : undefined">
         <TableEmpty v-if="status === 'error'" :colspan="span">
           <div role="alert">
             <slot name="error" :error="error" :retry="retry">
@@ -689,8 +915,23 @@ defineExpose<DataTableExposed>({ reload });
         </TableEmpty>
         <template v-else>
           <template v-for="(item, index) in rows" :key="rowKey(item)">
-            <TableRow :class="dataTableRowClasses">
-              <TableCell v-if="hasDetails" :class="dataTableToggleCellClasses">
+            <TableRow
+              :data-state="hasSelection && isSelected(rowKey(item)) ? 'selected' : undefined"
+              :class="dataTableRowClasses"
+            >
+              <TableCell
+                v-if="hasSelection"
+                :class="dataTableSelectCellClasses"
+                @mousedown.shift.prevent
+                @click.capture="pressSelectCell(item, $event)"
+              >
+                <Checkbox
+                  :model-value="isSelected(rowKey(item))"
+                  :disabled="isBulkBusy || !isSelectable(item)"
+                  :aria-label="say('dataTable.selectRow', { row: describeRow(item) })"
+                />
+              </TableCell>
+              <TableCell v-if="hasDetails" :class="toggleCellClasses">
                 <Button
                   type="button"
                   variant="ghost"
@@ -740,12 +981,20 @@ defineExpose<DataTableExposed>({ reload });
                 v-if="isOpen(item)"
                 :id="`${detailsId}-${index}`"
                 data-slot="data-table-details"
+                :data-state="hasSelection && isSelected(rowKey(item)) ? 'selected' : undefined"
                 :class="dataTableDetailsRowClasses"
               >
                 <TableCell :colspan="span" class="h-0 p-0">
                   <div>
                     <slot name="details" :item="item" :columns="shownColumns.details" :index="index">
-                      <dl :class="dataTableDetailsClasses">
+                      <dl
+                        :class="
+                          cn(
+                            dataTableDetailsClasses,
+                            hasSelection && dataTableSelectableDetailsClasses,
+                          )
+                        "
+                      >
                         <div
                           v-for="column in shownColumns.details"
                           :key="column.id"

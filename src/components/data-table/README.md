@@ -2,8 +2,9 @@
 
 A table built from a list of columns, whose headings sort it, one page at a time or whole. It takes
 its rows as a list or from a function that fetches them, and sorts and pages them itself or leaves
-that to the backend. Live examples are in Storybook under **Components/DataTable**. For a table
-without logic, use [Table](../table/), which this one is made of.
+that to the backend. Live examples are in Storybook under **Components/DataTable** and
+**Components/DataTable/Bulk Actions**. For a table without logic, use [Table](../table/), which this
+one is made of.
 
 ```vue
 <script setup lang="ts">
@@ -66,7 +67,7 @@ directions. A column's `sortable: { compare }` replaces that order, and only cou
 sorts.
 
 A new request aborts the one before it through `signal`. A new `load` function alone does not load
-again, so an inline one is safe; call `reload()` on a template ref instead.
+again, so an inline one is safe; call `refresh()` on a template ref instead.
 
 ## Pages
 
@@ -128,6 +129,63 @@ Each column says where it goes with `compact`:
   compact there too.
 - A `footer` has to follow the number of cells: its scope has `compact` and `span`.
 
+## Bulk actions
+
+Pass `bulk-actions` and each row gets a checkbox. While rows are selected, a bar above the table has a
+button for each action. An action has an `id`, a `label` and a `run` that gets the ids and the table;
+what to do with them, and whether to ask first, is up to it. An `icon` goes before the label, and with
+`iconOnly` the label moves to a tooltip.
+
+```ts
+/**
+ * Deletes the selected invoices, after asking.
+ */
+export function useDeleteInvoices() {
+  const { t } = useI18n();
+
+  return defineBulkAction({
+    id: 'delete',
+    label: () => t('invoices.delete'),
+    icon: Trash2,
+    run: async ({ ids, table }) => {
+      if (!(await askConfirm(ids.length))) {
+        return;
+      }
+      await api.invoices.delete(ids);
+      table.clearSelection();
+      await table.refresh();
+    },
+  });
+}
+```
+
+```vue
+<DataTable v-model:selected="selected" :bulk-actions="[markPaid, remove]" … />
+```
+
+- `ids` are strings; for other keys name their type, as in `defineBulkAction<number>`.
+- The list can be a `computed`: actions, and with the last one the checkboxes, come and go with it.
+- `selected` holds the keys of the selected rows, on every page. It outlives a change of page or of
+  sort, and only the user, the host or `table.clearSelection()` empties it.
+- One action runs at a time. If it fails its error shows in the bar, in its own words when it is a
+  `MessageError`, and the rows stay selected.
+- `selectable` shows the checkboxes without actions. As a function it says which rows can be selected:
+  `:selectable="(invoice) => invoice.status !== 'Paid'"`.
+- The checkbox of the heading selects the rows of the page, not those a backend has not sent.
+
+The `table` of an action is also what a template ref to the table gives, for a change made elsewhere:
+
+| | |
+| --- | --- |
+| `table.refresh()` | Loads the rows again and waits for them. A host that passes `items` changes them itself. |
+| `table.clearSelection()` | Selects nothing. |
+| `table.busy` | Whether the table is loading or an action is at work, until its `run` is over. Set it to `true` around other work: the rows dim and no action starts. |
+
+A button is drawn by the table's `bulk-<id>` slot, else by the action's own `component`, else by the
+table. A `component` gets the scope of that slot as props, and should declare them all or set
+`inheritAttrs: false`; it can wrap `DataTableBulkButton`, the table's own, to give it a `variant` or
+a `class`. The `bulk` slot replaces the whole bar.
+
 ## Presenters
 
 | Slot | Scope | Draws |
@@ -135,6 +193,8 @@ Each column says where it goes with `compact`:
 | `cell-<id>` | `item`, `value`, `column`, `index` | The cells of a column, in the row or in its details |
 | `head-<id>` | `column`, `header`, `direction` | The heading of a column, inside its sort button |
 | `details` | `item`, `columns`, `index` | An opened row of a compact table, instead of the list |
+| `bulk-<id>` | `id`, `label`, `icon`, `iconOnly`, `ids`, `count`, `busy`, `running`, `run` | The button of an action |
+| `bulk` | `actions`, `ids`, `count`, `busy`, `error`, `clear` | The bar while rows are selected |
 | `footer` | `items`, those of the page, `compact`, `span` | Rows of the foot |
 | `loading`, `empty` | | The message in place of the rows |
 | `error` | `error`, `retry` | The message after a failed load |
@@ -168,7 +228,10 @@ its own with the `translate` and `locale` props. Without a translator the codes 
 | `dataTable.pageRange` | `from`, `to`, `total` |
 | `dataTable.pageRangeOpen` | `from`, `to` |
 | `dataTable.pageSize`, `dataTable.details`, `dataTable.sort` | |
-| `dataTable.detailsOf` | `row`, the value of its `rowHeader` column |
+| `dataTable.selectPage`, `dataTable.unselected`, `dataTable.clearSelection` | |
+| `dataTable.bulkActions`, `dataTable.bulkError` | |
+| `dataTable.selected` | `count` |
+| `dataTable.detailsOf`, `dataTable.selectRow` | `row`, the value of its `rowHeader` column |
 | `pagination.label`, `pagination.previous`, `pagination.next`, `pagination.page` | |
 | `pagination.count` | `pageCount`, already formatted |
 
@@ -187,4 +250,6 @@ A `load` that throws `new MessageError('invoices.forbidden', { name })` shows th
 - The icon of a heading has lines that grow for `asc` and shrink for `desc`. Only the first column of
   the sort sets `aria-sort`; the other headings say their direction and position.
 - The new order, or the rows of the new page, are announced once they are there.
+- Each checkbox is named after its row. Shift with a click, or with Space, does the same to the rows
+  since the last one. The number of selected rows is announced.
 - The focus stays on the button that changed the page, even when it leads no further.

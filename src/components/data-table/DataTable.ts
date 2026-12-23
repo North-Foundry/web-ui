@@ -97,13 +97,102 @@ export const dataTablePageSizeListClasses = `
 `;
 
 /**
- * Classes of the line above a compact table that holds its sort menu.
+ * Classes of the line above the table, for the sort menu of a compact one and the actions on the
+ * selected rows. It keeps its height while empty, so the table does not jump when they come.
  */
 export const dataTableToolbarClasses = `
   flex
-  justify-end
+  flex-wrap
+  items-center
+  gap-x-4
+  gap-y-2
 
-  pb-2
+  box-content
+  min-h-control-sm
+  py-1
+  mb-1
+
+  text-control
+`;
+
+/**
+ * Classes of that line while rows are selected: one strip in the colour of those rows.
+ */
+export const dataTableBulkBarClasses = `
+  gap-x-3
+  gap-y-0
+
+  px-1
+
+  rounded-md
+
+  bg-signal-soft
+`;
+
+/**
+ * Classes of the part of that line that tells how many rows are selected.
+ */
+export const dataTableSelectedClasses = `
+  flex
+  items-center
+  gap-1
+
+  font-medium
+  whitespace-nowrap
+  tabular-nums
+`;
+
+/**
+ * Classes of the buttons that act on the selected rows, at the end of the bar.
+ */
+export const dataTableBulkActionsClasses = `
+  flex
+  flex-wrap
+  items-center
+  gap-1
+
+  ms-auto
+`;
+
+/**
+ * Classes of the bar's own buttons. While an action is at work one says it is disabled without being so, which would
+ * drop the focus of whoever pressed it.
+ */
+export const dataTableBulkActionClasses = `
+  aria-disabled:cursor-default
+  aria-disabled:opacity-60
+`;
+
+/**
+ * Classes of what an action failed with, on a line of its own. Only its icon is red, which would be
+ * hard to read as text on the colour of the bar.
+ */
+export const dataTableBulkErrorClasses = `
+  flex
+  items-start
+  gap-2
+  basis-full
+
+  ps-2
+  py-1
+
+  [&_svg]:shrink-0
+  [&_svg]:size-4
+  [&_svg]:mt-0.5
+  [&_svg]:text-destructive
+`;
+
+/**
+ * Classes of the cell with the checkbox of a row. All of it can be pressed, so it is easy to hit
+ * with a thumb, and Shift with a click does not select its text.
+ */
+export const dataTableSelectCellClasses = `
+  w-9
+  min-w-9
+  p-0
+  ps-3
+
+  select-none
 `;
 
 /**
@@ -170,6 +259,17 @@ export const dataTableRowClasses = 'has-[+[data-slot=data-table-details]]:*:bord
  * Classes of the row of details, which does not light up as if it were another row of data.
  */
 export const dataTableDetailsRowClasses = 'in-data-[slot=table-body]:hover:bg-transparent';
+
+/**
+ * Classes that keep the details level with the first cell when a checkbox comes before it.
+ */
+export const dataTableSelectableDetailsClasses = 'ps-22';
+
+/**
+ * Classes of the cell with the button that opens a row when a checkbox comes before it, which leaves
+ * the focus ring its room.
+ */
+export const dataTableToggleAfterSelectClasses = 'w-10 ps-0';
 
 /**
  * Classes of the details: a column a line, its name at the start, level with the first cell of the

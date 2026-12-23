@@ -113,7 +113,7 @@ export function useDataTableRows<T>(options: DataTableRowsOptions<T>) {
   /**
    * Asks for the rows and keeps the answer unless a newer request superseded it.
    */
-  async function reload(): Promise<void> {
+  async function refresh(): Promise<void> {
     const load = options.load();
     controller?.abort();
     if (!load) {
@@ -161,12 +161,12 @@ export function useDataTableRows<T>(options: DataTableRowsOptions<T>) {
       options.mode() === 'server' ? JSON.stringify([readSort(options.sort()), page.value]) : '',
     () => {
       if (options.load()) {
-        void reload();
+        void refresh();
       }
     },
   );
 
   onScopeDispose(() => controller?.abort());
 
-  return { rows, status, error, reload, page, shownPage, pageCount, total, hasNext };
+  return { rows, status, error, refresh, page, shownPage, pageCount, total, hasNext };
 }

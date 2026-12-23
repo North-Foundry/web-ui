@@ -75,6 +75,34 @@ export interface DataTableMessages {
    * The button that lists the columns to sort by in a compact table.
    */
   'dataTable.sort': Record<never, never>;
+  /**
+   * Names the checkbox that selects a row.
+   */
+  'dataTable.selectRow': { row: string };
+  /**
+   * Names the checkbox that selects every row of the page.
+   */
+  'dataTable.selectPage': Record<never, never>;
+  /**
+   * How many rows are selected, on all pages; also announced when it changes.
+   */
+  'dataTable.selected': { count: number };
+  /**
+   * Announced when the last row is taken out of the selection.
+   */
+  'dataTable.unselected': Record<never, never>;
+  /**
+   * The button that selects nothing.
+   */
+  'dataTable.clearSelection': Record<never, never>;
+  /**
+   * Names the group of buttons that act on the selected rows.
+   */
+  'dataTable.bulkActions': Record<never, never>;
+  /**
+   * Says that an action failed, unless its error brings its own code.
+   */
+  'dataTable.bulkError': Record<never, never>;
 }
 
 /**

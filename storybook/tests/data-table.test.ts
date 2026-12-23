@@ -17,6 +17,11 @@ import type {
 type DataTableModule = typeof import('../../src/components/data-table/index.ts');
 type RowsModule =
   typeof import('../../src/components/data-table/composables/useDataTableRows.ts');
+type BulkModule =
+  typeof import('../../src/components/data-table/composables/useDataTableBulk.ts');
+type SelectionModule = typeof import(
+  '../../src/components/data-table/composables/useDataTableSelection.ts'
+);
 type I18nModule = typeof import('../../src/lib/i18n.ts');
 type VueModule = typeof import('vue');
 
@@ -45,6 +50,8 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 let server: ViteDevServer;
 let ui: DataTableModule;
 let rowsModule: RowsModule;
+let bulkModule: BulkModule;
+let selectionModule: SelectionModule;
 let i18n: I18nModule;
 let runtime: VueModule;
 
@@ -63,6 +70,12 @@ beforeAll(async () => {
   rowsModule = await server.ssrLoadModule(
     `${path}/composables/useDataTableRows.ts`,
   ) as RowsModule;
+  bulkModule = await server.ssrLoadModule(
+    `${path}/composables/useDataTableBulk.ts`,
+  ) as BulkModule;
+  selectionModule = await server.ssrLoadModule(
+    `${path}/composables/useDataTableSelection.ts`,
+  ) as SelectionModule;
   i18n = await server.ssrLoadModule('/src/lib/i18n.ts') as I18nModule;
   runtime = await import('vue');
 });
@@ -233,7 +246,7 @@ test('a server sort sends its columns, drops the old request and keeps the order
       }),
     'server',
   );
-  void table.reload();
+  void table.refresh();
   table.sort.value = { name: 'asc' };
   await settle();
   assert.equal(calls.length, 2);
@@ -251,7 +264,7 @@ test('a server sort sends its columns, drops the old request and keeps the order
   table.sort.value = { name: 'asc', size: null };
   await settle();
   assert.equal(calls.length, 2, 'equal sorts ask for nothing');
-  void table.reload();
+  void table.refresh();
   table.scope.stop();
   assert.equal(calls[2]!.signal.aborted, true);
 });
@@ -279,7 +292,7 @@ test('a client sort loads once and sorts what it got', async () => {
     calls += 1;
     return items;
   }, 'client');
-  await table.reload();
+  await table.refresh();
   table.sort.value = { name: 'asc' };
   await settle();
   assert.equal(calls, 1);
@@ -287,7 +300,7 @@ test('a client sort loads once and sorts what it got', async () => {
   table.scope.stop();
 });
 
-test('a failed load says why and a reload recovers', async () => {
+test('a failed load says why and a refresh recovers', async () => {
   let fail = true;
   const table = loadRows(async () => {
     if (fail) {
@@ -295,11 +308,11 @@ test('a failed load says why and a reload recovers', async () => {
     }
     return items;
   }, 'server');
-  await table.reload();
+  await table.refresh();
   assert.equal(table.status.value, 'error');
   assert.equal((table.error.value as Error).message, 'asleep');
   fail = false;
-  await table.reload();
+  await table.refresh();
   assert.equal(table.status.value, 'success');
   assert.equal(table.rows.value.length, 4);
   table.scope.stop();
@@ -354,7 +367,7 @@ test('a change of page, size or sort asks the server once, with everything it ne
     queries.push(query);
     return { items: items.slice(0, 2), total: 9 };
   }, 'server', { number: 1, size: 2 });
-  await table.reload();
+  await table.refresh();
   assert.deepEqual(queries.at(-1)!.page, { number: 1, size: 2 });
   assert.equal(table.pageCount.value, 5);
   assert.equal(table.hasNext.value, true);
@@ -386,7 +399,7 @@ test('the rows shown keep their page until the next one arrives', async () => {
     'server',
     { number: 1, size: 2 },
   );
-  void table.reload();
+  void table.refresh();
   answers[0]!({ items: [items[0]!, items[1]!], hasNext: true });
   await settle();
   assert.equal(table.pageCount.value, undefined);
@@ -410,7 +423,7 @@ test('a client page is cut after sorting and asks for nothing', async () => {
     assert.equal(page, undefined);
     return items;
   }, 'client', { number: 1, size: 2 });
-  await table.reload();
+  await table.refresh();
   table.sort.value = { name: 'asc' };
   table.askedPage.value = { number: 2, size: 2 };
   await settle();
@@ -481,4 +494,110 @@ test('a table is not compact unless asked, nor before its width is known', async
     assert.doesNotMatch(html, /aria-expanded/);
     assert.equal(html.match(/<tr/g)?.length, 5);
   }
+});
+
+test('rows are selected one at a time, in a run or by the page, across pages', () => {
+  const selected = runtime.ref<readonly PropertyKey[]>([9]);
+  let keys = [1, 2, 3, 4];
+  const table = selectionModule.useDataTableSelection({ selected, keys: () => keys });
+
+  table.toggle(3, false);
+  table.toggle(1, true);
+  assert.deepEqual(selected.value, [9, 3, 1, 2]);
+  assert.equal(table.pageState.value, 'indeterminate');
+
+  table.togglePage();
+  assert.deepEqual(selected.value, [9, 3, 1, 2, 4]);
+  assert.equal(table.pageState.value, true);
+  table.togglePage();
+  assert.deepEqual(selected.value, [9]);
+
+  table.toggle(2, false);
+  keys = [5, 6];
+  table.toggle(6, true);
+  assert.deepEqual(selected.value, [9, 2, 6], 'a run does not start on another page');
+  table.clear();
+  assert.deepEqual(selected.value, []);
+});
+
+test('an action gets the ids, runs alone, and keeps its error until the selection changes', async () => {
+  const selected = runtime.ref<readonly PropertyKey[]>([1, 2]);
+  const isHeld = runtime.ref(true);
+  const seen: unknown[] = [];
+  let fail: (reason: Error) => void = () => {};
+  const slow = ui.defineBulkAction<number>({
+    id: 'slow',
+    label: () => 'Slow',
+    run: ({ ids }) => {
+      seen.push(ids);
+      return new Promise((_, reject) => {
+        fail = reject;
+      });
+    },
+  });
+  const scope = runtime.effectScope();
+  const bulk = scope.run(() => bulkModule.useDataTableBulk({
+    actions: () => [slow],
+    selected,
+    table: () => ({ refresh: async () => {}, clearSelection: () => {}, busy: false }),
+    isHeld: () => isHeld.value,
+  }))!;
+
+  bulk.scopes.value[0]!.scope.run();
+  assert.equal(seen.length, 0, 'nothing starts while the host is at work');
+  isHeld.value = false;
+  bulk.scopes.value[0]!.scope.run();
+  bulk.scopes.value[0]!.scope.run();
+  assert.deepEqual(seen, [[1, 2]]);
+  assert.equal(bulk.scopes.value[0]!.scope.running, true);
+
+  const reason = new Error('no');
+  fail(reason);
+  await settle();
+  assert.equal(bulk.busy.value, false);
+  assert.equal(bulk.error.value, reason);
+
+  selected.value = [1];
+  await settle();
+  assert.equal(bulk.error.value, undefined);
+  selected.value = [];
+  bulk.scopes.value[0]!.scope.run();
+  assert.equal(seen.length, 1, 'nothing runs on no rows');
+  scope.stop();
+});
+
+test('actions bring the checkboxes, and a selection brings the bar', async () => {
+  const bulkActions = [{ id: 'archive', label: 'Archive', run: () => {} }];
+  const checkboxes = (html: string) => html.match(/role="checkbox"/g)?.length ?? 0;
+
+  assert.equal(checkboxes(await render({ items })), 0);
+  assert.equal(checkboxes(await render({ items, bulkActions: [] })), 0);
+  assert.equal(checkboxes(await render({ items, selectable: true })), 5);
+
+  const idle = await render({ items, bulkActions });
+  assert.equal(checkboxes(idle), 5);
+  assert.doesNotMatch(idle, /Archive/);
+
+  const html = await render({ items, bulkActions, selected: [2, 99] });
+  assert.match(html, /dataTable\.selected/);
+  assert.match(html, /Archive/);
+  assert.equal(html.match(/<tr[^>]*data-state="selected"/g)?.length, 1);
+
+  const icon = { render: () => runtime.h('svg') };
+  const small = await render({
+    items,
+    bulkActions: [{ ...bulkActions[0], icon, iconOnly: true }],
+    selected: [2],
+  });
+  assert.match(small, /<button[^>]*aria-label="Archive"/);
+  assert.doesNotMatch(small, />\s*Archive\s*</);
+
+  const drawn = await render(
+    { items, bulkActions, selected: [2] },
+    { 'bulk-archive': ({ label, count }: { label: string; count: number }) => `${label} ${count}!` },
+  );
+  assert.match(drawn, /Archive 1!/);
+
+  const some = await render({ items, selectable: (item: Item) => item.id > 2 });
+  assert.equal(some.match(/<button[^>]*role="checkbox"[^>]*\sdisabled/g)?.length, 2);
 });
