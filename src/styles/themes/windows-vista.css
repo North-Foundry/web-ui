@@ -654,7 +654,7 @@
   /*
    * Chrome, after 7.css: the push button, light grey down to a line at 45% and darker below it,
    * behind a white inner rim. Under the pointer it turns pale blue; pressed, a deeper blue shaded
-   * along its top. A default or focused button keeps the pale blue face and pulses with a cyan
+   * along its top. A main or focused button keeps the pale blue face and pulses with a cyan
    * glow.
    */
   --control-face: linear-gradient(

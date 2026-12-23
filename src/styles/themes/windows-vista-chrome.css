@@ -101,12 +101,25 @@
 }
 
 /*
- * The default variant is the dialog's default button, after 7.css: it shows the pale blue face
- * and pulses with a cyan inner glow, with a steel-blue edge at rest. A push button with focus does
- * the same; drop-down triggers, which are fields in 7.css, keep their resting look.
+ * The button that Enter presses, the default one of a dialog or of a form, follows 7.css's default
+ * button: it shows the pale blue face and pulses with a cyan inner glow, with a steel-blue edge at
+ * rest. A push button with focus does the same, and takes the look from the default one beside it;
+ * drop-down triggers, which are fields in 7.css, keep their resting look. Everywhere else the
+ * default variant is a plain push button.
  */
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
-  :is([data-slot='button'], [data-slot='alert-dialog-action'])[data-variant='default']:not(
+  :is(
+    [data-slot='dialog-footer'],
+    [data-slot='alert-dialog-footer'],
+    [data-slot='numpad-actions']
+  ):not(:has(:focus))
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action']
+  )[data-variant='default']:not(:disabled),
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='button'][data-variant='default'][type='submit']:not(
+    form:has(button:focus) *,
     :disabled
   ),
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
@@ -120,7 +133,10 @@
     :disabled
   ) {
   background: var(--control-face-hover);
-  animation: vista-pulse 1s ease infinite alternate;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: vista-pulse 1s ease infinite alternate;
+  }
 
   &:not(:hover):not(:active):not([data-state='open']) {
     border-color: var(--control-edge-default);
@@ -134,13 +150,6 @@
 
   to {
     box-shadow: inset 0 0 1px 1px var(--control-glow);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :is([data-theme='windows-vista'], [data-theme='windows-7'])
-    :is([data-slot='button'], [data-slot='alert-dialog-action'], [data-slot$='-trigger']) {
-    animation: none;
   }
 }
 

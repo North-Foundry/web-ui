@@ -75,9 +75,32 @@
 }
 
 /*
- * The three variants look the same at rest, as push buttons do in Windows. The one with focus takes
- * a bright blue edge.
+ * The three variants look the same at rest, as push buttons do in Windows. The button that Enter
+ * presses takes a bright blue edge: the one with focus or, while no button beside it has it, the
+ * default one of a dialog or of a form.
  */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='dialog-footer'],
+    [data-slot='alert-dialog-footer'],
+    [data-slot='numpad-actions']
+  ):not(:has(:focus))
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action']
+  )[data-variant='default']:not(
+    :disabled,
+    :hover,
+    :active,
+    [data-state='open']
+  ),
+[data-theme='windows-8-1']
+  [data-slot='button'][data-variant='default'][type='submit']:not(form:has(button:focus) *):not(
+    :disabled,
+    :hover,
+    :active,
+    [data-state='open']
+  ),
 [data-theme='windows-8-1']
   :is(
     [data-slot='button'],

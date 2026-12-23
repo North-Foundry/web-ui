@@ -17,9 +17,8 @@
 /*
  * Buttons, after 98.css: the default, outline and secondary variants share the push button, a
  * silver face raised by the bevel, which sinks while pressed and shifts its content one pixel down
- * and to the right. The default variant is the dialog's default button, framed in black. A button
- * used as a menu trigger through `as-child` carries the trigger's `data-slot`, so any `*-trigger`
- * with a button variant counts too.
+ * and to the right. A button used as a menu trigger through `as-child` carries the trigger's
+ * `data-slot`, so any `*-trigger` with a button variant counts too.
  */
 [data-theme='windows-98']
   :is(
@@ -46,11 +45,33 @@
   }
 }
 
+/*
+ * The button that Enter presses is framed in black: the one with focus or, while no button beside
+ * it has it, the default one of a dialog or of a form. Everywhere else the default variant is a
+ * plain push button.
+ */
 [data-theme='windows-98']
+  :is(
+    [data-slot='dialog-footer'],
+    [data-slot='alert-dialog-footer'],
+    [data-slot='numpad-actions']
+  ):not(:has(:focus))
   :is(
     [data-slot='button'],
     [data-slot='alert-dialog-action']
-  )[data-variant='default'] {
+  )[data-variant='default']:not(:disabled),
+[data-theme='windows-98']
+  [data-slot='button'][data-variant='default'][type='submit']:not(
+    form:has(button:focus) *,
+    :disabled
+  ),
+[data-theme='windows-98']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button']
+  ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']):focus {
   box-shadow: var(--bevel-default);
 
   &:not(:disabled):is(:active, [data-state='open']) {
