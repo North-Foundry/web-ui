@@ -2026,6 +2026,14 @@
 }
 
 /**
+ * Text that no component sizes is sixteen pixels: the seventeen of the other themes would blur the
+ * face.
+ */
+[data-theme='pocket-89'] body {
+  font-size: 1rem;
+}
+
+/**
  * A step takes the focus of this theme's buttons, on its mark.
  */
 [data-theme='pocket-89'] [data-slot='stepper-trigger']:focus-visible {
