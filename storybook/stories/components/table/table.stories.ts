@@ -1,6 +1,6 @@
 /**
- * Stories for the table: invoices under a head with their total in the foot, rows to choose, and a
- * table with no data.
+ * Stories for the table: invoices under a head with their total in the foot, rows to choose, striped
+ * rows, and a table with no data.
  */
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { computed, ref } from 'vue';
@@ -180,6 +180,13 @@ const empty = `
   </Table>
 `;
 
+/**
+ * The same table with its rows striped.
+ */
+function striped(template: string): string {
+  return template.replace('<Table>', '<Table striped>');
+}
+
 const meta = {
   title: 'Components/Table',
   parameters: { controls: { disable: true } },
@@ -204,6 +211,22 @@ export const Selection: Story = {
     components,
     setup,
     template: `<div class="w-160 max-w-full">${selection}</div>`,
+  }),
+};
+
+/**
+ * Every other row tinted, in place of the lines between them. Chosen rows keep their own colour.
+ */
+export const Striped: Story = {
+  render: () => ({
+    components,
+    setup,
+    template: `
+      <div class="flex w-160 max-w-full flex-col gap-10">
+        ${striped(table)}
+        ${striped(selection)}
+      </div>
+    `,
   }),
 };
 
@@ -232,7 +255,9 @@ export const Overview: Story = {
         >
           <p class="label">.{{ scheme }}</p>
           ${table}
+          ${striped(table)}
           ${selection}
+          ${striped(selection)}
           ${empty}
         </section>
       </div>

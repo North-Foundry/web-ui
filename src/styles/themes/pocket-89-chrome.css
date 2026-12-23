@@ -1970,6 +1970,19 @@
   transition: none;
 }
 
+/**
+ * The stripes of a table take the pale tone, so there a chosen row has a bar of ink at its start too.
+ */
+[data-theme='pocket-89'] [data-striped] > [data-slot='table-body'] > [data-slot='table-row'] {
+  &:nth-child(even) {
+    background: var(--pocket-pale);
+  }
+
+  &[data-state='selected'] > :first-child {
+    box-shadow: inset 4px 0 0 var(--pocket-ink);
+  }
+}
+
 /* The button that opens a table's row is the menus' cursor, pointing down once the row is open. */
 [data-theme='pocket-89'] [data-slot='data-table-toggle-icon'] {
   width: 14px;

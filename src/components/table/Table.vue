@@ -2,7 +2,8 @@
 /**
  * A native table in a frame that scrolls sideways when the table is wider than its place. Classes
  * and attributes go to the table. Name it with a `TableCaption`, `aria-label` or
- * `aria-labelledby`.
+ * `aria-labelledby`. With `striped` every other row of the body has a faint ground, in place of the
+ * lines between them.
  *
  * While it overflows, the frame is a named region in the tab order, so the keyboard can scroll it.
  */
@@ -14,7 +15,13 @@ import { tableClasses, tableContainerClasses } from './Table';
 
 defineOptions({ inheritAttrs: false });
 
-const props = defineProps<{ class?: HTMLAttributes['class'] }>();
+const props = defineProps<{
+  class?: HTMLAttributes['class'];
+  /**
+   * Tints every other row of the body, to follow a long row across.
+   */
+  striped?: boolean;
+}>();
 
 const attrs = useAttrs();
 const container = useTemplateRef<HTMLDivElement>('container');
@@ -54,7 +61,13 @@ useResizeObserver([container, table], () => {
     v-bind="region"
     :class="tableContainerClasses"
   >
-    <table ref="table" data-slot="table" v-bind="$attrs" :class="cn(tableClasses, props.class)">
+    <table
+      ref="table"
+      data-slot="table"
+      :data-striped="props.striped ? '' : undefined"
+      v-bind="$attrs"
+      :class="cn(tableClasses, props.class)"
+    >
       <slot />
     </table>
   </div>

@@ -11,6 +11,7 @@ type TableModule = typeof import('../../src/components/table/index.ts');
 const root = fileURLToPath(new URL('../../', import.meta.url));
 let server: ViteDevServer;
 let html: string;
+let stripedHtml: string;
 
 /**
  * Renders one table with a head, a body and a foot through Vue SSR.
@@ -25,9 +26,12 @@ beforeAll(async () => {
   const ui = await server.ssrLoadModule(
     '/src/components/table/index.ts',
   ) as TableModule;
-  html = await renderToString(createSSRApp({
+  /**
+   * Renders the table, striped or not.
+   */
+  const render = (isStriped: boolean) => renderToString(createSSRApp({
     render: () =>
-      h(ui.Table, { 'aria-describedby': 'note', class: 'w-auto' }, () => [
+      h(ui.Table, { 'aria-describedby': 'note', class: 'w-auto', striped: isStriped }, () => [
         h(ui.TableCaption, () => 'Invoices'),
         h(ui.TableHeader, () =>
           h(ui.TableRow, () => [
@@ -47,6 +51,8 @@ beforeAll(async () => {
         ),
       ]),
   }));
+  html = await render(false);
+  stripedHtml = await render(true);
 });
 
 /**
@@ -94,5 +100,11 @@ test('the empty message spans the columns in a row that does not light up', () =
   assert.match(cell ?? '', /\bpy-4\b/);
   assert.doesNotMatch(cell ?? '', /\bpy-14\b/);
   assert.match(tags('table-row')[2] ?? '', /:hover:bg-transparent/);
-  assert.doesNotMatch(tags('table-row')[2] ?? '', /:hover:bg-foreground\/5/);
+  assert.doesNotMatch(tags('table-row')[2] ?? '', /:hover:bg-foreground/);
+});
+
+test('only a striped table says so, and it stays a plain attribute of the table', () => {
+  assert.doesNotMatch(tags('table')[0] ?? '', /striped/);
+  assert.match(stripedHtml, /<table[^>]*\sdata-striped/);
+  assert.doesNotMatch(stripedHtml, /<table[^>]*\sstriped/);
 });
