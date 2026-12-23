@@ -802,6 +802,75 @@
 }
 
 /*
+ * Accordions, after the Outlook bar of 1998: each heading is a raised button as wide as the bar,
+ * and its section a sunken white field. Its own arrow, which Outlook did without, tells which way
+ * the section moves.
+ */
+[data-theme='windows-98'] [data-slot='accordion-item'] {
+  border: 0;
+}
+
+[data-theme='windows-98'] [data-slot='accordion-trigger'] {
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 0;
+  background: var(--control-face);
+  color: var(--control-foreground);
+  font-size: var(--control-text);
+  font-weight: 400;
+  line-height: var(--control-leading);
+  box-shadow: var(--bevel-raised);
+  transition: none;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:active {
+    box-shadow: var(--bevel-pressed);
+  }
+
+  &:focus {
+    outline: 1px dotted currentColor;
+    outline-offset: -4px;
+  }
+
+  &:disabled {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+}
+
+[data-theme='windows-98'] [data-slot='accordion-icon'] {
+  width: 7px;
+  height: 4px;
+  background: var(--glyph-down) center / 100% 100% no-repeat;
+  translate: none;
+  rotate: none;
+  transition: none;
+
+  & * {
+    display: none;
+  }
+
+  [data-state='open'] > & {
+    background-image: var(--glyph-up);
+  }
+
+  :disabled > & {
+    background-image: var(--glyph-down-disabled);
+  }
+}
+
+[data-theme='windows-98'] [data-slot='accordion-panel'] {
+  padding: 10px;
+  background: var(--field);
+  color: var(--foreground);
+  box-shadow: var(--bevel-field);
+}
+
+/*
  * Tabs, after 98.css: a row of silver tabs with rounded top corners standing on a raised panel.
  * The panel covers the bottom of the tabs at rest; the chosen tab rises two pixels, widens over
  * its neighbours and has no bottom edge, so it reads as the front sheet. The list keeps no

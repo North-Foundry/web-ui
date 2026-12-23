@@ -2,6 +2,7 @@
 
 Shared UI components for North Foundry frontends.
 
+- [Accordion](src/components/accordion/) — Headings that open and close the section under each.
 - [AlertDialog](src/components/alert-dialog/) — Confirmation dialogs for actions that need an explicit decision.
 - [Avatar](src/components/avatar/) — A person's picture, with their initials as a fallback.
 - [Badge](src/components/badge/) — Compact labels for status, categories and counts.

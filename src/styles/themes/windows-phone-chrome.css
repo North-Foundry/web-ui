@@ -579,6 +579,57 @@
 }
 
 /*
+ * Accordions, after the phone's expander: large light headings with nothing around them, and the
+ * open section hangs from a vertical line. Pressed, a heading takes the accent.
+ */
+[data-theme='windows-phone'] [data-slot='accordion-item'] {
+  border: 0;
+}
+
+[data-theme='windows-phone'] [data-slot='accordion-trigger'] {
+  align-items: center;
+  padding: 0.5rem 0;
+  border-radius: 0;
+  font-size: 1.375rem;
+  font-weight: 300;
+  line-height: 1.75rem;
+  transition: none;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:active {
+    color: var(--primary);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted var(--foreground);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    color: var(--control-disabled);
+    opacity: 1;
+  }
+}
+
+[data-theme='windows-phone'] [data-slot='accordion-icon'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: inherit;
+  stroke-width: 1.5;
+  translate: none;
+}
+
+[data-theme='windows-phone'] [data-slot='accordion-panel'] {
+  margin: 0.25rem 0 1rem;
+  padding: 0 0 0.25rem 1rem;
+  border-inline-start: 2px solid var(--rule-strong);
+}
+
+/*
  * Tabs, after the phone's pivot: large light headers in lowercase, the current one in the text
  * colour and the others dimmed, with no frame, underline or panel. As on the phone, the row of
  * headers is wider than the screen when it must be: it scrolls sideways on its own, without a

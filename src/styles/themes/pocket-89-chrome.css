@@ -92,6 +92,7 @@
     [data-slot='alert-dialog-content'],
     [data-slot='tooltip-content'],
     [data-slot='tree-view'],
+    [data-slot='accordion'],
     [data-slot='progress'],
     [data-slot='switch'],
     [data-slot='slider-thumb'],
@@ -634,6 +635,78 @@
   [data-theme='pocket-89'] [data-slot='switch-thumb'] {
     transition: none;
   }
+}
+
+/*
+ * Accordions are a framed list parted by bars of ink. The cursor points at a heading, and turns
+ * down once its section is open.
+ */
+[data-theme='pocket-89'] [data-slot='accordion-item'] {
+  border-bottom: 2px solid var(--pocket-ink);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+[data-theme='pocket-89'] [data-slot='accordion-trigger'] {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 0;
+  color: var(--pocket-ink);
+  font-size: var(--control-text);
+  font-weight: 400;
+  line-height: var(--control-leading);
+  transition: none;
+
+  &:hover {
+    background: var(--pocket-pale);
+    text-decoration: none;
+  }
+
+  &:active {
+    background: var(--pocket-ink);
+    color: var(--pocket-ground);
+  }
+
+  &:focus-visible {
+    outline: 2px dashed currentColor;
+    outline-offset: -4px;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    color: var(--pocket-deep);
+    text-decoration: line-through 2px;
+    opacity: 1;
+  }
+}
+
+/* The box fits the mark both ways round, so the text keeps its place. */
+[data-theme='pocket-89'] [data-slot='accordion-icon'] {
+  order: -1;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: var(--pk-cursor) center / 8px 14px no-repeat;
+  color: inherit;
+  translate: none;
+  rotate: none;
+  transition: none;
+
+  & * {
+    display: none;
+  }
+
+  [data-state='open'] > & {
+    mask: var(--pk-down) center / 14px 8px no-repeat;
+  }
+}
+
+[data-theme='pocket-89'] [data-slot='accordion-panel'] {
+  padding: 0 10px 10px 32px;
 }
 
 /*

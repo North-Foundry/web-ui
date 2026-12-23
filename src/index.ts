@@ -34,6 +34,7 @@ export * from './components/slider';
 export * from './components/spinner';
 export * from './components/switch';
 export * from './components/tabs';
+export * from './components/accordion';
 export * from './components/input';
 export * from './components/textarea';
 export * from './components/input-group';

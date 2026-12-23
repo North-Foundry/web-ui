@@ -680,6 +680,71 @@
 }
 
 /*
+ * Accordions are rows of a framed list, opened by the triangle of the Mac's lists: it points at the
+ * heading, and down at the section once open. A pressed heading inverts.
+ */
+[data-theme='system'] [data-slot='accordion'] {
+  border: 1px solid var(--control-edge);
+  background: var(--window-body);
+}
+
+[data-theme='system'] [data-slot='accordion-item'] {
+  border-color: var(--control-edge);
+}
+
+[data-theme='system'] [data-slot='accordion-trigger'] {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 0;
+  font-size: var(--control-text);
+  font-weight: 400;
+  line-height: var(--control-leading);
+  transition: none;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:active {
+    background: var(--control-edge);
+    color: var(--control-face);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -3px;
+    box-shadow: none;
+  }
+}
+
+[data-theme='system'] [data-slot='accordion-icon'] {
+  order: -1;
+  width: 5px;
+  height: 9px;
+  margin-inline: 2px;
+  background: currentColor;
+  color: inherit;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h1v1h-1zM0 1h2v1h-2zM0 2h3v1h-3zM0 3h4v1h-4zM0 4h5v1h-5zM0 5h4v1h-4zM0 6h3v1h-3zM0 7h2v1h-2zM0 8h1v1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  translate: none;
+  rotate: none;
+  transition: none;
+
+  & * {
+    display: none;
+  }
+
+  [data-state='open'] > & {
+    rotate: 90deg;
+  }
+}
+
+[data-theme='system'] [data-slot='accordion-panel'] {
+  padding: 2px 10px 10px 27px;
+}
+
+/*
  * Tabs, which System 6 lacks: our own design from its frames, a row of framed white tabs standing
  * on a framed panel. The chosen tab is taller and open at its foot, so it joins the panel.
  */

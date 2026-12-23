@@ -805,6 +805,76 @@
 }
 
 /*
+ * Accordions are the group headings of Vista's Explorer: the name in heading blue, a thin line to
+ * the far edge and a chevron at its end. Under the pointer the row takes the list's pale blue pill.
+ */
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='accordion-item'] {
+  border: 0;
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='accordion-trigger'] {
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--menu-heading);
+  font-size: var(--control-text);
+  font-weight: 400;
+  line-height: var(--control-leading);
+  text-wrap: wrap;
+  transition: none;
+
+  /*
+   * The line runs from the heading to the chevron, level with the middle of both. It keeps a
+   * quarter of the row, and a long heading fills the lines it wraps onto, so the two stay close.
+   */
+  &::after {
+    content: '';
+    flex: 1 0 25%;
+    height: 1px;
+    background: var(--groupbox-edge);
+  }
+
+  &:hover {
+    border-color: var(--menu-highlight-edge);
+    background: var(--menu-highlight);
+    color: color-mix(in oklab, var(--menu-heading) 75%, var(--foreground));
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -3px;
+    box-shadow: var(--control-rim-focus);
+  }
+
+  &:disabled {
+    color: var(--control-foreground-disabled);
+    opacity: 1;
+  }
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='accordion-icon'] {
+  order: 1;
+  width: 9px;
+  height: 6px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  color: inherit;
+  translate: none;
+
+  & * {
+    display: none;
+  }
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='accordion-panel'] {
+  padding: 6px 7px 14px;
+}
+
+/*
  * Tabs, after 7.css: square push buttons standing on a white panel, glossy at rest and blue under
  * the pointer. The panel covers the bottom of the tabs at rest; the chosen tab rises two pixels,
  * widens over its neighbours and takes the panel's colour with no bottom edge. The list keeps no

@@ -735,6 +735,71 @@
 }
 
 /*
+ * Accordions are the blue groups of Explorer's task pane: a heading with rounded top corners that
+ * fades from white into blue, a round button with a double chevron at its end, and a pale blue
+ * section. The heading's text brightens under the pointer.
+ */
+[data-theme='windows-xp'] [data-slot='accordion'] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-theme='windows-xp'] [data-slot='accordion-item'] {
+  border: 0;
+}
+
+[data-theme='windows-xp'] [data-slot='accordion-trigger'] {
+  align-items: center;
+  gap: 8px;
+  padding: 3px 5px 3px 11px;
+  border: 1px solid var(--task-edge);
+  border-radius: 5px 5px 0 0;
+  background: var(--task-heading);
+  color: var(--task-heading-foreground);
+  font-size: var(--control-text);
+  font-weight: 700;
+  line-height: var(--control-leading);
+  transition: none;
+
+  &:hover {
+    color: var(--task-heading-hover);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -4px;
+    box-shadow: none;
+  }
+}
+
+[data-theme='windows-xp'] [data-slot='accordion-icon'] {
+  box-sizing: border-box;
+  width: 19px;
+  height: 19px;
+  border: 1px solid var(--task-button-edge);
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 7 8' shape-rendering='crispEdges'%3E%3Cpath stroke='%231d4fa8' d='M0 0h2m3 0h2M1 1h2m1 0h2M2 2h3M3 3h1M0 4h2m3 0h2M1 5h2m1 0h2M2 6h3M3 7h1'/%3E%3C/svg%3E")
+      center / 7px 8px no-repeat,
+    var(--task-button);
+  translate: none;
+  transition: none;
+
+  & * {
+    display: none;
+  }
+}
+
+[data-theme='windows-xp'] [data-slot='accordion-panel'] {
+  padding: 10px 11px 12px;
+  border: 1px solid var(--task-edge);
+  border-top: 0;
+  background: var(--task-body);
+}
+
+/*
  * Tabs, after XP.css: a row of tabs with rounded top corners standing on a panel. The panel
  * covers the bottom of the tabs at rest; the chosen tab rises two pixels, widens over its
  * neighbours and takes the panel's colour with no bottom edge, so it reads as the front sheet.

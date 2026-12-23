@@ -1291,6 +1291,89 @@
 }
 
 /*
+ * Accordions are a bank of wide keys in one housing. Each has a small triangular lamp, dark until
+ * its section opens, then red and turned down; the section is a slot sunk behind the key.
+ */
+[data-theme='kitt'] [data-slot='accordion'] {
+  overflow: hidden;
+  border: 1px solid var(--plastic-edge);
+  border-radius: calc(var(--radius) + 1px);
+  background: var(--kt-plastic);
+  box-shadow: var(--kt-plastic-shadow);
+}
+
+[data-theme='kitt'] [data-slot='accordion-item'] {
+  border-color: var(--plastic-shadow);
+}
+
+[data-theme='kitt'] [data-slot='accordion-trigger'] {
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0;
+  background: var(--kt-key);
+  color: var(--plastic-ink);
+  font-size: var(--control-text);
+  font-weight: 600;
+  line-height: var(--control-leading);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--plastic-rim) 85%, transparent),
+    inset 0 -1px 0 var(--plastic-shadow);
+  transition: none;
+
+  &:hover {
+    background: var(--kt-key-hover);
+    color: var(--plastic-ink-bright);
+    text-decoration: none;
+  }
+
+  &:is(:active, [data-state='open']) {
+    background: var(--kt-key-down);
+    color: var(--plastic-ink-bright);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--plastic-rim) 55%, transparent),
+      inset 0 3px 5px var(--plastic-shadow);
+  }
+
+  &:focus-visible {
+    outline: var(--kt-focus);
+    outline-offset: -3px;
+  }
+
+  &:disabled {
+    background: var(--plastic-face);
+    color: var(--plastic-ink-off);
+    opacity: 1;
+  }
+}
+
+[data-theme='kitt'] [data-slot='accordion-icon'] {
+  width: 12px;
+  height: 12px;
+  background: color-mix(in oklab, var(--lamp-red) 22%, var(--lamp-red-off));
+  clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+  translate: none;
+  rotate: none;
+  transition: rotate calc(120ms * var(--kt-motion)) linear;
+
+  & * {
+    display: none;
+  }
+
+  [data-state='open'] > & {
+    background: var(--kt-lens-red);
+    rotate: 90deg;
+  }
+}
+
+[data-theme='kitt'] [data-slot='accordion-panel'] {
+  padding: 0.75rem;
+  background: var(--kt-slot);
+  box-shadow: inset 0 2px 4px var(--plastic-shadow);
+}
+
+/*
  * Tabs are a bank of push keys in one sunken frame; the chosen one is down with its red lamp on.
  * The panel below is a moulded plate.
  */

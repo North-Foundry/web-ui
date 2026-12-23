@@ -343,6 +343,19 @@
   --groupbox-edge: var(--nf-graphite-600);
   --groupbox-legend: var(--nf-luna-450);
 
+  /* Accordions: Explorer's task groups, with the blue heading over a dark section. */
+  --task-heading: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--nf-blue-700) 35%, var(--nf-blue-750)),
+    var(--nf-blue-800)
+  );
+  --task-heading-foreground: var(--nf-graphite-25);
+  --task-heading-hover: var(--nf-iris-200);
+  --task-body: color-mix(in oklab, var(--nf-blue-800) 22%, var(--nf-graphite-850));
+  --task-edge: var(--nf-blue-750);
+  --task-button: linear-gradient(135deg, var(--nf-graphite-25), var(--nf-iris-200));
+  --task-button-edge: var(--nf-iris-400);
+
   /* Tree views: the dotted connector lines and the edge of the plus and minus boxes. */
   --tree-line: var(--nf-graphite-500);
 
@@ -526,6 +539,15 @@
   /* Group boxes, as XP.css draws them: a pale warm edge and a blue legend. */
   --groupbox-edge: var(--nf-sand-200);
   --groupbox-legend: var(--nf-luna-650);
+
+  /* Accordions: Explorer's task groups, white into blue over a pale blue section. */
+  --task-heading: linear-gradient(90deg, var(--nf-graphite-25), var(--nf-iris-200));
+  --task-heading-foreground: var(--nf-blue-750);
+  --task-heading-hover: var(--nf-luna-650);
+  --task-body: color-mix(in srgb, var(--nf-iris-200) 60%, var(--nf-graphite-25));
+  --task-edge: var(--nf-iris-300);
+  --task-button: linear-gradient(135deg, var(--nf-graphite-25), var(--nf-iris-200));
+  --task-button-edge: var(--nf-iris-400);
 
   /* Tree views: XP.css's grey dotted lines and plus and minus boxes. */
   --tree-line: var(--nf-sand-550);

@@ -597,6 +597,77 @@
 }
 
 /*
+ * Accordions, after Aero2's expander: a round outlined button with a chevron before the heading,
+ * which turns blue under the pointer. A thin line parts the sections.
+ */
+[data-theme='windows-8-1'] [data-slot='accordion-item'] {
+  border-color: var(--groupbox-edge);
+}
+
+[data-theme='windows-8-1'] [data-slot='accordion-trigger'] {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 6px 4px;
+  border-radius: 0;
+  font-size: var(--control-text);
+  font-weight: 400;
+  line-height: var(--control-leading);
+  transition: none;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    color: var(--control-foreground-disabled);
+    opacity: 1;
+  }
+}
+
+/* The ring is a radial gradient, so the chevron can be cut out of the same box. */
+[data-theme='windows-8-1'] [data-slot='accordion-icon'] {
+  order: -1;
+  box-sizing: border-box;
+  width: 19px;
+  height: 19px;
+  background: currentColor;
+  color: var(--glyph);
+  mask:
+    var(--win8-chevron-down) center / 9px 8px no-repeat,
+    radial-gradient(
+      circle closest-side,
+      transparent calc(100% - 1.75px),
+      black calc(100% - 1.25px) calc(100% - 0.5px),
+      transparent
+    );
+  translate: none;
+  transition: none;
+
+  & * {
+    display: none;
+  }
+
+  :hover > & {
+    color: var(--item-selected-edge);
+  }
+
+  :disabled > & {
+    color: var(--glyph-disabled);
+  }
+}
+
+[data-theme='windows-8-1'] [data-slot='accordion-panel'] {
+  padding: 2px 4px 14px 31px;
+}
+
+/*
  * Tabs, after Aero2: flat push buttons standing on a white panel. The panel covers the bottom of
  * the tabs at rest; the chosen tab rises two pixels, widens over its neighbours and takes the
  * panel's colour with no bottom edge. The list keeps no stacking context of its own, so the panel
