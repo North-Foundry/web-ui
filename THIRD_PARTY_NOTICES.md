@@ -13,13 +13,17 @@ Fernando ([zeh.dev](http://zeh.dev)), offered as a free font on
 [dafont](https://www.dafont.com/perfect-dos-vga-437.font); the package bundles the copy that comes
 with XP.css, whose notice is below. The KITT theme is North Foundry's own design, after the
 dashboard of the car in the 1982 television series Knight Rider, and contains no third-party code,
-artwork or logo; it bundles the Barlow Semi Condensed fonts, credited below.
+artwork or logo; it bundles the Barlow Semi Condensed fonts, credited below. The Pocket 89 theme is
+North Foundry's own design, inspired by the look of games on Nintendo's Game Boy handhelds, and
+contains no third-party code, artwork, font or logo; its pixel face, NF Pocket, was drawn for North
+Foundry.
 
 Windows, Windows 98, Windows XP, Windows Vista, Windows 7, Windows 8.1 and Windows Phone are
 trademarks of Microsoft Corporation. Apple, Macintosh, Chicago and Geneva are trademarks of Apple
-Inc. MiniDisc is a trademark of Sony Group Corporation. Knight Rider and KITT are trademarks of
-their respective owners. These themes are unofficial recreations and are not affiliated with or
-endorsed by Microsoft, Apple, Sony or the makers of Knight Rider.
+Inc. MiniDisc is a trademark of Sony Group Corporation. Nintendo and Game Boy are trademarks of
+Nintendo. Knight Rider and KITT are trademarks of their respective owners. These themes are
+unofficial recreations and are not affiliated with or endorsed by Microsoft, Apple, Sony, Nintendo
+or the makers of Knight Rider.
 
 ## XP.css
 

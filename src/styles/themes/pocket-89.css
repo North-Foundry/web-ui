@@ -1,0 +1,177 @@
+/*
+ * Pocket 89 theme — the handheld game consoles born in 1989: a liquid crystal screen, four tones,
+ * square pixels, windows in a double frame and a cursor that points at the chosen row. It is North
+ * Foundry's own design, inspired by the look of those games, and copies no artwork from them.
+ *
+ * Active under `[data-theme='pocket-89']`, usually on `<html>`. Its accents share every shape and
+ * differ only in their four tones; `data-accent`, on the same element, picks one:
+ *
+ * - `green`, the default: the yellow-green screen of the first handhelds;
+ * - `grey`: the neutral screen of the slimmer ones that followed;
+ * - `teal`: the blue-green glow of a backlit one.
+ *
+ * Green is the theme's own block, so it also applies without the attribute or with an accent the
+ * theme does not have.
+ *
+ * Each accent has two schemes. Paper is the screen as it was, dark pixels on a pale ground; the
+ * dark scheme turns the same four tones round. They are the tokens `--pocket-ground`, the screen,
+ * `--pocket-pale`, a tint for shaded areas, `--pocket-deep`, for quiet text and filled controls,
+ * and `--pocket-ink`, for text and frames. The whole semantic contract of `north-foundry.css`, and
+ * `pocket-89-chrome.css`, are written in these four, so an accent or a scheme only sets them.
+ * Without a red, errors show by shape: a thicker frame and an exclamation mark.
+ *
+ * Every selector carries the theme's attribute, and the blocks match `.dark` and `.paper` elements
+ * too, so each one outranks its North Foundry counterpart and the scheme classes nest as they do
+ * there. This file only refers to primitives.
+ */
+
+/* Shared by every accent and scheme. */
+[data-theme='pocket-89'] {
+  --radius: 0rem;
+
+  /*
+   * Control scale: the default heights, which leave the pixel frames room. All text is sixteen
+   * pixels, the size at which the face draws each of its pixels two wide.
+   */
+  --control-size-xs: var(--nf-control-xs);
+  --control-size-sm: var(--nf-control-sm);
+  --control-size: var(--nf-control-md);
+  --control-size-lg: var(--nf-control-lg);
+  --control-text: var(--nf-text-control-touch);
+  --control-leading: var(--nf-leading-control-touch);
+  --control-text-touch: var(--nf-text-control-touch);
+  --control-leading-touch: var(--nf-leading-control-touch);
+
+  /* Tailwind's small step joins them, since fourteen pixels would blur the face. */
+  --text-sm: var(--nf-text-control-touch);
+
+  --font-family-sans: var(--nf-font-pocket);
+  --font-family-mono: var(--nf-font-pocket-mono);
+  --font-family-serif: var(--nf-font-pocket);
+  --font-family-hand: var(--nf-font-pocket);
+}
+
+/* The contract, in whichever four tones are set where it applies. */
+[data-theme='pocket-89'],
+[data-theme='pocket-89'] .dark,
+[data-theme='pocket-89'] .paper {
+  /* Two tones in a checkerboard of single pixels, tiled at four CSS pixels: the shade between. */
+  --pocket-dither: repeating-conic-gradient(var(--pocket-pale) 0 25%, var(--pocket-ground) 0 50%);
+
+  /* Surfaces and text. */
+  --background: var(--pocket-ground);
+  --foreground: var(--pocket-ink);
+  --card: var(--pocket-ground);
+  --card-foreground: var(--pocket-ink);
+  --popover: var(--pocket-ground);
+  --popover-foreground: var(--pocket-ink);
+  --muted: var(--pocket-ground);
+  --muted-foreground: var(--pocket-deep);
+  --faint-foreground: var(--pocket-deep);
+
+  /* Actions. */
+  --primary: var(--pocket-deep);
+  --primary-foreground: var(--pocket-ground);
+  --secondary: var(--pocket-pale);
+  --secondary-foreground: var(--pocket-ink);
+  --accent: var(--pocket-pale);
+  --accent-foreground: var(--pocket-ink);
+  --destructive: var(--pocket-ink);
+  --destructive-foreground: var(--pocket-ground);
+
+  /* Lines and focus. */
+  --border: var(--pocket-deep);
+  --input: var(--pocket-ink);
+  --ring: var(--pocket-ink);
+  --rule: var(--pocket-pale);
+  --rule-strong: var(--pocket-deep);
+
+  /* Editorial. */
+  --signal: var(--pocket-deep);
+  --signal-soft: var(--pocket-pale);
+  --link: var(--pocket-deep);
+  --link-decoration: var(--pocket-deep);
+  --selection: var(--pocket-ink);
+  --selection-foreground: var(--pocket-ground);
+  --annotation: var(--pocket-deep);
+  --float-shadow: var(--nf-shadow-float-none);
+  --scrim: color-mix(in oklab, var(--pocket-ink) 55%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--pocket-pale);
+  --tone-ink-2: var(--pocket-pale);
+  --tone-ink-3: var(--pocket-deep);
+  --tone-ink-4: var(--pocket-deep);
+  --tone-ink-5: var(--pocket-ink);
+  --tone-signal-1: var(--pocket-pale);
+  --tone-signal-2: var(--pocket-pale);
+  --tone-signal-3: var(--pocket-deep);
+  --tone-signal-4: var(--pocket-deep);
+  --tone-signal-5: var(--pocket-ink);
+}
+
+/* Green, the default accent: the dark scheme, then paper. */
+[data-theme='pocket-89'],
+[data-theme='pocket-89'].dark,
+[data-theme='pocket-89'] .dark {
+  color-scheme: dark;
+
+  --pocket-ground: var(--nf-pea-900);
+  --pocket-pale: var(--nf-pea-700);
+  --pocket-deep: var(--nf-pea-500);
+  --pocket-ink: var(--nf-pea-200);
+}
+
+[data-theme='pocket-89'].paper,
+[data-theme='pocket-89'] .paper {
+  color-scheme: light;
+
+  --pocket-ground: var(--nf-pea-200);
+  --pocket-pale: var(--nf-pea-500);
+  --pocket-deep: var(--nf-pea-700);
+  --pocket-ink: var(--nf-pea-900);
+}
+
+/* Grey: the dark scheme, then paper. */
+[data-theme='pocket-89'][data-accent='grey'],
+[data-theme='pocket-89'][data-accent='grey'].dark,
+[data-theme='pocket-89'][data-accent='grey'] .dark {
+  color-scheme: dark;
+
+  --pocket-ground: var(--nf-pewter-900);
+  --pocket-pale: var(--nf-pewter-700);
+  --pocket-deep: var(--nf-pewter-500);
+  --pocket-ink: var(--nf-pewter-200);
+}
+
+[data-theme='pocket-89'][data-accent='grey'].paper,
+[data-theme='pocket-89'][data-accent='grey'] .paper {
+  color-scheme: light;
+
+  --pocket-ground: var(--nf-pewter-200);
+  --pocket-pale: var(--nf-pewter-500);
+  --pocket-deep: var(--nf-pewter-700);
+  --pocket-ink: var(--nf-pewter-900);
+}
+
+/* Teal: the dark scheme, then paper. */
+[data-theme='pocket-89'][data-accent='teal'],
+[data-theme='pocket-89'][data-accent='teal'].dark,
+[data-theme='pocket-89'][data-accent='teal'] .dark {
+  color-scheme: dark;
+
+  --pocket-ground: var(--nf-lagoon-900);
+  --pocket-pale: var(--nf-lagoon-700);
+  --pocket-deep: var(--nf-lagoon-500);
+  --pocket-ink: var(--nf-lagoon-200);
+}
+
+[data-theme='pocket-89'][data-accent='teal'].paper,
+[data-theme='pocket-89'][data-accent='teal'] .paper {
+  color-scheme: light;
+
+  --pocket-ground: var(--nf-lagoon-200);
+  --pocket-pale: var(--nf-lagoon-500);
+  --pocket-deep: var(--nf-lagoon-700);
+  --pocket-ink: var(--nf-lagoon-900);
+}

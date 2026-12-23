@@ -68,6 +68,7 @@ const preview: Preview = {
         items: [
           { value: 'north-foundry', title: 'North Foundry' },
           { value: 'system', title: 'System', right: 'after system.css' },
+          { value: 'pocket-89', title: 'Pocket 89', right: '4 tones' },
           { value: 'windows-98', title: 'Windows 98', right: 'after 98.css' },
           { value: 'windows-xp', title: 'Windows XP', right: 'after XP.css' },
           { value: 'windows-vista', title: 'Windows Vista', right: 'after 7.css' },

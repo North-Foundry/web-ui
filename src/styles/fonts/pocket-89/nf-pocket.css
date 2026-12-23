@@ -1,0 +1,19 @@
+/*
+ * NF Pocket and its fixed-width cut, for the Pocket 89 theme. One drawing serves every weight, so a
+ * browser never thickens the pixels to fake a bold.
+ */
+@font-face {
+  font-family: 'NF Pocket';
+  src: url('./nf-pocket.woff') format('woff');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NF Pocket Mono';
+  src: url('./nf-pocket-mono.woff') format('woff');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

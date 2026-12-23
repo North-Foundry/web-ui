@@ -17,6 +17,9 @@
  * The KITT theme prints its labels in Barlow Semi Condensed by Jeremy Tribby (SIL Open Font
  * License 1.1, see `fonts/kitt/LICENSE`), in two weights that cover the lighter and bolder ranges.
  *
+ * The Pocket 89 theme is set in NF Pocket, a proportional pixel face drawn for North Foundry with
+ * the accented letters of Western European languages, and in its fixed-width cut, NF Pocket Mono.
+ *
  * Each family has its own stylesheet beside its files, so a theme imported on its own brings only
  * the faces it uses. A browser downloads a face only when a page uses it.
  */
@@ -25,3 +28,4 @@
 @import './fonts/system/system.css';
 @import './fonts/minidisc/nf-segment.css';
 @import './fonts/kitt/barlow-semi-condensed.css';
+@import './fonts/pocket-89/nf-pocket.css';

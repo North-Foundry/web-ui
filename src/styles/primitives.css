@@ -354,6 +354,30 @@
   --nf-lime-300: #a4f24d;
   --nf-lime-400: #79d82c;
 
+  /*
+   * Pocket 89 theme colours, used only by `themes/pocket-89.css`: the four tones of a handheld
+   * console's liquid crystal, from the bare screen to a full pixel, once per accent. Text in 700 or
+   * 900 reads on 200 in every family, and the other way round.
+   *
+   * Pea: the yellow-green screen.
+   */
+  --nf-pea-200: #c6d665;
+  --nf-pea-500: #93ad1c;
+  --nf-pea-700: #2a5a2b;
+  --nf-pea-900: #0f300f;
+
+  /* Pewter: the warm grey screen. */
+  --nf-pewter-200: #d3d7c0;
+  --nf-pewter-500: #a0a58c;
+  --nf-pewter-700: #53574a;
+  --nf-pewter-900: #1b1d18;
+
+  /* Lagoon: the backlit blue-green screen. */
+  --nf-lagoon-200: #8fe6d3;
+  --nf-lagoon-500: #3dbba5;
+  --nf-lagoon-700: #0b5f5a;
+  --nf-lagoon-900: #05302f;
+
   /* Typography. */
   --nf-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   --nf-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -410,6 +434,14 @@
   --nf-font-barlow-condensed:
     'Barlow Semi Condensed', 'DIN Condensed', Bahnschrift, 'Arial Narrow', 'Roboto Condensed',
     sans-serif;
+
+  /*
+   * Pocket 89 typography: NF Pocket and its fixed-width cut, pixel faces drawn for North Foundry
+   * and bundled in `fonts.css`. An em is eight pixels, so sizes that are multiples of eight, or of
+   * four on a dense screen, are the crisp ones.
+   */
+  --nf-font-pocket: 'NF Pocket', 'Courier New', monospace;
+  --nf-font-pocket-mono: 'NF Pocket Mono', 'Courier New', monospace;
 
   --nf-weight-book: 450;
   --nf-weight-medium: 500;

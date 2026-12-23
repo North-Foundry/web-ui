@@ -14,6 +14,11 @@ const accents: Record<string, Accent[]> = {
     { value: 'titanium', title: 'Titanium' },
     { value: 'ice-blue', title: 'Ice Blue' },
   ],
+  'pocket-89': [
+    { value: 'green', title: 'Green' },
+    { value: 'grey', title: 'Grey' },
+    { value: 'teal', title: 'Teal' },
+  ],
 };
 
 /**
