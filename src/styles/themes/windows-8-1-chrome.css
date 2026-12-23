@@ -2368,3 +2368,42 @@
     background: var(--item-selected);
   }
 }
+
+/*
+ * The button that opens a table's row is Aero2's expander, as in the accordions: a round outline
+ * with a chevron, which turns up once the row is open.
+ */
+[data-theme='windows-8-1'] [data-slot='data-table-toggle-icon'] {
+  --toggle-chevron: var(--win8-chevron-down);
+  width: 19px;
+  height: 19px;
+  background: currentColor;
+  color: var(--glyph);
+  mask:
+    var(--toggle-chevron) center / 9px 8px no-repeat,
+    radial-gradient(
+      circle closest-side,
+      transparent calc(100% - 1.75px),
+      black calc(100% - 1.25px) calc(100% - 0.5px),
+      transparent
+    );
+
+  & * {
+    display: none;
+  }
+
+  [aria-expanded='true'] > & {
+    --toggle-chevron: var(--win8-chevron-up);
+  }
+
+  :hover > & {
+    color: var(--item-selected-edge);
+  }
+}
+
+[data-theme='windows-8-1']
+  [data-slot='button']:has(> [data-slot='data-table-toggle-icon']):not(:disabled):is(:hover, :active) {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}

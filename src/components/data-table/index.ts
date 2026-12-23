@@ -11,7 +11,10 @@ export {
   type DataTableAnswer,
   type DataTableCellScope,
   type DataTableColumn,
+  type DataTableCompact,
+  type DataTableDetailsScope,
   type DataTableExposed,
+  type DataTableFooterScope,
   type DataTableHeadScope,
   type DataTableLoad,
   type DataTableMode,
@@ -25,5 +28,6 @@ export {
   type SortRule,
   type SortState,
 } from './core/model';
+export { type CompactColumns, splitColumns } from './core/compact';
 export { resizePage } from './core/page';
 export { completeSort, nextSort, readSort, sortItems } from './core/sort';

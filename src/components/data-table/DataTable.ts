@@ -95,3 +95,106 @@ export const dataTablePageSizeListClasses = `
 
   tabular-nums
 `;
+
+/**
+ * Classes of the line above a compact table that holds its sort menu.
+ */
+export const dataTableToolbarClasses = `
+  flex
+  justify-end
+
+  pb-2
+`;
+
+/**
+ * Classes of the column the table is sorted by, in the button of the sort menu.
+ */
+export const dataTableSortedByClasses = `
+  truncate
+
+  max-w-40
+
+  font-normal
+  text-muted-foreground
+`;
+
+/**
+ * Classes of what a sort menu's item says about its column, at the end of the line.
+ */
+export const dataTableSortItemStateClasses = `
+  flex
+  items-center
+  gap-1
+
+  ms-auto
+  ps-4
+`;
+
+/**
+ * Classes of the cell with the button that opens a row. The button fills it, so it is easy to hit
+ * with a thumb, but for the room its focus ring needs beside the edge the table is cut at.
+ */
+export const dataTableToggleCellClasses = `
+  w-11
+  p-0
+  ps-1
+`;
+
+/**
+ * Classes of the button that opens a row.
+ */
+export const dataTableToggleClasses = `
+  size-10
+
+  text-muted-foreground
+`;
+
+/**
+ * Classes of the sign in that button, a plus or a minus. It is a box of its own, so a theme can draw
+ * its own small button there and leave the larger one around it to the thumb.
+ */
+export const dataTableToggleIconClasses = `
+  grid
+  place-items-center
+
+  size-5
+`;
+
+/**
+ * Classes of a row of data: while its details follow it, even as they slide shut, the line under it
+ * is theirs.
+ */
+export const dataTableRowClasses = 'has-[+[data-slot=data-table-details]]:*:border-b-0!';
+
+/**
+ * Classes of the row of details, which does not light up as if it were another row of data.
+ */
+export const dataTableDetailsRowClasses = 'in-data-[slot=table-body]:hover:bg-transparent';
+
+/**
+ * Classes of the details: a column a line, its name at the start, level with the first cell of the
+ * row, and its value at the end.
+ */
+export const dataTableDetailsClasses = `
+  ps-14
+  pe-3
+  pb-3
+`;
+
+/**
+ * Classes of a line of the details.
+ */
+export const dataTableDetailClasses = `
+  flex
+  items-baseline
+  justify-between
+  gap-6
+
+  py-1.5
+
+  *:[dd]:min-w-0
+  *:[dd]:text-end
+  *:[dd]:wrap-anywhere
+  *:[dt]:shrink-0
+  *:[dt]:text-muted-foreground
+`;

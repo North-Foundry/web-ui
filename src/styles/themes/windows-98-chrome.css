@@ -2461,3 +2461,40 @@
 [data-theme='windows-98'] :is([data-slot='table-caption'], [data-slot='table-empty']) {
   color: var(--foreground);
 }
+
+/*
+ * The button that opens a table's row is the tree view's plus and minus box, two pixels larger. The
+ * box is the whole button: no bevel rises around it.
+ */
+[data-theme='windows-98'] [data-slot='data-table-toggle-icon'] {
+  box-sizing: border-box;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--tree-line);
+  background:
+    linear-gradient(currentColor, currentColor) center / 7px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 7px no-repeat,
+    var(--field);
+  color: var(--foreground);
+
+  & * {
+    display: none;
+  }
+
+  [aria-expanded='true'] > & {
+    background:
+      linear-gradient(currentColor, currentColor) center / 7px 1px no-repeat,
+      var(--field);
+  }
+
+  :hover > & {
+    border-color: var(--foreground);
+  }
+}
+
+[data-theme='windows-98']
+  [data-slot='button']:has(> [data-slot='data-table-toggle-icon']):not(:disabled):is(:hover, :active) {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}

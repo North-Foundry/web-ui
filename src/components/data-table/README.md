@@ -103,13 +103,39 @@ puts the current page back.
 
 The `pagination` slot replaces the bar; [Pagination](../pagination/) is the one it is made of.
 
+## Narrow places
+
+With `compact-below`, a table narrower than that many pixels keeps a few columns in each row and adds
+a button that opens it, listing the others one under the other. It measures the table, not the
+screen, so it also works in a narrow panel.
+
+```vue
+<DataTable :compact-below="560" v-model:expanded="expanded" … />
+```
+
+Each column says where it goes with `compact`:
+
+| `compact` | In a compact table |
+| --- | --- |
+| `visible` | Stays in the row. The default of the `rowHeader` column. |
+| `details` | Listed once the row is opened. The default of the others. |
+| `hidden` | Not shown. |
+
+- The details slide open and shut, at once with reduced motion.
+- `expanded` holds the keys of the open rows. Several can be open, and a change of page closes them.
+- When a column that sorts is not in the row, or with `multi-sort`, a menu above the table sorts it.
+- On a server the width is unknown, so the table is drawn whole. `:compact-below="Infinity"` keeps it
+  compact there too.
+- A `footer` has to follow the number of cells: its scope has `compact` and `span`.
+
 ## Presenters
 
 | Slot | Scope | Draws |
 | --- | --- | --- |
-| `cell-<id>` | `item`, `value`, `column`, `index` | The cells of a column |
+| `cell-<id>` | `item`, `value`, `column`, `index` | The cells of a column, in the row or in its details |
 | `head-<id>` | `column`, `header`, `direction` | The heading of a column, inside its sort button |
-| `footer` | `items`, those of the page | Rows of the foot |
+| `details` | `item`, `columns`, `index` | An opened row of a compact table, instead of the list |
+| `footer` | `items`, those of the page, `compact`, `span` | Rows of the foot |
 | `loading`, `empty` | | The message in place of the rows |
 | `error` | `error`, `retry` | The message after a failed load |
 | `pagination` | `page`, `pageCount`, `total`, `hasNext`, `busy`, `setPage`, `setSize` | The bar under a table with pages |
@@ -141,7 +167,8 @@ its own with the `translate` and `locale` props. Without a translator the codes 
 | `dataTable.positionAscending`, `dataTable.positionDescending` | `position` |
 | `dataTable.pageRange` | `from`, `to`, `total` |
 | `dataTable.pageRangeOpen` | `from`, `to` |
-| `dataTable.pageSize` | |
+| `dataTable.pageSize`, `dataTable.details`, `dataTable.sort` | |
+| `dataTable.detailsOf` | `row`, the value of its `rowHeader` column |
 | `pagination.label`, `pagination.previous`, `pagination.next`, `pagination.page` | |
 | `pagination.count` | `pageCount`, already formatted |
 

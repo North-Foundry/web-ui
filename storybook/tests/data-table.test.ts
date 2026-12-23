@@ -447,3 +447,38 @@ test('the page is a field when the pages are counted, and text when they are not
   assert.doesNotMatch(open, /<input/);
   assert.match(open, /pagination\.page 2/);
 });
+
+test('a compact table splits its columns, and always keeps one in the row', () => {
+  const split = (list: readonly DataTableColumn<Item>[]) => {
+    const { visible, details } = ui.splitColumns(list);
+    return [visible, details].map((side) => side.map(({ id }) => id));
+  };
+  assert.deepEqual(split(columns), [['id'], ['name', 'size']]);
+  assert.deepEqual(
+    split([{ ...columns[0]!, compact: 'hidden' }, { ...name, compact: 'visible' }, size]),
+    [['name'], ['size']],
+  );
+  assert.deepEqual(split([name, size]), [['name'], ['size']]);
+});
+
+test('a compact row opens to list its other columns, with their presenters', async () => {
+  const props = { items, compactBelow: Infinity, expanded: [2] };
+  const html = await render(props, { 'cell-size': ({ value }: { value: number }) => `${value} kg` });
+  assert.equal(html.match(/<tr/g)?.length, 6);
+  assert.equal(html.match(/aria-expanded="true"/g)?.length, 1);
+  assert.match(html, /<dt>Size<\/dt>/);
+  assert.equal(html.match(/ kg/g)?.length, 1);
+  assert.match(html, /dataTable\.sort/);
+
+  const custom = await render(props, { details: ({ item }: { item: Item }) => `about ${item.id}` });
+  assert.match(custom, /about 2/);
+  assert.doesNotMatch(custom, /<dl/);
+});
+
+test('a table is not compact unless asked, nor before its width is known', async () => {
+  for (const compactBelow of [undefined, 600]) {
+    const html = await render({ items, compactBelow, expanded: [2] });
+    assert.doesNotMatch(html, /aria-expanded/);
+    assert.equal(html.match(/<tr/g)?.length, 5);
+  }
+});

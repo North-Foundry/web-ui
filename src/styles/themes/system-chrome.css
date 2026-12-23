@@ -2258,3 +2258,23 @@
 [data-theme='system'] :is([data-slot='table-caption'], [data-slot='table-empty']) {
   color: var(--foreground);
 }
+
+/* The button that opens a table's row is the triangle of the Mac's lists, pointing down once open. */
+[data-theme='system'] [data-slot='data-table-toggle-icon'] {
+  width: 5px;
+  height: 9px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h1v1h-1zM0 1h2v1h-2zM0 2h3v1h-3zM0 3h4v1h-4zM0 4h5v1h-5zM0 5h4v1h-4zM0 6h3v1h-3zM0 7h2v1h-2zM0 8h1v1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+
+  & * {
+    display: none;
+  }
+
+  [aria-expanded='true'] > & {
+    rotate: 90deg;
+  }
+}
+
+[data-theme='system'] [data-slot='button']:has(> [data-slot='data-table-toggle-icon']):not(:active) {
+  color: var(--foreground);
+}

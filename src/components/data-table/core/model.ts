@@ -61,6 +61,11 @@ export interface DataTableSorting<T> {
 }
 
 /**
+ * A column's place in a compact table: in the row, under it once opened, or nowhere.
+ */
+export type DataTableCompact = 'visible' | 'details' | 'hidden';
+
+/**
  * A column: its name, where its value comes from and whether people can sort by it.
  */
 export interface DataTableColumn<T> {
@@ -86,6 +91,11 @@ export interface DataTableColumn<T> {
    */
   rowHeader?: boolean;
   sortable?: boolean | DataTableSorting<T>;
+  /**
+   * Where the column goes while the table is compact. Left out, the `rowHeader` column is `visible`
+   * and the others are in the `details`.
+   */
+  compact?: DataTableCompact;
 }
 
 /**
@@ -180,6 +190,36 @@ export interface DataTablePaginationScope {
    * Changes how many rows a page has, staying on the first row now shown.
    */
   setSize: (size: number) => void;
+}
+
+/**
+ * What the presenter of an opened row's details receives.
+ */
+export interface DataTableDetailsScope<T> {
+  item: T;
+  /**
+   * The columns that are not in the row, for a presenter that lists some of them.
+   */
+  columns: readonly DataTableColumn<T>[];
+  index: number;
+}
+
+/**
+ * What the presenter of the foot receives.
+ */
+export interface DataTableFooterScope<T> {
+  /**
+   * The rows shown, so only those of the page.
+   */
+  items: readonly T[];
+  /**
+   * Whether the table is compact.
+   */
+  compact: boolean;
+  /**
+   * How many cells a row has now, for a foot that spans them.
+   */
+  span: number;
 }
 
 /**

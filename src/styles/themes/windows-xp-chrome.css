@@ -2584,3 +2584,41 @@
   margin-block: -8px;
   margin-inline-start: 4px;
 }
+
+/*
+ * The button that opens a table's row is Explorer's plus and minus box, two pixels larger than the
+ * tree view's and with a push button's face. The box is the whole button: no frame rises around it.
+ */
+[data-theme='windows-xp'] [data-slot='data-table-toggle-icon'] {
+  box-sizing: border-box;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--tree-line);
+  border-radius: 2px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 7px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 7px no-repeat,
+    var(--control-face);
+  color: var(--foreground);
+
+  & * {
+    display: none;
+  }
+
+  [aria-expanded='true'] > & {
+    background:
+      linear-gradient(currentColor, currentColor) center / 7px 1px no-repeat,
+      var(--control-face);
+  }
+
+  :hover > & {
+    border-color: var(--foreground);
+  }
+}
+
+[data-theme='windows-xp']
+  [data-slot='button']:has(> [data-slot='data-table-toggle-icon']):not(:disabled):is(:hover, :active) {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}

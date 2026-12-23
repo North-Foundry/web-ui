@@ -2802,3 +2802,41 @@
   margin-block: -8px;
   margin-inline-start: 4px;
 }
+
+/*
+ * The button that opens a table's row is the tree view's plus and minus box, four pixels larger. The
+ * box is the whole button: no pill rises around it.
+ */
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='data-table-toggle-icon'] {
+  box-sizing: border-box;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--tree-box-edge);
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--tree-sign), var(--tree-sign)) center / 7px 1px no-repeat,
+    linear-gradient(var(--tree-sign), var(--tree-sign)) center / 1px 7px no-repeat,
+    var(--tree-box);
+  color: var(--foreground);
+
+  & * {
+    display: none;
+  }
+
+  [aria-expanded='true'] > & {
+    background:
+      linear-gradient(var(--tree-sign), var(--tree-sign)) center / 7px 1px no-repeat,
+      var(--tree-box);
+  }
+
+  :hover > & {
+    border-color: var(--menu-highlight-edge);
+  }
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='button']:has(> [data-slot='data-table-toggle-icon']):not(:disabled):is(:hover, :active) {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}

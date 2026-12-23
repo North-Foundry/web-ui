@@ -2393,3 +2393,51 @@
     opacity: 1;
   }
 }
+
+/*
+ * The button that opens a table's row is a small black key. The key of an open row stays down with
+ * the amber lamp on behind its sign.
+ */
+[data-theme='kitt'] [data-slot='data-table-toggle-icon'] {
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--plastic-edge);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--kt-key);
+  color: var(--plastic-ink);
+  box-shadow: var(--kt-key-shadow);
+
+  & svg {
+    width: 12px;
+    height: 12px;
+    stroke-width: 3.5;
+  }
+
+  :hover > & {
+    border-color: var(--plastic-rim);
+    background: var(--kt-key-hover);
+    color: var(--plastic-ink-bright);
+  }
+
+  :active > & {
+    background: var(--kt-key-down);
+    box-shadow: var(--kt-key-down-shadow);
+  }
+
+  [aria-expanded='true'] > & {
+    border-color: color-mix(in oklab, var(--lamp-amber) 85%, var(--lamp-amber-deep));
+    background: linear-gradient(180deg, var(--lamp-amber-dark), var(--lamp-amber-deep));
+    color: var(--lamp-amber-bright);
+    box-shadow:
+      inset 0 0 8px color-mix(in oklab, var(--lamp-amber) 50%, transparent),
+      var(--kt-key-down-shadow);
+  }
+}
+
+[data-theme='kitt']
+  [data-slot='button'][data-variant='ghost']:has(> [data-slot='data-table-toggle-icon']):not(:disabled):is(:hover, :active) {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}

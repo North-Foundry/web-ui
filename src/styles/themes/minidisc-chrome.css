@@ -2074,3 +2074,40 @@
 [data-theme='minidisc'] :is([data-slot='table-caption'], [data-slot='table-empty']) {
   color: var(--foreground);
 }
+
+/*
+ * The button that opens a table's row is a small transport key, which stays down while the row is
+ * open.
+ */
+[data-theme='minidisc'] [data-slot='data-table-toggle-icon'] {
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--metal-edge);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--md-brush), var(--md-key);
+  color: var(--metal-ink);
+  box-shadow: var(--md-key-shadow);
+
+  & svg {
+    width: 12px;
+    height: 12px;
+    stroke-width: 4;
+  }
+
+  :hover > & {
+    background: var(--md-sheen), var(--md-brush), var(--md-key);
+  }
+
+  :is(:active, [aria-expanded='true']) > & {
+    background: var(--md-brush), var(--md-key-down);
+    box-shadow: var(--md-key-down-shadow);
+  }
+}
+
+[data-theme='minidisc']
+  [data-slot='button']:has(> [data-slot='data-table-toggle-icon']):not(:disabled):is(:hover, :active) {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}

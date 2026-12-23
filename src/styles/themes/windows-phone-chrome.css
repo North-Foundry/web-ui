@@ -1676,3 +1676,35 @@
 [data-theme='windows-phone'] [data-slot='table-row'][data-state='selected'] {
   background: color-mix(in oklab, var(--selection) 45%, transparent);
 }
+
+/*
+ * The button that opens a table's row is one of the application bar's: a sign in a ring, filled while
+ * pressed.
+ */
+[data-theme='windows-phone'] [data-slot='data-table-toggle-icon'] {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  color: var(--foreground);
+
+  & svg {
+    width: 12px;
+    height: 12px;
+    stroke-width: 3;
+  }
+
+  :active > & {
+    border-color: var(--control-pressed);
+    background: var(--control-pressed);
+    color: var(--control-pressed-foreground);
+  }
+}
+
+[data-theme='windows-phone']
+  [data-slot='button']:has(> [data-slot='data-table-toggle-icon']):not(:disabled):is(:hover, :active) {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}

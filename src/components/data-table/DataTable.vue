@@ -4,18 +4,27 @@
  * a `load` function that fetches them; either way the sorting and the paging are done here
  * or, with `mode="server"`, by the backend that receives them.
  *
+ * In a narrow place, with `compact-below`, a row keeps a few columns and opens to list the others.
+ *
  * Presenters are named slots: `cell-<id>` draws the cells of a column and `head-<id>` its heading.
  * Classes and other attributes go to the table.
  *
  * The table has no words of its own: it hands message codes to `translate`, or to the translator
  * given once with `provideUiI18n`.
  */
-import { ArrowDownWideNarrow, ArrowUpDown, ArrowUpNarrowWide, ChevronDown } from '@lucide/vue';
+import { ArrowDownWideNarrow, ArrowUpDown, ArrowUpNarrowWide, ChevronDown, Minus, Plus } from '@lucide/vue';
+import { useResizeObserver } from '@vueuse/core';
 import { SelectTrigger } from 'reka-ui';
 import { computed, type HTMLAttributes, onMounted, ref, shallowRef, useId, useTemplateRef, watch } from 'vue';
 
 import { MessageError, type Translate, useUiI18n } from '../../lib/i18n';
 import { Button } from '../button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '../dropdown-menu';
 import { Pagination } from '../pagination';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel } from '../select';
 import { Spinner } from '../spinner';
@@ -32,12 +41,16 @@ import {
   TableRowHeader,
 } from '../table';
 import { useDataTableRows } from './composables/useDataTableRows';
+import { splitColumns } from './core/compact';
+import { formatValue } from './core/format';
 import type { DataTableMessageCode, DataTableMessages } from './core/messages';
 import {
   type DataTableAccessor,
   type DataTableCellScope,
   type DataTableColumn,
+  type DataTableDetailsScope,
   type DataTableExposed,
+  type DataTableFooterScope,
   type DataTableHeadScope,
   type DataTableLoad,
   type DataTableMode,
@@ -50,16 +63,28 @@ import {
   type SortState,
 } from './core/model';
 import { resizePage } from './core/page';
+import { slide } from './core/slide';
 import { completeSort, nextSort, readSort } from './core/sort';
 import {
+  dataTableDetailClasses,
+  dataTableDetailsClasses,
+  dataTableDetailsRowClasses,
   dataTablePageSizeListClasses,
-  dataTableRangeClasses,
   dataTablePaginationClasses,
+  dataTableRangeClasses,
+  dataTableRowClasses,
   dataTableSortActiveClasses,
   dataTableSortClasses,
+  dataTableSortedByClasses,
   dataTableSortIdleClasses,
+  dataTableSortItemStateClasses,
   dataTableSortPositionClasses,
+  dataTableToggleCellClasses,
+  dataTableToggleClasses,
+  dataTableToggleIconClasses,
+  dataTableToolbarClasses,
 } from './DataTable';
+import DataTableValue from './DataTableValue.vue';
 
 defineOptions({ inheritAttrs: false });
 
@@ -104,6 +129,12 @@ const props = defineProps<{
   loading?: boolean;
   caption?: string;
   /**
+   * The width in pixels, of the table and not of the screen, under which it becomes compact: a row
+   * keeps its `visible` columns and opens to show the others. `Infinity` keeps it compact; left out,
+   * it never is.
+   */
+  compactBelow?: number;
+  /**
    * The language that text is sorted, and dates are written, in; the provided one when left out.
    */
   locale?: string;
@@ -125,6 +156,11 @@ const sort = defineModel<SortState>('sort', { default: () => ({}) });
  */
 const page = defineModel<PageState>('page');
 
+/**
+ * The keys of the rows opened in a compact table. A change of page closes them.
+ */
+const expanded = defineModel<readonly PropertyKey[]>('expanded', { default: () => [] });
+
 const slots = defineSlots<{
   /**
    * Presenter of a column's cells.
@@ -135,9 +171,13 @@ const slots = defineSlots<{
    */
   [name: `head-${string}`]: ((scope: DataTableHeadScope<T>) => unknown) | undefined;
   /**
-   * Rows of the foot, such as totals. `items` holds the rows shown, so only those of the page.
+   * Rows of the foot, such as totals.
    */
-  footer?: (scope: { items: readonly T[] }) => unknown;
+  footer?: (scope: DataTableFooterScope<T>) => unknown;
+  /**
+   * Presenter of what an opened row of a compact table shows, instead of its `details` columns.
+   */
+  details?: (scope: DataTableDetailsScope<T>) => unknown;
   /**
    * Shown while the first rows are on their way.
    */
@@ -160,6 +200,7 @@ const root = useTemplateRef<HTMLDivElement>('root');
 const hintId = useId();
 const sizeId = useId();
 const rangeId = useId();
+const detailsId = useId();
 const { translate, locale } = useUiI18n({
   translate: () => props.translate,
   locale: () => props.locale,
@@ -219,6 +260,69 @@ const headings = computed(() =>
     };
   }),
 );
+
+/**
+ * The table's width, unknown until it is on a page. A hidden table keeps the last one, so it does
+ * not change shape when it comes back.
+ */
+const width = ref<number>();
+useResizeObserver(root, ([entry]) => {
+  if (entry && entry.contentRect.width > 0) {
+    width.value = entry.contentRect.width;
+  }
+});
+
+const compact = computed(() => {
+  const limit = props.compactBelow;
+  if (limit === undefined) {
+    return false;
+  }
+  return limit === Infinity || (width.value !== undefined && width.value < limit);
+});
+
+/**
+ * The columns in the rows and those in their details; all in the rows unless compact.
+ */
+const shownColumns = computed(() =>
+  compact.value ? splitColumns(props.columns) : { visible: props.columns, details: [] },
+);
+const shownHeadings = computed(() =>
+  headings.value.filter(({ column }) => shownColumns.value.visible.includes(column)),
+);
+
+/**
+ * Whether rows open: something waits in their details, or a presenter draws them.
+ */
+const hasDetails = computed(
+  () => compact.value && (shownColumns.value.details.length > 0 || !!slots.details),
+);
+
+/**
+ * How many cells a row has.
+ */
+const span = computed(() => shownColumns.value.visible.length + Number(hasDetails.value));
+
+/**
+ * The columns of the sort menu. A compact table needs it when a column that sorts has no heading to
+ * press, or when several can sort, which takes a Shift key that phones do not have.
+ */
+const menuHeadings = computed(() => {
+  const sortable = headings.value.filter(({ column }) => column.sortable);
+  const isReachable = sortable.every(({ column }) => shownColumns.value.visible.includes(column));
+  return compact.value && (props.multiSort || !isReachable) ? sortable : [];
+});
+
+/**
+ * What the button of the sort menu says: the first column of the sort and how many follow it.
+ */
+const sortedBy = computed(() => {
+  const first = headings.value.find(({ position }) => position === 1);
+  if (!first) {
+    return '';
+  }
+  const others = rules.value.length - 1;
+  return others > 0 ? `${first.header} +${others}` : first.header;
+});
 
 const announcement = ref('');
 /**
@@ -400,14 +504,50 @@ function rowKey(item: T): PropertyKey {
 }
 
 /**
- * Writes a value for a column without a presenter.
+ * Whether a row of a compact table shows its details.
  */
-function formatValue(value: unknown): string {
-  if (value instanceof Date) {
-    return new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium' }).format(value);
-  }
-  return String(value);
+function isOpen(item: T): boolean {
+  return hasDetails.value && expanded.value.includes(rowKey(item));
 }
+
+/**
+ * Opens a row, or closes it, leaving the others as they are.
+ */
+function toggleRow(item: T): void {
+  const key = rowKey(item);
+  expanded.value = expanded.value.includes(key)
+    ? expanded.value.filter((other) => other !== key)
+    : [...expanded.value, key];
+}
+
+/**
+ * Slides the details of a row open or shut. A table row cannot change height smoothly, so what moves
+ * is the box inside its only cell.
+ */
+function slideDetails(row: Element, towards: 'open' | 'shut', done: () => void): void {
+  slide(row.querySelector<HTMLElement>(':scope > td > div')!, towards, done);
+}
+
+/**
+ * Names a row by the value of its `rowHeader` column, or of the first one.
+ */
+function describeRow(item: T): string {
+  const column = props.columns.find(({ rowHeader }) => rowHeader) ?? props.columns[0];
+  const value = column && readColumn(item, column);
+  return isEmptyValue(value) ? say('dataTable.noValue') : formatValue(value, locale.value);
+}
+
+/**
+ * Closes the rows of the page left behind.
+ */
+watch(
+  () => [askedPage.value?.number, askedPage.value?.size].join(),
+  () => {
+    if (expanded.value.length > 0) {
+      expanded.value = [];
+    }
+  },
+);
 
 /**
  * Loads again after an error. The control that asked for it goes away with the message, so focus
@@ -425,12 +565,58 @@ defineExpose<DataTableExposed>({ reload });
 
 <template>
   <div ref="root" data-slot="data-table" tabindex="-1" class="w-full outline-none">
+    <div v-if="menuHeadings.length > 0" :class="dataTableToolbarClasses">
+      <DropdownMenu>
+        <DropdownMenuTrigger as-child>
+          <Button type="button" variant="ghost" size="sm" data-slot="button">
+            <component :is="sortIcon(rules[0]?.direction)" aria-hidden="true" />
+            {{ say('dataTable.sort') }}
+            <span v-if="sortedBy" :class="dataTableSortedByClasses">{{ sortedBy }}</span>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem
+            v-for="{ column, header, direction, position } in menuHeadings"
+            :key="column.id"
+            @select.prevent="toggleSort(column, true)"
+          >
+            {{ header }}
+            <span :class="dataTableSortItemStateClasses">
+              <template v-if="direction">
+                <span
+                  v-if="rules.length > 1"
+                  aria-hidden="true"
+                  :class="dataTableSortPositionClasses"
+                >
+                  {{ position }}
+                </span>
+                <span class="sr-only">
+                  {{
+                    direction === 'asc'
+                      ? say('dataTable.positionAscending', { position })
+                      : say('dataTable.positionDescending', { position })
+                  }}
+                </span>
+              </template>
+              <component
+                :is="sortIcon(direction)"
+                aria-hidden="true"
+                :class="direction ? dataTableSortActiveClasses : dataTableSortIdleClasses"
+              />
+            </span>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
     <Table v-bind="$attrs" :aria-busy="busy || undefined" :class="props.class">
       <TableCaption v-if="props.caption">{{ props.caption }}</TableCaption>
       <TableHeader>
         <TableRow>
+          <TableHead v-if="hasDetails" :class="dataTableToggleCellClasses">
+            <span class="sr-only">{{ say('dataTable.details') }}</span>
+          </TableHead>
           <TableHead
-            v-for="{ column, header, direction, position, ariaSort } in headings"
+            v-for="{ column, header, direction, position, ariaSort } in shownHeadings"
             :key="column.id"
             :numeric="column.numeric"
             :aria-sort="ariaSort"
@@ -485,7 +671,7 @@ defineExpose<DataTableExposed>({ reload });
         </TableRow>
       </TableHeader>
       <TableBody :class="busy && rows.length > 0 ? 'opacity-60' : undefined">
-        <TableEmpty v-if="status === 'error'" :colspan="props.columns.length">
+        <TableEmpty v-if="status === 'error'" :colspan="span">
           <div role="alert">
             <slot name="error" :error="error" :retry="retry">
               <p>{{ describeError(error) }}</p>
@@ -495,39 +681,104 @@ defineExpose<DataTableExposed>({ reload });
             </slot>
           </div>
         </TableEmpty>
-        <TableEmpty v-else-if="rows.length === 0" :colspan="props.columns.length">
+        <TableEmpty v-else-if="rows.length === 0" :colspan="span">
           <slot v-if="busy" name="loading">
             <Spinner :label="say('dataTable.loading')" />
           </slot>
           <slot v-else name="empty">{{ say('dataTable.empty') }}</slot>
         </TableEmpty>
         <template v-else>
-          <TableRow v-for="(item, index) in rows" :key="rowKey(item)">
-            <component
-              :is="column.rowHeader ? TableRowHeader : TableCell"
-              v-for="column in props.columns"
-              :key="column.id"
-              v-bind="column.rowHeader ? {} : { numeric: column.numeric }"
-            >
-              <slot
-                :name="`cell-${column.id}`"
-                :item="item"
-                :value="readColumn(item, column)"
-                :column="column"
-                :index="index"
+          <template v-for="(item, index) in rows" :key="rowKey(item)">
+            <TableRow :class="dataTableRowClasses">
+              <TableCell v-if="hasDetails" :class="dataTableToggleCellClasses">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  :aria-expanded="isOpen(item)"
+                  :aria-controls="isOpen(item) ? `${detailsId}-${index}` : undefined"
+                  :aria-label="say('dataTable.detailsOf', { row: describeRow(item) })"
+                  :class="dataTableToggleClasses"
+                  @click="toggleRow(item)"
+                >
+                  <span
+                    aria-hidden="true"
+                    data-slot="data-table-toggle-icon"
+                    :class="dataTableToggleIconClasses"
+                  >
+                    <component :is="isOpen(item) ? Minus : Plus" />
+                  </span>
+                </Button>
+              </TableCell>
+              <component
+                :is="column.rowHeader ? TableRowHeader : TableCell"
+                v-for="column in shownColumns.visible"
+                :key="column.id"
+                v-bind="column.rowHeader ? {} : { numeric: column.numeric }"
               >
-                <template v-if="isEmptyValue(readColumn(item, column))">
-                  <span aria-hidden="true" class="text-muted-foreground">—</span>
-                  <span class="sr-only">{{ say('dataTable.noValue') }}</span>
-                </template>
-                <template v-else>{{ formatValue(readColumn(item, column)) }}</template>
-              </slot>
-            </component>
-          </TableRow>
+                <slot
+                  :name="`cell-${column.id}`"
+                  :item="item"
+                  :value="readColumn(item, column)"
+                  :column="column"
+                  :index="index"
+                >
+                  <DataTableValue
+                    :value="readColumn(item, column)"
+                    :locale="locale"
+                    :empty-label="say('dataTable.noValue')"
+                  />
+                </slot>
+              </component>
+            </TableRow>
+            <Transition
+              :css="false"
+              @enter="(row, done) => slideDetails(row, 'open', done)"
+              @leave="(row, done) => (rows.includes(item) ? slideDetails(row, 'shut', done) : done())"
+            >
+              <TableRow
+                v-if="isOpen(item)"
+                :id="`${detailsId}-${index}`"
+                data-slot="data-table-details"
+                :class="dataTableDetailsRowClasses"
+              >
+                <TableCell :colspan="span" class="h-0 p-0">
+                  <div>
+                    <slot name="details" :item="item" :columns="shownColumns.details" :index="index">
+                      <dl :class="dataTableDetailsClasses">
+                        <div
+                          v-for="column in shownColumns.details"
+                          :key="column.id"
+                          :class="dataTableDetailClasses"
+                        >
+                          <dt>{{ readHeader(column) }}</dt>
+                          <dd :class="column.numeric && 'tabular-nums'">
+                            <slot
+                              :name="`cell-${column.id}`"
+                              :item="item"
+                              :value="readColumn(item, column)"
+                              :column="column"
+                              :index="index"
+                            >
+                              <DataTableValue
+                                :value="readColumn(item, column)"
+                                :locale="locale"
+                                :empty-label="say('dataTable.noValue')"
+                              />
+                            </slot>
+                          </dd>
+                        </div>
+                      </dl>
+                    </slot>
+                  </div>
+                </TableCell>
+              </TableRow>
+            </Transition>
+          </template>
         </template>
       </TableBody>
       <TableFooter v-if="slots.footer && rows.length > 0">
-        <slot name="footer" :items="rows" />
+        <slot name="footer" :items="rows" :compact="compact" :span="span" />
       </TableFooter>
     </Table>
     <slot

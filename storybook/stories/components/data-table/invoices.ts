@@ -33,18 +33,31 @@ export const invoices: readonly Invoice[] = [
 const urgency = ['Late', 'Due', 'Paid'];
 
 /**
- * The columns: the status sorts by urgency, and the amount starts from the largest.
+ * The columns: the status sorts by urgency, and the amount starts from the largest. A compact table
+ * keeps the customer and the amount in the row.
  */
 export const columns = defineColumns<Invoice>([
-  { id: 'id', header: 'Invoice', rowHeader: true, sortable: true },
-  { id: 'customer', header: 'Customer', value: (invoice) => invoice.customer.name, sortable: true },
+  { id: 'id', header: 'Invoice', rowHeader: true, sortable: true, compact: 'details' },
+  {
+    id: 'customer',
+    header: 'Customer',
+    value: (invoice) => invoice.customer.name,
+    sortable: true,
+    compact: 'visible',
+  },
   {
     id: 'status',
     header: 'Status',
     sortable: { compare: (a, b) => urgency.indexOf(a.status) - urgency.indexOf(b.status) },
   },
   { id: 'due', header: 'Due date', sortable: true },
-  { id: 'amount', header: 'Amount', numeric: true, sortable: { first: 'desc' } },
+  {
+    id: 'amount',
+    header: 'Amount',
+    numeric: true,
+    sortable: { first: 'desc' },
+    compact: 'visible',
+  },
 ]);
 
 const euros = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });

@@ -1969,3 +1969,19 @@
 [data-theme='pocket-89'] [data-slot='table-row'] {
   transition: none;
 }
+
+/* The button that opens a table's row is the menus' cursor, pointing down once the row is open. */
+[data-theme='pocket-89'] [data-slot='data-table-toggle-icon'] {
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: var(--pk-cursor) center / 8px 14px no-repeat;
+
+  & * {
+    display: none;
+  }
+
+  [aria-expanded='true'] > & {
+    mask: var(--pk-down) center / 14px 8px no-repeat;
+  }
+}

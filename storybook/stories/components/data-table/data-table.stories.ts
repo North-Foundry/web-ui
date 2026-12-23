@@ -1,7 +1,7 @@
 /**
  * Stories for the data table: rows sorted in the browser and by a backend, by one column or
- * several, pages cut in the browser and by a backend, presenters that draw the cells and headings of a column, and the table's messages in two
- * languages.
+ * several, pages cut in the browser and by a backend, rows that open in a narrow place, presenters
+ * that draw the cells and headings of a column, and the table's messages in two languages.
  */
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { computed, ref } from 'vue';
@@ -173,7 +173,7 @@ export const ServerSort: Story = {
           item-key="id"
           caption="Invoices, sorted by the backend"
         >${presenters}</DataTable>
-        <pre class="mono rounded-md bg-code p-3 text-caption text-code-foreground">load({ sort: {{ JSON.stringify(received, null, 2) }} })</pre>
+        <pre class="mono wrap-anywhere whitespace-pre-wrap rounded-md bg-code p-3 text-caption text-code-foreground">load({ sort: {{ JSON.stringify(received, null, 2) }} })</pre>
       </div>
     `,
   }),
@@ -218,6 +218,7 @@ export const ClientPages: Story = {
         <DataTable
           v-model:sort="none"
           v-model:page="page"
+          :compact-below="560"
           :page-sizes="[5, 10, 20, 50]"
           :columns="columns"
           :items="manyInvoices"
@@ -256,13 +257,14 @@ export const ServerPages: Story = {
           v-model:sort="sort"
           v-model:page="page"
           multi-sort
+          :compact-below="560"
           :page-sizes="[5, 10, 20, 50]"
           :columns="columns"
           :load="load"
           item-key="id"
           aria-label="Invoices"
         >${presenters}</DataTable>
-        <pre class="mono rounded-md bg-code p-3 text-caption text-code-foreground">call {{ calls }}
+        <pre class="mono wrap-anywhere whitespace-pre-wrap rounded-md bg-code p-3 text-caption text-code-foreground">call {{ calls }}
 page: {{ JSON.stringify(received?.page) }}
 sort: {{ JSON.stringify(received?.sort) }}</pre>
       </div>
@@ -298,6 +300,59 @@ export const OpenEndedPages: Story = {
           item-key="id"
           aria-label="Invoices"
         >${presenters}</DataTable>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * The table in a narrow place, such as a phone: a row keeps two columns and its plus lists the
+ * others under it. The second table draws its own details, with an action.
+ */
+export const Compact: Story = {
+  render: () => ({
+    components,
+    /**
+     * Starts with the first row open.
+     */
+    setup() {
+      return {
+        ...setup(),
+        expanded: ref<readonly PropertyKey[]>(['NF-102']),
+        manyInvoices,
+        page: ref<PageState>({ number: 1, size: 5 }),
+      };
+    },
+    template: `
+      <div class="flex w-90 max-w-[calc(100vw-2rem)] flex-col gap-12">
+        <DataTable
+          v-model:sort="sort"
+          v-model:page="page"
+          v-model:expanded="expanded"
+          multi-sort
+          :compact-below="560"
+          :page-sizes="[5, 10, 20, 50]"
+          :columns="columns"
+          :items="manyInvoices"
+          item-key="id"
+          aria-label="Invoices"
+        >${presenters}</DataTable>
+        <DataTable
+          v-model:sort="none"
+          :compact-below="560"
+          :columns="columns"
+          :items="invoices.slice(0, 3)"
+          item-key="id"
+          caption="With its own details"
+        >
+          ${presenters}
+          <template #details="{ item }">
+            <div class="flex items-center justify-between gap-4 ps-14 pe-3 pb-3">
+              Invoice {{ item.id }}
+              <Button variant="outline" size="sm" :aria-label="'Open invoice ' + item.id">Open</Button>
+            </div>
+          </template>
+        </DataTable>
       </div>
     `,
   }),

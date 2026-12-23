@@ -63,6 +63,18 @@ export interface DataTableMessages {
    * Names the choice of how many rows a page has.
    */
   'dataTable.pageSize': Record<never, never>;
+  /**
+   * Heads the column of buttons that open the rows of a compact table.
+   */
+  'dataTable.details': Record<never, never>;
+  /**
+   * Names one of those buttons after its row.
+   */
+  'dataTable.detailsOf': { row: string };
+  /**
+   * The button that lists the columns to sort by in a compact table.
+   */
+  'dataTable.sort': Record<never, never>;
 }
 
 /**
