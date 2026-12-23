@@ -1998,3 +1998,29 @@
     mask: var(--pk-down) center / 14px 8px no-repeat;
   }
 }
+
+/**
+ * The marks of a stepper are square: a curve this small has no pixels to be drawn with.
+ */
+[data-theme='pocket-89'] [data-slot='stepper-indicator'] {
+  border-radius: 0;
+}
+
+/**
+ * The accent is the colour of every line here, so the way still to go is dotted.
+ */
+[data-theme='pocket-89'] [data-slot='stepper-separator']:not([data-state='completed']) {
+  background: repeating-linear-gradient(
+    to right,
+    var(--pocket-ink) 0 2px,
+    transparent 2px 6px
+  );
+
+  &[data-orientation='vertical'] {
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--pocket-ink) 0 2px,
+      transparent 2px 6px
+    );
+  }
+}

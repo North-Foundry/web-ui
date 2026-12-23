@@ -1719,3 +1719,20 @@
   [data-slot='data-table-filter-icon'] {
   color: inherit;
 }
+
+/**
+ * The accent is too dark to read on black as a thin tick, so a step that is done has it in ink.
+ */
+[data-theme='windows-phone'] [data-slot='stepper-item'][data-state='completed'] [data-slot='stepper-indicator'] {
+  color: var(--foreground);
+}
+
+/**
+ * The muted grey is a little pale for small text on paper.
+ */
+[data-theme='windows-phone'] [data-slot='stepper-item'] {
+  &[data-state='inactive'] :is([data-slot='stepper-indicator'], [data-slot='stepper-title']),
+  [data-slot='stepper-description'] {
+    color: color-mix(in oklab, var(--foreground) 75%, transparent);
+  }
+}

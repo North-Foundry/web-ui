@@ -2498,3 +2498,25 @@
   background: none;
   box-shadow: none;
 }
+
+/**
+ * The marks of a stepper are square, as nothing here is round but a radio button.
+ */
+[data-theme='windows-98'] [data-slot='stepper-indicator'] {
+  border-radius: 0;
+}
+
+/**
+ * Small numbers and titles need more contrast than the accent and the muted grey give here.
+ */
+[data-theme='windows-98'] [data-slot='stepper-item'] {
+  &[data-state='active'] [data-slot='stepper-indicator'] {
+    border-color: color-mix(in oklab, var(--primary) 85%, black);
+    background: color-mix(in oklab, var(--primary) 85%, black);
+  }
+
+  &[data-state='inactive'] :is([data-slot='stepper-indicator'], [data-slot='stepper-title']),
+  [data-slot='stepper-description'] {
+    color: color-mix(in oklab, var(--foreground) 80%, transparent);
+  }
+}

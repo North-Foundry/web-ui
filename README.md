@@ -40,6 +40,7 @@ Shared UI components for North Foundry frontends.
 - [Separator](src/components/separator/) — A line that divides blocks of content or items in a row.
 - [Slider](src/components/slider/) — Controls for picking a value or a range by dragging along a track.
 - [Spinner](src/components/spinner/) — A busy indicator for work whose length is unknown.
+- [Stepper](src/components/stepper/) — The steps of a longer task, showing which are done and which is current.
 - [Switch](src/components/switch/) — Controls for turning settings on or off.
 - [Table](src/components/table/) — Rows and columns of data under a head, with a foot for totals.
 - [Tabs](src/components/tabs/) — Panels shown one at a time, chosen from a row of tabs.

@@ -2278,3 +2278,39 @@
 [data-theme='system'] [data-slot='button']:has(> [data-slot='data-table-toggle-icon']):not(:active) {
   color: var(--foreground);
 }
+
+/**
+ * The marks of a stepper are square, like the other frames.
+ */
+[data-theme='system'] [data-slot='stepper-indicator'] {
+  border-radius: 0;
+}
+
+/**
+ * The accent is the colour of every line here, so the way still to go is dotted.
+ */
+[data-theme='system'] [data-slot='stepper-separator']:not([data-state='completed']) {
+  background: repeating-linear-gradient(
+    to right,
+    var(--foreground) 0 2px,
+    transparent 2px 6px
+  );
+
+  &[data-orientation='vertical'] {
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--foreground) 0 2px,
+      transparent 2px 6px
+    );
+  }
+}
+
+/**
+ * The muted grey is too pale for small text on paper, so all of a stepper is in ink.
+ */
+[data-theme='system'] [data-slot='stepper-item'] {
+  &[data-state='inactive'] :is([data-slot='stepper-indicator'], [data-slot='stepper-title']),
+  [data-slot='stepper-description'] {
+    color: var(--foreground);
+  }
+}
