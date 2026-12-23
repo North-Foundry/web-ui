@@ -5,6 +5,7 @@ import {
   Badge,
   Button,
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -314,65 +315,67 @@ function saveEntry(): void {
           <DialogDescription>It is dated today, {{ TODAY }}.</DialogDescription>
         </DialogHeader>
 
-        <form id="ledgerline-entry" @submit.prevent="saveEntry">
-          <FieldGroup>
-            <Field>
-              <FieldLabel for="ledgerline-title">What for</FieldLabel>
-              <Input
-                id="ledgerline-title"
-                v-model="title"
-                placeholder="Client invoice 042"
-                :aria-invalid="titleMissing"
-              />
-              <FieldError v-if="titleMissing">Say what the entry is for.</FieldError>
-            </Field>
-
-            <RadioGroup v-model="kind" aria-label="Kind of entry" class="flex gap-6">
-              <Field orientation="horizontal" class="w-auto">
-                <RadioGroupItem id="ledgerline-expense" value="expense" />
-                <FieldLabel for="ledgerline-expense">Expense</FieldLabel>
-              </Field>
-              <Field orientation="horizontal" class="w-auto">
-                <RadioGroupItem id="ledgerline-income" value="income" />
-                <FieldLabel for="ledgerline-income">Income</FieldLabel>
-              </Field>
-            </RadioGroup>
-
-            <div class="grid gap-4 sm:grid-cols-2">
+        <DialogBody>
+          <form id="ledgerline-entry" @submit.prevent="saveEntry">
+            <FieldGroup>
               <Field>
-                <FieldLabel for="ledgerline-amount">Amount</FieldLabel>
-                <NumberField
-                  id="ledgerline-amount"
-                  v-model="amount"
-                  :min="0"
-                  :step-snapping="false"
-                  :format-options="{ style: 'currency', currency: 'EUR' }"
-                  locale="en-IE"
-                >
-                  <NumberFieldContent>
-                    <NumberFieldDecrement />
-                    <NumberFieldInput :aria-invalid="amountMissing" />
-                    <NumberFieldIncrement />
-                  </NumberFieldContent>
-                </NumberField>
-                <FieldError v-if="amountMissing">Enter an amount above zero.</FieldError>
+                <FieldLabel for="ledgerline-title">What for</FieldLabel>
+                <Input
+                  id="ledgerline-title"
+                  v-model="title"
+                  placeholder="Client invoice 042"
+                  :aria-invalid="titleMissing"
+                />
+                <FieldError v-if="titleMissing">Say what the entry is for.</FieldError>
               </Field>
-              <Field>
-                <FieldLabel id="ledgerline-category">Category</FieldLabel>
-                <Select v-model="category">
-                  <SelectTrigger class="w-full" aria-labelledby="ledgerline-category">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem v-for="item in CATEGORIES" :key="item" :value="item">
-                      {{ item }}
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-              </Field>
-            </div>
-          </FieldGroup>
-        </form>
+
+              <RadioGroup v-model="kind" aria-label="Kind of entry" class="flex gap-6">
+                <Field orientation="horizontal" class="w-auto">
+                  <RadioGroupItem id="ledgerline-expense" value="expense" />
+                  <FieldLabel for="ledgerline-expense">Expense</FieldLabel>
+                </Field>
+                <Field orientation="horizontal" class="w-auto">
+                  <RadioGroupItem id="ledgerline-income" value="income" />
+                  <FieldLabel for="ledgerline-income">Income</FieldLabel>
+                </Field>
+              </RadioGroup>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <Field>
+                  <FieldLabel for="ledgerline-amount">Amount</FieldLabel>
+                  <NumberField
+                    id="ledgerline-amount"
+                    v-model="amount"
+                    :min="0"
+                    :step-snapping="false"
+                    :format-options="{ style: 'currency', currency: 'EUR' }"
+                    locale="en-IE"
+                  >
+                    <NumberFieldContent>
+                      <NumberFieldDecrement />
+                      <NumberFieldInput :aria-invalid="amountMissing" />
+                      <NumberFieldIncrement />
+                    </NumberFieldContent>
+                  </NumberField>
+                  <FieldError v-if="amountMissing">Enter an amount above zero.</FieldError>
+                </Field>
+                <Field>
+                  <FieldLabel id="ledgerline-category">Category</FieldLabel>
+                  <Select v-model="category">
+                    <SelectTrigger class="w-full" aria-labelledby="ledgerline-category">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem v-for="item in CATEGORIES" :key="item" :value="item">
+                        {{ item }}
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                </Field>
+              </div>
+            </FieldGroup>
+          </form>
+        </DialogBody>
 
         <DialogFooter>
           <Button variant="outline" @click="adding = false">Cancel</Button>

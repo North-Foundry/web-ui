@@ -97,7 +97,7 @@ test('a submenu title ends with its arrow and an item with its shortcut', async 
 
 test('every framed theme draws the panel of its menus', () => {
   const themes = `${root}src/styles/themes/`;
-  const chromes = readdirSync(themes).filter((file) => file.endsWith('-chrome.css'));
+  const chromes = readdirSync(themes).filter((file) => /(?<!north-foundry)-chrome\.css$/.test(file));
   for (const file of chromes) {
     // Windows 7 is drawn by the Vista chrome.
     if (file === 'windows-7-chrome.css') {

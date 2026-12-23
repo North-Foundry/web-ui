@@ -100,7 +100,7 @@ test('the icon slot replaces the chevron', async () => {
 
 test('every framed theme draws its own accordion', () => {
   const themes = `${root}src/styles/themes/`;
-  const chromes = readdirSync(themes).filter((file) => file.endsWith('-chrome.css'));
+  const chromes = readdirSync(themes).filter((file) => /(?<!north-foundry)-chrome\.css$/.test(file));
   for (const file of chromes) {
     // Windows 7 is drawn by the Vista chrome.
     if (file === 'windows-7-chrome.css') {

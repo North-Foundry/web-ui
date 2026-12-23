@@ -74,7 +74,7 @@ test('text can be the label of a field', async () => {
 
 test('every framed theme styles the text of a group', () => {
   const themes = `${root}src/styles/themes/`;
-  const chromes = readdirSync(themes).filter((file) => file.endsWith('-chrome.css'));
+  const chromes = readdirSync(themes).filter((file) => /(?<!north-foundry)-chrome\.css$/.test(file));
   for (const file of chromes) {
     // Windows 7 is drawn by the Vista chrome.
     if (file === 'windows-7-chrome.css') {

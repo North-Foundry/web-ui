@@ -4,6 +4,8 @@
  * class, so a dialog opened from a `.paper` band opens on paper. The panel shares the alert
  * dialog's surface and adds a close button in its corner; pass `:show-close-button="false"` to
  * leave it out. Unlike an alert dialog, a click on the backdrop or Escape closes it.
+ *
+ * Put the content in a `DialogBody` to keep the title and the buttons in view while it scrolls.
  */
 import { X } from '@lucide/vue';
 import { reactiveOmit } from '@vueuse/core';
@@ -24,7 +26,11 @@ import {
   alertDialogContentClasses,
   alertDialogOverlayClasses,
 } from '../alert-dialog/AlertDialogContent';
-import { dialogCloseButtonClasses } from './DialogContent';
+import {
+  type DialogContentVariants,
+  dialogCloseButtonClasses,
+  dialogContentVariants,
+} from './DialogContent';
 
 defineOptions({
   inheritAttrs: false,
@@ -36,6 +42,14 @@ const props = withDefaults(
       class?: HTMLAttributes['class'];
       showCloseButton?: boolean;
       closeLabel?: string;
+      /**
+       * How wide the dialog can get: `sm`, `default`, `lg` or `xl`.
+       */
+      size?: DialogContentVariants['size'];
+      /**
+       * Makes the dialog as tall as the screen, less a margin, whatever it holds.
+       */
+      fullHeight?: boolean;
     }
   >(),
   {
@@ -45,7 +59,14 @@ const props = withDefaults(
 );
 const emits = defineEmits<DialogContentEmits>();
 
-const delegatedProps = reactiveOmit(props, 'class', 'showCloseButton', 'closeLabel');
+const delegatedProps = reactiveOmit(
+  props,
+  'class',
+  'showCloseButton',
+  'closeLabel',
+  'size',
+  'fullHeight',
+);
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
@@ -60,7 +81,9 @@ const scheme = useScheme(rootContext.triggerElement, rootContext.open);
       <DialogContent
         data-slot="dialog-content"
         v-bind="{ ...$attrs, ...forwarded }"
-        :class="cn(alertDialogContentClasses, props.class)"
+        :class="
+          cn(alertDialogContentClasses, dialogContentVariants({ size, fullHeight }), props.class)
+        "
       >
         <slot />
         <DialogClose

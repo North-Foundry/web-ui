@@ -1,7 +1,7 @@
 /*
- * What every application needs: primitives, the default North Foundry theme, the Tailwind bridge,
- * element defaults, utilities and the rules that join a button group in a framed theme, without
- * the other themes. Import those one by one after it:
+ * What every application needs: primitives, the default North Foundry theme with its chrome, the
+ * Tailwind bridge, element defaults, utilities and the rules that join a button group in a framed
+ * theme, without the other themes. Import those one by one after it:
  *
  *   @import 'tailwindcss';
  *   @import '@north-foundry/web-ui/base.css';
@@ -17,3 +17,4 @@
 @import './elements.css';
 @import './utilities.css';
 @import './button-group.css';
+@import './themes/north-foundry-chrome.css';

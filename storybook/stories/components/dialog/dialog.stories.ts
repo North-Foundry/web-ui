@@ -9,10 +9,13 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { ref } from 'vue';
 
 import {
+  Badge,
   Button,
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
+  type DialogContentVariants,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -20,17 +23,28 @@ import {
   DialogTrigger,
   Input,
   Label,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Textarea,
 } from '@north-foundry/web-ui';
 
 interface DialogStoryArgs {
   title: string;
   description: string;
   showCloseButton: boolean;
+  size: DialogContentVariants['size'];
+  fullHeight: boolean;
 }
 
 const components = {
+  Badge,
   Button,
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -40,11 +54,20 @@ const components = {
   DialogTrigger,
   Input,
   Label,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Textarea,
 };
 
-/** A profile form, the dialog's usual work, shared by the stories. */
+/**
+ * A profile form, the dialog's usual work, shared by the stories.
+ */
 const form = `
-  <div class="grid gap-4">
+  <DialogBody class="grid gap-4">
     <div class="grid gap-2">
       <Label for="dialog-name">Name</Label>
       <Input id="dialog-name" v-model="name" />
@@ -53,7 +76,50 @@ const form = `
       <Label for="dialog-handle">Username</Label>
       <Input id="dialog-handle" v-model="handle" />
     </div>
-  </div>
+  </DialogBody>
+`;
+
+/**
+ * The fields of a form too long for the screen.
+ */
+const shippingFields = [
+  'Full name',
+  'Company',
+  'Email',
+  'Phone',
+  'Address',
+  'Apartment',
+  'City',
+  'Postcode',
+  'Region',
+  'Country',
+  'Delivery notes',
+];
+
+/**
+ * The long form and its buttons, shared by the stories about height.
+ */
+const shipping = `
+  <DialogHeader>
+    <DialogTitle>Shipping details</DialogTitle>
+    <DialogDescription>
+      We print these on the label and share them with the courier only.
+    </DialogDescription>
+  </DialogHeader>
+  <DialogBody class="grid gap-4">
+    <div v-for="(field, index) in fields" :key="field" class="grid gap-2">
+      <Label :for="'dialog-shipping-' + index">{{ field }}</Label>
+      <Input :id="'dialog-shipping-' + index" />
+    </div>
+  </DialogBody>
+  <DialogFooter>
+    <DialogClose as-child>
+      <Button variant="outline">Cancel</Button>
+    </DialogClose>
+    <DialogClose as-child>
+      <Button>Save details</Button>
+    </DialogClose>
+  </DialogFooter>
 `;
 
 /**
@@ -66,11 +132,15 @@ const meta = {
     title: 'Edit profile',
     description: "Make changes to your profile here. Click save when you're done.",
     showCloseButton: true,
+    size: 'default',
+    fullHeight: false,
   },
   argTypes: {
     title: { control: 'text' },
     description: { control: 'text' },
     showCloseButton: { control: 'boolean' },
+    size: { control: 'inline-radio', options: ['sm', 'default', 'lg', 'xl'] },
+    fullHeight: { control: 'boolean' },
   },
   /**
    * Centres the trigger and the saved name on the canvas.
@@ -92,7 +162,11 @@ const meta = {
           <DialogTrigger as-child>
             <Button variant="outline">Edit profile</Button>
           </DialogTrigger>
-          <DialogContent :show-close-button="args.showCloseButton" class="sm:max-w-md">
+          <DialogContent
+            :show-close-button="args.showCloseButton"
+            :size="args.size"
+            :full-height="args.fullHeight"
+          >
             <DialogHeader>
               <DialogTitle>{{ args.title }}</DialogTitle>
               <DialogDescription>{{ args.description }}</DialogDescription>
@@ -139,7 +213,7 @@ export const Open: Story = {
       <div class="grid min-h-96 place-items-center content-center gap-4 p-12">
         <Button variant="outline" @click="open = true">Open again</Button>
         <Dialog v-model:open="open">
-          <DialogContent class="sm:max-w-md">
+          <DialogContent>
             <DialogHeader>
               <DialogTitle>Edit profile</DialogTitle>
               <DialogDescription>
@@ -153,6 +227,252 @@ export const Open: Story = {
               </DialogClose>
               <DialogClose as-child>
                 <Button>Save changes</Button>
+              </DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * The four widths, each with the kind of content it suits: one question, a short form, a form in two
+ * columns and a table. An application picks one for each kind of page and keeps to it.
+ */
+export const Sizes: Story = {
+  parameters: { controls: { disable: true } },
+  /**
+   * Opens a dialog of each width with its own content.
+   */
+  render: () => ({
+    components,
+    /**
+     * Exposes the form fields and the table's rows to the template.
+     */
+    setup() {
+      const invoices = [
+        {
+          id: 'INV-042', client: 'Harbour Press', issued: '2 Dec',
+          due: '1 Jan', status: 'Sent', amount: '€2,400.00',
+        },
+        {
+          id: 'INV-041', client: 'Atelier Nove', issued: '24 Nov',
+          due: '24 Dec', status: 'Paid', amount: '€860.00',
+        },
+        {
+          id: 'INV-040', client: 'Studio Lark', issued: '18 Nov',
+          due: '18 Dec', status: 'Late', amount: '€1,150.00',
+        },
+        {
+          id: 'INV-039', client: 'Paper & Co', issued: '3 Nov',
+          due: '3 Dec', status: 'Paid', amount: '€540.00',
+        },
+        {
+          id: 'INV-038', client: 'Harbour Press', issued: '1 Nov',
+          due: '1 Dec', status: 'Paid', amount: '€2,400.00',
+        },
+      ];
+      return {
+        invoices,
+        name: ref('Ada Lovelace'),
+        handle: ref('@ada'),
+        project: ref('North Arrow'),
+      };
+    },
+    template: `
+      <div class="flex min-h-96 flex-wrap items-center justify-center gap-3 p-12">
+        <Dialog>
+          <DialogTrigger as-child>
+            <Button variant="outline">Small</Button>
+          </DialogTrigger>
+          <DialogContent size="sm">
+            <DialogHeader>
+              <DialogTitle>Rename project</DialogTitle>
+              <DialogDescription>Links to the project keep working.</DialogDescription>
+            </DialogHeader>
+            <DialogBody class="grid gap-2">
+              <Label for="dialog-project">Name</Label>
+              <Input id="dialog-project" v-model="project" />
+            </DialogBody>
+            <DialogFooter>
+              <DialogClose as-child>
+                <Button variant="outline">Cancel</Button>
+              </DialogClose>
+              <DialogClose as-child>
+                <Button>Rename</Button>
+              </DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog>
+          <DialogTrigger as-child>
+            <Button variant="outline">Default</Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Edit profile</DialogTitle>
+              <DialogDescription>
+                Make changes to your profile here. Click save when you're done.
+              </DialogDescription>
+            </DialogHeader>
+            ${form}
+            <DialogFooter>
+              <DialogClose as-child>
+                <Button variant="outline">Cancel</Button>
+              </DialogClose>
+              <DialogClose as-child>
+                <Button>Save changes</Button>
+              </DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog>
+          <DialogTrigger as-child>
+            <Button variant="outline">Large</Button>
+          </DialogTrigger>
+          <DialogContent size="lg">
+            <DialogHeader>
+              <DialogTitle>New invoice</DialogTitle>
+              <DialogDescription>It stays a draft until you send it.</DialogDescription>
+            </DialogHeader>
+            <DialogBody class="grid gap-4 sm:grid-cols-2">
+              <div class="grid gap-2">
+                <Label for="dialog-client">Client</Label>
+                <Input id="dialog-client" placeholder="Harbour Press" />
+              </div>
+              <div class="grid gap-2">
+                <Label for="dialog-email">Billing email</Label>
+                <Input id="dialog-email" type="email" placeholder="accounts@example.com" />
+              </div>
+              <div class="grid gap-2">
+                <Label for="dialog-number">Number</Label>
+                <Input id="dialog-number" placeholder="INV-043" />
+              </div>
+              <div class="grid gap-2">
+                <Label for="dialog-amount">Amount</Label>
+                <Input id="dialog-amount" inputmode="decimal" placeholder="€0.00" />
+              </div>
+              <div class="grid gap-2 sm:col-span-2">
+                <Label for="dialog-notes">Notes</Label>
+                <Textarea id="dialog-notes" placeholder="Printed under the total." />
+              </div>
+            </DialogBody>
+            <DialogFooter>
+              <DialogClose as-child>
+                <Button variant="outline">Cancel</Button>
+              </DialogClose>
+              <DialogClose as-child>
+                <Button>Create invoice</Button>
+              </DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog>
+          <DialogTrigger as-child>
+            <Button variant="outline">Extra large</Button>
+          </DialogTrigger>
+          <DialogContent size="xl">
+            <DialogHeader>
+              <DialogTitle>Review invoices</DialogTitle>
+              <DialogDescription>These go into the report for the last quarter.</DialogDescription>
+            </DialogHeader>
+            <DialogBody>
+              <Table aria-label="Invoices in the report">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Invoice</TableHead>
+                    <TableHead>Client</TableHead>
+                    <TableHead>Issued</TableHead>
+                    <TableHead>Due</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead class="text-right">Amount</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow v-for="invoice in invoices" :key="invoice.id">
+                    <TableCell class="font-medium">{{ invoice.id }}</TableCell>
+                    <TableCell>{{ invoice.client }}</TableCell>
+                    <TableCell>{{ invoice.issued }}</TableCell>
+                    <TableCell>{{ invoice.due }}</TableCell>
+                    <TableCell>
+                      <Badge :variant="invoice.status === 'Late' ? 'destructive' : 'secondary'">
+                        {{ invoice.status }}
+                      </Badge>
+                    </TableCell>
+                    <TableCell class="text-right tabular-nums">{{ invoice.amount }}</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </DialogBody>
+            <DialogFooter>
+              <DialogClose as-child>
+                <Button variant="outline">Cancel</Button>
+              </DialogClose>
+              <DialogClose as-child>
+                <Button>Create report</Button>
+              </DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Content longer than the dialog: only the body scrolls. By default the dialog stops at a
+ * comfortable height; at full height it takes the screen, less a margin. A text with nothing to
+ * focus can be scrolled with the keyboard too.
+ */
+export const LongContent: Story = {
+  parameters: { controls: { disable: true } },
+  /**
+   * Opens a long form at the default and at full height, and a long text.
+   */
+  render: () => ({
+    components,
+    /**
+     * Exposes the form's fields to the template.
+     */
+    setup() {
+      return { fields: shippingFields };
+    },
+    template: `
+      <div class="flex min-h-96 flex-wrap items-center justify-center gap-3 p-12">
+        <Dialog>
+          <DialogTrigger as-child>
+            <Button variant="outline">Default height</Button>
+          </DialogTrigger>
+          <DialogContent>${shipping}</DialogContent>
+        </Dialog>
+        <Dialog>
+          <DialogTrigger as-child>
+            <Button variant="outline">Full height</Button>
+          </DialogTrigger>
+          <DialogContent size="lg" full-height>${shipping}</DialogContent>
+        </Dialog>
+        <Dialog>
+          <DialogTrigger as-child>
+            <Button variant="outline">Long text</Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Terms of use</DialogTitle>
+              <DialogDescription>Read them to the end before you accept.</DialogDescription>
+            </DialogHeader>
+            <DialogBody class="grid gap-4 text-sm">
+              <p v-for="clause in 14" :key="clause">
+                {{ clause }}. The foundry lends its tools as they are. Keep them clean, return them
+                to their place and tell us when one breaks, so the next person finds it ready.
+              </p>
+            </DialogBody>
+            <DialogFooter>
+              <DialogClose as-child>
+                <Button>Accept</Button>
               </DialogClose>
             </DialogFooter>
           </DialogContent>
@@ -190,7 +510,7 @@ export const Overview: Story = {
               <DialogTrigger as-child>
                 <Button variant="outline">Edit profile</Button>
               </DialogTrigger>
-              <DialogContent class="sm:max-w-md">
+              <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Edit profile</DialogTitle>
                   <DialogDescription>
@@ -212,7 +532,7 @@ export const Overview: Story = {
               <DialogTrigger as-child>
                 <Button variant="ghost">About</Button>
               </DialogTrigger>
-              <DialogContent :show-close-button="false" class="sm:max-w-sm">
+              <DialogContent :show-close-button="false" size="sm">
                 <DialogHeader>
                   <DialogTitle>About North Foundry</DialogTitle>
                   <DialogDescription>

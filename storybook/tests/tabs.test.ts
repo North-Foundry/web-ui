@@ -81,7 +81,7 @@ test('the root, the row and the panel carry the kind, and the tabs do not', asyn
 
 test('every framed theme draws the three kinds of tabs', () => {
   const themes = `${root}src/styles/themes/`;
-  const chromes = readdirSync(themes).filter((file) => file.endsWith('-chrome.css'));
+  const chromes = readdirSync(themes).filter((file) => /(?<!north-foundry)-chrome\.css$/.test(file));
   for (const file of chromes) {
     // Windows 7 is drawn by the Vista chrome.
     if (file === 'windows-7-chrome.css') {

@@ -63,6 +63,30 @@ test('a dialog trigger without as-child marks its own element', async () => {
   assert.match(html, /data-slot="dialog-trigger"/);
 });
 
+test('the body carries its own slot and starts neither scrolled nor in the tab order', async () => {
+  const html = await render(() => h(dialog.DialogBody, { class: 'grid' }, () => 'Body'));
+
+  assert.match(html, /data-slot="dialog-body"/);
+  assert.match(html, /class="[^"]*overflow-y-auto[^"]* grid"/);
+  assert.doesNotMatch(html, /data-scrolled|tabindex/);
+});
+
+test('each size has a width of its own and the default is the one without a size', () => {
+  const widths = (['sm', 'default', 'lg', 'xl'] as const).map((size) => {
+    return /sm:max-w-\S+/.exec(dialog.dialogContentVariants({ size }))?.[0];
+  });
+
+  assert.equal(new Set(widths).size, 4);
+  assert.ok(widths.every(Boolean));
+  assert.equal(dialog.dialogContentVariants(), dialog.dialogContentVariants({ size: 'default' }));
+});
+
+test('only a dialog that is not at full height stops at a height of its own', () => {
+  assert.match(dialog.dialogContentVariants(), /max-h-/);
+  assert.doesNotMatch(dialog.dialogContentVariants({ fullHeight: true }), /max-h-/);
+  assert.match(dialog.dialogContentVariants({ fullHeight: true }), /\sh-\[/);
+});
+
 test('the header and footer take the alert dialog layout and their own slots', async () => {
   const html = await render(() => [
     h(dialog.DialogHeader, null, () => 'Header'),
