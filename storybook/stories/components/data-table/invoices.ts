@@ -1,4 +1,11 @@
-import { type DataTableLoad, defineColumns, readSort, type SortRule } from '@north-foundry/web-ui';
+import {
+  type DataTableLoad,
+  type DataTableQuery,
+  defineColumns,
+  readSort,
+  type SortRule,
+  type SortState,
+} from '@north-foundry/web-ui';
 
 export interface Invoice {
   id: string;
@@ -61,13 +68,11 @@ function compareBy({ column, direction }: SortRule, a: Invoice, b: Invoice): num
 }
 
 /**
- * A pretend backend: it takes its time, then answers with the invoices in the order asked for.
+ * Puts some invoices in the order asked for, as the pretend backend's database would.
  */
-export const loadInvoices: DataTableLoad<Invoice> = async ({ sort }, { signal }) => {
-  await new Promise((resolve) => setTimeout(resolve, 900));
-  signal.throwIfAborted();
+function query(source: readonly Invoice[], sort: SortState): Invoice[] {
   const rules = readSort(sort);
-  return [...invoices].sort((a, b) => {
+  return [...source].sort((a, b) => {
     for (const rule of rules) {
       const order = compareBy(rule, a, b);
       if (order !== 0) {
@@ -76,4 +81,40 @@ export const loadInvoices: DataTableLoad<Invoice> = async ({ sort }, { signal })
     }
     return 0;
   });
+}
+
+/**
+ * A pretend backend: it takes its time, then answers with the invoices in the order asked for.
+ */
+export const loadInvoices: DataTableLoad<Invoice> = async ({ sort }, { signal }) => {
+  await new Promise((resolve) => setTimeout(resolve, 900));
+  signal.throwIfAborted();
+  return query(invoices, sort);
+};
+
+/**
+ * Enough invoices to fill several pages, made from the ones above.
+ */
+export const manyInvoices: readonly Invoice[] = Array.from({ length: 57 }, (_, index) => {
+  const model = invoices[index % invoices.length]!;
+  return {
+    ...model,
+    id: `NF-${101 + index}`,
+    due: model.due && new Date(2026, 11, 1 + index),
+    amount: model.amount + index * 10,
+  };
+});
+
+/**
+ * The pretend backend a page at a time, with the number of rows on all pages.
+ */
+export const loadInvoicePage = async (
+  { sort, page = { number: 1, size: 10 } }: DataTableQuery,
+  { signal }: { signal: AbortSignal },
+) => {
+  await new Promise((resolve) => setTimeout(resolve, 900));
+  signal.throwIfAborted();
+  const start = (page.number - 1) * page.size;
+  const items = query(manyInvoices, sort).slice(start, start + page.size);
+  return { items, total: manyInvoices.length };
 };

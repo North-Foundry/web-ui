@@ -51,6 +51,18 @@ export interface DataTableMessages {
    * Describes how to sort by several columns.
    */
   'dataTable.multiSortHint': Record<never, never>;
+  /**
+   * The rows shown, out of all; also announced after a change of page.
+   */
+  'dataTable.pageRange': { from: number; to: number; total: number };
+  /**
+   * The same, when nobody counted the rows.
+   */
+  'dataTable.pageRangeOpen': { from: number; to: number };
+  /**
+   * Names the choice of how many rows a page has.
+   */
+  'dataTable.pageSize': Record<never, never>;
 }
 
 /**

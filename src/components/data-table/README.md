@@ -1,9 +1,9 @@
 # DataTable
 
-A table built from a list of columns, whose headings sort it. It takes its rows as a list or from a
-function that fetches them, and sorts them itself or leaves that to the backend. Live examples are
-in Storybook under **Components/DataTable**. For a table without logic, use
-[Table](../table/), which this one is made of.
+A table built from a list of columns, whose headings sort it, one page at a time or whole. It takes
+its rows as a list or from a function that fetches them, and sorts and pages them itself or leaves
+that to the backend. Live examples are in Storybook under **Components/DataTable**. For a table
+without logic, use [Table](../table/), which this one is made of.
 
 ```vue
 <script setup lang="ts">
@@ -38,12 +38,14 @@ const load: DataTableLoad<Invoice> = ({ sort }, { signal }) => api.invoices.list
 </template>
 ```
 
-## Who sorts
+## Who sorts and pages
 
-| | `sort-mode="client"` | `sort-mode="server"` |
+| | `mode="client"` | `mode="server"` |
 | --- | --- | --- |
-| `items` | Default. The table sorts the list. | The host watches `v-model:sort` and passes the list in order. |
-| `load` | Loads once with an empty sort and sorts what it got. | Default. Loads again when the sort changes. |
+| `items` | Default. The table sorts and cuts the list. | The host watches `v-model:sort` and `v-model:page`, and passes the rows to show with their `total`. |
+| `load` | Loads once with an empty sort, then sorts and cuts what it got. | Default. Loads again when the sort or the page changes. |
+
+## Sort
 
 The sort is an object with a direction for each column's `id`:
 
@@ -66,15 +68,51 @@ sorts.
 A new request aborts the one before it through `signal`. A new `load` function alone does not load
 again, so an inline one is safe; call `reload()` on a template ref instead.
 
+## Pages
+
+Pass `page` and the table has pages; without it every row shows. With `page-sizes`, the range
+under the table ("21–40 of 312") opens a choice of how many rows a page has.
+
+```vue
+<DataTable v-model:page="page" :page-sizes="[5, 10, 20, 50]" … />
+```
+
+```ts
+const page = ref<PageState>({ number: 1, size: 20 });
+
+/**
+ * Called again on every change of page, page size or sort, with the current value of each.
+ */
+const load: DataTableLoad<Invoice> = async ({ sort, page }, { signal }) => {
+  const { rows, count } = await api.invoices.list({ sort, page, signal });
+  return { items: rows, total: count };
+};
+```
+
+A backend that does not count its rows answers `{ items, hasNext }`, and the bar then offers only
+previous and next. A plain list works too: a full page is taken to have another one after it.
+
+- A click on a heading goes back to page 1, in the same request. A host that changes `sort` itself
+  sets `page` too.
+- A new page size stays on the first row shown.
+- A page past the last one, for instance after its rows were deleted, becomes the last one. This
+  takes a `total`.
+
+The current page is a field: type a number over it and press Enter, or leave it, to go there. Escape
+puts the current page back.
+
+The `pagination` slot replaces the bar; [Pagination](../pagination/) is the one it is made of.
+
 ## Presenters
 
 | Slot | Scope | Draws |
 | --- | --- | --- |
 | `cell-<id>` | `item`, `value`, `column`, `index` | The cells of a column |
 | `head-<id>` | `column`, `header`, `direction` | The heading of a column, inside its sort button |
-| `footer` | `items` | Rows of the foot |
+| `footer` | `items`, those of the page | Rows of the foot |
 | `loading`, `empty` | | The message in place of the rows |
 | `error` | `error`, `retry` | The message after a failed load |
+| `pagination` | `page`, `pageCount`, `total`, `hasNext`, `busy`, `setPage`, `setSize` | The bar under a table with pages |
 
 A `head-<id>` presenter of a sortable column must not hold a control, since it is inside a button.
 
@@ -101,9 +139,14 @@ its own with the `translate` and `locale` props. Without a translator the codes 
 | `dataTable.sorted` | `columns`, a list of the next two |
 | `dataTable.sortedAscending`, `dataTable.sortedDescending` | `column` |
 | `dataTable.positionAscending`, `dataTable.positionDescending` | `position` |
+| `dataTable.pageRange` | `from`, `to`, `total` |
+| `dataTable.pageRangeOpen` | `from`, `to` |
+| `dataTable.pageSize` | |
+| `pagination.label`, `pagination.previous`, `pagination.next`, `pagination.page` | |
+| `pagination.count` | `pageCount`, already formatted |
 
-Type a catalog as `Record<DataTableMessageCode, string>` and a missing code is a type error. The
-**Translation** story has one in two languages.
+Type a catalog as `Record<DataTableMessageCode | PaginationMessageCode, string>` and a missing
+code is a type error. The **Translation** story has one in two languages.
 
 A `load` that throws `new MessageError('invoices.forbidden', { name })` shows that code instead of
 `dataTable.error`. Column names follow the language when `header` is a function:
@@ -116,4 +159,5 @@ A `load` that throws `new MessageError('invoices.forbidden', { name })` shows th
 - Headings are buttons. With `multi-sort`, Shift with a click or Enter adds a column to the sort.
 - The icon of a heading has lines that grow for `asc` and shrink for `desc`. Only the first column of
   the sort sets `aria-sort`; the other headings say their direction and position.
-- The new order is announced once the rows are in it.
+- The new order, or the rows of the new page, are announced once they are there.
+- The focus stays on the button that changed the page, even when it leads no further.

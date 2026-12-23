@@ -24,9 +24,21 @@ export interface SortRule {
 }
 
 /**
- * Who puts the rows in order: the table itself, or the backend that the sort is sent to.
+ * The page to show and how many rows a page has.
  */
-export type DataTableSortMode = 'client' | 'server';
+export interface PageState {
+  /**
+   * The page, from 1.
+   */
+  number: number;
+  size: number;
+}
+
+/**
+ * Who sorts the rows and cuts them into pages: the table itself, or the backend that the sort and
+ * the page are sent to. It is one choice, since a page can only be cut from rows already sorted.
+ */
+export type DataTableMode = 'client' | 'server';
 
 /**
  * Reads a value from an item, as the name of one of its properties or a function of the item.
@@ -85,7 +97,20 @@ export interface DataTableQuery {
    * come first, by importance. Empty when the table does the sorting.
    */
   sort: SortState;
+  /**
+   * The page to answer with. Left out when the table has no pages, or cuts them itself.
+   */
+  page?: PageState;
 }
+
+/**
+ * The rows that answer a query. A page of them comes with the `total` of all pages, or with
+ * `hasNext` where counting costs too much.
+ */
+export type DataTableAnswer<T> =
+  | readonly T[]
+  | { items: readonly T[]; total: number }
+  | { items: readonly T[]; hasNext: boolean };
 
 /**
  * Fetches the rows for a query. Its `AbortSignal` fires when a newer request, or the end of the
@@ -94,7 +119,7 @@ export interface DataTableQuery {
 export type DataTableLoad<T> = (
   query: DataTableQuery,
   context: { signal: AbortSignal },
-) => Promise<readonly T[]>;
+) => Promise<DataTableAnswer<T>>;
 
 /**
  * Where loading stands: `idle` for a table that is given its rows.
@@ -112,7 +137,7 @@ export interface DataTableCellScope<T> {
   value: any;
   column: DataTableColumn<T>;
   /**
-   * The row's place in the table, from 0.
+   * The row's place among those shown, from 0.
    */
   index: number;
 }
@@ -130,6 +155,31 @@ export interface DataTableHeadScope<T> {
    * The column's direction while the table is sorted by it.
    */
   direction: SortDirection | undefined;
+}
+
+/**
+ * What the presenter of the pages receives.
+ */
+export interface DataTablePaginationScope {
+  /**
+   * The page asked for. Its rows may still be on their way; `busy` tells.
+   */
+  page: PageState;
+  /**
+   * How many pages there are; `undefined` when the backend does not count the rows.
+   */
+  pageCount: number | undefined;
+  total: number | undefined;
+  hasNext: boolean;
+  busy: boolean;
+  /**
+   * Goes to a page, from 1.
+   */
+  setPage: (number: number) => void;
+  /**
+   * Changes how many rows a page has, staying on the first row now shown.
+   */
+  setSize: (size: number) => void;
 }
 
 /**

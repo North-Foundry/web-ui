@@ -1,5 +1,5 @@
 /**
- * A table built from a list of columns, sorted in the browser or by a backend.
+ * A table built from a list of columns, sorted and paged in the browser or by a backend.
  *
  * @packageDocumentation
  */
@@ -8,18 +8,22 @@ export { default as DataTable } from './DataTable.vue';
 export { type DataTableMessageCode, type DataTableMessages } from './core/messages';
 export {
   type DataTableAccessor,
+  type DataTableAnswer,
   type DataTableCellScope,
   type DataTableColumn,
   type DataTableExposed,
   type DataTableHeadScope,
   type DataTableLoad,
+  type DataTableMode,
+  type DataTablePaginationScope,
   type DataTableQuery,
   type DataTableSorting,
-  type DataTableSortMode,
   type DataTableStatus,
   defineColumns,
+  type PageState,
   type SortDirection,
   type SortRule,
   type SortState,
 } from './core/model';
+export { resizePage } from './core/page';
 export { completeSort, nextSort, readSort, sortItems } from './core/sort';

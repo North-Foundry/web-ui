@@ -9,6 +9,8 @@ import { renderToString } from 'vue/server-renderer';
 import type {
   DataTableColumn,
   DataTableLoad,
+  DataTableQuery,
+  PageState,
   SortState,
 } from '../../src/components/data-table/core/model';
 
@@ -201,9 +203,10 @@ test('a table that loads starts busy, and one without rows says so', async () =>
 });
 
 /**
- * Runs the rows' composable on a load function, with the sort in a ref.
+ * Runs the rows' composable on a load function, with the sort and the page in refs.
  */
-function loadRows(load: DataTableLoad<Item>, mode: 'client' | 'server') {
+function loadRows(load: DataTableLoad<Item>, mode: 'client' | 'server', firstPage?: PageState) {
+  const page = runtime.ref(firstPage);
   const sort = runtime.ref<SortState>({});
   const scope = runtime.effectScope();
   const table = scope.run(() =>
@@ -212,11 +215,13 @@ function loadRows(load: DataTableLoad<Item>, mode: 'client' | 'server') {
       load: () => load,
       columns: () => columns,
       sort: () => sort.value,
+      page: () => page.value,
+      total: () => undefined,
       mode: () => mode,
       locale: () => 'en-US',
     }),
   )!;
-  return { ...table, scope, sort };
+  return { ...table, askedPage: page, scope, sort };
 }
 
 test('a server sort sends its columns, drops the old request and keeps the order it gets', async () => {
@@ -341,4 +346,104 @@ test('the locale writes dates, and names can be functions', async () => {
   });
   assert.match(html, /When/);
   assert.match(html, /4 dic 2026/);
+});
+
+test('a change of page, size or sort asks the server once, with everything it needs', async () => {
+  const queries: DataTableQuery[] = [];
+  const table = loadRows(async (query) => {
+    queries.push(query);
+    return { items: items.slice(0, 2), total: 9 };
+  }, 'server', { number: 1, size: 2 });
+  await table.reload();
+  assert.deepEqual(queries.at(-1)!.page, { number: 1, size: 2 });
+  assert.equal(table.pageCount.value, 5);
+  assert.equal(table.hasNext.value, true);
+
+  table.askedPage.value = { number: 5, size: 2 };
+  await settle();
+  assert.deepEqual(queries.at(-1)!.page, { number: 5, size: 2 });
+  assert.equal(table.hasNext.value, false);
+
+  table.askedPage.value = { number: 1, size: 4 };
+  table.sort.value = { size: 'desc' };
+  await settle();
+  assert.equal(queries.length, 3, 'changes made together make one request');
+  assert.deepEqual(queries.at(-1), {
+    sort: { size: 'desc', name: null },
+    page: { number: 1, size: 4 },
+  });
+
+  table.askedPage.value = { number: 1, size: 4 };
+  await settle();
+  assert.equal(queries.length, 3, 'an equal page asks for nothing');
+  table.scope.stop();
+});
+
+test('the rows shown keep their page until the next one arrives', async () => {
+  const answers: ((rows: { items: Item[]; hasNext: boolean }) => void)[] = [];
+  const table = loadRows(
+    () => new Promise((answer) => { answers.push(answer); }),
+    'server',
+    { number: 1, size: 2 },
+  );
+  void table.reload();
+  answers[0]!({ items: [items[0]!, items[1]!], hasNext: true });
+  await settle();
+  assert.equal(table.pageCount.value, undefined);
+  assert.equal(table.hasNext.value, true);
+
+  table.askedPage.value = { number: 2, size: 2 };
+  await settle();
+  assert.equal(table.shownPage.value!.number, 1);
+  assert.equal(table.hasNext.value, false, 'nobody knows yet what follows page 2');
+  answers[1]!({ items: [items[2]!], hasNext: false });
+  await settle();
+  assert.equal(table.shownPage.value!.number, 2);
+  assert.deepEqual(table.rows.value.map(({ id }) => id), [3]);
+  table.scope.stop();
+});
+
+test('a client page is cut after sorting and asks for nothing', async () => {
+  let calls = 0;
+  const table = loadRows(async ({ page }) => {
+    calls += 1;
+    assert.equal(page, undefined);
+    return items;
+  }, 'client', { number: 1, size: 2 });
+  await table.reload();
+  table.sort.value = { name: 'asc' };
+  table.askedPage.value = { number: 2, size: 2 };
+  await settle();
+  assert.deepEqual(table.rows.value.map(({ id }) => id), [3, 2]);
+  assert.equal(table.total.value, 4);
+  assert.equal(calls, 1);
+  table.scope.stop();
+});
+
+test('a new page size stays on the first row shown', () => {
+  assert.deepEqual(ui.resizePage({ number: 3, size: 10 }, 5), { number: 5, size: 5 });
+  assert.deepEqual(ui.resizePage({ number: 5, size: 5 }, 20), { number: 2, size: 20 });
+  assert.deepEqual(ui.resizePage({ number: 0, size: NaN }, 0), { number: 1, size: 1 });
+});
+
+test('a table with a page shows its bar, and one without shows every row', async () => {
+  const paged = await render({ items, page: { number: 2, size: 3 }, pageSizes: [3, 6] });
+  assert.equal(paged.match(/<tr/g)?.length, 2);
+  assert.match(paged, /dataTable\.pageRange/);
+  assert.match(paged, /dataTable\.pageSize/);
+  assert.match(paged, /role="combobox"/);
+  assert.match(paged, /<input[^>]*value="2"/);
+
+  const whole = await render({ items });
+  assert.equal(whole.match(/<tr/g)?.length, 5);
+  assert.doesNotMatch(whole, /pagination/);
+  assert.doesNotMatch(await render({ items: [], page: { number: 1, size: 3 } }), /pagination/);
+});
+
+test('the page is a field when the pages are counted, and text when they are not', async () => {
+  const page = { number: 2, size: 4 };
+  assert.match(await render({ items, page, total: 40, mode: 'server' }), /pagination\.count/);
+  const open = await render({ items, page, mode: 'server' });
+  assert.doesNotMatch(open, /<input/);
+  assert.match(open, /pagination\.page 2/);
 });

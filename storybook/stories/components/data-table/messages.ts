@@ -1,4 +1,9 @@
-import type { DataTableMessageCode, MessageParams, Translate } from '@north-foundry/web-ui';
+import type {
+  DataTableMessageCode,
+  MessageParams,
+  PaginationMessageCode,
+  Translate,
+} from '@north-foundry/web-ui';
 
 /**
  * The words of the stories themselves, beside those of the table: the columns, the caption and an
@@ -16,7 +21,10 @@ type InvoiceMessageCode =
 /**
  * A sentence for every code. Leaving one out is a type error.
  */
-type Catalog = Record<DataTableMessageCode | InvoiceMessageCode, string>;
+type Catalog = Record<
+  DataTableMessageCode | PaginationMessageCode | InvoiceMessageCode,
+  string
+>;
 
 export type Language = 'en' | 'it';
 
@@ -38,6 +46,14 @@ const catalogs: Record<Language, Catalog> = {
     'dataTable.positionAscending': 'sorted ascending, position {position}',
     'dataTable.positionDescending': 'sorted descending, position {position}',
     'dataTable.multiSortHint': 'Hold Shift to sort by several columns.',
+    'dataTable.pageRange': '{from}–{to} of {total}',
+    'dataTable.pageRangeOpen': '{from}–{to}',
+    'dataTable.pageSize': 'Rows per page',
+    'pagination.label': 'Pages',
+    'pagination.previous': 'Previous page',
+    'pagination.next': 'Next page',
+    'pagination.page': 'Page',
+    'pagination.count': 'of {pageCount}',
     'invoices.caption': 'Invoices, December 2026',
     'invoices.id': 'Invoice',
     'invoices.customer': 'Customer',
@@ -59,6 +75,14 @@ const catalogs: Record<Language, Catalog> = {
     'dataTable.positionAscending': 'ordine crescente, posizione {position}',
     'dataTable.positionDescending': 'ordine decrescente, posizione {position}',
     'dataTable.multiSortHint': 'Tieni premuto Maiusc per ordinare per più colonne.',
+    'dataTable.pageRange': '{from}–{to} di {total}',
+    'dataTable.pageRangeOpen': '{from}–{to}',
+    'dataTable.pageSize': 'Righe per pagina',
+    'pagination.label': 'Pagine',
+    'pagination.previous': 'Pagina precedente',
+    'pagination.next': 'Pagina successiva',
+    'pagination.page': 'Pagina',
+    'pagination.count': 'di {pageCount}',
     'invoices.caption': 'Fatture, dicembre 2026',
     'invoices.id': 'Fattura',
     'invoices.customer': 'Cliente',

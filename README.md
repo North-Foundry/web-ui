@@ -15,7 +15,7 @@ Shared UI components for North Foundry frontends.
 - [ChristmasTree](src/easter-eggs/christmas-tree/) — A decorative animated Christmas tree.
 - [Combobox](src/components/combobox/) — A searchable select over a fixed list or a remote search, with custom option templates.
 - [ContextMenu](src/components/context-menu/) — A menu of actions and options opened by a right click on an area.
-- [DataTable](src/components/data-table/) — A table built from a list of columns, sorted in the browser or by a backend.
+- [DataTable](src/components/data-table/) — A table built from a list of columns, sorted and paged in the browser or by a backend.
 - [DatePicker](src/components/date-picker/) — A field that opens a month calendar to pick a date.
 - [Dialog](src/components/dialog/) — A modal window for a task or details, closed with its X, Escape or a click outside.
 - [DitherUnderlay](src/brand/dither-underlay/) — Decorative dithered textures and gradients.
@@ -31,6 +31,7 @@ Shared UI components for North Foundry frontends.
 - [NorthArrow](src/brand/north-arrow/) — The North Foundry brand mark.
 - [NumberField](src/components/number-field/) — A text box for a number, stepped with buttons, the keyboard, the wheel or a numpad.
 - [Numpad](src/components/numpad/) — A numeric keypad with keys to delete, clear and step.
+- [Pagination](src/components/pagination/) — A control to step between pages or type the one to go to.
 - [Popover](src/components/popover/) — A floating panel opened from a control, for content that needs room.
 - [Progress](src/components/progress/) — A bar showing how much of a task is done, and whether it is paused or has failed.
 - [RadioGroup](src/components/radio-group/) — Controls for choosing one option from a visible set.

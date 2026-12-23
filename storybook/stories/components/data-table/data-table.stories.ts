@@ -1,6 +1,6 @@
 /**
  * Stories for the data table: rows sorted in the browser and by a backend, by one column or
- * several, presenters that draw the cells and headings of a column, and the table's messages in two
+ * several, pages cut in the browser and by a backend, presenters that draw the cells and headings of a column, and the table's messages in two
  * languages.
  */
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
@@ -11,8 +11,10 @@ import {
   Button,
   DataTable,
   type DataTableLoad,
+  type DataTableQuery,
   defineColumns,
   MessageError,
+  type PageState,
   provideUiI18n,
   type SortState,
   TableCell,
@@ -20,7 +22,15 @@ import {
   TableRowHeader,
 } from '@north-foundry/web-ui';
 
-import { columns, type Invoice, invoices, loadInvoices, money } from './invoices';
+import {
+  columns,
+  type Invoice,
+  invoices,
+  loadInvoicePage,
+  loadInvoices,
+  manyInvoices,
+  money,
+} from './invoices';
 import { createTranslate, type Language } from './messages';
 
 const components = { Badge, Button, DataTable, TableCell, TableRow, TableRowHeader };
@@ -129,8 +139,8 @@ export const ClientSort: Story = {
 };
 
 /**
- * Rows fetched by a function, which gets the whole sort and answers in their order. Shift with a click or
- * Enter adds a column, such as customer ascending and then status descending.
+ * Rows fetched by a function, which gets the whole sort and answers in its order. Shift with a click
+ * or Enter adds a column, such as customer ascending and then status descending.
  */
 export const ServerSort: Story = {
   render: () => ({
@@ -185,6 +195,108 @@ export const MultiSort: Story = {
           :items="invoices"
           item-key="id"
           caption="By customer, then by amount"
+        >${presenters}</DataTable>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Pages cut by the table from the rows it was given.
+ */
+export const ClientPages: Story = {
+  render: () => ({
+    components,
+    /**
+     * Starts from the first ten invoices.
+     */
+    setup() {
+      return { ...setup(), manyInvoices, page: ref<PageState>({ number: 1, size: 10 }) };
+    },
+    template: `
+      <div class="w-180 max-w-[calc(100vw-2rem)]">
+        <DataTable
+          v-model:sort="none"
+          v-model:page="page"
+          :page-sizes="[5, 10, 20, 50]"
+          :columns="columns"
+          :items="manyInvoices"
+          item-key="id"
+          aria-label="Invoices"
+        >${presenters}</DataTable>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Pages cut by the backend. Every change of page, of page size or of sort calls the function again
+ * with all of them; below the table is what it last received.
+ */
+export const ServerPages: Story = {
+  render: () => ({
+    components,
+    /**
+     * Counts the calls and keeps the last query.
+     */
+    setup() {
+      const calls = ref(0);
+      const received = ref<DataTableQuery>();
+      const load: DataTableLoad<Invoice> = (query, context) => {
+        calls.value += 1;
+        received.value = query;
+        return loadInvoicePage(query, context);
+      };
+
+      return { ...setup(), calls, load, page: ref<PageState>({ number: 1, size: 5 }), received };
+    },
+    template: `
+      <div class="flex w-180 max-w-[calc(100vw-2rem)] flex-col gap-6">
+        <DataTable
+          v-model:sort="sort"
+          v-model:page="page"
+          multi-sort
+          :page-sizes="[5, 10, 20, 50]"
+          :columns="columns"
+          :load="load"
+          item-key="id"
+          aria-label="Invoices"
+        >${presenters}</DataTable>
+        <pre class="mono rounded-md bg-code p-3 text-caption text-code-foreground">call {{ calls }}
+page: {{ JSON.stringify(received?.page) }}
+sort: {{ JSON.stringify(received?.sort) }}</pre>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * A backend that does not count its rows and only says whether a page follows.
+ */
+export const OpenEndedPages: Story = {
+  render: () => ({
+    components,
+    /**
+     * Drops the total from the backend's answer.
+     */
+    setup() {
+      const load: DataTableLoad<Invoice> = async (query, context) => {
+        const { items, total } = await loadInvoicePage(query, context);
+        const { number, size } = query.page!;
+        return { items, hasNext: number * size < total };
+      };
+
+      return { ...setup(), load, page: ref<PageState>({ number: 1, size: 20 }) };
+    },
+    template: `
+      <div class="w-180 max-w-[calc(100vw-2rem)]">
+        <DataTable
+          v-model:sort="none"
+          v-model:page="page"
+          :columns="columns"
+          :load="load"
+          item-key="id"
+          aria-label="Invoices"
         >${presenters}</DataTable>
       </div>
     `,

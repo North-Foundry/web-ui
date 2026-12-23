@@ -43,6 +43,7 @@ export * from './components/spinner';
 export * from './components/switch';
 export * from './components/table';
 export * from './components/data-table';
+export * from './components/pagination';
 export * from './components/tabs';
 export * from './components/accordion';
 export * from './components/input';

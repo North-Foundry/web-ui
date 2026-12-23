@@ -1,8 +1,8 @@
 <script setup lang="ts" generic="T">
 /**
  * A table built from a list of columns, whose headings sort it. Give it its rows with `items`, or
- * a `load` function that fetches them; either way the sorting is done here or, with
- * `sort-mode="server"`, by the backend that receives the sort.
+ * a `load` function that fetches them; either way the sorting and the paging are done here
+ * or, with `mode="server"`, by the backend that receives them.
  *
  * Presenters are named slots: `cell-<id>` draws the cells of a column and `head-<id>` its heading.
  * Classes and other attributes go to the table.
@@ -10,11 +10,14 @@
  * The table has no words of its own: it hands message codes to `translate`, or to the translator
  * given once with `provideUiI18n`.
  */
-import { ArrowDownWideNarrow, ArrowUpDown, ArrowUpNarrowWide } from '@lucide/vue';
-import { computed, type HTMLAttributes, onMounted, ref, useId, useTemplateRef, watch } from 'vue';
+import { ArrowDownWideNarrow, ArrowUpDown, ArrowUpNarrowWide, ChevronDown } from '@lucide/vue';
+import { SelectTrigger } from 'reka-ui';
+import { computed, type HTMLAttributes, onMounted, ref, shallowRef, useId, useTemplateRef, watch } from 'vue';
 
 import { MessageError, type Translate, useUiI18n } from '../../lib/i18n';
 import { Button } from '../button';
+import { Pagination } from '../pagination';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel } from '../select';
 import { Spinner } from '../spinner';
 import {
   Table,
@@ -37,15 +40,21 @@ import {
   type DataTableExposed,
   type DataTableHeadScope,
   type DataTableLoad,
-  type DataTableSortMode,
+  type DataTableMode,
+  type DataTablePaginationScope,
   isEmptyValue,
+  type PageState,
   readColumn,
   readHeader,
   type SortDirection,
   type SortState,
 } from './core/model';
+import { resizePage } from './core/page';
 import { completeSort, nextSort, readSort } from './core/sort';
 import {
+  dataTablePageSizeListClasses,
+  dataTableRangeClasses,
+  dataTablePaginationClasses,
   dataTableSortActiveClasses,
   dataTableSortClasses,
   dataTableSortIdleClasses,
@@ -61,7 +70,8 @@ const props = defineProps<{
    */
   items?: readonly T[];
   /**
-   * Fetches the rows; called on mount, on `reload()` and when a server sort changes.
+   * Fetches the rows; called on mount, on `reload()` and, in `server` mode, whenever the
+   * sort or the page changes.
    */
   load?: DataTableLoad<T>;
   /**
@@ -69,9 +79,17 @@ const props = defineProps<{
    */
   itemKey: DataTableAccessor<T, PropertyKey>;
   /**
-   * Who sorts; `client` for `items` and `server` for `load` when left out.
+   * Who sorts and cuts the pages; `client` for `items` and `server` for `load` when left out.
    */
-  sortMode?: DataTableSortMode;
+  mode?: DataTableMode;
+  /**
+   * How many rows there are on all pages, for a host that fetches `items` a page at a time.
+   */
+  total?: number;
+  /**
+   * The page sizes to choose from; no choice when left out.
+   */
+  pageSizes?: readonly number[];
   /**
    * Lets Shift add a column to the sort instead of replacing it.
    */
@@ -102,6 +120,11 @@ const props = defineProps<{
  */
 const sort = defineModel<SortState>('sort', { default: () => ({}) });
 
+/**
+ * The page to show. Without it the table has no pages and shows every row.
+ */
+const page = defineModel<PageState>('page');
+
 const slots = defineSlots<{
   /**
    * Presenter of a column's cells.
@@ -112,7 +135,7 @@ const slots = defineSlots<{
    */
   [name: `head-${string}`]: ((scope: DataTableHeadScope<T>) => unknown) | undefined;
   /**
-   * Rows of the foot, such as totals.
+   * Rows of the foot, such as totals. `items` holds the rows shown, so only those of the page.
    */
   footer?: (scope: { items: readonly T[] }) => unknown;
   /**
@@ -127,21 +150,39 @@ const slots = defineSlots<{
    * Shown when `load` failed.
    */
   error?: (scope: { error: unknown; retry: () => void }) => unknown;
+  /**
+   * Presenter of the bar under a table with pages.
+   */
+  pagination?: (scope: DataTablePaginationScope) => unknown;
 }>();
 
 const root = useTemplateRef<HTMLDivElement>('root');
 const hintId = useId();
+const sizeId = useId();
+const rangeId = useId();
 const { translate, locale } = useUiI18n({
   translate: () => props.translate,
   locale: () => props.locale,
 });
-const mode = computed(() => props.sortMode ?? (props.load ? 'server' : 'client'));
+const mode = computed(() => props.mode ?? (props.load ? 'server' : 'client'));
 
-const { rows, status, error, reload } = useDataTableRows<T>({
+const {
+  rows,
+  status,
+  error,
+  reload,
+  page: askedPage,
+  shownPage,
+  pageCount,
+  total,
+  hasNext,
+} = useDataTableRows<T>({
   items: () => props.items,
   load: () => props.load,
   columns: () => props.columns,
   sort: () => sort.value,
+  page: () => page.value,
+  total: () => props.total,
   mode: () => mode.value,
   locale: () => locale.value,
 });
@@ -180,7 +221,10 @@ const headings = computed(() =>
 );
 
 const announcement = ref('');
-const pending = ref('');
+/**
+ * Writes what to announce next, once the rows it is about are there.
+ */
+const pending = shallowRef<() => string>();
 
 /**
  * Writes one of the table's messages, checking that it gets the parameters it needs.
@@ -235,7 +279,8 @@ function describeSort(state: SortState): string {
 }
 
 /**
- * Sorts by a column, together with the ones before it when `additive`.
+ * Sorts by a column, together with the ones before it when `additive`, and goes back to the first
+ * page: the one shown would hold other rows.
  */
 function toggleSort(column: DataTableColumn<T>, additive: boolean): void {
   const clicked = nextSort(sort.value, column, {
@@ -244,8 +289,91 @@ function toggleSort(column: DataTableColumn<T>, additive: boolean): void {
   });
   const next = completeSort(clicked, props.columns);
   sort.value = next;
-  pending.value = describeSort(next);
+  if (page.value) {
+    page.value = { ...page.value, number: 1 };
+  }
+  pending.value = () => describeSort(next);
 }
+
+/**
+ * The rows shown, as their places among all of them; `undefined` when there are none.
+ */
+const range = computed(() => {
+  if (!shownPage.value || rows.value.length === 0) {
+    return undefined;
+  }
+  const before = (shownPage.value.number - 1) * shownPage.value.size;
+  return { from: before + 1, to: before + rows.value.length };
+});
+
+/**
+ * Says which rows are shown, or nothing when there are none.
+ */
+function describeRange(): string {
+  if (!range.value) {
+    return '';
+  }
+  return total.value === undefined
+    ? say('dataTable.pageRangeOpen', range.value)
+    : say('dataTable.pageRange', { ...range.value, total: total.value });
+}
+
+/**
+ * Whether to show the bar: not before the first answer, nor when there is nothing to page.
+ */
+const hasPagination = computed(
+  () => !!askedPage.value && !!shownPage.value && total.value !== 0,
+);
+
+/**
+ * The sizes to choose from, with the current one even when the host did not list it.
+ */
+const sizes = computed(() => {
+  const all = new Set(props.pageSizes);
+  if (askedPage.value) {
+    all.add(askedPage.value.size);
+  }
+  return [...all].sort((a, b) => a - b);
+});
+
+/**
+ * Goes to a page, within those known to exist.
+ */
+function setPage(number: number): void {
+  if (askedPage.value) {
+    const last = pageCount.value ?? Infinity;
+    page.value = { ...askedPage.value, number: Math.min(Math.max(1, number), last) };
+    pending.value = describeRange;
+  }
+}
+
+/**
+ * Changes how many rows a page has, staying on the first row now shown.
+ */
+function setSize(size: number): void {
+  if (askedPage.value && size !== askedPage.value.size) {
+    page.value = resizePage(askedPage.value, size);
+    pending.value = describeRange;
+  }
+}
+
+/**
+ * Goes to the last page when the one asked for is past it, for instance after its rows were
+ * deleted.
+ */
+watch(
+  () =>
+    !busy.value &&
+    status.value !== 'error' &&
+    !!askedPage.value &&
+    askedPage.value.number > (pageCount.value ?? Infinity),
+  (isPast) => {
+    if (isPast) {
+      setPage(pageCount.value!);
+    }
+  },
+  { immediate: true },
+);
 
 /**
  * Speaks once the rows are in their new order, not while they are still on their way.
@@ -254,8 +382,8 @@ watch(
   [pending, busy],
   () => {
     if (pending.value && !busy.value) {
-      announcement.value = status.value === 'error' ? '' : pending.value;
-      pending.value = '';
+      announcement.value = status.value === 'error' ? '' : pending.value();
+      pending.value = undefined;
     }
   },
   { flush: 'post' },
@@ -402,6 +530,51 @@ defineExpose<DataTableExposed>({ reload });
         <slot name="footer" :items="rows" />
       </TableFooter>
     </Table>
+    <slot
+      v-if="hasPagination && askedPage"
+      name="pagination"
+      :page="askedPage"
+      :page-count="pageCount"
+      :total="total"
+      :has-next="hasNext"
+      :busy="busy"
+      :set-page="setPage"
+      :set-size="setSize"
+    >
+      <div data-slot="data-table-pagination" :class="dataTablePaginationClasses">
+        <Select
+          v-if="props.pageSizes"
+          :model-value="askedPage.size"
+          @update:model-value="setSize(Number($event))"
+        >
+          <SelectTrigger as-child :aria-labelledby="`${rangeId} ${sizeId}`">
+            <Button type="button" variant="ghost" size="sm" :class="dataTableRangeClasses">
+              <span :id="rangeId">{{ describeRange() }}</span>
+              <span :id="sizeId" class="sr-only">
+                {{ say('dataTable.pageSize') }} {{ askedPage.size }}
+              </span>
+              <ChevronDown aria-hidden="true" />
+            </Button>
+          </SelectTrigger>
+          <SelectContent :class="dataTablePageSizeListClasses">
+            <SelectGroup>
+              <SelectLabel>{{ say('dataTable.pageSize') }}</SelectLabel>
+              <SelectItem v-for="size in sizes" :key="size" :value="size">{{ size }}</SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+        <p v-else class="whitespace-nowrap">{{ describeRange() }}</p>
+        <Pagination
+          class="ms-auto"
+          :page="askedPage.number"
+          :page-count="pageCount"
+          :has-next="hasNext"
+          :translate="translate"
+          :locale="locale"
+          @update:page="setPage"
+        />
+      </div>
+    </slot>
     <p v-if="props.multiSort" :id="hintId" hidden>{{ say('dataTable.multiSortHint') }}</p>
     <p data-slot="data-table-announcement" role="status" class="sr-only">{{ announcement }}</p>
   </div>
