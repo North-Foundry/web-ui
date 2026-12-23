@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 @import '@north-foundry/web-ui/styles.css';
-@import '../stories/effects/dither-underlay/dither-gradient-gallery.css';
+@import '../stories/brand/dither-underlay/dither-gradient-gallery.css';
 
 /* The preview stylesheet lives in .storybook, so the stories have to be declared as sources. */
 @source '../stories';
