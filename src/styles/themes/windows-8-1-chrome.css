@@ -2354,3 +2354,17 @@
   margin-block: -8px;
   margin-inline-start: 4px;
 }
+
+/* Table rows light up and stay chosen in the sky blue of every other list. */
+[data-theme='windows-8-1'] [data-slot='table-row'] {
+  transition: none;
+
+  [data-slot='table-body'] > &:hover:not(:has([data-slot='table-empty'])) {
+    background: var(--item-hover);
+  }
+
+  &[data-state='selected'],
+  [data-slot='table-body'] > &[data-state='selected']:hover {
+    background: var(--item-selected);
+  }
+}

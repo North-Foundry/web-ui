@@ -2211,7 +2211,7 @@
     border-bottom: 1px solid color-mix(in srgb, var(--glass-frame) 45%, transparent);
   }
 
-  & tr:is([aria-selected='true'], [data-selected]) {
+  & tr:is([aria-selected='true'], [data-selected], [data-state='selected']) {
     --muted-foreground: var(--glass-select-ink);
     background: var(--glass-select);
     color: var(--glass-select-ink);

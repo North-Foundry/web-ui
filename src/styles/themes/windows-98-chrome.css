@@ -2456,3 +2456,8 @@
   margin-block: -8px;
   margin-inline-start: 4px;
 }
+
+/* A table's caption and empty message take the text colour: the muted one is too weak on silver. */
+[data-theme='windows-98'] :is([data-slot='table-caption'], [data-slot='table-empty']) {
+  color: var(--foreground);
+}

@@ -1671,3 +1671,8 @@
   margin-block: -8px;
   margin-inline-start: 4px;
 }
+
+/* A chosen table row takes more of the accent than other themes give it, to show on black. */
+[data-theme='windows-phone'] [data-slot='table-row'][data-state='selected'] {
+  background: color-mix(in oklab, var(--selection) 45%, transparent);
+}

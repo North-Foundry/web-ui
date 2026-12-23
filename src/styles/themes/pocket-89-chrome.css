@@ -1956,3 +1956,16 @@
     opacity: 1;
   }
 }
+
+/*
+ * Tables: a faint wash would be a fifth tone, so rows do not light up under the pointer and the
+ * foot is told apart by its line. A chosen row is pale.
+ */
+[data-theme='pocket-89'] [data-slot='table-footer'],
+[data-theme='pocket-89'] [data-slot='table-row']:not([data-state='selected']) {
+  background: none;
+}
+
+[data-theme='pocket-89'] [data-slot='table-row'] {
+  transition: none;
+}

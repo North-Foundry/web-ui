@@ -39,6 +39,7 @@ Shared UI components for North Foundry frontends.
 - [Slider](src/components/slider/) — Controls for picking a value or a range by dragging along a track.
 - [Spinner](src/components/spinner/) — A busy indicator for work whose length is unknown.
 - [Switch](src/components/switch/) — Controls for turning settings on or off.
+- [Table](src/components/table/) — Rows and columns of data under a head, with a foot for totals.
 - [Tabs](src/components/tabs/) — Panels shown one at a time, chosen from a row of tabs.
 - [Textarea](src/components/textarea/) — Multiline text entry.
 - [Toaster](src/components/sonner/) — Brief notifications that stack in a corner and dismiss themselves.

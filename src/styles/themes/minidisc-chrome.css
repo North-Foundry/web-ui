@@ -2069,3 +2069,8 @@
     opacity: 1;
   }
 }
+
+/* A table's caption and empty message are printed in full ink: the muted one fades on Titanium. */
+[data-theme='minidisc'] :is([data-slot='table-caption'], [data-slot='table-empty']) {
+  color: var(--foreground);
+}

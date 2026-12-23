@@ -2253,3 +2253,8 @@
   margin-block: -8px;
   margin-inline-start: 4px;
 }
+
+/* A table's caption and empty message take the ink: the theme's grey is too pale for text on paper. */
+[data-theme='system'] :is([data-slot='table-caption'], [data-slot='table-empty']) {
+  color: var(--foreground);
+}
