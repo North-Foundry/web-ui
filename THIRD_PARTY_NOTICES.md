@@ -1,6 +1,6 @@
 # Third-party notices
 
-`@north-foundry/web-ui` is MIT licensed (see the repository's `LICENSE`). Its Windows XP, Windows Vista,
+`@north-foundry/web-ui` is MIT licensed (see `LICENSE`). Its Windows XP, Windows Vista,
 Windows 7, Windows 8.1, Windows 98 and System themes are recreations built on the work of the
 projects below, whose authors we thank. Each project is MIT licensed and its notice follows, as its
 licence requires; the fonts the System theme bundles are under Creative Commons Attribution and are
@@ -17,6 +17,8 @@ artwork or logo; it bundles the Barlow Semi Condensed fonts, credited below. The
 North Foundry's own design, inspired by the look of games on Nintendo's Game Boy handhelds, and
 contains no third-party code, artwork, font or logo; its pixel face, NF Pocket, was drawn for North
 Foundry.
+
+Paths below are those of the repository: in the npm package, `src/styles/` is `dist/styles/`.
 
 Windows, Windows 98, Windows XP, Windows Vista, Windows 7, Windows 8.1 and Windows Phone are
 trademarks of Microsoft Corporation. Apple, Macintosh, Chicago and Geneva are trademarks of Apple
