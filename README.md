@@ -39,6 +39,7 @@ covers installation and imports.
 - [ScrollArea](https://github.com/North-Foundry/web-ui/tree/main/src/components/scroll-area) — A region that scrolls its content behind a slim scroll bar drawn the same in every browser.
 - [Select](https://github.com/North-Foundry/web-ui/tree/main/src/components/select) — A menu for choosing one option from a list.
 - [Separator](https://github.com/North-Foundry/web-ui/tree/main/src/components/separator) — A line that divides blocks of content or items in a row.
+- [Sidebar](https://github.com/North-Foundry/web-ui/tree/main/src/components/sidebar) — Navigation beside the page that collapses to icons and becomes a drawer on small screens.
 - [Slider](https://github.com/North-Foundry/web-ui/tree/main/src/components/slider) — Controls for picking a value or a range by dragging along a track.
 - [Spinner](https://github.com/North-Foundry/web-ui/tree/main/src/components/spinner) — A busy indicator for work whose length is unknown.
 - [Stepper](https://github.com/North-Foundry/web-ui/tree/main/src/components/stepper) — The steps of a longer task, showing which are done and which is current.

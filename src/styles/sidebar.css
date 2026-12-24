@@ -1,0 +1,70 @@
+/*
+ * The sidebar's component tokens: a panel a step away from the page, with rows lit like any other
+ * and the current one filled. They read each theme's semantic tokens, so no theme has to set them;
+ * one whose sidebar has colours of its own overrides them in its chrome, in both schemes. A scheme
+ * class sets them again, because a custom property keeps the value it was given on the outer ground.
+ */
+:root,
+.dark,
+.paper {
+  --sidebar: var(--muted);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-active: var(--accent);
+  --sidebar-active-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+/*
+ * What the themes with a chrome share. Their chromes draw each part by its `data-sidebar` name; the
+ * panel, the drawer and the sidebar that never collapses are all `[data-sidebar='sidebar']`.
+ */
+[data-theme] [data-sidebar='sidebar'] {
+  /* The icon rail has no room for a group's name, whatever height the theme gives it. */
+  [data-collapsible='icon'] & [data-sidebar='group-label'] {
+    display: none;
+  }
+
+  & :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+    transition: none;
+
+    &:focus-visible {
+      outline: 1px dotted currentColor;
+      outline-offset: -3px;
+      box-shadow: none;
+    }
+  }
+}
+
+/*
+ * The button at the end of the current row sits on the row's fill, so it takes the row's text colour
+ * over the one a theme gives its flat buttons. An action that opens a menu carries the trigger's
+ * `data-slot`, so the actions are found by `data-sidebar` alone.
+ */
+[data-theme]
+  [data-sidebar='menu-item']
+  > [data-sidebar='menu-button'][data-active]
+  ~ [data-sidebar='menu-action'][data-variant='ghost'] {
+  &,
+  &:not(:disabled):is(:hover, :active, [data-state='open']) {
+    color: var(--sidebar-active-foreground);
+  }
+}
+
+/*
+ * The current row keeps its fill and its text colour together, over the colours a caller gives a row
+ * under the pointer: a theme's `--sidebar-accent` may be clear, which would leave its text alone. A
+ * second line that a caller draws in a wash of `--sidebar-foreground` follows.
+ */
+[data-theme] :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button'])[data-active] {
+  --sidebar-foreground: var(--sidebar-active-foreground);
+
+  background-color: var(--sidebar-active);
+  color: var(--sidebar-active-foreground);
+
+  & > svg {
+    color: inherit;
+  }
+}
