@@ -1161,8 +1161,8 @@
   opacity: 0.7;
 }
 
-/* A heading that carries an avatar is the account the menu belongs to: an accent band. */
-[data-theme='windows-phone'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
+/* The account heading, or any heading with an avatar: an accent band. */
+[data-theme='windows-phone'] [data-slot='dropdown-menu-label']:is([data-account], :has([data-slot='avatar'])) {
   margin: -0.25rem 0 0.25rem;
   padding: 0.625rem 0.75rem;
   background: var(--primary);
@@ -1188,7 +1188,7 @@
 }
 
 [data-theme='windows-phone']
-  [data-slot='dropdown-menu-label']:has([data-slot='avatar'])
+  [data-slot='dropdown-menu-label']:is([data-account], :has([data-slot='avatar']))
   + [data-slot='dropdown-menu-separator'] {
   display: none;
 }

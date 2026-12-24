@@ -2055,11 +2055,11 @@
 }
 
 /*
- * A heading that carries an avatar is the account the menu belongs to: it becomes a glass band,
+ * The account heading, or any heading with an avatar: it becomes a glass band,
  * like the top of the Start menu, with glowing text and a framed picture.
  */
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
-  [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
+  [data-slot='dropdown-menu-label']:is([data-account], :has([data-slot='avatar'])) {
   position: relative;
   margin: -2px -2px 2px;
   padding: 0.5rem 0.625rem;
@@ -2085,7 +2085,7 @@
 }
 
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
-  [data-slot='dropdown-menu-label']:has([data-slot='avatar'])
+  [data-slot='dropdown-menu-label']:is([data-account], :has([data-slot='avatar']))
   + [data-slot='dropdown-menu-separator'] {
   display: none;
 }

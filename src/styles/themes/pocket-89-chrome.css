@@ -1552,8 +1552,8 @@
   font-weight: 400;
 }
 
-/* A heading that carries an avatar is the account the menu belongs to: the player's own box. */
-[data-theme='pocket-89'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
+/* The account heading, or any heading with an avatar: the player's own box. */
+[data-theme='pocket-89'] [data-slot='dropdown-menu-label']:is([data-account], :has([data-slot='avatar'])) {
   margin: -4px -4px 0;
   padding: 8px 10px;
   background: var(--pocket-pale);

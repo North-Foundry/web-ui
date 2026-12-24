@@ -93,3 +93,20 @@ test('a shortcut sits at the end of its item', async () => {
 
   assert.match(html, /Refresh<span data-slot="dropdown-menu-shortcut">F5<\/span>/);
 });
+
+test('the account heading shows its avatar only on request and is marked either way', async () => {
+  const account = { name: 'Ada Lovelace', description: 'ada@example.com' };
+  const plain = await renderOpenMenu(() => h(menu.DropdownMenuAccount, account, () => 'Owner'));
+  const pictured = await renderOpenMenu(() =>
+    h(menu.DropdownMenuAccount, { ...account, avatar: true }),
+  );
+
+  for (const html of [plain, pictured]) {
+    assert.match(html, /data-slot="dropdown-menu-label"[^>]*data-account/);
+    assert.match(html, /Ada Lovelace<\/span><span>ada@example\.com/);
+  }
+
+  assert.match(plain, /ada@example\.com<\/span>Owner/);
+  assert.doesNotMatch(plain, /data-slot="avatar"/);
+  assert.match(pictured, /data-slot="avatar"/);
+});

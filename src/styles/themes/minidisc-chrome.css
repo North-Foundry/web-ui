@@ -1088,6 +1088,12 @@
   color: var(--metal-ink-soft);
 }
 
+/* The account heading holds a name and an address, which keep their own case. */
+[data-theme='minidisc'] [data-slot='dropdown-menu-label'][data-account] {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 [data-theme='minidisc'] [data-slot='select-label'] {
   color: var(--lcd-ink-soft);
   font-family: var(--font-family-sans);

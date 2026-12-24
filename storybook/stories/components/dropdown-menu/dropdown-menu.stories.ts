@@ -12,6 +12,7 @@ import {
   Avatar,
   Button,
   DropdownMenu,
+  DropdownMenuAccount,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -31,12 +32,14 @@ import {
 interface DropdownMenuStoryArgs {
   side: 'top' | 'right' | 'bottom' | 'left';
   align: 'start' | 'center' | 'end';
+  avatar?: boolean;
 }
 
 const components = {
   Avatar,
   Button,
   DropdownMenu,
+  DropdownMenuAccount,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -119,15 +122,17 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 /**
- * An account menu: the account as a label, a theme switcher of radio segments that keeps the menu
- * open, a row radio group and sign-out, on the dark scheme and on paper side by side.
+ * An account menu: the account's heading, with its avatar as a control, a theme switcher of radio
+ * segments that keeps the menu open, a row radio group and sign-out, on the dark scheme and on
+ * paper side by side.
  */
 export const AccountMenu: Story = {
-  parameters: { layout: 'fullscreen', controls: { disable: true } },
+  args: { avatar: false },
+  parameters: { layout: 'fullscreen', controls: { include: ['avatar'] } },
   /**
    * Repeats the same menu in both schemes, so the two panels can be compared.
    */
-  render: () => ({
+  render: (args) => ({
     components,
     /**
      * Exposes the choices, their selected values and the icons to the template.
@@ -135,7 +140,7 @@ export const AccountMenu: Story = {
     setup() {
       const theme = ref('system');
       const density = ref('comfortable');
-      return { theme, density, themes, schemes: ['dark', 'paper'], ...icons };
+      return { args, theme, density, themes, schemes: ['dark', 'paper'], ...icons };
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">
@@ -155,13 +160,7 @@ export const AccountMenu: Story = {
               </span>
             </DropdownMenuTrigger>
             <DropdownMenuContent side="right" align="end" class="w-64">
-              <DropdownMenuLabel class="flex items-center gap-3 py-2">
-                <Avatar name="Ada Lovelace" size="lg" />
-                <span class="flex min-w-0 flex-col">
-                  <span class="truncate text-sm font-medium text-foreground">Ada Lovelace</span>
-                  <span class="truncate text-caption">ada@example.com</span>
-                </span>
-              </DropdownMenuLabel>
+              <DropdownMenuAccount name="Ada Lovelace" description="ada@example.com" :avatar="args.avatar" />
               <DropdownMenuSeparator />
               <div class="flex items-center justify-between gap-2 py-0.5 pr-1 pl-2">
                 <span class="text-sm">Theme</span>

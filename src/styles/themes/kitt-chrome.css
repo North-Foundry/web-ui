@@ -208,9 +208,7 @@
     [data-slot='dropdown-menu-label'],
     [data-slot='menubar-label'],
     [data-slot='context-menu-label']
-  ):has(
-    [data-slot='avatar']
-  ) {
+  ):is([data-account], :has([data-slot='avatar'])) {
   letter-spacing: 0.02em;
   text-transform: none;
 }

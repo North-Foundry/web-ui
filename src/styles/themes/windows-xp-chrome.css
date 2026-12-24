@@ -1904,10 +1904,10 @@
 }
 
 /*
- * A heading that carries an avatar is the account the menu belongs to: it becomes the Start
+ * The account heading, or any heading with an avatar: it becomes the Start
  * menu's banner, on the title-bar gradient with white text and a framed picture.
  */
-[data-theme='windows-xp'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
+[data-theme='windows-xp'] [data-slot='dropdown-menu-label']:is([data-account], :has([data-slot='avatar'])) {
   margin: -2px -2px 2px;
   padding: 0.5rem 0.625rem;
   background: var(--window-title);
@@ -1934,7 +1934,7 @@
 
 /* The banner replaces the separator below it. */
 [data-theme='windows-xp']
-  [data-slot='dropdown-menu-label']:has([data-slot='avatar'])
+  [data-slot='dropdown-menu-label']:is([data-account], :has([data-slot='avatar']))
   + [data-slot='dropdown-menu-separator'] {
   display: none;
 }

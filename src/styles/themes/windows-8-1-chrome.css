@@ -1711,10 +1711,10 @@
 }
 
 /*
- * A heading that carries an avatar is the account the menu belongs to: a solid tile, like the
+ * The account heading, or any heading with an avatar: a solid tile, like the
  * account's corner of the Start screen.
  */
-[data-theme='windows-8-1'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
+[data-theme='windows-8-1'] [data-slot='dropdown-menu-label']:is([data-account], :has([data-slot='avatar'])) {
   position: relative;
   margin: -2px -2px 2px;
   padding: 0.5rem 0.625rem;
@@ -1732,7 +1732,7 @@
 }
 
 [data-theme='windows-8-1']
-  [data-slot='dropdown-menu-label']:has([data-slot='avatar'])
+  [data-slot='dropdown-menu-label']:is([data-account], :has([data-slot='avatar']))
   + [data-slot='dropdown-menu-separator'] {
   display: none;
 }
