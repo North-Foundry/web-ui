@@ -2152,3 +2152,13 @@
     top: calc((var(--control-size) - 1.25rem) / 2);
   }
 }
+
+/* Without a colour of its own, an alert about an error has the thick frame of an invalid field. */
+[data-theme='pocket-89'] [data-slot='alert'][data-variant='destructive'] {
+  box-shadow: inset 0 0 0 1px var(--pocket-ink);
+}
+
+/* A warning's frame is dashed: lighter than an error's, and unlike a note's. */
+[data-theme='pocket-89'] [data-slot='alert'][data-variant='warning'] {
+  border-style: dashed;
+}

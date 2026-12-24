@@ -88,6 +88,7 @@
 
   --destructive: var(--nf-red-500);
   --destructive-foreground: var(--nf-graphite-25);
+  --warning: var(--nf-amber-450);
 
   /* Lines and focus. */
   --border: color-mix(in srgb, var(--nf-graphite-25) 30%, var(--nf-black));
@@ -189,6 +190,7 @@
 
   --destructive: var(--nf-red-500);
   --destructive-foreground: var(--nf-graphite-25);
+  --warning: var(--nf-ochre-750);
 
   /* Lines and focus. */
   --border: color-mix(in srgb, var(--nf-black) 25%, var(--nf-graphite-25));

@@ -86,6 +86,7 @@
   --accent-foreground: var(--pocket-ink);
   --destructive: var(--pocket-ink);
   --destructive-foreground: var(--pocket-ground);
+  --warning: var(--pocket-ink);
 
   /* Lines and focus. */
   --border: var(--pocket-deep);

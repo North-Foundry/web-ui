@@ -26,7 +26,7 @@ const groups: { name: string; tokens: string[] }[] = [
   },
   {
     name: 'Actions',
-    tokens: ['primary', 'primary-foreground', 'secondary', 'accent', 'destructive', 'destructive-foreground'],
+    tokens: ['primary', 'primary-foreground', 'secondary', 'accent', 'destructive', 'destructive-foreground', 'warning'],
   },
   { name: 'Lines and focus', tokens: ['border', 'input', 'ring', 'rule', 'rule-strong'] },
   { name: 'Editorial', tokens: ['signal', 'signal-soft', 'link', 'link-decoration', 'selection', 'annotation'] },

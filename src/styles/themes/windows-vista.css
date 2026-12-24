@@ -270,6 +270,7 @@
 
   --destructive: var(--nf-red-400);
   --destructive-foreground: var(--nf-graphite-950);
+  --warning: var(--nf-amber-400);
 
   /* Lines and focus. */
   --border: var(--nf-graphite-600);
@@ -614,6 +615,7 @@
 
   --destructive: var(--nf-red-600);
   --destructive-foreground: var(--nf-graphite-25);
+  --warning: var(--nf-ochre-750);
 
   /* Lines and focus. */
   --border: var(--nf-graphite-150);
