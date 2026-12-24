@@ -2473,3 +2473,99 @@
     background: var(--control-edge-pressed);
   }
 }
+
+/*
+ * Sidebars are the navigation pane of 8.1's Explorer: a flat pane of the window's own colour, whose
+ * rows take the list's pale blue and its thin edge. The account at the foot is a solid tile.
+ */
+[data-theme='windows-8-1'],
+[data-theme='windows-8-1'] :is(.dark, .paper) {
+  --sidebar: var(--window-body);
+  --sidebar-accent: var(--item-hover);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-active: var(--item-selected);
+  --sidebar-active-foreground: var(--foreground);
+  --sidebar-border: var(--groupbox-edge);
+}
+
+[data-theme='windows-8-1'] [data-sidebar='group-label'] {
+  height: 1.75rem;
+  color: var(--menu-heading);
+  font-size: var(--control-text);
+  font-weight: 400;
+}
+
+[data-theme='windows-8-1'] [data-sidebar='group-action'] {
+  top: 12px;
+}
+
+[data-theme='windows-8-1'] [data-sidebar='menu'] {
+  --control-size: var(--control-size-sm);
+}
+
+[data-theme='windows-8-1'] :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  padding-block: 0;
+  padding-inline: 7px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-weight: 400;
+
+  &:hover {
+    border-color: var(--item-hover-edge);
+  }
+
+  &[data-active] {
+    border-color: var(--item-selected-edge);
+  }
+}
+
+[data-theme='windows-8-1'] [data-sidebar='menu-sub'] {
+  gap: 1px;
+  margin: 0 0 0 24px;
+  padding: 0;
+  border: 0;
+  translate: none;
+}
+
+[data-theme='windows-8-1'] [data-sidebar='menu-sub-button'] {
+  translate: none;
+}
+
+[data-theme='windows-8-1'] [data-sidebar='sidebar'] [data-sidebar='separator'] {
+  display: none;
+}
+
+[data-theme='windows-8-1'] [data-sidebar='footer'] {
+  --sidebar-foreground: var(--toast-foreground);
+  --sidebar-accent-foreground: var(--toast-foreground);
+
+  padding-block: 4px;
+  background: var(--toast-face);
+
+  & [data-sidebar='menu-button'] {
+    color: var(--toast-foreground);
+  }
+
+  & [data-slot='avatar'] > :not(img) {
+    background: var(--toast-foreground);
+    color: var(--toast-face);
+  }
+}
+
+[data-theme='windows-8-1'] [data-collapsible='icon'] [data-sidebar='menu'] {
+  align-items: center;
+}
+
+/*
+ * Rows keep the theme's height over a caller's, with the count and the action level with them. One
+ * with two lines of text grows to fit.
+ */
+[data-theme='windows-8-1'] [data-sidebar='menu-button'][data-size='default'] {
+  height: auto;
+  min-height: var(--control-size);
+  padding-block: 0;
+
+  & ~ :is([data-sidebar='menu-action'], [data-sidebar='menu-badge']) {
+    top: calc((var(--control-size) - 1.25rem) / 2);
+  }
+}

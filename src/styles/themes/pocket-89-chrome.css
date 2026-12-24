@@ -2047,3 +2047,108 @@
   outline: 2px dashed var(--pocket-ink);
   outline-offset: 2px;
 }
+
+/*
+ * Sidebars are a game's menu: a group's name over a bar of ink, and the cursor beside the chosen
+ * row, which is filled like a tree view's. The account at the foot is the player's own box.
+ */
+[data-theme='pocket-89'],
+[data-theme='pocket-89'] :is(.dark, .paper) {
+  --sidebar: var(--pocket-ground);
+  --sidebar-foreground: var(--pocket-ink);
+  --sidebar-accent: var(--pocket-pale);
+  --sidebar-accent-foreground: var(--pocket-ink);
+  --sidebar-active: var(--pocket-deep);
+  --sidebar-active-foreground: var(--pocket-ground);
+  --sidebar-border: var(--pocket-ink);
+}
+
+[data-theme='pocket-89']
+  [data-slot='sidebar-container']:is([data-side='left'], [data-side='right']) {
+  border-width: 0;
+
+  [data-variant='sidebar'] > &[data-side='left'] {
+    border-right-width: 2px;
+  }
+
+  [data-variant='sidebar'] > &[data-side='right'] {
+    border-left-width: 2px;
+  }
+}
+
+[data-theme='pocket-89'] [data-sidebar='group-label'] {
+  height: 28px;
+  margin-bottom: 4px;
+  border-bottom: 2px solid var(--pocket-ink);
+  border-radius: 0;
+  color: var(--pocket-ink);
+  font-weight: 400;
+}
+
+[data-theme='pocket-89'] [data-sidebar='group-action'] {
+  top: 12px;
+  right: 8px;
+}
+
+[data-theme='pocket-89'] [data-sidebar='menu'] {
+  --control-size: var(--control-size-sm);
+}
+
+[data-theme='pocket-89'] :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  padding-block: 0;
+  border-radius: 0;
+  font-weight: 400;
+
+  &:focus-visible {
+    outline: 2px dashed currentColor;
+    outline-offset: -2px;
+  }
+}
+
+/* The cursor takes the place of the chosen row's icon, except on the rail, which has only icons. */
+[data-theme='pocket-89']
+  [data-sidebar='sidebar']
+  [data-sidebar='menu-button'][data-active]
+  > svg:first-child {
+  [data-slot='sidebar']:not([data-collapsible='icon']) & {
+    background: currentColor;
+    mask: var(--pk-cursor) center / 8px 14px no-repeat;
+
+    & * {
+      display: none;
+    }
+  }
+}
+
+[data-theme='pocket-89'] [data-sidebar='menu-sub'] {
+  gap: 0;
+  border-inline-start: 2px solid var(--pocket-ink);
+}
+
+[data-theme='pocket-89'] [data-sidebar='sidebar'] [data-sidebar='separator'] {
+  display: none;
+}
+
+[data-theme='pocket-89'] [data-sidebar='footer'] {
+  padding-block: 4px;
+  border-top: 2px solid var(--pocket-ink);
+  background: var(--pocket-pale);
+}
+
+[data-theme='pocket-89'] [data-collapsible='icon'] [data-sidebar='menu'] {
+  align-items: center;
+}
+
+/*
+ * Rows keep the theme's height over a caller's, with the count and the action level with them. One
+ * with two lines of text grows to fit.
+ */
+[data-theme='pocket-89'] [data-sidebar='menu-button'][data-size='default'] {
+  height: auto;
+  min-height: var(--control-size);
+  padding-block: 0;
+
+  & ~ :is([data-sidebar='menu-action'], [data-sidebar='menu-badge']) {
+    top: calc((var(--control-size) - 1.25rem) / 2);
+  }
+}

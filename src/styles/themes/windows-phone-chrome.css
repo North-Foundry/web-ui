@@ -1809,3 +1809,56 @@
   outline: 1px dotted var(--foreground);
   outline-offset: 2px;
 }
+
+/*
+ * Sidebars are a page of the phone: the page's own ground, no lines, and large light headings like
+ * the accordions'. The chosen row is a block of the accent.
+ */
+[data-theme='windows-phone'],
+[data-theme='windows-phone'] :is(.dark, .paper) {
+  --sidebar: var(--background);
+  --sidebar-accent: var(--control-hover);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-active: var(--primary);
+  --sidebar-active-foreground: var(--primary-foreground);
+  --sidebar-border: var(--rule);
+}
+
+[data-theme='windows-phone'] [data-sidebar='group-label'] {
+  height: 2.25rem;
+  color: var(--foreground);
+  font-size: 1.375rem;
+  font-weight: 300;
+  line-height: 1.75rem;
+}
+
+[data-theme='windows-phone'] [data-sidebar='group-action'] {
+  top: 1rem;
+}
+
+[data-theme='windows-phone'] :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  border-radius: 0;
+  font-weight: 400;
+}
+
+[data-theme='windows-phone'] [data-sidebar='menu-sub'] {
+  border-inline-start: 2px solid var(--rule-strong);
+}
+
+[data-theme='windows-phone'] [data-sidebar='sidebar'] [data-sidebar='separator'] {
+  display: none;
+}
+
+/*
+ * Rows keep the theme's height over a caller's, with the count and the action level with them. One
+ * with two lines of text grows to fit.
+ */
+[data-theme='windows-phone'] [data-sidebar='menu-button'][data-size='default'] {
+  height: auto;
+  min-height: var(--control-size);
+  padding-block: 0;
+
+  & ~ :is([data-sidebar='menu-action'], [data-sidebar='menu-badge']) {
+    top: calc((var(--control-size) - 1.25rem) / 2);
+  }
+}

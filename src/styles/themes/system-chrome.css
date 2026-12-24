@@ -2337,3 +2337,110 @@
   outline: 1px dotted currentColor;
   outline-offset: -5px;
 }
+
+/*
+ * Sidebars are a Finder window's list: white, ruled in ink, with the chosen row inverted and nothing
+ * under the pointer. A group's name stands over a double line, like a window's header.
+ */
+[data-theme='system'],
+[data-theme='system'] :is(.dark, .paper) {
+  --sidebar: var(--window-body);
+  --sidebar-accent: transparent;
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-active: var(--selection);
+  --sidebar-active-foreground: var(--selection-foreground);
+  --sidebar-border: var(--control-edge);
+}
+
+[data-theme='system'] [data-sidebar='group'] {
+  padding: 6px 8px 8px;
+}
+
+[data-theme='system'] [data-sidebar='group-label'] {
+  height: 1.75rem;
+  margin-bottom: 5px;
+  padding-inline: 4px;
+  border-bottom: 3px double var(--control-edge);
+  border-radius: 0;
+  color: var(--foreground);
+  font-size: var(--control-text);
+  font-weight: 400;
+}
+
+[data-theme='system'] [data-sidebar='group-action'] {
+  top: 10px;
+  right: 8px;
+}
+
+[data-theme='system'] [data-sidebar='menu'] {
+  --control-size: var(--control-size-sm);
+}
+
+[data-theme='system'] :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  padding-block: 0;
+  border-radius: 0;
+  font-weight: 400;
+
+  /*
+   * A pressed row inverts whole: an icon, a second line, a count or an action that kept its ink would
+   * vanish into the fill.
+   */
+  &:active {
+    --sidebar-foreground: var(--selection-foreground);
+    --sidebar-accent-foreground: var(--selection-foreground);
+    --muted-foreground: var(--selection-foreground);
+
+    background: var(--selection);
+    color: var(--selection-foreground);
+
+    & > svg,
+    & ~ [data-sidebar='menu-badge'],
+    & ~ [data-sidebar='menu-action'][data-variant='ghost'] {
+      color: var(--selection-foreground);
+    }
+  }
+}
+
+[data-theme='system'] [data-sidebar='menu-sub'] {
+  gap: 0;
+  margin: 0 0 0 24px;
+  padding: 0;
+  border: 0;
+  translate: none;
+}
+
+[data-theme='system'] [data-sidebar='menu-sub-button'] {
+  translate: none;
+}
+
+[data-theme='system'] [data-sidebar='sidebar'] [data-sidebar='separator'] {
+  display: none;
+}
+
+[data-theme='system'] [data-sidebar='footer'] {
+  padding-block: 4px;
+  border-top: 1px solid var(--control-edge);
+
+  /* The account's picture is square, as in the heading of the menu it opens. */
+  & [data-slot='avatar'] {
+    border-radius: 0;
+  }
+}
+
+[data-theme='system'] [data-collapsible='icon'] [data-sidebar='menu'] {
+  align-items: center;
+}
+
+/*
+ * Rows keep the theme's height over a caller's, with the count and the action level with them. One
+ * with two lines of text grows to fit.
+ */
+[data-theme='system'] [data-sidebar='menu-button'][data-size='default'] {
+  height: auto;
+  min-height: var(--control-size);
+  padding-block: 0;
+
+  & ~ :is([data-sidebar='menu-action'], [data-sidebar='menu-badge']) {
+    top: calc((var(--control-size) - 1.25rem) / 2);
+  }
+}

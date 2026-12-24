@@ -1,6 +1,7 @@
 /*
  * North Foundry chrome: how the default theme shapes the components whose utilities are not enough.
- * It covers the dialog and the alert dialog only; every other component is drawn by its utilities.
+ * It covers the dialog, the alert dialog and the sidebar only; every other component is drawn by its
+ * utilities.
  *
  * The rules are unlayered, so they win over those utilities, and apply only without `data-theme`, so
  * they never reach another theme.
@@ -108,4 +109,80 @@
     overflow-y: visible;
     mask-image: none;
   }
+}
+
+/*
+ * Sidebar: a quiet index of the application. Section names are set like the editorial labels, rows
+ * at rest step back, and only the current one is filled, with its icon in the signal colour.
+ */
+:root:not([data-theme]),
+:root:not([data-theme]) :is(.dark, .paper) {
+  --sidebar-accent: color-mix(in oklab, var(--accent) 55%, transparent);
+  --sidebar-border: color-mix(in oklab, var(--rule) 60%, transparent);
+}
+
+:root:not([data-theme]) [data-sidebar='group-label'] {
+  color: var(--faint-foreground);
+  font-family: var(--font-family-mono);
+  font-size: var(--nf-text-micro);
+  font-weight: 400;
+  letter-spacing: var(--nf-tracking-label);
+  text-transform: uppercase;
+}
+
+:root:not([data-theme]) [data-sidebar='group-action']:not(:hover) {
+  color: var(--faint-foreground);
+}
+
+:root:not([data-theme])
+  :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):not(
+    :hover,
+    :active,
+    [data-active],
+    [data-size='lg']
+  ) {
+  color: var(--muted-foreground);
+}
+
+:root:not([data-theme]) [data-sidebar='menu-button'] > svg {
+  color: var(--faint-foreground);
+}
+
+:root:not([data-theme]) [data-sidebar='menu-button']:hover > svg {
+  color: inherit;
+}
+
+:root:not([data-theme]) [data-sidebar='menu-button'][data-active] > svg {
+  color: var(--signal);
+}
+
+:root:not([data-theme]) [data-sidebar='menu-badge'] {
+  padding-inline-end: 0.375rem;
+  font-family: var(--font-family-mono);
+  font-weight: 400;
+}
+
+:root:not([data-theme])
+  [data-sidebar='menu-button']:not(:hover, [data-active])
+  ~ [data-sidebar='menu-badge'] {
+  --sidebar-foreground: var(--faint-foreground);
+}
+
+:root:not([data-theme]) [data-sidebar='menu-button'][data-active] {
+  background: var(--sidebar-active);
+}
+
+/* The current nested row lights its piece of the line it hangs from instead of filling. */
+:root:not([data-theme]) [data-sidebar='menu-sub-button'][data-active]:not(:hover) {
+  background: none;
+}
+
+:root:not([data-theme])
+  [data-sidebar='menu-sub-item']:has(> [data-active])::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.375rem;
+  inset-inline-start: calc(-0.625rem - 1px);
+  width: 1px;
+  background: var(--signal);
 }

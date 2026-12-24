@@ -2681,3 +2681,175 @@
     background: var(--primary);
   }
 }
+
+/*
+ * Sidebars are the task pane of XP's Explorer: a blue ground with the accordions' task groups on it.
+ * A group is a box with a rounded heading, its rows are blue links underlined under the pointer, and
+ * the chosen one takes the selection. The account at the foot is the Start menu's banner.
+ */
+[data-theme='windows-xp'],
+[data-theme='windows-xp'] :is(.dark, .paper) {
+  --sidebar: var(--task-pane);
+  --sidebar-foreground: var(--task-link);
+  --sidebar-accent: transparent;
+  --sidebar-accent-foreground: var(--task-link-hover);
+  --sidebar-active: var(--selection);
+  --sidebar-active-foreground: var(--selection-foreground);
+  --sidebar-border: var(--task-pane-edge);
+}
+
+[data-theme='windows-xp'] [data-sidebar='sidebar'] {
+  background-image: linear-gradient(var(--task-pane), var(--task-pane-foot));
+}
+
+[data-theme='windows-xp'] [data-sidebar='header'] {
+  padding: 12px 12px 0;
+}
+
+[data-theme='windows-xp'] [data-sidebar='content'] {
+  gap: 12px;
+  padding: 12px;
+}
+
+[data-theme='windows-xp'] [data-sidebar='group'] {
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--task-edge);
+  border-radius: 5px 5px 0 0;
+  background: var(--task-body);
+}
+
+[data-theme='windows-xp'] [data-sidebar='group-label'] {
+  height: 1.5rem;
+  padding: 0 11px;
+  border-radius: 4px 4px 0 0;
+  background: var(--task-heading);
+  color: var(--task-heading-foreground);
+  font-weight: 700;
+}
+
+/*
+ * The heading's button is a small square one with XP's soft corners. Its sizes are even, so the icon
+ * sits on whole pixels in the middle, and the dotted focus rectangle fits between it and the edge.
+ */
+[data-theme='windows-xp']
+  [data-sidebar='group-action'][data-variant='ghost'] {
+  top: 3px;
+  right: 3px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--task-button-edge);
+  border-radius: 3px;
+
+  &,
+  &:not(:disabled):is(:hover, :active, [data-state='open']) {
+    background: var(--task-button);
+    color: var(--task-button-foreground);
+    box-shadow: none;
+  }
+
+  &:focus {
+    outline-offset: -3px;
+  }
+
+  & svg:not([data-slot='spinner']) {
+    width: 10px;
+    height: 10px;
+    stroke-width: 4;
+  }
+}
+
+[data-theme='windows-xp'] [data-sidebar='menu'] {
+  --control-size: var(--control-size-xs);
+
+  padding: 6px;
+}
+
+[data-theme='windows-xp'] :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  padding-block: 0;
+  padding-inline: 6px;
+  border-radius: 0;
+  font-weight: 400;
+
+  &:hover:not([data-active]) > span {
+    text-decoration: underline;
+  }
+}
+
+[data-theme='windows-xp'] [data-sidebar='menu-sub'] {
+  gap: 0;
+  margin: 0 0 0 22px;
+  padding: 0;
+  border: 0;
+  translate: none;
+}
+
+[data-theme='windows-xp'] [data-sidebar='menu-sub-button'] {
+  height: var(--control-size);
+  translate: none;
+}
+
+/* The gap between two boxes parts them already. */
+[data-theme='windows-xp'] [data-sidebar='sidebar'] [data-sidebar='separator'] {
+  display: none;
+}
+
+[data-theme='windows-xp'] [data-sidebar='footer'] {
+  --sidebar-foreground: var(--window-title-foreground);
+  --sidebar-accent-foreground: var(--window-title-foreground);
+
+  padding: 4px 8px;
+  background: var(--window-title);
+  font-family: var(--window-title-font);
+
+  & [data-sidebar='menu'] {
+    padding: 0;
+  }
+
+  & [data-sidebar='menu-button'] {
+    color: var(--window-title-foreground);
+    font-weight: 700;
+    text-shadow: 1px 1px var(--window-frame);
+  }
+
+  & [data-slot='avatar'] {
+    outline: 2px solid var(--window-title-foreground);
+    outline-offset: -1px;
+    border-radius: 3px;
+    text-shadow: none;
+  }
+}
+
+[data-theme='windows-xp'] [data-collapsible='icon'] {
+  & [data-sidebar='content'] {
+    gap: 8px;
+    padding: 8px 4px;
+  }
+
+  & [data-sidebar='group'] {
+    border-radius: 3px;
+  }
+
+  & [data-sidebar='menu'] {
+    align-items: center;
+    padding: 2px 0;
+  }
+
+  & [data-sidebar='footer'] {
+    padding-inline: 4px;
+  }
+}
+
+/*
+ * Rows keep the theme's height over a caller's, with the count and the action level with them. One
+ * with two lines of text grows to fit.
+ */
+[data-theme='windows-xp'] [data-sidebar='menu-button'][data-size='default'] {
+  height: auto;
+  min-height: var(--control-size);
+  padding-block: 0;
+
+  & ~ :is([data-sidebar='menu-action'], [data-sidebar='menu-badge']) {
+    top: calc((var(--control-size) - 1.25rem) / 2);
+  }
+}

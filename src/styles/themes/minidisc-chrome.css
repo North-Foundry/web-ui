@@ -2191,3 +2191,110 @@
   outline: 2px solid color-mix(in oklab, var(--led) 75%, transparent);
   outline-offset: 1px;
 }
+
+/*
+ * Sidebars are the recorder's front plate: brushed metal with each group's name printed on it and
+ * its rows on an LCD below, like a track list. The chosen row is inverted.
+ */
+[data-theme='minidisc'],
+[data-theme='minidisc'] :is(.dark, .paper) {
+  --sidebar: var(--metal-face);
+  --sidebar-foreground: var(--metal-ink);
+  --sidebar-accent: color-mix(in oklab, var(--metal-highlight) 45%, transparent);
+  --sidebar-accent-foreground: var(--metal-ink);
+  --sidebar-border: var(--metal-edge);
+}
+
+[data-theme='minidisc'] [data-sidebar='sidebar'] {
+  background: var(--md-brush), var(--md-plate);
+}
+
+[data-theme='minidisc'] [data-sidebar='group-label'] {
+  height: 1.75rem;
+  padding-inline: 4px;
+  color: var(--metal-ink-soft);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme='minidisc'] [data-sidebar='group-action'] {
+  top: 12px;
+  right: 8px;
+}
+
+[data-theme='minidisc'] [data-sidebar='content'] [data-sidebar='menu'] {
+  --control-size: var(--control-size-sm);
+  --sidebar-foreground: var(--lcd-ink);
+  --sidebar-accent: color-mix(in oklab, var(--lcd-shadow) 30%, transparent);
+  --sidebar-accent-foreground: var(--lcd-ink);
+  --sidebar-active: var(--lcd-select);
+  --sidebar-active-foreground: var(--lcd-select-ink);
+
+  padding: 5px;
+  border: 1px solid var(--metal-edge);
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--md-lcd);
+  color: var(--lcd-ink);
+  font-family: var(--font-family-mono);
+  box-shadow: var(--md-lcd-shadow);
+
+  & [data-sidebar='menu-action']:not(:hover) {
+    color: var(--lcd-ink);
+  }
+
+  & :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+    border-radius: 0;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  & [data-sidebar='menu-badge'] {
+    font-size: 1rem;
+    font-weight: 400;
+  }
+}
+
+[data-theme='minidisc'] [data-sidebar='menu-sub'] {
+  gap: 0;
+  border-color: var(--lcd-ink-soft);
+}
+
+[data-theme='minidisc'] [data-sidebar='sidebar'] :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):focus-visible {
+  outline: 1px dashed currentColor;
+  outline-offset: -2px;
+}
+
+[data-theme='minidisc'] [data-sidebar='sidebar'] [data-sidebar='separator'] {
+  display: none;
+}
+
+[data-theme='minidisc'] [data-sidebar='footer'] {
+  border-top: 1px solid var(--metal-shadow);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--metal-highlight) 90%, transparent);
+}
+
+[data-theme='minidisc'] [data-collapsible='icon'] {
+  & [data-sidebar='group'] {
+    padding-inline: 4px;
+  }
+
+  & [data-sidebar='content'] [data-sidebar='menu'] {
+    align-items: center;
+    padding: 3px;
+  }
+}
+
+/*
+ * Rows keep the theme's height over a caller's, with the count and the action level with them. One
+ * with two lines of text grows to fit.
+ */
+[data-theme='minidisc'] [data-sidebar='menu-button'][data-size='default'] {
+  height: auto;
+  min-height: var(--control-size);
+  padding-block: 0;
+
+  & ~ :is([data-sidebar='menu-action'], [data-sidebar='menu-badge']) {
+    top: calc((var(--control-size) - 1.25rem) / 2);
+  }
+}

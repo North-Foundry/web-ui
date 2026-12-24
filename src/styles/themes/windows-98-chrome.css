@@ -2554,3 +2554,172 @@
 [data-theme='windows-98'] [data-slot='stepper-description'] {
   color: color-mix(in oklab, var(--foreground) 80%, transparent);
 }
+
+/*
+ * Sidebars are the folder pane of 98's Explorer: a raised silver panel around a white sunken list.
+ * Each group's name is the raised heading of a list column, its rows turn navy when chosen and do
+ * nothing under the pointer, and nested rows hang from the tree view's dotted lines. The account at
+ * the foot sits in a status bar's sunken field.
+ */
+[data-theme='windows-98'],
+[data-theme='windows-98'] :is(.dark, .paper) {
+  --sidebar: var(--control-face);
+  --sidebar-accent: transparent;
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-active: var(--selection);
+  --sidebar-active-foreground: var(--selection-foreground);
+  --sidebar-border: var(--bevel-dark);
+}
+
+[data-theme='windows-98'] [data-sidebar='sidebar'] {
+  box-shadow:
+    inset -1px -1px var(--bevel-shadow),
+    inset 1px 1px var(--bevel-highlight);
+}
+
+[data-theme='windows-98'] [data-sidebar='header'] {
+  padding: 6px 6px 4px;
+}
+
+[data-theme='windows-98'] [data-sidebar='content'] {
+  margin: 2px 6px;
+  padding: 2px;
+  background: var(--field);
+  box-shadow: var(--bevel-field);
+}
+
+[data-theme='windows-98'] [data-sidebar='group'] {
+  padding: 0;
+}
+
+[data-theme='windows-98'] [data-sidebar='group-label'] {
+  height: 1.375rem;
+  padding: 0 6px;
+  border-radius: 0;
+  background: var(--control-face);
+  color: var(--control-foreground);
+  font-weight: 400;
+  box-shadow: var(--bevel-raised);
+}
+
+[data-theme='windows-98'] [data-sidebar='group-action'] {
+  top: 2px;
+  right: 3px;
+  width: 18px;
+  height: 18px;
+}
+
+[data-theme='windows-98'] [data-sidebar='menu'] {
+  --control-size: var(--control-size-xs);
+
+  padding: 4px 2px 6px;
+}
+
+[data-theme='windows-98'] :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  padding-block: 0;
+  border-radius: 0;
+  font-weight: 400;
+}
+
+[data-theme='windows-98'] [data-sidebar='menu-action'] {
+  width: 18px;
+  height: 18px;
+}
+
+/*
+ * The lines are dotted like the tree view's, with a repeating pattern: each nested row draws the
+ * upright, half as tall in the last one, and the stub that reaches its label.
+ */
+[data-theme='windows-98'] [data-sidebar='menu-sub'] {
+  gap: 0;
+  margin: 0 0 0 15px;
+  padding: 0 0 0 14px;
+  border: 0;
+  translate: none;
+}
+
+[data-theme='windows-98'] [data-sidebar='menu-sub-item'] {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: -14px;
+  }
+
+  &::before {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(var(--tree-line) 50%, transparent 0) 0 0 / 1px 2px repeat-y;
+  }
+
+  &:last-child::before {
+    bottom: 50%;
+  }
+
+  &::after {
+    top: 50%;
+    width: 12px;
+    height: 1px;
+    background: linear-gradient(to right, var(--tree-line) 50%, transparent 0) 0 0 / 2px 1px repeat-x;
+  }
+}
+
+[data-theme='windows-98'] [data-sidebar='menu-sub-button'] {
+  height: var(--control-size);
+  padding-inline: 4px;
+  translate: none;
+}
+
+[data-theme='windows-98'] [data-sidebar='sidebar'] [data-sidebar='separator'] {
+  display: none;
+}
+
+[data-theme='windows-98'] [data-sidebar='footer'] {
+  margin: 4px 6px 6px;
+  padding: 1px;
+  box-shadow: var(--bevel-status);
+
+  & [data-sidebar='menu'] {
+    padding: 0;
+  }
+
+  & [data-slot='avatar'] {
+    border-radius: 0;
+  }
+}
+
+[data-theme='windows-98'] [data-collapsible='icon'] {
+  & [data-sidebar='content'] {
+    margin: 6px 4px;
+    padding: 2px;
+  }
+
+  & [data-sidebar='menu'] {
+    align-items: center;
+    padding: 2px 0;
+  }
+
+  & [data-sidebar='footer'] {
+    margin: 4px;
+    padding: 2px;
+  }
+}
+
+/*
+ * Rows keep the theme's height over a caller's, with the count and the action level with them. One
+ * with two lines of text grows to fit.
+ */
+[data-theme='windows-98'] [data-sidebar='menu-button'][data-size='default'] {
+  height: auto;
+  min-height: var(--control-size);
+  padding-block: 0;
+
+  & ~ :is([data-sidebar='menu-action'], [data-sidebar='menu-badge']) {
+    top: calc((var(--control-size) - 1.25rem) / 2);
+  }
+
+  & ~ [data-sidebar='menu-action'] {
+    top: calc((var(--control-size) - 18px) / 2);
+  }
+}

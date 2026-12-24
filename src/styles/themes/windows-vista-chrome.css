@@ -2905,3 +2905,131 @@
     background: var(--control-edge-default);
   }
 }
+
+/*
+ * Sidebars are the navigation pane of Vista's Explorer: group names in heading blue with a line to
+ * the far edge, as on the accordions, rows that turn to pale glass under the pointer and to blue
+ * glass once chosen, and the account on a band of the window's glass.
+ */
+:is([data-theme='windows-vista'], [data-theme='windows-7']),
+:is([data-theme='windows-vista'], [data-theme='windows-7']) :is(.dark, .paper) {
+  --sidebar: var(--window-footer);
+  --sidebar-accent: transparent;
+  --sidebar-accent-foreground: var(--menu-highlight-foreground);
+  --sidebar-active: transparent;
+  --sidebar-active-foreground: var(--control-foreground);
+  --sidebar-border: var(--groupbox-edge);
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-sidebar='header'] {
+  padding: 8px 8px 0;
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-sidebar='group'] {
+  padding: 8px 6px 4px;
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-sidebar='group-label'] {
+  gap: 8px;
+  height: 1.5rem;
+  padding: 0 7px;
+  color: var(--menu-heading);
+  font-weight: 400;
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--groupbox-edge);
+  }
+
+  &:has(+ [data-sidebar='group-action']) {
+    padding-inline-end: 28px;
+  }
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-sidebar='group-action'] {
+  top: 10px;
+  right: 8px;
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-sidebar='menu'] {
+  --control-size: var(--control-size-sm);
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  padding-block: 0;
+  padding-inline: 7px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-weight: 400;
+
+  &:hover {
+    border-color: var(--menu-highlight-edge);
+    background: var(--menu-highlight);
+  }
+
+  &[data-active] {
+    border-color: var(--control-edge-hover);
+    background: var(--control-face-hover);
+    box-shadow: var(--control-rim);
+  }
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-sidebar='menu-sub'] {
+  gap: 1px;
+  margin: 0 0 0 23px;
+  padding: 0;
+  border: 0;
+  translate: none;
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-sidebar='menu-sub-button'] {
+  height: var(--control-size);
+  translate: none;
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-sidebar='sidebar'] [data-sidebar='separator'] {
+  display: none;
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-sidebar='footer'] {
+  padding: 4px 6px;
+  border-top: 1px solid var(--groupbox-edge);
+  background: var(--window-glass);
+
+  & [data-sidebar='menu-button'] {
+    color: var(--window-title-foreground);
+    text-shadow: var(--window-title-glow);
+  }
+
+  & [data-slot='avatar'] {
+    border: 1px solid var(--window-glass-rim);
+    border-radius: 3px;
+    text-shadow: none;
+  }
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-collapsible='icon'] {
+  & :is([data-sidebar='group'], [data-sidebar='footer']) {
+    padding-inline: 4px;
+  }
+
+  & [data-sidebar='menu'] {
+    align-items: center;
+  }
+}
+
+/*
+ * Rows keep the theme's height over a caller's, with the count and the action level with them. One
+ * with two lines of text grows to fit.
+ */
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-sidebar='menu-button'][data-size='default'] {
+  height: auto;
+  min-height: var(--control-size);
+  padding-block: 0;
+
+  & ~ :is([data-sidebar='menu-action'], [data-sidebar='menu-badge']) {
+    top: calc((var(--control-size) - 1.25rem) / 2);
+  }
+}
