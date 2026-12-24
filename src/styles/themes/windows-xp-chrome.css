@@ -1908,7 +1908,7 @@
  * menu's banner, on the title-bar gradient with white text and a framed picture.
  */
 [data-theme='windows-xp'] [data-slot='dropdown-menu-label']:has([data-slot='avatar']) {
-  margin: -2px -2px 0;
+  margin: -2px -2px 2px;
   padding: 0.5rem 0.625rem;
   background: var(--window-title);
   color: var(--window-title-foreground);
