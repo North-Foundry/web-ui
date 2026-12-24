@@ -41,6 +41,7 @@ export * from './components/progress';
 export * from './components/radio-group';
 export * from './components/select';
 export * from './components/separator';
+export * from './components/sheet';
 export * from './components/sidebar';
 export * from './components/slider';
 export * from './components/spinner';

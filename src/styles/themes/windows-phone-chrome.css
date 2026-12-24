@@ -1350,16 +1350,24 @@
   --tw-enter-scale: 1;
   --tw-exit-scale: 1;
 
-  left: 0;
-  width: 100%;
-  max-width: none;
-  translate: 0 -50%;
   padding: 1.75rem var(--wp-column) 1.5rem;
   border: 0;
   border-radius: 0;
   background: var(--window-body);
   color: var(--foreground);
   box-shadow: none;
+
+  &:not([data-side]) {
+    left: 0;
+    width: 100%;
+    max-width: none;
+    translate: 0 -50%;
+  }
+
+  /* A sheet is a column already. */
+  &[data-side] {
+    --wp-column: 1.5rem;
+  }
 }
 
 [data-theme='windows-phone']

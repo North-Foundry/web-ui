@@ -12,11 +12,13 @@
  * measured to its capitals rather than to its line, which is why the header moves up a little.
  */
 :root:not([data-theme]) :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
-  --tw-enter-scale: 0.98;
-  --tw-exit-scale: 0.98;
+  &:not([data-side]) {
+    --tw-enter-scale: 0.98;
+    --tw-exit-scale: 0.98;
+  }
 
   /* Without a body that scrolls, a dialog taller than the screen scrolls as a whole. */
-  &:not(:has([data-slot='dialog-body'])) {
+  &:not([data-side], :has([data-slot='dialog-body'])) {
     max-height: calc(100dvh - 2rem);
     overflow-y: auto;
     overscroll-behavior: contain;

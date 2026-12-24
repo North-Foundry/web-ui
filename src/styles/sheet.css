@@ -1,0 +1,14 @@
+/*
+ * A sheet is a dialog docked to a side of the screen, so every theme draws it with its dialog's
+ * rules. These undo what only suits a window standing free: the zoom and the rounded corners.
+ */
+[data-slot='dialog-content'][data-side][data-state] {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+
+  border-radius: 0;
+}
+
+[data-slot='dialog-content'][data-side][data-state] > [data-slot='dialog-footer'] {
+  border-radius: 0;
+}
