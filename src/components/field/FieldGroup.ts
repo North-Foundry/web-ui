@@ -7,7 +7,7 @@ export const fieldGroupClasses = `
   @container/field-group
   flex
   flex-col
-  gap-6
+  gap-5
 
   w-full
 

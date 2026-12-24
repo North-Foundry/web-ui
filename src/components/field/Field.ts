@@ -9,7 +9,6 @@ export const fieldVariants = cva(
   `
     group/field
     flex
-    gap-3
 
     w-full
 
@@ -20,6 +19,7 @@ export const fieldVariants = cva(
       orientation: {
         vertical: `
           flex-col
+          gap-2
 
           *:w-full
           [&>.sr-only]:w-auto
@@ -27,6 +27,7 @@ export const fieldVariants = cva(
         horizontal: `
           flex-row
           items-center
+          gap-3
 
           *:data-[slot=field-label]:flex-auto
           has-[>[data-slot=field-content]]:items-start
@@ -34,8 +35,10 @@ export const fieldVariants = cva(
         `,
         responsive: `
           flex-col
+          gap-2
           @md/field-group:flex-row
           @md/field-group:items-center
+          @md/field-group:gap-3
 
           *:w-full
           [&>.sr-only]:w-auto
