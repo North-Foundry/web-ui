@@ -49,6 +49,7 @@ import type {
   CalendarTimedKind,
   CalendarView,
   CalendarViewDefinition,
+  CalendarViewScope,
   DateRange,
 } from './core/model';
 import { DEFAULT_CALENDAR_VIEWS, monthView, resolveCalendarViews } from './core/views';
@@ -137,19 +138,13 @@ const emit = defineEmits<{
   'event-delete': [event: CalendarEvent<TData>];
 }>();
 
-interface ViewScope {
-  date: CalendarDate;
-  view: CalendarView;
-  range: DateRange;
-}
-
 defineSlots<{
   /** Replaces the toolbar and viewport with the host's own composition. */
-  default?: (scope: ViewScope) => unknown;
-  notice?: (scope: ViewScope) => unknown;
-  overlay?: (scope: ViewScope) => unknown;
-  empty?: (scope: ViewScope) => unknown;
-  'toolbar-actions'?: (scope: ViewScope) => unknown;
+  default?: (scope: CalendarViewScope) => unknown;
+  notice?: (scope: CalendarViewScope) => unknown;
+  overlay?: (scope: CalendarViewScope) => unknown;
+  empty?: (scope: CalendarViewScope) => unknown;
+  'toolbar-actions'?: (scope: CalendarViewScope) => unknown;
   event?: (scope: {
     event: CalendarEvent<TData>;
     variant: 'month' | 'bar' | 'timed' | 'agenda';

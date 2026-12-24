@@ -89,6 +89,7 @@ export type {
   CalendarView,
   CalendarViewDefinition,
   CalendarViewOptions,
+  CalendarViewScope,
   DateRange,
 } from './core/model';
 export {

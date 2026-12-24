@@ -166,3 +166,12 @@ export interface CalendarRootExposed<TData = unknown> {
   /** Closes the event surface. */
   close: () => void;
 }
+
+/**
+ * What the calendar's slots receive: the date it shows, the view and the days that view covers.
+ */
+export interface CalendarViewScope {
+  date: CalendarDate;
+  view: CalendarView;
+  range: DateRange;
+}
