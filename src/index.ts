@@ -30,6 +30,7 @@ export * from './components/button';
 export * from './components/button-group';
 export * from './components/calendar';
 export * from './components/card';
+export * from './components/native-select';
 export * from './components/chat-input';
 export * from './components/checkbox';
 export * from './components/collapsible';

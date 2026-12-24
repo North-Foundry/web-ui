@@ -64,6 +64,7 @@
     [data-slot='message-scroller-button'],
     [data-slot='dropdown-menu-trigger'],
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger'],
     [data-slot='popover-trigger'],
@@ -154,6 +155,7 @@
     [data-slot='chat-input-submit'],
     [data-slot='dropdown-menu-trigger'],
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='popover-trigger'],
     [data-slot='dialog-trigger'],
     [data-slot='alert-dialog-trigger']
@@ -279,6 +281,7 @@
     [data-slot='chat-input-submit'],
     [data-slot='dropdown-menu-trigger'],
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger'],
     [data-slot='popover-trigger'],
@@ -365,6 +368,7 @@
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger'],
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='numpad-readout']):is(
     [aria-invalid='true'],
     :has([aria-invalid='true'])
@@ -402,12 +406,14 @@
 
 /* Drop-downs: a solid triangle at the end of a field or button. */
 [data-theme='pocket-89'] :is([data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger']) {
   padding: 0 8px 0 10px;
   line-height: var(--control-leading);
 
-  & > svg:last-child {
+  & > svg:last-child,
+  & + [data-slot='native-select-icon'] {
     width: 14px;
     height: 8px;
     background: currentColor;
@@ -421,6 +427,23 @@
 
   &[data-placeholder]:not(:disabled) {
     color: var(--muted-foreground);
+  }
+}
+
+/* A native select's triangle lies over its end; an invalid one moves it clear of the mark. */
+[data-theme='pocket-89'] [data-slot='native-select'] {
+  padding-inline-end: 28px;
+
+  & + [data-slot='native-select-icon'] {
+    inset-inline-end: 10px;
+  }
+
+  &[aria-invalid='true']:not(:disabled) {
+    padding-inline-end: 46px;
+
+    & + [data-slot='native-select-icon'] {
+      inset-inline-end: 28px;
+    }
   }
 }
 

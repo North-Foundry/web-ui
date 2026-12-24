@@ -234,6 +234,7 @@
     [data-slot='input-group'],
     [data-slot='chat-input'],
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger']
   ) {
@@ -292,6 +293,7 @@
 [data-theme='windows-xp']
   :is(
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger']
   ) {
@@ -305,7 +307,8 @@
     align-self: center;
   }
 
-  & > svg:last-child {
+  & > svg:last-child,
+  & + [data-slot='native-select-icon'] {
     box-sizing: border-box;
     width: auto;
     height: auto;
@@ -323,14 +326,16 @@
     }
   }
 
-  &:not(:disabled):hover > svg:last-child {
+  &:not(:disabled):hover > svg:last-child,
+  &:not(:disabled):hover + [data-slot='native-select-icon'] {
     border-color: var(--dropdown-arrow-hover-edge);
     background-image:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 15 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M4 6h1m5 0h1M3 7h3m3 0h3M4 8h3m1 0h3M5 9h5M6 10h3M7 11h1'/%3E%3C/svg%3E"),
       var(--dropdown-arrow-hover);
   }
 
-  &:not(:disabled):active > svg:last-child {
+  &:not(:disabled):active > svg:last-child,
+  &:not(:disabled):active + [data-slot='native-select-icon'] {
     border-color: var(--dropdown-arrow-pressed-edge);
     background-image:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 15 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M4 6h1m5 0h1M3 7h3m3 0h3M4 8h3m1 0h3M5 9h5M6 10h3M7 11h1'/%3E%3C/svg%3E"),
@@ -356,15 +361,32 @@
   &:disabled {
     color: var(--faint-foreground);
 
-    & > svg:last-child {
+    & > svg:last-child,
+    & + [data-slot='native-select-icon'] {
       filter: grayscale(1);
     }
+  }
+}
+
+/* A native select's arrow button lies over its end, inside the same two pixels. */
+[data-theme='windows-xp'] [data-slot='native-select'] {
+  align-items: center;
+  padding-inline-end: 1.625rem;
+
+  & + [data-slot='native-select-icon'] {
+    inset-inline-end: 3px;
+    height: calc(100% - 6px);
+  }
+
+  &[data-size='sm'] + [data-slot='native-select-icon'] {
+    height: calc(100% - 4px);
   }
 }
 
 [data-theme='windows-xp']
   :is(
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger']
   )[data-size='sm'] {

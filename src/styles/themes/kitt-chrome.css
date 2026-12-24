@@ -964,6 +964,7 @@
 [data-theme='kitt']
   :is(
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger']
   ) {
@@ -982,7 +983,8 @@
     color: var(--glass-ink-soft);
   }
 
-  & > svg:last-child {
+  & > svg:last-child,
+  & + [data-slot='native-select-icon'] {
     position: absolute;
     top: 3px;
     inset-inline-end: 3px;
@@ -1001,12 +1003,14 @@
   &:not(:disabled):hover {
     border-color: color-mix(in oklab, var(--glass-frame) 60%, var(--glass-ink));
 
-    & > svg:last-child {
+    & > svg:last-child,
+    & + [data-slot='native-select-icon'] {
       background: var(--kt-key-hover);
     }
   }
 
-  &:not(:disabled):is(:active, [data-state='open'], [aria-expanded='true']) > svg:last-child {
+  &:not(:disabled):is(:active, [data-state='open'], [aria-expanded='true']) > svg:last-child,
+  &:not(:disabled):is(:active, [data-state='open'], [aria-expanded='true']) + [data-slot='native-select-icon'] {
     background: var(--kt-key-down);
     color: var(--lamp-amber-core);
     box-shadow: var(--kt-key-down-shadow);
@@ -1040,13 +1044,21 @@
       color: var(--glass-ink-off);
     }
 
-    & > svg:last-child {
+    & > svg:last-child,
+    & + [data-slot='native-select-icon'] {
       border-color: var(--plastic-light);
       background: var(--plastic-face);
       color: var(--plastic-ink-off);
       box-shadow: none;
     }
   }
+}
+
+/* A native select's cap lies over its end, set in from the frame as far as the others. */
+[data-theme='kitt'] [data-slot='native-select'] + [data-slot='native-select-icon'] {
+  top: 0;
+  inset-inline-end: 4px;
+  height: calc(100% - 8px);
 }
 
 /* Floating panels do not grow or slide: they come on where they stand, like a display. */

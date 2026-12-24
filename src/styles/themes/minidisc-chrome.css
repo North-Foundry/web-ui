@@ -845,6 +845,7 @@
 [data-theme='minidisc']
   :is(
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger']
   ) {
@@ -901,10 +902,21 @@
     opacity: 1;
   }
 
-  & > svg:last-child {
+  & > svg:last-child,
+  & + [data-slot='native-select-icon'] {
     margin-left: 0.375rem;
     color: var(--metal-ink);
     opacity: 1;
+  }
+}
+
+/* A native select's chevron lies over its arrow key. */
+[data-theme='minidisc'] [data-slot='native-select'] {
+  padding-inline-end: 2.25rem;
+
+  & + [data-slot='native-select-icon'] {
+    inset-inline-end: 7px;
+    margin-left: 0;
   }
 }
 

@@ -39,7 +39,7 @@
   ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']),
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
   [data-slot='dropdown-menu-trigger']:not([data-variant]),
-:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='select-trigger'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) :is([data-slot='select-trigger'], [data-slot='native-select']) {
   position: relative;
   z-index: 0;
   border: 1px solid var(--control-edge);
@@ -344,12 +344,14 @@
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger']
   ) {
   padding-inline: 3px 0;
 
-  & > svg:last-child {
+  & > svg:last-child,
+  & + [data-slot='native-select-icon'] {
     width: 16px;
     height: 17px;
     background: var(--dropdown-glyph);
@@ -372,8 +374,25 @@
     border-color: var(--destructive);
   }
 
-  &:disabled > svg:last-child {
+  &:disabled > svg:last-child,
+  &:disabled + [data-slot='native-select-icon'] {
     background: var(--dropdown-glyph-disabled);
+  }
+}
+
+/*
+ * A native select's triangle lies over its end. A select has no layers to fade in, so its face
+ * changes at once under the pointer.
+ */
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='native-select'] {
+  padding-inline-end: 1.125rem;
+
+  & + [data-slot='native-select-icon'] {
+    inset-inline-end: 1px;
+  }
+
+  &:not(:disabled):hover {
+    background: var(--control-face-hover);
   }
 }
 

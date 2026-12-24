@@ -251,6 +251,7 @@
     [data-slot='numpad-readout'],
     [data-slot='input-group'],
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger']
   ) {
@@ -273,7 +274,8 @@
     outline-offset: 1px;
   }
 
-  &:is(:disabled, :has(:disabled)) {
+  /* An option of a native select may be disabled without its field being so. */
+  &:is(:disabled, :has(:disabled:not(option, optgroup))) {
     border-color: var(--control-edge-disabled);
     background: var(--field-disabled);
     color: var(--faint-foreground);
@@ -346,6 +348,7 @@
 [data-theme='system']
   :is(
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger']
   ) {
@@ -362,7 +365,8 @@
     text-align: start;
   }
 
-  & > svg:last-child {
+  & > svg:last-child,
+  & + [data-slot='native-select-icon'] {
     width: 11px;
     height: 6px;
     background: currentColor;
@@ -382,6 +386,32 @@
     padding-inline: 2px;
     background: var(--selection);
     color: var(--selection-foreground);
+  }
+}
+
+/*
+ * A native select's triangle lies over its end. The select has no value of its own to invert, so
+ * focus inverts the field inside a pixel of white.
+ */
+[data-theme='system'] [data-slot='native-select'] {
+  padding-inline-end: 1.375rem;
+
+  & + [data-slot='native-select-icon'] {
+    inset-inline-end: 7px;
+  }
+
+  &:disabled + [data-slot='native-select-icon'] {
+    color: var(--faint-foreground);
+  }
+
+  &:focus-visible {
+    background: var(--selection);
+    color: var(--selection-foreground);
+    box-shadow: inset 0 0 0 1px var(--field), 1px 1px 0 var(--control-edge);
+
+    & + [data-slot='native-select-icon'] {
+      color: var(--selection-foreground);
+    }
   }
 }
 

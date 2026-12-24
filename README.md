@@ -34,6 +34,7 @@ covers installation and imports.
 - [Label](https://github.com/North-Foundry/web-ui/tree/main/src/components/label) — Accessible labels for form controls.
 - [Menubar](https://github.com/North-Foundry/web-ui/tree/main/src/components/menubar) — A row of menus for the commands of a desktop-style application.
 - [MessageScroller](https://github.com/North-Foundry/web-ui/tree/main/src/components/message-scroller) — A chat thread that follows new messages and keeps the reading position.
+- [NativeSelect](https://github.com/North-Foundry/web-ui/tree/main/src/components/native-select) — The browser's own select, for a list opened by the system, such as a phone's picker.
 - [NorthArrow](https://github.com/North-Foundry/web-ui/tree/main/src/brand/north-arrow) — The North Foundry brand mark.
 - [NumberField](https://github.com/North-Foundry/web-ui/tree/main/src/components/number-field) — A text box for a number, stepped with buttons, the keyboard, the wheel or a numpad.
 - [Numpad](https://github.com/North-Foundry/web-ui/tree/main/src/components/numpad) — A numeric keypad with keys to delete, clear and step.

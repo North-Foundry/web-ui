@@ -41,7 +41,7 @@
     [data-slot$='-trigger']
   ):is([data-variant='default'], [data-variant='outline'], [data-variant='secondary']),
 [data-theme='windows-8-1'] [data-slot='dropdown-menu-trigger']:not([data-variant]),
-[data-theme='windows-8-1'] [data-slot='select-trigger'] {
+[data-theme='windows-8-1'] :is([data-slot='select-trigger'], [data-slot='native-select']) {
   border: 1px solid var(--control-edge);
   border-radius: 0;
   background: var(--control-face);
@@ -189,7 +189,7 @@
     [data-slot$='-trigger'][data-variant]
   ):focus-visible,
 [data-theme='windows-8-1'] [data-slot='dropdown-menu-trigger']:not([data-variant]):focus-visible,
-[data-theme='windows-8-1'] [data-slot='select-trigger']:focus-visible {
+[data-theme='windows-8-1'] :is([data-slot='select-trigger'], [data-slot='native-select']):focus-visible {
   outline: 1px dotted currentColor;
   outline-offset: -4px;
   --tw-ring-shadow: 0 0 transparent;
@@ -318,12 +318,14 @@
 [data-theme='windows-8-1']
   :is(
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
     [data-slot='combobox-trigger'],
     [data-slot='date-picker-trigger']
   ) {
   padding-inline: 5px;
 
-  & > svg:last-child {
+  & > svg:last-child,
+  & + [data-slot='native-select-icon'] {
     width: 7px;
     height: 6px;
     background: var(--glyph);
@@ -335,16 +337,27 @@
     }
   }
 
-  &:not(:disabled):is(:hover, [data-state='open']) > svg:last-child {
+  &:not(:disabled):is(:hover, [data-state='open']) > svg:last-child,
+  &:not(:disabled):is(:hover, [data-state='open']) + [data-slot='native-select-icon'] {
     background: var(--glyph-hover);
   }
 
-  &:disabled > svg:last-child {
+  &:disabled > svg:last-child,
+  &:disabled + [data-slot='native-select-icon'] {
     background: var(--glyph-disabled);
   }
 
   &[data-placeholder]:not(:disabled) {
     color: var(--muted-foreground);
+  }
+}
+
+/* A native select's chevron lies over its end. */
+[data-theme='windows-8-1'] [data-slot='native-select'] {
+  padding-inline-end: 1.25rem;
+
+  & + [data-slot='native-select-icon'] {
+    inset-inline-end: 6px;
   }
 }
 
