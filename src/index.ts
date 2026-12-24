@@ -62,6 +62,7 @@ export * from './components/avatar';
 export * from './components/dialog';
 export * from './components/dropdown-menu';
 export * from './components/icon';
+export * from './components/item';
 export * from './components/date-picker';
 export * from './components/number-field';
 export * from './components/numpad';

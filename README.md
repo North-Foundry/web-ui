@@ -26,6 +26,7 @@ covers installation and imports.
 - [Icon](https://github.com/North-Foundry/web-ui/tree/main/src/components/icon) — Lucide glyphs at the theme's size steps.
 - [Input](https://github.com/North-Foundry/web-ui/tree/main/src/components/input) — Single-line text entry.
 - [InputGroup](https://github.com/North-Foundry/web-ui/tree/main/src/components/input-group) — A field that joins an input or textarea with icons, text and buttons.
+- [Item](https://github.com/North-Foundry/web-ui/tree/main/src/components/item) — One thing in a row, with an icon, its text and what can be done with it.
 - [Kbd](https://github.com/North-Foundry/web-ui/tree/main/src/components/kbd) — Keyboard keys and shortcuts drawn as key caps.
 - [Label](https://github.com/North-Foundry/web-ui/tree/main/src/components/label) — Accessible labels for form controls.
 - [Menubar](https://github.com/North-Foundry/web-ui/tree/main/src/components/menubar) — A row of menus for the commands of a desktop-style application.
