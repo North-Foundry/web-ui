@@ -9,12 +9,5 @@
  *
  * It has to come after `tailwindcss`. `styles.css` is this and every theme.
  */
-@import './primitives.css';
-@import './themes/north-foundry.css';
-@import './tailwind.css';
-/* vue-sonner's toasts, under the utilities so the Toaster's classes and the chrome restyle them. */
-@import 'vue-sonner/style.css' layer(components);
-@import './elements.css';
-@import './utilities.css';
-@import './button-group.css';
-@import './themes/north-foundry-chrome.css';
+@import './core.css';
+@import './sources.css';

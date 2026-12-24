@@ -2,15 +2,12 @@
  * Tailwind CSS 4 bridge.
  *
  * Exposes the semantic tokens as utilities (`bg-background`, `text-muted-foreground`,
- * `border-rule`, `text-display`, …) and registers this package's sources for class scanning, so an
- * application only imports the stylesheet. Requires `@import 'tailwindcss'` earlier in the
- * consuming stylesheet.
+ * `border-rule`, `text-display`, …). Requires `@import 'tailwindcss'` earlier in the consuming
+ * stylesheet; `sources.css` registers the components for class scanning.
  */
 
 /* Enter and exit animations (`animate-in`, `fade-in-0`, `zoom-in-95`, …) used by shadcn-vue. */
 @import 'tw-animate-css';
-
-@source '../**/*.{vue,ts}';
 
 /*
  * shadcn-vue components style the dark scheme with `dark:`. It follows the theme's schemes rather

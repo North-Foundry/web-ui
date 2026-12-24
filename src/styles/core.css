@@ -1,0 +1,20 @@
+/*
+ * `base.css` without the classes of the components: on its own, Tailwind generates none of them. An
+ * application that uses a few components adds the stylesheet of each, which names the files whose
+ * classes it needs, so its CSS holds nothing else:
+ *
+ *   @import 'tailwindcss';
+ *   @import '@north-foundry/web-ui/core.css';
+ *   @import '@north-foundry/web-ui/button.css';
+ *
+ * The build writes those stylesheets, so they exist only in the published package.
+ */
+@import './primitives.css';
+@import './themes/north-foundry.css';
+@import './tailwind.css';
+/* vue-sonner's toasts, under the utilities so the Toaster's classes and the chrome restyle them. */
+@import 'vue-sonner/style.css' layer(components);
+@import './elements.css';
+@import './utilities.css';
+@import './button-group.css';
+@import './themes/north-foundry-chrome.css';

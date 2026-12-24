@@ -1,0 +1,5 @@
+/*
+ * Registers every component of the package for Tailwind's class scanning, which skips installed
+ * packages. The build points it at the published JavaScript.
+ */
+@source '../**/*.{vue,ts}';
