@@ -180,6 +180,26 @@ const empty = `
   </Table>
 `;
 
+/** Customers, named by a heading on the page in place of a caption, so the last row ends the table. */
+const uncaptioned = `
+  <Table striped aria-label="Customers">
+    <TableHeader>
+      <TableRow>
+        <TableHead>Customer</TableHead>
+        <TableHead>Due date</TableHead>
+        <TableHead numeric>Amount</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      <TableRow v-for="invoice in invoices" :key="invoice.id">
+        <TableRowHeader>{{ invoice.customer }}</TableRowHeader>
+        <TableCell class="whitespace-nowrap">{{ invoice.due }}</TableCell>
+        <TableCell numeric>{{ money(invoice.amount) }}</TableCell>
+      </TableRow>
+    </TableBody>
+  </Table>
+`;
+
 /**
  * The same table with its rows striped.
  */
@@ -230,6 +250,15 @@ export const Striped: Story = {
   }),
 };
 
+/** No caption or foot: the last row, tinted, is where the table ends. */
+export const WithoutCaption: Story = {
+  render: () => ({
+    components,
+    setup,
+    template: `<div class="w-160 max-w-full">${uncaptioned}</div>`,
+  }),
+};
+
 /** No data: a message across every column. */
 export const Empty: Story = {
   render: () => ({
@@ -258,6 +287,7 @@ export const Overview: Story = {
           ${striped(table)}
           ${selection}
           ${striped(selection)}
+          ${uncaptioned}
           ${empty}
         </section>
       </div>
