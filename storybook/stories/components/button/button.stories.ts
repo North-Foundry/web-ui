@@ -20,8 +20,8 @@ interface ButtonStoryArgs {
 }
 
 const variants: Variant[] = ['default', 'secondary', 'outline', 'ghost', 'destructive', 'link'];
-const textSizes: Size[] = ['sm', 'default', 'lg'];
-const iconSizes: Size[] = ['icon-sm', 'icon', 'icon-lg'];
+const textSizes: Size[] = ['xs', 'sm', 'default', 'lg'];
+const iconSizes: Size[] = ['icon-xs', 'icon-sm', 'icon', 'icon-lg'];
 
 /**
  * A single button with every prop as a control, on the scheme picked in the Backgrounds toolbar.

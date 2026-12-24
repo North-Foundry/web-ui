@@ -111,6 +111,18 @@ export const buttonVariants = cva(
 
           has-[>svg]:px-3
         `,
+        xs: `
+          gap-1
+
+          h-control-xs
+          px-2
+
+          rounded-sm
+
+          has-[>svg]:px-1.5
+
+          [&_svg:not([class*='size-'])]:size-3.5
+        `,
         sm: `
           gap-1.5
 
@@ -130,6 +142,13 @@ export const buttonVariants = cva(
           has-[>svg]:px-4
         `,
         icon: 'size-control',
+        'icon-xs': `
+          size-control-xs
+
+          rounded-sm
+
+          [&_svg:not([class*='size-'])]:size-3.5
+        `,
         'icon-sm': 'size-control-sm',
         'icon-lg': 'size-control-lg',
       },
