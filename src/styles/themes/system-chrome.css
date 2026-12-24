@@ -2474,3 +2474,9 @@
 [data-theme='system'] [data-slot='alert'][data-variant='warning'] {
   border-style: dashed;
 }
+
+/* Black on white has no pale wash, so a skeleton is dithered, and still. */
+[data-theme='system'] [data-slot='skeleton'] {
+  background: var(--dither);
+  animation: none;
+}

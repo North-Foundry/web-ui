@@ -2675,3 +2675,55 @@
     top: calc((var(--control-size) - 1.25rem) / 2);
   }
 }
+
+/*
+ * A skeleton waits behind the scanner: instead of pulsing, a light leaves its middle, runs to the
+ * right end, crosses to the left one and comes back. It is a grey with a trace of red, so that a page
+ * of skeletons stays calm. It rests in the middle with reduced motion.
+ */
+[data-theme='kitt'] [data-slot='skeleton'] {
+  --kt-skeleton-light: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--foreground), var(--lamp-red) 35%) 16%,
+    transparent
+  );
+  position: relative;
+  overflow: hidden;
+  animation: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, var(--kt-skeleton-light), transparent);
+    translate: 75% 0;
+    animation: kitt-skeleton-scan 2.4s infinite;
+  }
+}
+
+/* The light is 40% of the skeleton wide, so 75% of itself is the middle. */
+@keyframes kitt-skeleton-scan {
+  from {
+    translate: 75% 0;
+    animation-timing-function: ease-out;
+  }
+  25% {
+    translate: 180% 0;
+    animation-timing-function: ease-in-out;
+  }
+  75% {
+    translate: -30% 0;
+    animation-timing-function: ease-in;
+  }
+  to {
+    translate: 75% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='kitt'] [data-slot='skeleton']::before {
+    animation: none;
+  }
+}

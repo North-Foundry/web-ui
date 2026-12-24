@@ -2189,3 +2189,9 @@
   border-color: var(--border);
   border-style: dotted;
 }
+
+/* Four tones have no pale wash, so a skeleton is dithered, and still. */
+[data-theme='pocket-89'] [data-slot='skeleton'] {
+  background: var(--pocket-dither) 0 0 / 4px 4px;
+  animation: none;
+}
