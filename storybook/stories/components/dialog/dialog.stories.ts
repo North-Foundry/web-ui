@@ -97,7 +97,7 @@ const shippingFields = [
 ];
 
 /**
- * The long form and its buttons, shared by the stories about height.
+ * The long form and its buttons, for the dialog at its default height.
  */
 const shipping = `
   <DialogHeader>
@@ -121,6 +121,40 @@ const shipping = `
     </DialogClose>
   </DialogFooter>
 `;
+
+/**
+ * The groups of a form that deserves the whole height. A wide field takes both columns.
+ */
+const clientGroups = [
+  {
+    title: 'Contact',
+    fields: [
+      { id: 'name', label: 'Client', placeholder: 'Harbour Press' },
+      { id: 'person', label: 'Contact person', placeholder: 'Ada Lovelace' },
+      { id: 'email', label: 'Email', placeholder: 'ada@example.com' },
+      { id: 'phone', label: 'Phone', placeholder: '+39 055 010 0000' },
+    ],
+  },
+  {
+    title: 'Address',
+    fields: [
+      { id: 'street', label: 'Street', placeholder: '12 Foundry Lane', wide: true },
+      { id: 'city', label: 'City', placeholder: 'Florence' },
+      { id: 'postcode', label: 'Postcode', placeholder: '50122' },
+      { id: 'region', label: 'Region', placeholder: 'Tuscany' },
+      { id: 'country', label: 'Country', placeholder: 'Italy' },
+    ],
+  },
+  {
+    title: 'Billing',
+    fields: [
+      { id: 'vat', label: 'VAT number', placeholder: 'IT00000000000' },
+      { id: 'currency', label: 'Currency', placeholder: 'EUR' },
+      { id: 'rate', label: 'Hourly rate', placeholder: '€80.00' },
+      { id: 'terms', label: 'Payment terms', placeholder: '30 days' },
+    ],
+  },
+];
 
 /**
  * One dialog with its copy and close button as controls, on the scheme picked in the Backgrounds
@@ -431,15 +465,15 @@ export const Sizes: Story = {
 export const LongContent: Story = {
   parameters: { controls: { disable: true } },
   /**
-   * Opens a long form at the default and at full height, and a long text.
+   * Opens a long form at the default height, a larger one in groups at full height, and a long text.
    */
   render: () => ({
     components,
     /**
-     * Exposes the form's fields to the template.
+     * Exposes the fields of both forms to the template.
      */
     setup() {
-      return { fields: shippingFields };
+      return { fields: shippingFields, groups: clientGroups };
     },
     template: `
       <div class="flex min-h-96 flex-wrap items-center justify-center gap-3 p-12">
@@ -453,7 +487,40 @@ export const LongContent: Story = {
           <DialogTrigger as-child>
             <Button variant="outline">Full height</Button>
           </DialogTrigger>
-          <DialogContent size="lg" full-height>${shipping}</DialogContent>
+          <DialogContent size="lg" full-height>
+            <DialogHeader>
+              <DialogTitle>New client</DialogTitle>
+              <DialogDescription>These details fill in every invoice you send them.</DialogDescription>
+            </DialogHeader>
+            <DialogBody class="grid gap-8">
+              <fieldset v-for="group in groups" :key="group.title">
+                <legend class="mb-4 font-medium">{{ group.title }}</legend>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div
+                    v-for="field in group.fields"
+                    :key="field.id"
+                    class="grid gap-2"
+                    :class="{ 'sm:col-span-2': field.wide }"
+                  >
+                    <Label :for="'dialog-client-' + field.id">{{ field.label }}</Label>
+                    <Input :id="'dialog-client-' + field.id" :placeholder="field.placeholder" />
+                  </div>
+                </div>
+              </fieldset>
+              <div class="grid gap-2">
+                <Label for="dialog-client-notes">Notes</Label>
+                <Textarea id="dialog-client-notes" placeholder="Only you can see these." />
+              </div>
+            </DialogBody>
+            <DialogFooter>
+              <DialogClose as-child>
+                <Button variant="outline">Cancel</Button>
+              </DialogClose>
+              <DialogClose as-child>
+                <Button>Add client</Button>
+              </DialogClose>
+            </DialogFooter>
+          </DialogContent>
         </Dialog>
         <Dialog>
           <DialogTrigger as-child>
