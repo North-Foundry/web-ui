@@ -416,6 +416,17 @@
   line-height: var(--control-leading);
 }
 
+/* A card is a group box on a white face; its buttons follow the content without a rule. */
+[data-theme='windows-xp'] [data-slot='card'] {
+  border-color: var(--groupbox-edge);
+  border-radius: 3px;
+}
+
+[data-theme='windows-xp'] [data-slot='card-footer'] {
+  padding-top: 0;
+  border-top: 0;
+}
+
 /* Separators and rules between fields take the group box's edge. */
 [data-theme='windows-xp'] :is([data-slot='field-separator-line'], [data-slot='separator']) {
   background: var(--groupbox-edge);

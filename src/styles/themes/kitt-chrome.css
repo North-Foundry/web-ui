@@ -2151,12 +2151,20 @@
 }
 
 /* A moulded panel, for a card, a toolbar or a section of a page. */
-[data-theme='kitt'] [data-enclosure] {
+[data-theme='kitt'] :is([data-enclosure], [data-slot='card']) {
   border: 1px solid var(--plastic-edge);
   border-radius: calc(var(--radius) + 4px);
   background: var(--kt-plastic);
   color: var(--plastic-ink);
   box-shadow: var(--kt-plastic-shadow), 0 0 0 1px var(--plastic-shadow);
+}
+
+/* A card's foot is the strip that carries a dialog's buttons. */
+[data-theme='kitt'] [data-slot='card-footer'] {
+  border-radius: 0 0 calc(var(--radius) + 3px) calc(var(--radius) + 3px);
+  border-top-color: var(--plastic-shadow);
+  background: var(--kt-strip);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--plastic-rim) 45%, transparent);
 }
 
 /* A smoked display for any content; red ones carry the instruments that matter most. */

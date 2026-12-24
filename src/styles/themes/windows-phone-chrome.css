@@ -360,6 +360,17 @@
   background: var(--rule);
 }
 
+/* A card is a flat tile of the chrome grey, without edges or rules. */
+[data-theme='windows-phone'] [data-slot='card'] {
+  border: 0;
+  border-radius: 0;
+}
+
+[data-theme='windows-phone'] [data-slot='card-footer'] {
+  padding-top: 0;
+  border-top: 0;
+}
+
 /* A choice card is framed like a button and takes the accent's frame once its control is on. */
 [data-theme='windows-phone'] [data-slot='field-label']:has(> [data-slot='field']) {
   border: 2px solid var(--border);

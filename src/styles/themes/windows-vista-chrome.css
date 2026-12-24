@@ -2437,6 +2437,20 @@
   line-height: var(--control-leading);
 }
 
+/* A card is a group box on a white face, its foot the band of a dialog's. */
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='card'] {
+  border-color: var(--groupbox-edge);
+  border-radius: 3px;
+  box-shadow: var(--groupbox-rim);
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='card-footer'] {
+  border-top: 0;
+  border-radius: 0 0 2px 2px;
+  background: var(--window-footer);
+  box-shadow: var(--window-footer-shade);
+}
+
 /* Separators and rules between fields take the group box's edge. */
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='field-separator-line'], [data-slot='separator']) {

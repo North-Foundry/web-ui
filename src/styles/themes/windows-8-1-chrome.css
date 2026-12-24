@@ -2048,6 +2048,18 @@
   }
 }
 
+/* A card is a group box, its foot the band of a window's. */
+[data-theme='windows-8-1'] [data-slot='card'] {
+  border-color: var(--groupbox-edge);
+  border-radius: 0;
+}
+
+[data-theme='windows-8-1'] [data-slot='card-footer'] {
+  border-radius: 0;
+  border-top-color: var(--window-footer-edge);
+  background: var(--window-footer);
+}
+
 /* Separators and rules between fields take the group box's edge. */
 [data-theme='windows-8-1'] :is([data-slot='field-separator-line'], [data-slot='separator']) {
   background: var(--groupbox-edge);

@@ -419,6 +419,17 @@
   background: repeating-linear-gradient(180deg, var(--control-edge) 0 1px, transparent 1px 2px);
 }
 
+/* A card is a one-pixel frame, like a group box, with the Mac's grey line over its foot. */
+[data-theme='system'] [data-slot='card'] {
+  border-color: var(--control-edge);
+  border-radius: 0;
+}
+
+[data-theme='system'] [data-slot='card-footer'] {
+  border-top-style: dotted;
+  border-top-color: var(--control-edge);
+}
+
 /* A choice card is a framed box whose frame thickens once its control is checked. */
 [data-theme='system'] [data-slot='field-label']:has(> [data-slot='field']) {
   border-color: var(--control-edge);

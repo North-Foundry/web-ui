@@ -39,6 +39,11 @@
   background-color: color-mix(in oklab, var(--muted) 50%, transparent);
 }
 
+/* A card's foot is the same band. */
+:root:not([data-theme]) [data-slot='card-footer'] {
+  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+}
+
 :root:not([data-theme]) :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
   font-size: 1.25rem;
   font-weight: var(--nf-weight-medium);

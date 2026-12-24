@@ -464,6 +464,22 @@
   background: var(--control-face);
 }
 
+/* A card is a group box, on the face it stands on; its buttons follow the content without a rule. */
+[data-theme='windows-98'] [data-slot='card'] {
+  border-color: var(--bevel-shadow);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow:
+    inset 1px 1px var(--bevel-highlight),
+    1px 1px var(--bevel-highlight);
+}
+
+[data-theme='windows-98'] [data-slot='card-footer'] {
+  padding-top: 0;
+  border-top: 0;
+}
+
 /* Separators and rules between fields are etched like the group box's edge. */
 [data-theme='windows-98'] :is([data-slot='field-separator-line'], [data-slot='separator']) {
   background: var(--bevel-shadow);
