@@ -190,6 +190,47 @@ export const Variants: Story = {
   }),
 };
 
+/** Underlined tabs with fields right below them, as in a dialog, to judge the space under the line. */
+export const Fields: Story = {
+  args: { variant: 'border' },
+  /**
+   * Puts fields in panels without a frame or padding of their own.
+   */
+  render: (args) => ({
+    components: { Input, Label, Tabs, TabsContent, TabsList, TabsTrigger },
+    /**
+     * Exposes the controls to the template.
+     */
+    setup() {
+      return { args };
+    },
+    template: `
+      <div class="w-md max-w-full p-6 sm:p-8">
+        <Tabs default-value="account" :variant="args.variant" :activation-mode="args.activationMode">
+          <TabsList>
+            <TabsTrigger value="account">Account</TabsTrigger>
+            <TabsTrigger value="access" :disabled="args.disabled">Mail access</TabsTrigger>
+          </TabsList>
+          <TabsContent value="account" class="grid gap-5">
+            <div class="grid gap-2">
+              <Label for="tabs-fields-name">Name</Label>
+              <Input id="tabs-fields-name" default-value="Grace Hopper" />
+            </div>
+            <div class="grid gap-2">
+              <Label for="tabs-fields-email">Email</Label>
+              <Input id="tabs-fields-email" type="email" default-value="grace@example.com" />
+            </div>
+          </TabsContent>
+          <TabsContent value="access" class="grid gap-2">
+            <Label for="tabs-fields-scope">Scope</Label>
+            <Input id="tabs-fields-scope" default-value="Everyone" />
+          </TabsContent>
+        </Tabs>
+      </div>
+    `,
+  }),
+};
+
 /** The same tabs on dark and paper, in the kind that is the theme's own. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },

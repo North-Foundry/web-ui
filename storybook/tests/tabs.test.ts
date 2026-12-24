@@ -95,3 +95,15 @@ test('every framed theme draws the three kinds of tabs', () => {
     }
   }
 });
+
+test('underlined tabs keep a wider gap than keys in a tray, and folder tabs none', async () => {
+  /**
+   * Reads the classes of the root of a kind of tabs.
+   */
+  const root = async (variant: 'box' | 'border' | 'lift') =>
+    (await tabs(variant)).match(/<div[^>]*data-slot="tabs"[^>]*>/)?.[0] ?? '';
+
+  assert.match(await root('border'), /\bgap-4\b/);
+  assert.match(await root('box'), /\bgap-2\b/);
+  assert.match(await root('lift'), /\bgap-0\b/);
+});

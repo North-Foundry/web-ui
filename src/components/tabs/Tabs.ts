@@ -4,13 +4,13 @@ import type { ComputedRef } from 'vue';
 
 /**
  * Returns the root's classes for a kind of tabs: the tab list above its panels, which folder tabs
- * stand on without a gap.
+ * stand on without a gap. Underlined tabs keep a wider one, as fields often follow their line.
  */
 export const tabsVariants = cva('flex flex-col', {
   variants: {
     variant: {
       box: 'gap-2',
-      border: 'gap-2',
+      border: 'gap-4',
       lift: 'gap-0',
     },
   },
