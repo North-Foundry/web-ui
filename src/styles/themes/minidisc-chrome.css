@@ -503,6 +503,12 @@
   text-transform: uppercase;
 }
 
+/* Only a choice card's title is printed that way: the text explaining it reads as a sentence. */
+[data-theme='minidisc'] [data-slot='field-label'] [data-slot='field-description'] {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 [data-theme='minidisc'] [data-slot='field-legend'] {
   color: var(--metal-ink);
   font-family: var(--font-family-sans);

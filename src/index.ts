@@ -33,6 +33,7 @@ export * from './components/card';
 export * from './components/native-select';
 export * from './components/chat-input';
 export * from './components/checkbox';
+export * from './components/choice-card';
 export * from './components/collapsible';
 export * from './easter-eggs/christmas-tree';
 export * from './components/combobox';
