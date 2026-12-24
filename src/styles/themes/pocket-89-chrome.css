@@ -295,7 +295,8 @@
     [data-slot='date-picker-day'],
     [data-slot='date-picker-period'],
     [data-slot='date-picker-today'],
-    [data-slot='breadcrumb-link']
+    [data-slot='breadcrumb-link'],
+    [data-slot='collapsible-trigger']
   ):focus-visible,
 [data-theme='pocket-89']
   :is([data-slot='input-group'], [data-slot='chat-input']):has(:is(input, textarea):focus-visible),

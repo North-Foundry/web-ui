@@ -891,6 +891,17 @@
   padding: 6px 7px 14px;
 }
 
+/* A collapsible's line takes the dotted rectangle of the headings, and its chevron turns at once. */
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='collapsible-trigger']:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='collapsible-icon'] {
+  transition: none;
+}
+
 /*
  * Tabs, after 7.css: square push buttons standing on a white panel, glossy at rest and blue under
  * the pointer. The panel covers the bottom of the tabs at rest; the chosen tab rises two pixels,

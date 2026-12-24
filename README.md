@@ -15,6 +15,7 @@ covers installation and imports.
 - [ChatInput](https://github.com/North-Foundry/web-ui/tree/main/src/components/chat-input) — A message composer that grows with its text and hosts send, stop and custom controls.
 - [Checkbox](https://github.com/North-Foundry/web-ui/tree/main/src/components/checkbox) — Controls for toggling individual options and showing partial selections.
 - [ChristmasTree](https://github.com/North-Foundry/web-ui/tree/main/src/easter-eggs/christmas-tree) — A decorative animated Christmas tree.
+- [Collapsible](https://github.com/North-Foundry/web-ui/tree/main/src/components/collapsible) — A line that opens and closes the content under it.
 - [Combobox](https://github.com/North-Foundry/web-ui/tree/main/src/components/combobox) — A searchable select over a fixed list or a remote search, with custom option templates.
 - [ContextMenu](https://github.com/North-Foundry/web-ui/tree/main/src/components/context-menu) — A menu of actions and options opened by a right click on an area.
 - [DataTable](https://github.com/North-Foundry/web-ui/tree/main/src/components/data-table) — A table built from a list of columns, filtered, sorted and paged in the browser or by a backend, with actions on the selected rows.

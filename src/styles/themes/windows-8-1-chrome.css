@@ -698,6 +698,17 @@
   padding: 2px 4px 14px 31px;
 }
 
+/* A collapsible's line takes the dotted rectangle of the headings, and its chevron turns at once. */
+[data-theme='windows-8-1'] [data-slot='collapsible-trigger']:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+[data-theme='windows-8-1'] [data-slot='collapsible-icon'] {
+  transition: none;
+}
+
 /*
  * Tabs, after Aero2: flat push buttons standing on a white panel. The panel covers the bottom of
  * the tabs at rest; the chosen tab rises two pixels, widens over its neighbours and takes the

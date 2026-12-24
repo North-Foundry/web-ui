@@ -31,6 +31,7 @@ export * from './components/button-group';
 export * from './components/calendar';
 export * from './components/chat-input';
 export * from './components/checkbox';
+export * from './components/collapsible';
 export * from './easter-eggs/christmas-tree';
 export * from './components/combobox';
 export * from './components/context-menu';

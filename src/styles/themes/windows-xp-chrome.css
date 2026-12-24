@@ -829,6 +829,17 @@
   background: var(--task-body);
 }
 
+/* A collapsible's line takes the dotted rectangle of the headings, and its chevron turns at once. */
+[data-theme='windows-xp'] [data-slot='collapsible-trigger']:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+[data-theme='windows-xp'] [data-slot='collapsible-icon'] {
+  transition: none;
+}
+
 /*
  * Tabs, after XP.css: a row of tabs with rounded top corners standing on a panel. The panel
  * covers the bottom of the tabs at rest; the chosen tab rises two pixels, widens over its

@@ -39,6 +39,34 @@
     }
   }
 
+  --animate-collapsible-open: collapsible-open 0.2s ease-out;
+  --animate-collapsible-close: collapsible-close 0.2s ease-out;
+
+  /* The clip lives in the keyframes, so content at rest can overflow with its focus rings. */
+  @keyframes collapsible-open {
+    from {
+      height: 0;
+      overflow: hidden;
+    }
+
+    to {
+      height: var(--reka-collapsible-content-height);
+      overflow: hidden;
+    }
+  }
+
+  @keyframes collapsible-close {
+    from {
+      height: var(--reka-collapsible-content-height);
+      overflow: hidden;
+    }
+
+    to {
+      height: 0;
+      overflow: hidden;
+    }
+  }
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
