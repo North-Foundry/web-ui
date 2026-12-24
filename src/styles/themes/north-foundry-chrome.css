@@ -29,8 +29,14 @@
   text-align: start;
 }
 
+/* The buttons sit on a quiet band across the foot of the panel, set off by a rule. */
 :root:not([data-theme]) :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
-  margin-block-start: 0.5rem;
+  margin: 0.5rem -1.5rem -1.5rem;
+  padding: 1rem 1.5rem;
+  border-block-start: 1px solid var(--border);
+  border-end-start-radius: calc(var(--radius) - 1px);
+  border-end-end-radius: calc(var(--radius) - 1px);
+  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
 }
 
 :root:not([data-theme]) :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
@@ -73,8 +79,8 @@
 /*
  * The body spans the panel, so its scroll bar runs along the edge. Like the website's bar, the
  * header gains a rule once the content scrolls under it, a light one: it is the body's top edge, so
- * it stays put. At the other end the content fades out above the buttons; at rest the fade lies in
- * the empty padding.
+ * it stays put. At the other end the content runs under the footer's band; without a footer it fades
+ * out at the panel's edge, and at rest the fade lies in the empty padding.
  */
 :root:not([data-theme]) [data-slot='dialog-body'] {
   margin: calc(-0.25rem - 1px) -1.5rem -1.5rem;
@@ -86,8 +92,7 @@
   transition: border-color 300ms;
 
   &:has(+ [data-slot='dialog-footer']) {
-    margin-block-end: -1rem;
-    padding-block-end: 1rem;
+    mask-image: none;
   }
 
   &[data-scrolled] {
