@@ -1,6 +1,10 @@
 /*
  * NF Pocket and its fixed-width cut, for the Pocket 89 theme. One drawing serves every weight, so a
  * browser never thickens the pixels to fake a bold.
+ *
+ * The face is large for its size, so `size-adjust` draws it at eleven twelfths: twelve-pixel text
+ * looks eleven. Declared sizes stay as they are, so a phone still sees sixteen pixels in a field and
+ * does not zoom into it.
  */
 @font-face {
   font-family: 'NF Pocket';
@@ -8,6 +12,7 @@
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+  size-adjust: 91.6667%;
 }
 
 @font-face {
@@ -16,4 +21,5 @@
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+  size-adjust: 91.6667%;
 }

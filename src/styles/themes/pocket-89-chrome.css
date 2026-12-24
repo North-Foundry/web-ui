@@ -2077,8 +2077,8 @@
 }
 
 /**
- * Text that no component sizes is sixteen pixels: the seventeen of the other themes would blur the
- * face.
+ * Text that no component sizes is sixteen pixels, below the seventeen of the other themes, since
+ * the face is large for its size.
  */
 [data-theme='pocket-89'] body {
   font-size: 1rem;

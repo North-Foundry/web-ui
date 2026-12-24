@@ -31,9 +31,8 @@
 
   /*
    * Control scale: the default heights, which leave the pixel frames room. The face is wide and
-   * tall for its size, so text is twelve pixels, a step below the other themes: each of the face's
-   * pixels is then three wide on a dense screen. Touch text keeps sixteen, below which a phone
-   * zooms into a field.
+   * tall for its size, so text is twelve pixels, a step below the other themes, and its font face
+   * draws it at eleven. Touch text keeps sixteen, below which a phone zooms into a field.
    */
   --control-size-xs: var(--nf-control-xs);
   --control-size-sm: var(--nf-control-sm);
@@ -45,8 +44,8 @@
   --control-leading-touch: var(--nf-leading-control-touch);
 
   /*
-   * Tailwind's steps join them, since fourteen and eighteen pixels would blur the face: small is
-   * twelve and large is sixteen. The face's long tails need looser lines.
+   * Tailwind's steps join them, a step below the other themes too: small is twelve and large is
+   * sixteen. The face's long tails need looser lines.
    */
   --text-sm: var(--nf-text-micro);
   --text-sm--line-height: 1.5;
