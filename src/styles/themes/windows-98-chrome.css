@@ -23,6 +23,7 @@
 [data-theme='windows-98']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -132,6 +133,7 @@
 [data-theme='windows-98']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -154,6 +156,7 @@
 [data-theme='windows-98']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -186,6 +189,7 @@
 [data-theme='windows-98']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -2365,6 +2369,17 @@
   box-shadow:
     inset 1px 1px var(--bevel-shadow),
     inset -1px -1px var(--bevel-highlight);
+}
+
+/*
+ * The chosen button stays down over 98's checkerboard of face and highlight, as on its toolbars.
+ */
+[data-theme='windows-98']
+  [data-slot='toggle-group']
+  > [data-slot='toggle-group-item'][data-variant][data-state='on'] {
+  background: repeating-conic-gradient(var(--bevel-highlight) 0 25%, var(--control-face) 0 50%) 0 0 /
+    2px 2px;
+  box-shadow: var(--bevel-pressed);
 }
 
 /*

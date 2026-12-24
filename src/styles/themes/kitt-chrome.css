@@ -138,6 +138,7 @@
   :where(
     :is(
       [data-slot='button'],
+      [data-slot='toggle-group-item'],
       [data-slot='alert-dialog-action'],
       [data-slot='alert-dialog-cancel'],
       [data-slot='message-scroller-button'],
@@ -342,6 +343,7 @@
 [data-theme='kitt']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -2290,7 +2292,7 @@
 }
 
 /* Button groups: a bank of keys in one housing, sharing the edge between them. */
-[data-theme='kitt'] [data-slot='button-group'] {
+[data-theme='kitt'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 1px;
 }
 
@@ -2301,6 +2303,25 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   box-shadow: none;
+}
+
+/*
+ * The chosen key is down with its red lamp on, as a chosen tab is.
+ */
+[data-theme='kitt']
+  [data-slot='toggle-group']
+  > [data-slot='toggle-group-item'][data-variant][data-state='on'] {
+  border-color: var(--lamp-red);
+  background: linear-gradient(180deg, var(--lamp-red-dark), var(--lamp-red-deep));
+  color: var(--lamp-red-core);
+  box-shadow:
+    inset 0 0 10px color-mix(in oklab, var(--lamp-red) 80%, transparent),
+    var(--kt-bloom-red);
+  transform: none;
+
+  &:disabled {
+    opacity: 0.6;
+  }
 }
 
 /*

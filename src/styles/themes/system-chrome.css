@@ -50,6 +50,7 @@
   :is(
     :is(
       [data-slot='button'],
+      [data-slot='toggle-group-item'],
       [data-slot='alert-dialog-action'],
       [data-slot='alert-dialog-cancel'],
       [data-slot='message-scroller-button'],
@@ -185,6 +186,7 @@
 [data-theme='system']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -207,6 +209,7 @@
 [data-theme='system']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -2117,7 +2120,7 @@
  * face. The heavy ring has no room between two buttons, so a default button in a group is a plain
  * one.
  */
-[data-theme='system'] [data-slot='button-group'] {
+[data-theme='system'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 1px;
 
   & > * {
@@ -2172,6 +2175,23 @@
   color: var(--control-foreground);
   font-weight: 400;
   box-shadow: none;
+}
+
+/*
+ * The chosen button stays inverted.
+ */
+[data-theme='system']
+  [data-slot='toggle-group']
+  > [data-slot='toggle-group-item'][data-variant][data-state='on'] {
+  color: var(--control-face);
+
+  &::after {
+    background: var(--control-edge);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
 }
 
 /*

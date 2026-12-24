@@ -24,6 +24,7 @@
 [data-theme='windows-xp']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -141,6 +142,7 @@
 [data-theme='windows-xp']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -157,6 +159,7 @@
 [data-theme='windows-xp']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -188,6 +191,7 @@
 [data-theme='windows-xp']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -2505,7 +2509,7 @@
 }
 
 /* Button groups: neighbours share one edge, and text is a plate of the button's own plastic. */
-[data-theme='windows-xp'] [data-slot='button-group'] {
+[data-theme='windows-xp'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 1px;
 }
 
@@ -2513,6 +2517,20 @@
   border: 1px solid var(--rule);
   font-weight: 400;
   box-shadow: none;
+}
+
+/*
+ * The chosen button stays down: XP's pressed face, shaded along its top and left.
+ */
+[data-theme='windows-xp']
+  [data-slot='toggle-group']
+  > [data-slot='toggle-group-item'][data-variant][data-state='on'] {
+  background: var(--control-face-pressed);
+  box-shadow: inset 1px 1px 3px color-mix(in oklab, var(--control-edge) 70%, transparent);
+
+  &:disabled {
+    opacity: 0.6;
+  }
 }
 
 /*

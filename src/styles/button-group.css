@@ -1,16 +1,18 @@
 /*
- * Button groups in the themes that frame their controls. Those frames are unlayered, so they
- * outrank the component's utilities, which would square the inner corners and drop one of the two
- * edges that meet. Here the controls keep their whole frame and overlap by its width instead,
+ * Button groups and toggle groups in the themes that frame their controls. Those frames are
+ * unlayered, so they outrank the component's utilities, which would square the inner corners and
+ * drop one of the two edges that meet. Here the controls keep their whole frame and overlap by its width instead,
  * `--button-group-overlap`, which each theme's chrome sets, so the one in use can show all of it.
  *
  * The default theme sets no `data-theme` and is left to the utilities.
  */
-[data-theme] [data-slot='button-group'] {
+[data-theme] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   isolation: isolate;
 }
 
-[data-theme] [data-slot='button-group'] > :not([data-slot='button-group']) {
+[data-theme]
+  :is([data-slot='button-group'], [data-slot='toggle-group'])
+  > :not([data-slot='button-group']) {
   position: relative;
   z-index: 1;
 
@@ -18,7 +20,7 @@
     z-index: 0;
   }
 
-  &:is(:hover, :active, [data-state='open'], [aria-invalid='true']):not(:disabled) {
+  &:is(:hover, :active, [data-state='open'], [data-state='on'], [aria-invalid='true']):not(:disabled) {
     z-index: 2;
   }
 
@@ -28,7 +30,7 @@
 }
 
 [data-theme]
-  [data-slot='button-group'][data-orientation='horizontal']
+  :is([data-slot='button-group'], [data-slot='toggle-group'])[data-orientation='horizontal']
   > :not([data-slot='button-group']) {
   &:not(:first-child) {
     margin-inline-start: calc(-1 * var(--button-group-overlap, 0px));
@@ -44,7 +46,7 @@
 }
 
 [data-theme]
-  [data-slot='button-group'][data-orientation='vertical']
+  :is([data-slot='button-group'], [data-slot='toggle-group'])[data-orientation='vertical']
   > :not([data-slot='button-group']) {
   &:not(:first-child) {
     margin-block-start: calc(-1 * var(--button-group-overlap, 0px));

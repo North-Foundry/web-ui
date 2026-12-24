@@ -140,6 +140,7 @@
   :is(
     :is(
       [data-slot='button'],
+      [data-slot='toggle-group-item'],
       [data-slot='alert-dialog-action'],
       [data-slot='alert-dialog-cancel'],
       [data-slot='message-scroller-button'],
@@ -313,6 +314,7 @@
 [data-theme='minidisc']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -1972,7 +1974,7 @@
 }
 
 /* Button groups: a row of keys cut from one plate, sharing the dark line between them. */
-[data-theme='minidisc'] [data-slot='button-group'] {
+[data-theme='minidisc'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 1px;
 }
 
@@ -1983,6 +1985,24 @@
   color: var(--metal-ink);
   font-weight: 700;
   box-shadow: none;
+}
+
+/*
+ * The chosen key is down with its lamp on, as a chosen tab is.
+ */
+[data-theme='minidisc']
+  [data-slot='toggle-group']
+  > [data-slot='toggle-group-item'][data-variant][data-state='on'] {
+  --muted-foreground: var(--led-ink);
+
+  background: linear-gradient(180deg, var(--led-deep), var(--led) 35%);
+  color: var(--led-ink);
+  text-shadow: none;
+  box-shadow: inset 0 1px 2px color-mix(in oklab, var(--metal-edge) 60%, transparent);
+
+  &:disabled {
+    opacity: 0.6;
+  }
 }
 
 /*

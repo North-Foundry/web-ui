@@ -29,6 +29,7 @@
   :is(
     :is(
       [data-slot='button'],
+      [data-slot='toggle-group-item'],
       [data-slot='alert-dialog-action'],
       [data-slot='alert-dialog-cancel'],
       [data-slot='message-scroller-button'],
@@ -167,6 +168,7 @@
 [data-theme='windows-phone']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -185,6 +187,7 @@
 [data-theme='windows-phone']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot$='-trigger'][data-variant]
@@ -1563,7 +1566,7 @@
  * Button groups: frames share one line. Filled tiles have no line to share, so a separator parts
  * them as the start screen did, with a gap that shows the page.
  */
-[data-theme='windows-phone'] [data-slot='button-group'] {
+[data-theme='windows-phone'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 2px;
   --button-group-separator: block;
 
@@ -1590,6 +1593,24 @@
   color: var(--foreground);
   font-weight: 400;
   box-shadow: none;
+}
+
+/*
+ * The chosen button is filled with the accent.
+ */
+[data-theme='windows-phone']
+  [data-slot='toggle-group']
+  > [data-slot='toggle-group-item'][data-variant][data-state='on'] {
+  --muted-foreground: var(--primary-foreground);
+
+  border-color: var(--control-edge);
+  background: var(--primary);
+  color: var(--primary-foreground);
+
+  &:disabled {
+    border-color: var(--control-disabled);
+    opacity: 0.6;
+  }
 }
 
 /*

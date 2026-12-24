@@ -31,6 +31,7 @@
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -125,6 +126,7 @@
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -214,6 +216,7 @@
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -238,6 +241,7 @@
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -2715,7 +2719,8 @@
 }
 
 /* Button groups: neighbours share one edge, as on Vista's split buttons. */
-:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='button-group'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 1px;
 
   /* The gloss and its fades are drawn on layers of their own, which follow the joined corners. */
@@ -2731,6 +2736,23 @@
   border: 1px solid var(--rule);
   font-weight: 400;
   box-shadow: none;
+}
+
+/*
+ * The chosen button stays down, in the pressed button's blue.
+ */
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='toggle-group']
+  > [data-slot='toggle-group-item'][data-variant][data-state='on'] {
+  border-color: var(--control-edge-pressed);
+  background: var(--control-face-pressed);
+  box-shadow: var(--control-rim-pressed);
+  animation: none;
+
+  &::before,
+  &::after {
+    opacity: 0;
+  }
 }
 
 /*

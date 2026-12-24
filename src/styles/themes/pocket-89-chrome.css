@@ -58,6 +58,7 @@
 [data-theme='pocket-89']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -145,6 +146,7 @@
 [data-theme='pocket-89']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -269,6 +271,7 @@
 [data-theme='pocket-89']
   :is(
     [data-slot='button'],
+    [data-slot='toggle-group-item'],
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
@@ -1888,7 +1891,7 @@
 }
 
 /* Button groups: neighbours share one bar. */
-[data-theme='pocket-89'] [data-slot='button-group'] {
+[data-theme='pocket-89'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 2px;
 }
 
@@ -1897,6 +1900,24 @@
 
   color: var(--pocket-ink);
   font-weight: 400;
+}
+
+/*
+ * The chosen button is filled and stays down on its foot.
+ */
+[data-theme='pocket-89']
+  [data-slot='toggle-group']
+  > [data-slot='toggle-group-item'][data-variant][data-state='on'] {
+  --muted-foreground: currentColor;
+  --pk-face: var(--pocket-deep);
+  --pk-sink: 2px;
+  --pk-foot: 2px;
+
+  color: var(--pocket-ground);
+
+  &:disabled {
+    --pk-sink: 0px;
+  }
 }
 
 /* Keys are small caps with a thick foot. */

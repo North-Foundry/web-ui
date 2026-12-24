@@ -50,6 +50,7 @@ covers installation and imports.
 - [Tabs](https://github.com/North-Foundry/web-ui/tree/main/src/components/tabs) — Panels shown one at a time, chosen from a row of tabs.
 - [Textarea](https://github.com/North-Foundry/web-ui/tree/main/src/components/textarea) — Multiline text entry.
 - [Toaster](https://github.com/North-Foundry/web-ui/tree/main/src/components/sonner) — Brief notifications that stack in a corner and dismiss themselves.
+- [ToggleGroup](https://github.com/North-Foundry/web-ui/tree/main/src/components/toggle-group) — Joined buttons that stay down once pressed, to choose one option or several.
 - [Tooltip](https://github.com/North-Foundry/web-ui/tree/main/src/components/tooltip) — A short label shown beside a control under the pointer or with focus.
 - [TreeView](https://github.com/North-Foundry/web-ui/tree/main/src/components/tree-view) — A tree of nested items with branches to open and close.
 
