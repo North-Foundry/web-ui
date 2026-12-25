@@ -152,7 +152,8 @@
  * Ghost buttons are the Mac's bare clickable text and icons: nothing at rest, inverted in a square
  * while pressed. Links are underlined ink.
  */
-[data-theme='system'] [data-slot='button'][data-variant='ghost'] {
+[data-theme='system']
+  :is([data-slot='button'], [data-slot$='-trigger'])[data-variant='ghost'] {
   border-radius: 0;
   font-weight: 400;
   transition: none;
@@ -162,7 +163,7 @@
     color: var(--foreground);
   }
 
-  &:not(:disabled):active {
+  &:not(:disabled):is(:active, [data-state='open']) {
     background: var(--foreground);
     color: var(--background);
   }

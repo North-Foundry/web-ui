@@ -102,7 +102,8 @@
  * Ghost buttons are 98's flat toolbar buttons: a one-pixel raised edge under the pointer, sunken
  * while pressed.
  */
-[data-theme='windows-98'] [data-slot='button'][data-variant='ghost'] {
+[data-theme='windows-98']
+  :is([data-slot='button'], [data-slot$='-trigger'])[data-variant='ghost'] {
   border-radius: 0;
 
   &:not(:disabled):hover {
@@ -113,7 +114,7 @@
       inset 1px 1px var(--bevel-highlight);
   }
 
-  &:not(:disabled):active {
+  &:not(:disabled):is(:active, [data-state='open']) {
     box-shadow:
       inset -1px -1px var(--bevel-highlight),
       inset 1px 1px var(--bevel-shadow);
@@ -236,8 +237,11 @@
 
 /* Links and flat buttons keep still when pressed. */
 [data-theme='windows-98']
-  [data-slot='button']:is([data-variant='link'], [data-variant='ghost']) {
-  &:not(:disabled):active {
+  :is([data-slot='button'], [data-slot$='-trigger']):is(
+    [data-variant='link'],
+    [data-variant='ghost']
+  ) {
+  &:not(:disabled):is(:active, [data-state='open']) {
     padding-block: 0;
     padding-inline: var(--button-padding, 0);
   }

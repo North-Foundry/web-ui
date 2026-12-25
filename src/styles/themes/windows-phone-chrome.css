@@ -150,7 +150,8 @@
 }
 
 /* Ghost buttons are bare labels and icons that tint under the pointer and fill while pressed. */
-[data-theme='windows-phone'] [data-slot='button'][data-variant='ghost'] {
+[data-theme='windows-phone']
+  :is([data-slot='button'], [data-slot$='-trigger'])[data-variant='ghost'] {
   border-radius: 0;
   font-weight: 600;
   transition: none;

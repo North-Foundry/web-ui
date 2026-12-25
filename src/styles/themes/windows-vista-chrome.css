@@ -180,7 +180,7 @@
 
 /* Ghost buttons are Explorer's toolbar buttons: flat at rest, a glossy blue pill on hover. */
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
-  [data-slot='button'][data-variant='ghost'] {
+  :is([data-slot='button'], [data-slot$='-trigger'])[data-variant='ghost'] {
   border: 1px solid transparent;
   border-radius: 3px;
 
@@ -191,7 +191,7 @@
     box-shadow: var(--control-rim);
   }
 
-  &:not(:disabled):active {
+  &:not(:disabled):is(:active, [data-state='open']) {
     border-color: var(--control-edge-pressed);
     background: var(--control-face-pressed);
     box-shadow: var(--control-rim-pressed);

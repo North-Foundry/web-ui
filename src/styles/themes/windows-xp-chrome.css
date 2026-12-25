@@ -154,11 +154,12 @@
 }
 
 /* Ghost buttons are flat toolbar buttons that raise a frame on hover. */
-[data-theme='windows-xp'] [data-slot='button'][data-variant='ghost'] {
+[data-theme='windows-xp']
+  :is([data-slot='button'], [data-slot$='-trigger'])[data-variant='ghost'] {
   border: 1px solid transparent;
   border-radius: 3px;
 
-  &:not(:disabled):hover {
+  &:not(:disabled):is(:hover, [data-state='open']) {
     border-color: var(--rule);
     background: var(--control-face);
     color: var(--control-foreground);

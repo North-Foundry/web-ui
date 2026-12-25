@@ -318,7 +318,7 @@
 
 /* Ghost keys are print on the plastic; a cap rises under them on hover. */
 [data-theme='kitt']
-  [data-slot='button'][data-variant='ghost']:not(
+  :is([data-slot='button'], [data-slot$='-trigger'])[data-variant='ghost']:not(
     [data-slot='date-picker-header'] *,
     [data-slot='calendar-toolbar'] *
   ) {

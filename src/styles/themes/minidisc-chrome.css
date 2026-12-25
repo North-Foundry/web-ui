@@ -279,7 +279,8 @@
 }
 
 /* Ghost keys are printed labels that a plate rises under on hover and sinks under when pressed. */
-[data-theme='minidisc'] [data-slot='button'][data-variant='ghost'] {
+[data-theme='minidisc']
+  :is([data-slot='button'], [data-slot$='-trigger'])[data-variant='ghost'] {
   border-radius: var(--radius);
   color: var(--foreground);
   font-weight: 700;
