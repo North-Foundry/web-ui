@@ -3,7 +3,7 @@
  * pulse that stops when motion is reduced. Its size comes from its user.
  */
 export const skeletonClasses = `
-  rounded-md
+  rounded
 
   bg-foreground/10
 

@@ -301,7 +301,7 @@ export const dataTableBulkBarClasses = `
 
   px-1
 
-  rounded-md
+  rounded
 
   bg-signal-soft
 `;

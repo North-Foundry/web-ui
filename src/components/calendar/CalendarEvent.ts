@@ -16,7 +16,7 @@ export const calendarEventVariants = cva(
     min-w-0
     px-1.5
 
-    rounded-md
+    rounded
 
     text-start
     text-xs

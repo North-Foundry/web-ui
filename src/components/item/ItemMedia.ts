@@ -25,7 +25,7 @@ export const itemMediaVariants = cva(
         icon: `
           size-10
 
-          rounded-md
+          rounded
           border
           border-border
 
@@ -45,7 +45,7 @@ export const itemMediaVariants = cva(
 
           size-10
 
-          rounded-md
+          rounded
 
           group-data-[size=sm]/item:size-8
           group-data-[size=xs]/item:size-6

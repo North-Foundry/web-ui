@@ -93,7 +93,7 @@ export const treeViewItemClasses = `
   h-control-sm
   pr-2
 
-  rounded-md
+  rounded
 
   outline-none
   cursor-default

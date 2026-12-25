@@ -22,7 +22,7 @@ export const emptyVariants = cva(
     w-full
     min-w-0
 
-    rounded-md
+    rounded
 
     text-center
     text-control

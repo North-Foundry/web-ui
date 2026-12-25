@@ -40,7 +40,7 @@ function select({ event }: CalendarEventSelection): void {
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-md border">
+  <div class="overflow-hidden rounded border">
     <CalendarTimeGrid
       :range="range"
       :events="events"

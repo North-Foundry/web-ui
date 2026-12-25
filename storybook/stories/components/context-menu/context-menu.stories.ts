@@ -61,7 +61,7 @@ const area = `
       role="group"
       aria-label="Files"
       class="
-        flex h-32 w-full max-w-sm items-center justify-center rounded-md border border-dashed
+        flex h-32 w-full max-w-sm items-center justify-center rounded border border-dashed
         border-border text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50
       "
     >

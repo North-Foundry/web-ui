@@ -104,7 +104,7 @@ export const calendarMonthDateVariants = cva(
     h-6
     px-1.5
 
-    rounded-md
+    rounded
 
     text-[13px]
     font-medium
@@ -148,7 +148,7 @@ export const calendarMonthOverflowClasses = `
   ms-1
   px-1.5
 
-  rounded-md
+  rounded
 
   text-xs
   font-medium

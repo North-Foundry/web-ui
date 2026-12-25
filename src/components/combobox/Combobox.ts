@@ -81,7 +81,7 @@ export const comboboxContentClasses = `
   w-(--reka-combobox-trigger-width)
   max-h-(--reka-combobox-content-available-height)
 
-  rounded-md
+  rounded
   border
 
   bg-popover

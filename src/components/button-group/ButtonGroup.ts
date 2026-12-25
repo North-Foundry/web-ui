@@ -15,7 +15,7 @@ export const buttonGroupVariants = cva(
     w-fit
 
     has-[>[data-slot=button-group]]:gap-2
-    has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-e-md
+    has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-e
 
     *:focus-visible:relative
     *:focus-visible:z-10

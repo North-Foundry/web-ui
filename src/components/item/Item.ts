@@ -32,7 +32,7 @@ export const itemVariants = cva(
 
     w-full
 
-    rounded-md
+    rounded
     border
 
     text-left
@@ -81,10 +81,10 @@ export const joinedItemClasses = `
   border-t-border
 
   focus-visible:z-10
-  [[data-slot=item-group]>&:first-child]:rounded-t-md
-  [[data-slot=item-group]>&:last-child]:rounded-b-md
-  [[data-slot=item-group]>:first-child>&]:rounded-t-md
-  [[data-slot=item-group]>:last-child>&]:rounded-b-md
+  [[data-slot=item-group]>&:first-child]:rounded-t
+  [[data-slot=item-group]>&:last-child]:rounded-b
+  [[data-slot=item-group]>:first-child>&]:rounded-t
+  [[data-slot=item-group]>:last-child>&]:rounded-b
   not-focus-visible:data-[variant=default]:[[data-slot=item-group]>&:first-child]:border-t-transparent
   not-focus-visible:data-[variant=default]:[[data-slot=item-group]>:first-child>&]:border-t-transparent
 `;

@@ -11,7 +11,7 @@ export const selectContentClasses = `
   min-w-32
   max-h-(--reka-select-content-available-height)
 
-  rounded-md
+  rounded
   border
 
   bg-popover

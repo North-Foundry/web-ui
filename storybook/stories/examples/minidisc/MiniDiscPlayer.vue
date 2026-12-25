@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
     <section
       aria-label="MiniDisc recorder"
       class="
-        flex w-full max-w-2xl flex-col gap-4 rounded-md border border-input bg-card p-4
+        flex w-full max-w-2xl flex-col gap-4 rounded border border-input bg-card p-4
         shadow-float sm:p-5
       "
     >

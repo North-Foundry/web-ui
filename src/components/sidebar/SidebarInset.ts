@@ -13,7 +13,7 @@ export const sidebarInsetClasses = `
 
   md:peer-data-[variant=inset]:m-2
   md:peer-data-[variant=inset]:ml-0
-  md:peer-data-[variant=inset]:rounded-md
+  md:peer-data-[variant=inset]:rounded
   md:peer-data-[variant=inset]:shadow-sm
   md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2
 `;

@@ -22,7 +22,7 @@ export const alertVariants = cva(
     px-4
     py-3
 
-    rounded-md
+    rounded
     border
 
     text-left

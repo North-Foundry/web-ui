@@ -80,6 +80,10 @@ only when no scale, theme value or built-in variant produces the same CSS.
   `h-4.5`, not `h-[18px]`.
 - Named theme values replace their raw equivalent: `font-normal`, not
   `font-[400]`; `rounded-xs`, not `rounded-[2px]`.
+- Corners are written `rounded`, or `rounded-t` and the like for one side: that is the theme's own
+  corner. Never write `rounded-md`, which is the same value under a second name; replace it when
+  copying a component from shadcn-vue. Use another step, such as `rounded-sm` or `rounded-lg`, only
+  where a part must differ from the theme's corner, and `rounded-full` for circles.
 - Built-in variants replace arbitrary ones: `data-disabled:`, not
   `data-[disabled]:`; `**:`, not `[&_*]:`.
 

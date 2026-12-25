@@ -38,7 +38,7 @@ export const inputGroupButtonVariants = cva(
           h-control-sm
           px-2.5
 
-          rounded-md
+          rounded
 
           has-[>svg]:px-2.5
         `,

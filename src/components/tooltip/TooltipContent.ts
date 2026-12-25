@@ -11,7 +11,7 @@ export const tooltipContentClasses = `
   px-3
   py-1.5
 
-  rounded-md
+  rounded
 
   bg-foreground
 

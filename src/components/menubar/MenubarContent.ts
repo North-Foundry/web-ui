@@ -11,7 +11,7 @@ export const menubarContentClasses = `
   max-h-(--reka-menubar-content-available-height)
   p-1
 
-  rounded-md
+  rounded
   border
   border-rule
 

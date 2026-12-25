@@ -11,7 +11,7 @@ export const contextMenuContentClasses = `
   max-h-(--reka-context-menu-content-available-height)
   p-1
 
-  rounded-md
+  rounded
   border
   border-rule
 

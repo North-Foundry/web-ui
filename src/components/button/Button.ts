@@ -21,7 +21,7 @@ export const buttonVariants = cva(
     shrink-0
     whitespace-nowrap
 
-    rounded-md
+    rounded
 
     text-control
     font-medium
@@ -141,7 +141,7 @@ export const buttonVariants = cva(
           h-control-sm
           px-3
 
-          rounded-md
+          rounded
 
           has-[>svg]:px-2.5
         `,
@@ -149,7 +149,7 @@ export const buttonVariants = cva(
           h-control-lg
           px-6
 
-          rounded-md
+          rounded
 
           has-[>svg]:px-4
         `,

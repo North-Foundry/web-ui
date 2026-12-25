@@ -82,7 +82,7 @@ export const Overview: Story = {
           <h2 class="text-title capitalize">{{ scheme }}</h2>
 
           <h3 class="font-medium">A list, loading and loaded</h3>
-          <div class="rounded-md border border-border">
+          <div class="rounded border border-border">
             <div role="status" aria-label="Loading messages">
               <div v-for="index in 2" :key="index" class="flex flex-col gap-2 border-b border-border px-4 py-3">
                 <div class="flex justify-between gap-6"><Skeleton class="h-3.5 w-1/3" /><Skeleton class="h-3 w-10" /></div>
@@ -111,7 +111,7 @@ export const Overview: Story = {
           </div>
 
           <h3 class="font-medium">On a card</h3>
-          <div role="status" aria-label="Loading card" class="flex flex-col gap-3 rounded-md border border-border bg-card p-4">
+          <div role="status" aria-label="Loading card" class="flex flex-col gap-3 rounded border border-border bg-card p-4">
             <Skeleton class="h-5 w-1/2" />
             <Skeleton class="h-24 w-full" />
           </div>

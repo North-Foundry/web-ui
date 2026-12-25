@@ -9,7 +9,7 @@ export const menubarClasses = `
   h-9
   p-1
 
-  rounded-md
+  rounded
   border
   border-rule
 

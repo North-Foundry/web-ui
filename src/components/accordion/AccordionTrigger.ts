@@ -12,7 +12,7 @@ export const accordionTriggerClasses = `
   min-w-0
   py-4
 
-  rounded-md
+  rounded
 
   text-left
   text-sm

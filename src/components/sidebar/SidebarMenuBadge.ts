@@ -22,7 +22,7 @@ export const sidebarMenuBadgeClasses = `
   min-w-5
   px-1
 
-  rounded-md
+  rounded
 
   text-xs
   font-medium

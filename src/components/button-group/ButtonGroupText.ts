@@ -9,7 +9,7 @@ export const buttonGroupTextClasses = `
 
   px-4
 
-  rounded-md
+  rounded
   border
 
   bg-muted

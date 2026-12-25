@@ -23,7 +23,7 @@ const events: CalendarEntry[] = [
 </script>
 
 <template>
-  <div class="rounded-md border">
+  <div class="rounded border">
     <CalendarAgendaView :range="range" :events="events" @select="selection = $event.event.title" />
   </div>
   <p class="mt-3 text-sm text-muted-foreground" aria-live="polite">

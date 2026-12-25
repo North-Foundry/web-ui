@@ -108,7 +108,7 @@ const meta = {
             <p>
               <a href="#" class="text-link underline decoration-link-decoration underline-offset-4">A link</a>,
               <span class="text-signal">signal text</span> and
-              <button class="rounded-md bg-primary px-3 py-1 text-primary-foreground">Primary</button>
+              <button class="rounded bg-primary px-3 py-1 text-primary-foreground">Primary</button>
             </p>
           </div>
         </section>

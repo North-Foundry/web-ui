@@ -9,7 +9,7 @@ export const sidebarGroupLabelClasses = `
   h-8
   px-2
 
-  rounded-md
+  rounded
 
   text-xs
   font-medium

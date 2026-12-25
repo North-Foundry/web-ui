@@ -13,7 +13,7 @@ export const sidebarMenuSubButtonClasses = `
   min-w-0
   px-2
 
-  rounded-md
+  rounded
 
   text-control
   text-sidebar-foreground

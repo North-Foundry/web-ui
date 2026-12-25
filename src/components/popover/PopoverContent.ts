@@ -8,7 +8,7 @@ export const popoverContentClasses = `
   w-72
   p-4
 
-  rounded-md
+  rounded
   border
   border-rule
 

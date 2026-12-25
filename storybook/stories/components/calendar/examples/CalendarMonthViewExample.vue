@@ -56,7 +56,7 @@ function showOverflow(day: CalendarDate, entries: CalendarEntry[]): void {
 
 <template>
   <section class="space-y-3 p-4">
-    <div class="overflow-hidden rounded-md border">
+    <div class="overflow-hidden rounded border">
       <CalendarMonthView
         :date="date"
         :today="today"

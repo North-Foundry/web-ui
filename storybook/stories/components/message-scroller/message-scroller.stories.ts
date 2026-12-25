@@ -83,7 +83,7 @@ export const Thread: Story = {
     template: `
       <div class="mx-auto flex h-120 w-full max-w-2xl flex-col gap-3 p-6 sm:p-8">
         <MessageScrollerProvider :auto-scroll="args.autoScroll">
-          <MessageScroller class="rounded-md border">
+          <MessageScroller class="rounded border">
             <MessageScrollerViewport aria-label="Messages">
               <MessageScrollerContent class="p-4">
                 <MessageScrollerItem

@@ -173,7 +173,7 @@ export const ServerSort: Story = {
           item-key="id"
           caption="Invoices, sorted by the backend"
         >${presenters}</DataTable>
-        <pre class="font-mono wrap-anywhere whitespace-pre-wrap rounded-md bg-code p-3 text-caption text-code-foreground">load({ sort: {{ JSON.stringify(received, null, 2) }} })</pre>
+        <pre class="font-mono wrap-anywhere whitespace-pre-wrap rounded bg-code p-3 text-caption text-code-foreground">load({ sort: {{ JSON.stringify(received, null, 2) }} })</pre>
       </div>
     `,
   }),
@@ -264,7 +264,7 @@ export const ServerPages: Story = {
           item-key="id"
           aria-label="Invoices"
         >${presenters}</DataTable>
-        <pre class="font-mono wrap-anywhere whitespace-pre-wrap rounded-md bg-code p-3 text-caption text-code-foreground">call {{ calls }}
+        <pre class="font-mono wrap-anywhere whitespace-pre-wrap rounded bg-code p-3 text-caption text-code-foreground">call {{ calls }}
 page: {{ JSON.stringify(received?.page) }}
 sort: {{ JSON.stringify(received?.sort) }}</pre>
       </div>

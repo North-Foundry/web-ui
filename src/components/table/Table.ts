@@ -11,7 +11,7 @@ export const tableContainerClasses = `
 
   outline-none
 
-  focus-visible:rounded-md
+  focus-visible:rounded
   focus-visible:ring-3
   focus-visible:ring-ring/50
 `;

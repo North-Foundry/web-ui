@@ -129,7 +129,7 @@ export const Rounding: Story = {
         examples: [
           { label: 'rounded-none', className: 'rounded-none' },
           { label: 'default · 2px', className: '' },
-          { label: 'rounded-md · 4px', className: 'rounded-md' },
+          { label: 'rounded · 4px', className: 'rounded' },
           { label: 'rounded-full', className: 'rounded-full' },
         ],
       };

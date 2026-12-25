@@ -152,7 +152,7 @@ export const AccountMenu: Story = {
         >
           <p class="label">.{{ scheme }}</p>
           <DropdownMenu>
-            <DropdownMenuTrigger class="flex w-60 items-center gap-3 rounded-md border border-rule bg-card px-2.5 py-2 text-left">
+            <DropdownMenuTrigger class="flex w-60 items-center gap-3 rounded border border-rule bg-card px-2.5 py-2 text-left">
               <Avatar name="Ada Lovelace" />
               <span class="flex min-w-0 flex-col">
                 <span class="truncate text-sm font-medium">Ada Lovelace</span>

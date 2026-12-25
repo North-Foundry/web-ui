@@ -35,7 +35,7 @@ export const datePickerCalendarClasses = {
     px-2
     py-1
 
-    rounded-md
+    rounded
 
     text-sm
     font-medium
@@ -75,7 +75,7 @@ export const datePickerCalendarClasses = {
     items-center
     justify-center
 
-    rounded-md
+    rounded
 
     text-sm
     text-foreground
@@ -118,7 +118,7 @@ export const datePickerCalendarClasses = {
 
     size-8
 
-    rounded-md
+    rounded
 
     font-normal
     text-foreground

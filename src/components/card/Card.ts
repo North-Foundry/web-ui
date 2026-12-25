@@ -21,7 +21,7 @@ export const cardVariants = cva(
     min-w-0
     py-(--card-space)
 
-    rounded-md
+    rounded
     border
     border-border
 

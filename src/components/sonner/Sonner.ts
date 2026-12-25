@@ -15,7 +15,7 @@ export const toastClasses: ToastClasses = {
     p-4
     has-[[data-close-button]]:pr-10
 
-    rounded-md
+    rounded
     border
     border-rule
 
@@ -47,7 +47,7 @@ export const toastClasses: ToastClasses = {
     self-center
     px-2.5
 
-    rounded-md
+    rounded
 
     bg-primary
 
@@ -64,7 +64,7 @@ export const toastClasses: ToastClasses = {
     self-center
     px-2.5
 
-    rounded-md
+    rounded
 
     bg-muted
 

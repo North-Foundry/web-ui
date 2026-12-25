@@ -7,7 +7,7 @@ import { type VariantProps, cva } from 'class-variance-authority';
 const tileClasses = `
   size-10
 
-  rounded-md
+  rounded
   border
 
   group-data-[size=sm]/empty:size-8

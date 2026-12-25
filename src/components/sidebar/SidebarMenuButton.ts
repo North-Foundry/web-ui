@@ -17,7 +17,7 @@ export const sidebarMenuButtonVariants = cva(
     w-full
     p-2
 
-    rounded-md
+    rounded
 
     text-left
 

@@ -47,7 +47,7 @@ export const Overview: Story = {
           class="flex flex-col gap-8 p-6 md:p-10"
         >
           <p class="label">.{{ scheme }}</p>
-          <ScrollArea class="h-72 w-48 rounded-md border">
+          <ScrollArea class="h-72 w-48 rounded border">
             <div class="p-4">
               <h4 class="mb-4 text-sm leading-none font-medium">Tags</h4>
               <template v-for="tag in tags" :key="tag">
@@ -56,10 +56,10 @@ export const Overview: Story = {
               </template>
             </div>
           </ScrollArea>
-          <ScrollArea class="w-72 rounded-md border whitespace-nowrap">
+          <ScrollArea class="w-72 rounded border whitespace-nowrap">
             <div class="flex w-max gap-4 p-4">
               <figure v-for="swatch in swatches" :key="swatch" class="shrink-0">
-                <div class="size-24 rounded-md bg-muted" />
+                <div class="size-24 rounded bg-muted" />
                 <figcaption class="pt-2 text-xs text-muted-foreground">{{ swatch }}</figcaption>
               </figure>
             </div>

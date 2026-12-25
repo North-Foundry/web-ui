@@ -12,7 +12,7 @@ export const selectTriggerClasses = `
   px-3
   py-2
 
-  rounded-md
+  rounded
   border
   border-input
 

@@ -44,7 +44,7 @@ test('a skeleton is hidden from screen readers and takes its size from its user'
   assert.match(html, /data-slot="skeleton"/);
   assert.match(html, /aria-hidden="true"/);
   assert.match(html, /class="[^"]*h-3 w-10 rounded-full"/);
-  assert.doesNotMatch(html, /rounded-md/);
+  assert.doesNotMatch(html, /[\s"]rounded[\s"]/);
 });
 
 test('a skeleton stands still when motion is reduced', async () => {

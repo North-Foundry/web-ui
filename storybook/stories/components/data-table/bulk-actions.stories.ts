@@ -156,7 +156,7 @@ export const Actions: Story = {
     template: `
       <div class="flex w-180 max-w-[calc(100vw-2rem)] flex-col gap-6">
         <DataTable ${paged} :bulk-actions="actions">${presenters}</DataTable>
-        <pre class="font-mono wrap-anywhere whitespace-pre-wrap rounded-md bg-code p-3 text-caption text-code-foreground">ids: {{ JSON.stringify(selected) }}</pre>
+        <pre class="font-mono wrap-anywhere whitespace-pre-wrap rounded bg-code p-3 text-caption text-code-foreground">ids: {{ JSON.stringify(selected) }}</pre>
         ${dialog}
       </div>
     `,

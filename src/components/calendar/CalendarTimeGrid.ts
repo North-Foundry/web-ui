@@ -210,7 +210,7 @@ export const calendarTimeGridToggleClasses = `
   w-5.5
   h-5
 
-  rounded-md
+  rounded
 
   hover:bg-accent
   hover:text-foreground
@@ -253,7 +253,7 @@ export const calendarTimeGridMoreClasses = `
   ms-1
   px-1.5
 
-  rounded-md
+  rounded
 
   text-[11px]
   font-medium

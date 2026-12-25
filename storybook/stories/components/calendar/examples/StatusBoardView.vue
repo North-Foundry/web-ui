@@ -21,7 +21,7 @@ const columns = computed(() =>
     <section
       v-for="column in columns"
       :key="column.status"
-      class="rounded-md border bg-muted/40 p-2"
+      class="rounded border bg-muted/40 p-2"
     >
       <h3 class="px-1 pb-2 text-sm font-semibold">
         {{ column.label }} <span class="text-muted-foreground">{{ column.events.length }}</span>

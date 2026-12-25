@@ -173,7 +173,7 @@ export const Catalog: Story = {
           <li
             v-for="name in matches"
             :key="name"
-            class="flex flex-col items-center gap-2 rounded-md border border-border p-3"
+            class="flex flex-col items-center gap-2 rounded border border-border p-3"
           >
             <Icon :icon="icons[name]" size="lg" />
             <p

@@ -21,7 +21,7 @@ export const nativeSelectClasses = `
   ps-3
   pe-9
 
-  rounded-md
+  rounded
   border
   border-input
 

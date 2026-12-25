@@ -111,6 +111,6 @@ test('only a striped table says so, and it stays a plain attribute of the table'
 
 test('the frame has round corners only with its focus ring, since it cuts the last row', () => {
   const frame = tags('table-container')[0] ?? '';
-  assert.match(frame, /\sclass="[^"]*focus-visible:rounded-md/);
-  assert.doesNotMatch(frame, /[\s"]rounded-/);
+  assert.match(frame, /\sclass="[^"]*focus-visible:rounded[\s"]/);
+  assert.doesNotMatch(frame, /[\s"]rounded[-\s"]/);
 });

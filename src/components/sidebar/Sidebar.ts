@@ -76,7 +76,7 @@ export const sidebarPanelClasses = `
 
   bg-sidebar
 
-  group-data-[variant=floating]:rounded-md
+  group-data-[variant=floating]:rounded
   group-data-[variant=floating]:shadow-sm
   group-data-[variant=floating]:ring-1
   group-data-[variant=floating]:ring-sidebar-border

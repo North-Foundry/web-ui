@@ -10,7 +10,7 @@ export const inputClasses = `
   px-3
   py-1
 
-  rounded-md
+  rounded
   border
   border-input
 

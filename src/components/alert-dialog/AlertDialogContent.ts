@@ -18,7 +18,7 @@ export const alertDialogOverlayClasses = `
 /**
  * Classes of the dialog panel, centred in the viewport. Two departures from the registry: it is a
  * raised layer, so it takes the popover surface and the theme's float shadow rather than
- * `bg-background` and `shadow-lg`, and it keeps the theme's 4px `rounded-md`.
+ * `bg-background` and `shadow-lg`, and it keeps the theme's 4px `rounded`.
  */
 export const alertDialogContentClasses = `
   fixed
@@ -36,7 +36,7 @@ export const alertDialogContentClasses = `
   p-6
   sm:max-w-lg
 
-  rounded-md
+  rounded
   border
 
   bg-popover

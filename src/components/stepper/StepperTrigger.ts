@@ -9,7 +9,7 @@ export const stepperTriggerClasses = `
   max-w-full
   p-1
 
-  rounded-md
+  rounded
 
   outline-none
 

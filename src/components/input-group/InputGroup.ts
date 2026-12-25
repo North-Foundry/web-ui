@@ -18,7 +18,7 @@ export const inputGroupClasses = `
   w-full
   min-w-0
 
-  rounded-md
+  rounded
   border
   border-input
 
