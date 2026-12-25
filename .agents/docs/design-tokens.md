@@ -243,8 +243,9 @@ follows an empty line unless it opens the block.
   in `THIRD_PARTY_NOTICES.md`. Artwork and fonts copied from it keep a `LICENSE` file
   in their folder.
 - A theme's own font files live in `styles/fonts/<theme>/` with their licence and are declared in
-  `styles/fonts.css`, which `tokens.css` imports first. Families any app can load from a font
-  service, like North Foundry's, are loaded by the app instead.
+  `styles/fonts.css`, which `tokens.css` imports first. `core.css` imports the default theme's.
+- No font is loaded from a remote service, by the package, Storybook or an application. A family that
+  is not bundled is named only as a face the system may have, with a fallback after it.
 - Storybook switches theme from the toolbar's Theme menu and, for a theme that has accents, accent
   from the Accent menu beside it. A new accent is listed in `storybook/.storybook/accents.ts`.
 

@@ -71,6 +71,16 @@ test('the base carries no theme but the default', () => {
   assert.deepEqual([...collect(base, /\[data-theme='([\w-]+)'\]/g)], []);
 });
 
+test('the base brings every font face the default theme sets text in', () => {
+  const theme = readStylesheet(resolve(styles, 'themes', `${defaultTheme}.css`));
+
+  assert.deepEqual([...definitions(base).faces].sort(), [...new Set(chosenFamilies(theme))].sort());
+});
+
+test('no stylesheet loads anything from a remote server', () => {
+  assert.doesNotMatch(complete, /(?:url\(\s*|@import\s+)['"]?(?:https?:)?\/\//);
+});
+
 describe.each(themes)('the %s theme on its own', (theme) => {
   const bundle = readStylesheet(resolve(styles, 'bundles', `${theme}.css`));
   const available = definitions(base + bundle);
@@ -101,8 +111,10 @@ describe.each(themes)('the %s theme on its own', (theme) => {
     assert.deepEqual(missing, []);
   });
 
-  test('brings the font faces it sets text in, and only those', () => {
-    const needed = chosenFamilies(bundle).filter((family) => everything.faces.has(family));
+  test('brings the font faces it sets text in that the base lacks, and only those', () => {
+    const needed = chosenFamilies(bundle).filter((family) => {
+      return everything.faces.has(family) && !definitions(base).faces.has(family);
+    });
 
     assert.deepEqual([...definitions(bundle).faces].sort(), [...new Set(needed)].sort());
   });

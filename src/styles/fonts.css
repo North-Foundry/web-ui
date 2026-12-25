@@ -1,6 +1,10 @@
 /*
- * Font faces bundled with the package. North Foundry's own families are loaded by each app; these
- * are the ones no font service carries.
+ * Font faces bundled with the package, so an application downloads none from a font service.
+ *
+ * The North Foundry theme's families are Instrument Sans for the interface, IBM Plex Mono for code,
+ * Newsreader for editorial text and Architects Daughter for annotations (all SIL Open Font License
+ * 1.1, see `fonts/north-foundry/LICENSE`), in the Latin subsets. `core.css` imports them too, since
+ * it carries that theme.
  *
  * The Windows XP theme's faces come from XP.css 0.2.6 by Adam Hammad (MIT, see
  * `fonts/windows-xp/LICENSE`): the pixelated MS Sans Serif it sets every control in, and Perfect
@@ -23,6 +27,10 @@
  * Each family has its own stylesheet beside its files, so a theme imported on its own brings only
  * the faces it uses. A browser downloads a face only when a page uses it.
  */
+@import './fonts/north-foundry/instrument-sans.css';
+@import './fonts/north-foundry/ibm-plex-mono.css';
+@import './fonts/north-foundry/newsreader.css';
+@import './fonts/north-foundry/architects-daughter.css';
 @import './fonts/windows-xp/ms-sans-serif.css';
 @import './fonts/windows-xp/perfect-dos-vga-437.css';
 @import './fonts/system/system.css';

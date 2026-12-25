@@ -52,7 +52,7 @@
       <div class="type-guide__details">
         <p class="type-guide__eyebrow">04 / Annotations</p>
         <h2 id="architects-heading">Architects Daughter</h2>
-        <p>A handwritten option for occasional annotations and personal notes. The shared token provides fallbacks; applications must load the font to use it.</p>
+        <p>A handwritten option for occasional annotations and personal notes.</p>
         <code>--font-family-hand · hand</code>
       </div>
       <div class="type-guide__sample type-guide__sample--hand">
@@ -60,7 +60,7 @@
         <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789 &amp;?!</p>
       </div>
     </section>
-    <footer class="type-guide__footer">Font specimens / Loaded in Storybook for this preview</footer>
+    <footer class="type-guide__footer">Font specimens / Bundled with the package</footer>
   </main>
 </template>
 

@@ -9,6 +9,10 @@
  *
  * The build writes those stylesheets, so they exist only in the published package.
  */
+@import './fonts/north-foundry/instrument-sans.css';
+@import './fonts/north-foundry/ibm-plex-mono.css';
+@import './fonts/north-foundry/newsreader.css';
+@import './fonts/north-foundry/architects-daughter.css';
 @import './primitives.css';
 @import './themes/north-foundry.css';
 @import './tailwind.css';

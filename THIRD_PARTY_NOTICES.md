@@ -230,6 +230,16 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
+## North Foundry's fonts
+
+- Families: [Instrument Sans](https://github.com/Instrument/instrument-sans) by the Instrument Sans
+  Project Authors, [IBM Plex Mono](https://github.com/IBM/plex) by IBM Corp.,
+  [Newsreader](https://github.com/productiontype/Newsreader) by the Newsreader Project Authors and
+  Architects Daughter by Kimberly Geswein ([kimberlygeswein.com](http://kimberlygeswein.com)).
+- Used in: the North Foundry theme, and the themes that take one of its families. Bundled in
+  `src/styles/fonts/north-foundry/` as WOFF2 Latin subsets.
+- Licence: SIL Open Font License 1.1, in `src/styles/fonts/north-foundry/LICENSE`.
+
 ## Barlow Semi Condensed
 
 - Author: Jeremy Tribby and the Barlow Project Authors ([jpt](https://github.com/jpt)).
