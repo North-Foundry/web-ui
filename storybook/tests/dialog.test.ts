@@ -76,7 +76,7 @@ test('each size has a width of its own and the default is the one without a size
     return /sm:max-w-\S+/.exec(dialog.dialogContentVariants({ size }))?.[0];
   });
 
-  assert.equal(new Set(widths).size, 4);
+  assert.equal(new Set(widths).size, widths.length);
   assert.ok(widths.every(Boolean));
   assert.equal(dialog.dialogContentVariants(), dialog.dialogContentVariants({ size: 'default' }));
 });

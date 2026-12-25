@@ -17,7 +17,7 @@ export const dialogContentVariants = cva(
     variants: {
       size: {
         sm: 'sm:max-w-sm',
-        default: 'sm:max-w-lg',
+        default: 'sm:max-w-[min(100%-2rem,40rem)]',
         lg: 'sm:max-w-[min(100%-2rem,50rem)]',
         xl: 'sm:max-w-[min(100%-2rem,71.25rem)]',
       },
