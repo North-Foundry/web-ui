@@ -1801,6 +1801,16 @@
   }
 }
 
+/*
+ * Rows have no gap, for the sake of the lines, so what an app puts in a row keeps its own distance,
+ * such as a name after its checkbox.
+ */
+[data-theme='kitt']
+  [data-slot='tree-view-toggle']
+  ~ :not([data-slot^='tree-view-'], :last-child) {
+  margin-right: 0.375rem;
+}
+
 [data-theme='kitt'] [data-slot='tree-view-guide'] {
   --kt-line: linear-gradient(var(--glass-frame), var(--glass-frame));
 

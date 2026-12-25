@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { Plus } from '@lucide/vue';
 import { ref } from 'vue';
 
-import { Badge, Button, TreeView } from '@north-foundry/web-ui';
+import { Badge, Button, Checkbox, TreeView } from '@north-foundry/web-ui';
 
 /**
  * One node of the sample project tree.
@@ -246,6 +246,39 @@ export const CustomRows: Story = {
         <template #item="{ item }">
           <span data-slot="tree-view-label" class="truncate">{{ item.name }}</span>
           <Badge v-if="item.status" variant="secondary" class="ml-auto">{{ item.status }}</Badge>
+        </template>
+      </TreeView>
+    `,
+  }),
+};
+
+/** A checkbox on every row, to pick several. The row is the control: its checkbox only shows the state. */
+export const Checkboxes: Story = {
+  parameters: { controls: { disable: true } },
+  /**
+   * Picks any number of files.
+   */
+  render: () => ({
+    components: { Checkbox, TreeView },
+    /**
+     * Holds the picked files.
+     */
+    setup() {
+      return { files, getKey, opened, picked: ref([files[0]!.children![0]!]) };
+    },
+    template: `
+      <TreeView
+        v-model="picked"
+        multiple
+        aria-label="Files to export"
+        class="w-72 rounded-lg border border-border bg-card"
+        :items="files"
+        :get-key="getKey"
+        :default-expanded="opened"
+      >
+        <template #item="{ item, isSelected }">
+          <Checkbox :model-value="isSelected" :tabindex="-1" aria-hidden="true" class="pointer-events-none" />
+          <span class="truncate">{{ item.name }}</span>
         </template>
       </TreeView>
     `,

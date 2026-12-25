@@ -544,6 +544,16 @@
 }
 
 /*
+ * Rows have no gap, for the sake of the lines, so what an app puts in a row keeps its own distance,
+ * such as a name after its checkbox.
+ */
+:is([data-theme='windows-vista'], [data-theme='windows-7'])
+  [data-slot='tree-view-toggle']
+  ~ :not([data-slot^='tree-view-'], :last-child) {
+  margin-right: 0.375rem;
+}
+
+/*
  * The columns sit edge to edge so the lines run unbroken; the label keeps 7.css's few pixels
  * between the end of a line and the text, and the blue of a selected label pads its text.
  */

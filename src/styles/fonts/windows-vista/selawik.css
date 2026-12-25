@@ -1,10 +1,12 @@
-/* Selawik, where a system lacks Segoe UI, for the Windows Vista, 7, 8.1 and Phone themes. */
+/* Selawik, where a system lacks Segoe UI, for the Windows Vista, 7, 8.1 and Phone themes.
+ * Its ellipsis draws a single dot, so that character is left to the next font in the list. */
 @font-face {
   font-family: Selawik;
   src: url('./selawik-light.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0-2025, U+2027-10FFFF;
 }
 
 @font-face {
@@ -13,6 +15,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0-2025, U+2027-10FFFF;
 }
 
 @font-face {
@@ -21,6 +24,7 @@
   font-weight: 600;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0-2025, U+2027-10FFFF;
 }
 
 @font-face {
@@ -29,4 +33,5 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0-2025, U+2027-10FFFF;
 }
