@@ -1,7 +1,9 @@
 /**
- * Classes of a place to drop on. The ring shows only while something it can receive is over it.
+ * Classes of a place to drop on. The ring shows only while something it can receive is over it, and
+ * the place rises meanwhile, so a filled neighbour close by cannot cover the ring.
  */
 export const droppableClasses = `
+  data-drop-over:z-10
   data-drop-over:rounded
 
   data-drop-over:ring-2
