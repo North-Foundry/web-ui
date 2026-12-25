@@ -1395,6 +1395,8 @@
 [data-theme='windows-phone']
   :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
   flex-direction: row-reverse;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
 
   & > * {
     flex: 1 1 0;

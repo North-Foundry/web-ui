@@ -2040,6 +2040,11 @@
   padding: 0.75rem 1.5rem;
   border-top: 1px solid var(--window-footer-edge);
   background: var(--window-footer);
+
+  /* The body already ends at the footer's edge. */
+  [data-slot='dialog-body'] + & {
+    margin-block-start: 0;
+  }
 }
 
 /*

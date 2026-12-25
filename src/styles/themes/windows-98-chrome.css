@@ -2242,10 +2242,15 @@
   text-align: start;
 }
 
+/* A line etched across the window sets the buttons off, as at the foot of a wizard. */
 [data-theme='windows-98']
   :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
   flex-direction: row;
   justify-content: flex-end;
+  margin-inline: calc(-1 * var(--w98-dialog-margin));
+  padding: 0.625rem var(--w98-dialog-margin) 0;
+  border-top: 1px solid var(--bevel-shadow);
+  box-shadow: inset 0 1px var(--bevel-highlight);
 }
 
 /*

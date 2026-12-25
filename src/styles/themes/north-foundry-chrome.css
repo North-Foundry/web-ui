@@ -105,6 +105,13 @@
   &[data-scrolled] {
     border-block-start-color: color-mix(in oklab, var(--rule) 50%, transparent);
   }
+
+  /* Underlined tabs bring a line of their own, which the content scrolls right up to. */
+  [data-slot='tabs-list'][data-variant='border'] + & {
+    margin-block-start: -1rem;
+    padding-block-start: 1rem;
+    border-block-start: 0;
+  }
 }
 
 /*

@@ -1954,10 +1954,14 @@
   text-align: start;
 }
 
+/* The Mac's dotted grey line sets the buttons off from the text. */
 [data-theme='system']
   :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
   flex-direction: row;
   justify-content: flex-end;
+  margin-inline: calc(-1 * var(--s6-dialog-margin));
+  padding: var(--s6-dialog-margin) var(--s6-dialog-margin) 0;
+  border-top: 1px dotted var(--control-edge);
 }
 
 /*

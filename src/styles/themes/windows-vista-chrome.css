@@ -2385,6 +2385,11 @@
   padding: 0.75rem calc(1.5rem - 1px);
   background: var(--window-footer);
   box-shadow: var(--window-footer-shade);
+
+  /* The body already ends at the footer's edge. */
+  [data-slot='dialog-body'] + & {
+    margin-block-start: 0;
+  }
 }
 
 /*

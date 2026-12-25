@@ -621,6 +621,62 @@ export const ChangingHeight: Story = {
   }),
 };
 
+/** Tabs that stay in place with the title, while the panel scrolls right up to their line. */
+export const TabsInPlace: Story = {
+  parameters: { controls: { disable: true } },
+  /**
+   * Renders a tab taller than the dialog, with the row of tabs outside the body.
+   */
+  render: () => ({
+    components,
+    /**
+     * Exposes the open state and enough fields to scroll to the template.
+     */
+    setup() {
+      return { open: ref(true), fields: [...shippingFields, ...shippingFields] };
+    },
+    template: `
+      <div class="grid min-h-96 place-items-center p-12">
+        <Button variant="outline" @click="open = true">Open again</Button>
+        <Dialog v-model:open="open">
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Edit client</DialogTitle>
+              <DialogDescription>The tabs stay in view while the fields scroll.</DialogDescription>
+            </DialogHeader>
+            <Tabs default-value="shipping" variant="border" class="contents">
+              <TabsList aria-label="Client sections">
+                <TabsTrigger value="general">General</TabsTrigger>
+                <TabsTrigger value="shipping">Shipping</TabsTrigger>
+              </TabsList>
+              <DialogBody>
+                <TabsContent value="general" class="grid gap-2">
+                  <Label for="dialog-place-name">Name</Label>
+                  <Input id="dialog-place-name" placeholder="Harbour Press" />
+                </TabsContent>
+                <TabsContent value="shipping" class="grid gap-4">
+                  <div v-for="(field, index) in fields" :key="index" class="grid gap-2">
+                    <Label :for="'dialog-place-' + index">{{ field }}</Label>
+                    <Input :id="'dialog-place-' + index" />
+                  </div>
+                </TabsContent>
+              </DialogBody>
+              <DialogFooter>
+                <DialogClose as-child>
+                  <Button variant="outline">Cancel</Button>
+                </DialogClose>
+                <DialogClose as-child>
+                  <Button>Save changes</Button>
+                </DialogClose>
+              </DialogFooter>
+            </Tabs>
+          </DialogContent>
+        </Dialog>
+      </div>
+    `,
+  }),
+};
+
 /** A name without spaces wider than the dialog: it breaks, and the buttons stay in place. */
 export const LongName: Story = {
   parameters: { controls: { disable: true } },

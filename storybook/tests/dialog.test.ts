@@ -71,6 +71,15 @@ test('the body carries its own slot and starts neither scrolled nor in the tab o
   assert.doesNotMatch(html, /data-scrolled|tabindex/);
 });
 
+test('the body starts at the line of underlined tabs placed before it', async () => {
+  const html = await render(() => h(dialog.DialogBody));
+  const afterTabs = /\[\[data-slot=tabs-list\]\[data-variant=border\]\+&(?:amp;)?\]/.source;
+
+  // As much as the dialog's gap goes from between the two to inside the part that scrolls.
+  assert.match(html, new RegExp(`${afterTabs}:-mt-4\\b`));
+  assert.match(html, new RegExp(`${afterTabs}:pt-4\\b`));
+});
+
 test('each size has a width of its own and the default is the one without a size', () => {
   const widths = (['sm', 'default', 'lg', 'xl'] as const).map((size) => {
     return /sm:max-w-\S+/.exec(dialog.dialogContentVariants({ size }))?.[0];
@@ -107,4 +116,11 @@ test('a name wider than the dialog breaks instead of widening its column', async
 
   assert.match(title, /class="[^"]*\bwrap-anywhere\b/);
   assert.match(alertDialogContentClasses, /\bgrid-cols-1\b/);
+});
+
+test('the dialog body scrolls right up to the footer that follows it', async () => {
+  const html = await render(() => h(dialog.DialogBody, null, () => 'Body'));
+
+  assert.match(html, /has-\[\+\[data-slot=dialog-footer\]\]:-mb-4/);
+  assert.match(html, /has-\[\+\[data-slot=dialog-footer\]\]:pb-4/);
 });

@@ -1776,11 +1776,17 @@
   white-space: nowrap;
 }
 
-/* A window keeps its buttons in a row at its end however narrow the screen. */
+/*
+ * A window keeps its buttons in a row at its end however narrow the screen, below a bar
+ * that joins the inner line of its frame.
+ */
 [data-theme='pocket-89'] :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
   flex-flow: row wrap;
   justify-content: flex-end;
   gap: 12px;
+  margin-inline: -10px;
+  padding: 12px 10px 0;
+  border-top: 2px solid var(--pocket-deep);
 }
 
 [data-theme='pocket-89'] [data-slot='dialog-close-button'] {

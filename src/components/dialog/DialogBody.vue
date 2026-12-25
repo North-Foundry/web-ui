@@ -7,6 +7,9 @@
  * nothing in it to focus, such as a long text, it is a region named by the title in the tab order,
  * so the keyboard can scroll it.
  *
+ * To keep a row of tabs in view too, put the `TabsList` before the body, in a `Tabs` with the class
+ * `contents` around the list, the body and the footer.
+ *
  * When its content changes height, as when switching tabs, the dialog moves to the new one smoothly;
  * `:animate-height="false"` makes it change at once.
  */
