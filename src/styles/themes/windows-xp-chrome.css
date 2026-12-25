@@ -682,7 +682,7 @@
   margin-right: 2px;
 }
 
-[data-theme='windows-xp'] [data-slot='tree-view-label'] {
+[data-theme='windows-xp'] :is([data-slot='tree-view-label'], [data-slot='tree-view-description']) {
   padding-inline: 2px;
 }
 

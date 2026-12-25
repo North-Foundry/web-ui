@@ -2,9 +2,10 @@
  * Stories for the tree view, built on Reka UI's tree after the file tree of shadcn-vue's sidebar.
  */
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { Plus } from '@lucide/vue';
 import { ref } from 'vue';
 
-import { Badge, TreeView } from '@north-foundry/web-ui';
+import { Badge, Button, TreeView } from '@north-foundry/web-ui';
 
 /**
  * One node of the sample project tree.
@@ -211,6 +212,76 @@ export const CustomRows: Story = {
           <Badge v-if="item.status" variant="secondary" class="ml-auto">{{ item.status }}</Badge>
         </template>
       </TreeView>
+    `,
+  }),
+};
+
+/**
+ * One access scope: a name and the filter that decides its mail.
+ */
+interface ScopeNode {
+  id: string;
+  name: string;
+  filter: string;
+  people?: number;
+  children?: ScopeNode[];
+}
+
+const scopes: ScopeNode[] = [
+  {
+    id: 'company',
+    name: 'Company',
+    filter: 'All mail',
+    children: [
+      {
+        id: 'billing',
+        name: 'Billing',
+        filter: 'subject contains "invoice"',
+        people: 2,
+        children: [{ id: 'refunds', name: 'Refunds', filter: 'subject contains "refund"' }],
+      },
+      { id: 'support', name: 'Support', filter: 'subject contains "help"', people: 1 },
+    ],
+  },
+  { id: 'staging', name: 'Staging', filter: 'from.domain == "staging.test"' },
+];
+
+/** Large rows, with a description and a control that adds a child, as an editor's side panel. */
+export const Large: Story = {
+  parameters: { controls: { disable: true } },
+  /**
+   * Selects a scope and counts the presses on its add button.
+   */
+  render: () => ({
+    components: { Badge, Button, Plus, TreeView },
+    /**
+     * Holds the selection and the last scope asked to have a child.
+     */
+    setup() {
+      return { scopes, selected: ref<ScopeNode>(scopes[0]!.children![0]!), added: ref('') };
+    },
+    template: `
+      <div class="flex w-96 flex-col gap-2">
+        <TreeView
+          v-model="selected"
+          aria-label="Scopes"
+          size="lg"
+          class="rounded-lg border border-border bg-card"
+          selection-behavior="replace"
+          :items="scopes"
+          :get-key="(scope) => scope.id"
+          :get-description="(scope) => scope.filter"
+          :default-expanded="['company', 'billing']"
+        >
+          <template #actions="{ item }">
+            <Badge v-if="item.people" variant="secondary">{{ item.people }}</Badge>
+            <Button variant="ghost" size="icon-sm" :aria-label="'New scope inside ' + item.name" @click="added = item.name">
+              <Plus />
+            </Button>
+          </template>
+        </TreeView>
+        <p class="text-sm text-muted-foreground">{{ added ? 'New scope inside ' + added : 'Nothing added yet' }}</p>
+      </div>
     `,
   }),
 };

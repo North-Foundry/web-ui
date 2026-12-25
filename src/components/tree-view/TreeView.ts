@@ -82,7 +82,8 @@ export const treeViewClasses = `
 
 /**
  * One row, after the file tree of shadcn-vue's sidebar block: a rounded line that lights up under
- * the pointer and stays lit while selected.
+ * the pointer and stays lit while selected. The large size is the same in every theme, however
+ * dense its small rows are, and an even number of pixels, as dotted connector lines need.
  */
 export const treeViewItemClasses = `
   flex
@@ -102,11 +103,15 @@ export const treeViewItemClasses = `
   hover:text-accent-foreground
   focus-visible:ring-[3px]
   focus-visible:ring-ring/50
-  data-selected:bg-accent
-  data-selected:font-medium
-  data-selected:text-accent-foreground
+  aria-selected:bg-accent
+  aria-selected:font-medium
+  aria-selected:text-accent-foreground
   data-disabled:pointer-events-none
   data-disabled:opacity-50
+
+  data-[size=lg]:h-12!
+  data-[size=lg]:pr-1.5
+  data-[size=lg]:not-aria-selected:hover:bg-accent/50
 
   [&_svg]:pointer-events-none
   [&_svg]:shrink-0
@@ -152,3 +157,43 @@ export const treeViewIconClasses = 'size-4 text-muted-foreground';
  * The label, cut short with an ellipsis rather than wrapped.
  */
 export const treeViewLabelClasses = 'truncate';
+
+/**
+ * The large row's text: the label with its description below.
+ */
+export const treeViewContentClasses = `
+  flex
+  flex-1
+  flex-col
+  items-start
+
+  min-w-0
+`;
+
+/**
+ * The large row's second line. It fades the row's own colour, so it stays readable on whatever a
+ * theme fills a selected row with.
+ */
+export const treeViewDescriptionClasses = `
+  max-w-full
+
+  text-xs
+  opacity-75
+
+  truncate
+`;
+
+/**
+ * The controls at the end of a row, always in sight so that they work without a pointer. Ghost
+ * buttons at rest take the row's own colour, to show on whatever a theme fills a selected row with.
+ */
+export const treeViewActionsClasses = `
+  flex
+  items-center
+  shrink-0
+  gap-1
+
+  ml-auto
+
+  [&_[data-variant=ghost]:not(:hover)]:text-inherit!
+`;

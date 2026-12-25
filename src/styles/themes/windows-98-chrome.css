@@ -750,7 +750,7 @@
   margin-right: 2px;
 }
 
-[data-theme='windows-98'] [data-slot='tree-view-label'] {
+[data-theme='windows-98'] :is([data-slot='tree-view-label'], [data-slot='tree-view-description']) {
   padding-inline: 2px;
 }
 

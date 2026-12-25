@@ -551,7 +551,7 @@
   margin-right: 2px;
 }
 
-:is([data-theme='windows-vista'], [data-theme='windows-7']) [data-slot='tree-view-label'] {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) :is([data-slot='tree-view-label'], [data-slot='tree-view-description']) {
   padding-inline: 2px;
 }
 

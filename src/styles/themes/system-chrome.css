@@ -699,7 +699,7 @@
   }
 }
 
-[data-theme='system'] [data-slot='tree-view-label'] {
+[data-theme='system'] :is([data-slot='tree-view-label'], [data-slot='tree-view-description']) {
   padding-inline: 2px;
 }
 

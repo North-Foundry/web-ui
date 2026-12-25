@@ -6,6 +6,9 @@
  * Every row carries its indent columns as `tree-view-guide` cells, each told by `data-guide` which
  * connector it would draw, so a theme can add the dotted lines of a classic tree without changing
  * the markup. The default theme only indents with them.
+ *
+ * The large size is for trees people work in rather than browse: each row has room for a
+ * description and for controls, such as one that adds a child.
  */
 import { ChevronRight, File, Folder, FolderOpen } from '@lucide/vue';
 import { reactiveOmit } from '@vueuse/core';
@@ -14,8 +17,11 @@ import type { HTMLAttributes } from 'vue';
 
 import { cn } from '../../lib/utils';
 import {
+  treeViewActionsClasses,
   treeViewChevronClasses,
   treeViewClasses,
+  treeViewContentClasses,
+  treeViewDescriptionClasses,
   treeViewGuideClasses,
   treeViewIconClasses,
   treeViewItemClasses,
@@ -49,6 +55,10 @@ const props = defineProps<{
   propagateSelect?: boolean;
   /** Selecting every child also selects the branch. */
   bubbleSelect?: boolean;
+  /** `lg` gives rows room for a description and actions. */
+  size?: 'default' | 'lg';
+  /** The second line of a large row. */
+  getDescription?: (item: T) => string | undefined;
   /** Disables the whole tree. */
   disabled?: boolean;
   class?: HTMLAttributes['class'];
@@ -68,9 +78,11 @@ defineSlots<{
     isExpanded: boolean;
     isSelected: boolean;
   }) => unknown;
+  /** Controls at the end of a row. Using them neither selects the row nor opens its branch. */
+  actions?: (props: { item: T; isSelected: boolean }) => unknown;
 }>();
 
-const delegatedProps = reactiveOmit(props, 'class', 'getLabel');
+const delegatedProps = reactiveOmit(props, 'class', 'getLabel', 'getDescription', 'size');
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 /**
@@ -99,6 +111,7 @@ function labelOf(item: T): string {
       v-slot="{ isExpanded, isSelected }"
       v-bind="row.item.bind"
       data-slot="tree-view-item"
+      :data-size="size ?? 'default'"
       :class="treeViewItemClasses"
     >
       <span
@@ -131,16 +144,33 @@ function labelOf(item: T): string {
         :is-expanded="isExpanded"
         :is-selected="isSelected"
       >
+        <span v-if="size === 'lg'" data-slot="tree-view-content" :class="treeViewContentClasses">
+          <span data-slot="tree-view-label" :class="cn(treeViewLabelClasses, 'max-w-full')">
+            {{ labelOf(row.item.value as T) }}
+          </span>
+          <span
+            v-if="getDescription?.(row.item.value as T)"
+            data-slot="tree-view-description"
+            :class="treeViewDescriptionClasses"
+          >
+            {{ getDescription(row.item.value as T) }}
+          </span>
+        </span>
         <component
+          v-else
           :is="row.item.hasChildren ? (isExpanded ? FolderOpen : Folder) : File"
           data-slot="tree-view-icon"
           aria-hidden="true"
           :class="treeViewIconClasses"
         />
-        <span data-slot="tree-view-label" :class="treeViewLabelClasses">
+        <span v-if="size !== 'lg'" data-slot="tree-view-label" :class="treeViewLabelClasses">
           {{ labelOf(row.item.value as T) }}
         </span>
       </slot>
+
+      <span v-if="$slots.actions" data-slot="tree-view-actions" :class="treeViewActionsClasses" @click.stop @keydown.stop>
+        <slot name="actions" :item="row.item.value as T" :is-selected="isSelected" />
+      </span>
     </TreeItem>
   </TreeRoot>
 </template>
