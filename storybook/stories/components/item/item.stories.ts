@@ -177,6 +177,55 @@ export const Sizes: Story = {
 };
 
 /**
+ * A list with a gap between its items, and joined: outlined items form one box, default ones keep
+ * only the lines between them.
+ */
+export const Groups: Story = {
+  parameters: { controls: { disable: true } },
+  /**
+   * Renders the same rows, each a button, in the three kinds of list.
+   */
+  render: () => ({
+    components: { ...parts, ...icons },
+    /**
+     * Exposes the kinds of list and their rows to the template.
+     */
+    setup() {
+      return {
+        kinds: [
+          { title: 'Separate', joined: false, variant: 'outline' },
+          { title: 'Joined, outline', joined: true, variant: 'outline' },
+          { title: 'Joined, default', joined: true, variant: 'default' },
+        ],
+        rows: [
+          { title: 'Invoice INV-042', detail: 'Delivered · 1 attempt' },
+          { title: 'Staging deployment', detail: 'Failed · 4 attempts' },
+          { title: 'Weekly report', detail: 'Pending' },
+        ],
+      };
+    },
+    template: `
+      <div class="grid gap-8 p-12 lg:grid-cols-3">
+        <section v-for="kind in kinds" :key="kind.title" class="flex flex-col gap-3">
+          <h3 class="font-medium">{{ kind.title }}</h3>
+          <ItemGroup :joined="kind.joined" :aria-label="kind.title">
+            <div v-for="row in rows" :key="row.title" role="listitem">
+              <Item as="button" type="button" :variant="kind.variant" size="sm">
+                <ItemContent>
+                  <ItemTitle>{{ row.title }}</ItemTitle>
+                  <ItemDescription>{{ row.detail }}</ItemDescription>
+                </ItemContent>
+                <ItemActions><ChevronRight class="size-4" aria-hidden="true" /></ItemActions>
+              </Item>
+            </div>
+          </ItemGroup>
+        </section>
+      </div>
+    `,
+  }),
+};
+
+/**
  * Every variant, size and kind of media, alone, in lists and as links, on both schemes.
  */
 export const Overview: Story = {

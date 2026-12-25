@@ -9,7 +9,7 @@ import { Primitive } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 
 import { cn } from '../../lib/utils';
-import { type ItemVariants, injectItemGroup, itemVariants } from './Item';
+import { type ItemVariants, injectItemGroup, itemVariants, joinedItemClasses } from './Item';
 
 interface Props extends PrimitiveProps {
   variant?: ItemVariants['variant'];
@@ -34,7 +34,7 @@ const group = injectItemGroup(null);
     :role="group?.list && as === 'div' && !asChild ? 'listitem' : undefined"
     :as="as"
     :as-child="asChild"
-    :class="cn(itemVariants({ variant, size }), props.class)"
+    :class="cn(itemVariants({ variant, size }), group?.joined && joinedItemClasses, props.class)"
   >
     <slot />
   </Primitive>

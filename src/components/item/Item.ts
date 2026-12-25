@@ -15,6 +15,8 @@ import { createContext } from 'reka-ui';
 interface ItemGroupContext {
   /** Whether the items stand in a list, and so are announced as its entries. */
   list: boolean;
+  /** Whether the items touch and share the line between them. */
+  joined: boolean;
 }
 
 export const [injectItemGroup, provideItemGroup] = createContext<ItemGroupContext>('ItemGroup');
@@ -64,5 +66,27 @@ export const itemVariants = cva(
     },
   },
 );
+
+/**
+ * Classes of an item in a joined group. Neighbours overlap by their border, so one line runs between
+ * them, and only the ends of the list are rounded. An item is either the group's child or inside the
+ * element that makes it a list entry, hence the two selectors for each end.
+ */
+export const joinedItemClasses = `
+  relative
+
+  -mt-px
+
+  rounded-none
+  border-t-border
+
+  focus-visible:z-10
+  [[data-slot=item-group]>&:first-child]:rounded-t-md
+  [[data-slot=item-group]>&:last-child]:rounded-b-md
+  [[data-slot=item-group]>:first-child>&]:rounded-t-md
+  [[data-slot=item-group]>:last-child>&]:rounded-b-md
+  not-focus-visible:data-[variant=default]:[[data-slot=item-group]>&:first-child]:border-t-transparent
+  not-focus-visible:data-[variant=default]:[[data-slot=item-group]>:first-child>&]:border-t-transparent
+`;
 
 export type ItemVariants = VariantProps<typeof itemVariants>;

@@ -60,3 +60,18 @@ test('a link used as the item keeps its own role in a group', async () => {
   assert.match(list, /<a[^>]*data-slot="item"/);
   assert.doesNotMatch(list, /role="listitem"/);
 });
+
+test('a joined group closes the gap and joins its items, whether wrapped or not', async () => {
+  const joined = await render(() =>
+    h(ui.ItemGroup, { joined: true }, () => [
+      h(ui.Item),
+      h('div', { role: 'listitem' }, h(ui.Item, { as: 'button' })),
+    ]),
+  );
+  assert.doesNotMatch(joined, /\bgap-2\b/);
+  assert.equal(joined.match(/\brounded-none\b/g)?.length, 2);
+
+  const separate = await render(() => h(ui.ItemGroup, () => h(ui.Item)));
+  assert.match(separate, /\bgap-2\b/);
+  assert.doesNotMatch(separate, /\brounded-none\b/);
+});
