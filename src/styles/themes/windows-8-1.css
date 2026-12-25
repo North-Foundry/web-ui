@@ -17,12 +17,53 @@
  * scale included, it adds chrome tokens (`--control-*` faces and edges, `--check-*`, `--switch-*`,
  * `--field-*`, `--item-*`, `--window-*`, `--menu-*`, `--glyph*`, `--scrollbar-*`, `--trackbar-*`,
  * `--tree-*`, `--progress-*`, `--tab-*`, `--groupbox-edge`, `--toast-*`, `--tooltip-*`) that only
- * `windows-8-1-chrome.css` reads. This file only refers to primitives.
+ * `windows-8-1-chrome.css` reads. Its tokens only refer to primitives.
  *
  * Credits: colours and glyphs after WPF's Aero2 theme (https://github.com/dotnet/wpf), copyright
  * .NET Foundation and Contributors, MIT licence; the notice is in the package's
  * `THIRD_PARTY_NOTICES.md`.
  */
+
+/*
+ * The primitives that only this theme reads. Those it shares with others are in `primitives.css`.
+ * The steps its sample in a theme menu shows are in `theme-samples.css`.
+ */
+[data-theme='windows-8-1'] {
+  /*
+   * Red, Green and Citron: the failed, running and paused progress bars; green 700 is the green
+   * tile.
+   */
+  --nf-red-550: #da2626;
+  --nf-green-550: #06b025;
+  --nf-green-700: #107c10;
+  --nf-citron-250: #dacb26;
+
+  /*
+   * Ash: neutral greys for the window face, buttons, scroll bars and the charcoals of the dark
+   * scheme. The palest are near graphite steps, whose blue tint would show across a whole window.
+   */
+  --nf-ash-100: #e5e5e5;
+  --nf-ash-150: #dadada;
+  --nf-ash-200: #cdcdcd;
+  --nf-ash-300: #a6a6a6;
+  --nf-ash-500: #707070;
+  --nf-ash-600: #606060;
+  --nf-ash-750: #3f3f3f;
+  --nf-ash-800: #333333;
+  --nf-ash-850: #2b2b2b;
+
+  /* Azure: the pale blues of a hovered button, the edge of a focused one and the list highlight. */
+  --nf-azure-50: #ecf4fc;
+  --nf-azure-100: #dcecfc;
+  --nf-azure-500: #569de5;
+  --nf-azure-550: #26a0da;
+  --nf-azure-600: #3c77dd;
+
+  /* Brick: the window's close button, under the pointer, at rest and pressed. */
+  --nf-brick-400: #e04343;
+  --nf-brick-500: #c75050;
+  --nf-brick-600: #993d3d;
+}
 
 /* Shared by both schemes. */
 [data-theme='windows-8-1'] {

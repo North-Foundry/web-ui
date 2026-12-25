@@ -106,7 +106,7 @@ function statusClass(status: NonNullable<Entry['status']>, chosen: boolean): str
     return 'border-current text-inherit';
   }
   return status === 'matched'
-    ? 'border-current text-(--nf-green-700) dark:text-(--nf-green-300)'
+    ? 'border-current text-success'
     : 'text-muted-foreground';
 }
 

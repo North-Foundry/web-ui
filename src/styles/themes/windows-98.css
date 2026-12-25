@@ -16,7 +16,7 @@
  * scale included, it adds chrome tokens (`--bevel-*`, `--control-face`, `--control-foreground`,
  * `--check-*`, `--field-*`, `--glyph-*`, `--radio-*`, `--window-*`, `--scrollbar-*`,
  * `--progress-*`, `--spinner-*`, `--tree-*`, `--toast-*`, `--tooltip-*`, `--calendar-*`) that only
- * `windows-98-chrome.css` reads. This file only refers to primitives; the arrow glyphs and the
+ * `windows-98-chrome.css` reads. Its tokens only refer to primitives; the arrow glyphs and the
  * radio button's well are pixel drawings whose colours are primitives' values.
  *
  * The bevels are 98.css's: four greys, from the highlight to the frame, laid as inset shadows two

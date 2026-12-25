@@ -22,8 +22,33 @@
  *
  * Every selector carries the theme's attribute, and the blocks match `.dark` and `.paper` elements
  * too, so each one outranks its North Foundry counterpart and the scheme classes nest as they do
- * there. This file only refers to primitives.
+ * there. Its tokens only refer to primitives.
  */
+
+/*
+ * The primitives that only this theme reads. Those it shares with others are in `primitives.css`.
+ * The steps its sample in a theme menu shows are in `theme-samples.css`.
+ */
+[data-theme='pocket-89'] {
+  /*
+   * Pewter and Lagoon: the warm grey and the backlit blue-green screens, one family per accent.
+   * Text in 700 or 900 reads on 200 in every family, and the other way round.
+   */
+  --nf-pewter-200: #d3d7c0;
+  --nf-pewter-700: #53574a;
+  --nf-pewter-900: #1b1d18;
+  --nf-lagoon-200: #8fe6d3;
+  --nf-lagoon-700: #0b5f5a;
+  --nf-lagoon-900: #05302f;
+
+  /*
+   * Type: NF Pocket and its fixed-width cut, pixel faces drawn for North Foundry and bundled. An em
+   * is eight pixels, so sizes that are multiples of eight, or of four on a dense screen, are the
+   * crisp ones.
+   */
+  --nf-font-pocket: 'NF Pocket', 'Courier New', monospace;
+  --nf-font-pocket-mono: 'NF Pocket Mono', 'Courier New', monospace;
+}
 
 /* Shared by every accent and scheme. */
 [data-theme='pocket-89'] {

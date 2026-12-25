@@ -16,7 +16,7 @@
  * scale included, it adds chrome tokens (`--control-face`, `--control-foreground`,
  * `--control-edge`, `--control-edge-disabled`, `--field`, `--field-disabled`, `--dither`,
  * `--window-body`, `--window-title-font`, `--caption-font`, `--scroll-arrow-*`) that only
- * `system-chrome.css` reads. This file only refers to primitives.
+ * `system-chrome.css` reads. Its tokens only refer to primitives.
  *
  * The screen of System 6 is one bit deep: every colour here is the ink or the paper, and the
  * greys system.css uses for disabled text and inactive titles. Where the Mac drew grey, the chrome
@@ -29,6 +29,27 @@
  * date picker, the number field, the slider, the tree view and the spinner are North Foundry's own
  * designs.
  */
+
+/*
+ * The primitives that only this theme reads. Those it shares with others are in `primitives.css`.
+ */
+[data-theme='system'] {
+  /*
+   * Type, after system.css: Giles Booth's recreations of Chicago 12 and Geneva 9, bundled, then the
+   * Mac's own faces where a system still has them. Monaco and New York are not bundled.
+   */
+  --nf-font-chicago: ChiKareGo2, Chicago, Charcoal, 'Geneva', sans-serif;
+  --nf-font-geneva: FindersKeepers, Geneva, 'Helvetica Neue', Arial, sans-serif;
+  --nf-font-monaco: Monaco, Menlo, 'Courier New', monospace;
+  --nf-font-new-york: 'New York', 'Times New Roman', Times, serif;
+
+  /*
+   * Shadows, after system.css: a hard ink one two pixels to the lower right, black on the white
+   * screen and white on the inverted one.
+   */
+  --nf-shadow-float-system: 2px 2px 0 #000000;
+  --nf-shadow-float-system-dark: 2px 2px 0 #f9fafc;
+}
 
 /* Shared by both schemes. */
 [data-theme='system'] {

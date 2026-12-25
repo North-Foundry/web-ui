@@ -45,7 +45,7 @@ function chosenStacks(css: string): string[][] {
   const stacks = collect(css, /var\((--nf-font-[\w-]+)\)/g);
 
   return [...stacks].map((stack) => {
-    const value = new RegExp(`${stack}:\\s*([^;]+);`).exec(base);
+    const value = new RegExp(`${stack}:\\s*([^;]+);`).exec(base + css);
 
     assert.ok(value, `${stack} is not a primitive`);
 

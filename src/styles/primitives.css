@@ -8,8 +8,13 @@
  * Colours are named `--nf-<family>-<step>`. Within a family a higher step is always darker, from
  * 50 to 950. Graphite and navy share their lightness at equal steps; the accent families (blue,
  * cyan, red) run lighter than graphite at the same step, so pick them by contrast, not by number.
- * A family lists only the steps the system uses. Every colour in the repository is one of these
- * values: add a step here rather than writing a new hex elsewhere.
+ * A family lists only the steps in use.
+ *
+ * This file holds what the base or more than one theme reads. A primitive that a single theme reads
+ * is declared at the top of that theme's file, so it is loaded with it; one that its sample in a
+ * theme menu reads too, in `theme-samples.css`. The `theme-primitives` test in `storybook` keeps
+ * them there. Every colour in the repository is a primitive: add a step rather than writing a new
+ * hex elsewhere.
  */
 :root {
   /* Graphite: blue-black neutrals, from the deepest well to the main text colour. */
@@ -26,7 +31,6 @@
   --nf-graphite-300: #98a6b5;
   --nf-graphite-250: #b0bdcb;
   --nf-graphite-200: #bcc6d1;
-  --nf-graphite-150: #ccd3db;
   --nf-graphite-100: #d9dee5;
   --nf-graphite-75: #e4e8ed;
   --nf-graphite-50: #eef1f5;
@@ -63,70 +67,41 @@
   --nf-pencil: #a7b6c6;
 
   /*
-   * Red: error states only. 400 on dark grounds, 600 on paper; 500 is the Windows Vista theme's
-   * failed progress bar, after 7.css, and 750 the foot of the Windows 7 theme's pressed close
-   * button. 525 is the MiniDisc theme's record red, 200 and 700 its error text on dark and pale
-   * metal; 550 is the Windows 8.1 theme's failed progress bar.
+   * Red: errors, 400 on dark grounds and 600 on paper. 500, 525, 700 and 750 are the bright and
+   * deep reds of close buttons, recording lights and failed progress bars.
    */
-  --nf-red-200: #ffccc7;
   --nf-red-400: #e8877d;
   --nf-red-500: #ef0000;
   --nf-red-525: #e52c32;
-  --nf-red-550: #da2626;
   --nf-red-600: #ba3533;
   --nf-red-700: #9c0f1a;
   --nf-red-750: #7d0d01;
   --nf-red-800: #6f1d13;
 
-  /*
-   * Windows XP theme families, used only by `themes/windows-xp.css`. Where an XP colour lies within
-   * 2.5 ΔE of a graphite or blue step, the theme reuses that step instead (white, the pale button
-   * and focus tints, the selection blue).
-   */
-
-  /*
-   * Sand: the warm window face, its bevel shades, the tree view's dotted lines and the progress
-   * bar's edge.
-   */
-  --nf-sand-100: #ece9d8;
-  --nf-sand-200: #d8d0c4;
+  /* Sand: warm greys, for bevel shades, scroll bars, dotted lines and print. */
   --nf-sand-300: #cac8bb;
   --nf-sand-400: #aca899;
   --nf-sand-500: #9d9c99;
   --nf-sand-550: #808080;
-  --nf-sand-600: #716f64;
   --nf-sand-650: #686868;
   --nf-sand-700: #55534a;
 
-  /* Luna: the saturated title-bar blues, the field edge and the focus glow. */
+  /* Luna: the saturated blues of title bars, links and selections. */
   --nf-luna-300: #98b8ea;
-  --nf-luna-400: #7f9db9;
   --nf-luna-450: #0997ff;
-  --nf-luna-500: #0066ff;
   --nf-luna-550: #0058ee;
   --nf-luna-650: #003dd7;
   --nf-luna-700: #0000ff;
-  --nf-luna-850: #003c74;
 
-  /*
-   * Iris: the drop-down arrow button and the scroll bar — the thumb's face, the edges, the grip
-   * lines and the glyph. The arrow's faces reuse blue steps.
-   */
+  /* Iris: pale violet blues, for the scroll bar's thumb. */
   --nf-iris-200: #c8d6fb;
   --nf-iris-300: #b8cbf6;
-  --nf-iris-350: #8cb0f8;
-  --nf-iris-400: #97aee2;
-  --nf-iris-500: #7d9df1;
-  --nf-iris-600: #838fda;
-  --nf-iris-850: #4d6185;
 
   /*
-   * Amber: the glow around a hovered control, the hot top edge of a hovered or chosen tab, and the
-   * pale yellow of a tooltip. 450 is the MiniDisc theme's indicator amber.
+   * Amber: a hovered control's glow, a tab's hot edge and indicator lamps; 50 is the pale yellow of
+   * a tooltip.
    */
   --nf-amber-50: #ffffe1;
-  --nf-amber-100: #fff0cf;
-  --nf-amber-150: #ffe4a0;
   --nf-amber-200: #fdd889;
   --nf-amber-300: #fbc761;
   --nf-amber-400: #f8b636;
@@ -134,363 +109,66 @@
   --nf-amber-500: #e5a01a;
   --nf-amber-600: #e68b2c;
 
-  /*
-   * Ember: the title bar's close button, lit at its upper left: the destructive badge. The 350,
-   * 375, 425, 450, 550 and 700 steps are the Windows 7 theme's close button, after 7.css: resting,
-   * pressed and under the pointer.
-   */
+  /* Ember: the orange reds of a close button. */
   --nf-ember-300: #efa390;
-  --nf-ember-350: #e0a197;
-  --nf-ember-375: #d1a894;
   --nf-ember-425: #ee6d56;
   --nf-ember-450: #cf796a;
   --nf-ember-500: #e46142;
   --nf-ember-550: #b67562;
   --nf-ember-600: #dc451f;
-  --nf-ember-700: #d42809;
-  --nf-ember-800: #a92e0d;
 
   /*
-   * Green: check marks, the glossy fill of a progress bar and the chat input's Go button. 450 is
-   * every theme's `--success` on a dark ground and 650 on a light one.
+   * Green: check marks and lit indicators. 450 is every theme's `--success` on a dark ground and
+   * 650 on a light one.
    */
-  --nf-green-100: #acedad;
-  --nf-green-200: #8fe791;
-  --nf-green-300: #7be47d;
-  --nf-green-400: #4cda50;
   --nf-green-450: #61cb7c;
   --nf-green-500: #2ed330;
-  --nf-green-550: #06b025;
   --nf-green-600: #21a121;
   --nf-green-650: #137738;
-  --nf-green-700: #107c10;
 
-  /*
-   * Windows Vista theme families, used only by `themes/windows-vista.css`, which takes its colours
-   * from 7.css. Its neutral greys lie within 2.5 ΔE of graphite and sand steps, its pale hover
-   * blues of blue steps and its list selection blue of `--nf-luna-450`, so the theme reuses those.
-   */
-
-  /*
-   * Aero: the glass tint, the hover and pressed blues of buttons and fields, the cyan glow of a
-   * default button, the radio button's bead, and the deep blue of a dialog's main instruction.
-   */
-  --nf-aero-50: #def9fa;
+  /* Aero: glass blues, and in 900 the deep blue of a dialog's main instruction. */
   --nf-aero-100: #d9f0fc;
-  --nf-aero-200: #34deff;
-  --nf-aero-250: #7cd3eb;
   --nf-aero-350: #74b8fc;
-  --nf-aero-400: #68b3db;
   --nf-aero-500: #5794bf;
-  --nf-aero-525: #4580c4;
-  --nf-aero-550: #1985c0;
-  --nf-aero-600: #3c7fb1;
-  --nf-aero-700: #16638f;
-  --nf-aero-800: #27506d;
   --nf-aero-900: #003399;
 
-  /*
-   * Steel: the blue-grey edges of a sunken text field at rest, under the pointer and with focus;
-   * the edge of a push button and a check box; and the edge of a pressed or default push button.
-   */
+  /* Steel: the blue-grey edges of fields and buttons. */
   --nf-steel-150: #c5daed;
   --nf-steel-200: #b7d5ea;
-  --nf-steel-250: #b5cfe7;
-  --nf-steel-300: #a4c9e3;
   --nf-steel-400: #abadb3;
   --nf-steel-500: #8e8f8f;
-  --nf-steel-550: #6d91ab;
-  --nf-steel-575: #6a8399;
-  --nf-steel-600: #5586a3;
-
-  /* Indigo: the check mark, and the jewel and its rim on a chosen menu radio item. */
-  --nf-indigo-700: #4a5f97;
-  --nf-indigo-800: #333583;
-  --nf-indigo-900: #1a1490;
 
   /*
-   * Citron: the fill of a paused progress bar; 100 and 300 are the glow at the foot of the
-   * Windows 7 theme's close button, under the pointer and pressed, and 250 the Windows 8.1 theme's
-   * paused progress bar.
-   */
-  --nf-citron-100: #f4e676;
-  --nf-citron-200: #e6df1b;
-  --nf-citron-250: #dacb26;
-  --nf-citron-300: #dcc03f;
-
-  /*
-   * Teal: the spinner, after Windows 7's busy pointer, sampled from 7.css's copy of it. The glint
-   * that runs round the ring and the teal glass it lights, from its dark sides to its aqua base.
-   */
-  --nf-teal-100: #a9f9f8;
-  --nf-teal-200: #50efe6;
-  --nf-teal-300: #11d7d0;
-  --nf-teal-400: #55cdbd;
-  --nf-teal-600: #35a099;
-  --nf-teal-700: #337c7c;
-  --nf-teal-900: #1e4d50;
-
-  /*
-   * Windows 8.1 theme colours, used only by `themes/windows-8-1.css`, which takes them from WPF's
-   * Aero2 theme, but for the brick family, `--nf-green-700` and the dark scheme's steps. Its
-   * white, its other greys, its pressed face, hover edges, selection and link blue lie within 2.5
-   * ΔE of graphite, silver, sand, steel, alloy, blue, aero, luna and cobalt steps, which it
-   * reuses. `--nf-green-550`, `--nf-citron-250` and `--nf-red-550` are its progress bars, and
-   * `--nf-green-700` its green tile.
-   *
-   * Ash: neutral greys for the window face, buttons, scroll bars and the charcoals of the dark
-   * scheme. The palest are near graphite steps, whose blue tint would show across a whole window.
-   */
-  --nf-ash-50: #f0f0f0;
-  --nf-ash-100: #e5e5e5;
-  --nf-ash-150: #dadada;
-  --nf-ash-200: #cdcdcd;
-  --nf-ash-300: #a6a6a6;
-  --nf-ash-500: #707070;
-  --nf-ash-600: #606060;
-  --nf-ash-750: #3f3f3f;
-  --nf-ash-800: #333333;
-  --nf-ash-850: #2b2b2b;
-
-  /* Azure: the pale blues of a hovered button, the edge of a focused one and the list highlight. */
-  --nf-azure-50: #ecf4fc;
-  --nf-azure-100: #dcecfc;
-  --nf-azure-500: #569de5;
-  --nf-azure-550: #26a0da;
-  --nf-azure-600: #3c77dd;
-
-  /* Brick: the window's close button, under the pointer, at rest and pressed. */
-  --nf-brick-400: #e04343;
-  --nf-brick-500: #c75050;
-  --nf-brick-600: #993d3d;
-
-  /*
-   * Windows 98 theme families, used only by `themes/windows-98.css`, which takes its colours from
-   * 98.css. Its bevel greys lie within 2.5 ΔE of graphite and sand steps, its link blue is
-   * `--nf-luna-700` and its tooltip yellow `--nf-amber-50`, so the theme reuses those. Its silver
-   * face does not: at 2.4 ΔE from `--nf-graphite-200`, that step's blue tint shows across a whole
-   * window, so the face has a neutral step of its own.
-   */
-
-  /* Marine: the title bar's gradient from navy to sky blue, and the navy of a selection. */
-  --nf-marine-500: #1084d0;
-  --nf-marine-900: #000080;
-
-  /*
-   * Silver: the face of windows and buttons, and the pale end of an inactive title bar. The 900
-   * step is the Windows Phone theme's chrome: its dark dialogs and the paper scheme's tooltips.
-   * That theme's other greys, cobalt accent and red lie within 2.5 ΔE of graphite, sand, silver,
-   * luna and red steps, which it reuses.
+   * Silver: neutral greys, for the face of windows and buttons, and in 900 a dark chrome. Near
+   * graphite steps, but without the blue tint, which would show across a whole window.
    */
   --nf-silver-200: #c0c0c0;
   --nf-silver-300: #b5b5b5;
   --nf-silver-900: #1f1f1f;
 
-  /*
-   * System theme colours, used only by `themes/system.css`, which takes them from system.css.
-   * Its white, its two greys and its dithered mid grey lie within 2.5 ΔE of `--nf-graphite-25`,
-   * `--nf-silver-300`, `--nf-sand-400` and `--nf-sand-550`, so the theme reuses those; only its
-   * pure black has no neighbour.
-   */
+  /* Black: ink with no neighbour in the other families. */
   --nf-black: #000000;
 
-  /*
-   * MiniDisc theme colours, used only by `themes/minidisc.css`, after Japanese portable MiniDisc
-   * recorders of 1997 to 2003. Its silver highlight, light, face and midtone, its ink, the
-   * Titanium enclosure's highlight and text, the amber and blue displays' faces and highlights
-   * and the Ice Blue enclosure lie within 2.5 ΔE of graphite, steel, sand, silver, amber, aero
-   * and blue steps, which it reuses; `--nf-steel-575` above is its Ice Blue shadow.
-   *
-   * Alloy: the aluminium's shadow, edge and secondary print, and the Titanium enclosure's metal.
-   */
+  /* Alloy: metal greys, for shadows, edges and secondary print. */
   --nf-alloy-500: #74767f;
   --nf-alloy-600: #55585e;
   --nf-alloy-700: #484a50;
   --nf-alloy-750: #41434a;
   --nf-alloy-850: #2c2e33;
 
-  /* Olive: the reflective green LCD, from its highlight to its dark segments. */
-  --nf-olive-100: #d3e5bc;
-  --nf-olive-200: #bed3a5;
-  --nf-olive-300: #9bae89;
-  --nf-olive-400: #82966c;
+  /* Olive: the dark segments of a green display. */
   --nf-olive-900: #202d14;
 
-  /* Cobalt: the electric blue of the transport keys and indicators, and Ice Blue's deep blue. */
+  /* Cobalt: electric blue, for keys and indicators. */
   --nf-cobalt-400: #458bff;
-  --nf-cobalt-450: #4e74f0;
-  --nf-cobalt-550: #004bff;
-  --nf-cobalt-650: #1238c4;
-  --nf-cobalt-800: #00278b;
-  --nf-cobalt-850: #0a1f7a;
 
-  /* Ochre: the Titanium accent's amber LCD, its unlit segments, shadow and ink. */
-  --nf-ochre-500: #ce8c33;
+  /* Ochre: dark amber. 750 is every theme's `--warning` on a light ground. */
   --nf-ochre-700: #a8681a;
   --nf-ochre-750: #9a5b00;
-  --nf-ochre-850: #5e3600;
   --nf-ochre-950: #2b1503;
 
-  /* Orange: the Titanium accent's warm indicators. */
-  --nf-orange-300: #ffa35c;
-  --nf-orange-500: #ff7a1a;
+  /* Orange: a burnt one, for warm indicators on a pale ground. */
   --nf-orange-800: #a33f00;
-
-  /* Glacier: the Ice Blue accent's backlit LCD, its unlit segments and ink. */
-  --nf-glacier-300: #86bedd;
-  --nf-glacier-850: #0a2c45;
-  --nf-glacier-900: #062338;
-
-  /*
-   * KITT theme colours, used only by `themes/kitt.css`, after the dashboard electronics of 1982.
-   * Its black plastics, metal edges, printed greys, lit amber, deep red, dark amber and unlit
-   * green lie within 2.5 ΔE of black, silver, alloy, steel, sand, graphite, amber, red, ochre and
-   * olive steps, which it reuses. Two of its steps join those families: `--nf-amber-150` is the
-   * hot core of an amber lamp and `--nf-ochre-850` its unlit lens.
-   *
-   * Scarlet: the red lamps, from the text on a lit key to a lamp that is off.
-   */
-  --nf-scarlet-200: #ffb29c;
-  --nf-scarlet-400: #ff5033;
-  --nf-scarlet-500: #ff3018;
-  --nf-scarlet-900: #410500;
-  --nf-scarlet-950: #320400;
-
-  /* Lime: the green status lamps. */
-  --nf-lime-300: #a4f24d;
-  --nf-lime-400: #79d82c;
-
-  /*
-   * Pocket 89 theme colours, used only by `themes/pocket-89.css`: the four tones of a handheld
-   * console's liquid crystal, from the bare screen to a full pixel, once per accent. Text in 700 or
-   * 900 reads on 200 in every family, and the other way round.
-   *
-   * Pea: the yellow-green screen.
-   */
-  --nf-pea-200: #c6d665;
-  --nf-pea-500: #93ad1c;
-  --nf-pea-700: #2a5a2b;
-  --nf-pea-900: #0f300f;
-
-  /* Pewter: the warm grey screen. */
-  --nf-pewter-200: #d3d7c0;
-  --nf-pewter-500: #a0a58c;
-  --nf-pewter-700: #53574a;
-  --nf-pewter-900: #1b1d18;
-
-  /* Lagoon: the backlit blue-green screen. */
-  --nf-lagoon-200: #8fe6d3;
-  --nf-lagoon-500: #3dbba5;
-  --nf-lagoon-700: #0b5f5a;
-  --nf-lagoon-900: #05302f;
-
-  /*
-   * Nova theme colours, used only by `themes/nova.css`: Tailwind CSS's grey families, which
-   * shadcn-vue offers as base colours, one per accent, with the red it marks errors in. They are
-   * whole ramps, kept to Tailwind's values even where another family has a step close by.
-   */
-  /* Nova neutral: pure grey. */
-  --nf-nova-neutral-950: #0a0a0a;
-  --nf-nova-neutral-900: #171717;
-  --nf-nova-neutral-800: #262626;
-  --nf-nova-neutral-700: #404040;
-  --nf-nova-neutral-600: #525252;
-  --nf-nova-neutral-500: #737373;
-  --nf-nova-neutral-400: #a1a1a1;
-  --nf-nova-neutral-300: #d4d4d4;
-  --nf-nova-neutral-200: #e5e5e5;
-  --nf-nova-neutral-100: #f5f5f5;
-  --nf-nova-neutral-50: #fafafa;
-
-  /* Nova stone: a warm, sandy grey. */
-  --nf-nova-stone-950: #0c0a09;
-  --nf-nova-stone-900: #1c1917;
-  --nf-nova-stone-800: #292524;
-  --nf-nova-stone-700: #44403b;
-  --nf-nova-stone-600: #57534d;
-  --nf-nova-stone-500: #79716b;
-  --nf-nova-stone-400: #a6a09b;
-  --nf-nova-stone-300: #d6d3d1;
-  --nf-nova-stone-200: #e7e5e4;
-  --nf-nova-stone-100: #f5f5f4;
-  --nf-nova-stone-50: #fafaf9;
-
-  /* Nova zinc: a cool, faintly blue grey. */
-  --nf-nova-zinc-950: #09090b;
-  --nf-nova-zinc-900: #18181b;
-  --nf-nova-zinc-800: #27272a;
-  --nf-nova-zinc-700: #3f3f46;
-  --nf-nova-zinc-600: #52525c;
-  --nf-nova-zinc-500: #71717b;
-  --nf-nova-zinc-400: #9f9fa9;
-  --nf-nova-zinc-300: #d4d4d8;
-  --nf-nova-zinc-200: #e4e4e7;
-  --nf-nova-zinc-100: #f4f4f5;
-  --nf-nova-zinc-50: #fafafa;
-
-  /* Nova mauve: a purple grey. */
-  --nf-nova-mauve-950: #0c090c;
-  --nf-nova-mauve-900: #1d161e;
-  --nf-nova-mauve-800: #2a212c;
-  --nf-nova-mauve-700: #463947;
-  --nf-nova-mauve-600: #594c5b;
-  --nf-nova-mauve-500: #79697b;
-  --nf-nova-mauve-400: #a89ea9;
-  --nf-nova-mauve-300: #d7d0d7;
-  --nf-nova-mauve-200: #e7e4e7;
-  --nf-nova-mauve-100: #f3f1f3;
-  --nf-nova-mauve-50: #fafafa;
-
-  /* Nova olive: a green-yellow grey. */
-  --nf-nova-olive-950: #0c0c09;
-  --nf-nova-olive-900: #1d1d16;
-  --nf-nova-olive-800: #2b2b22;
-  --nf-nova-olive-700: #474739;
-  --nf-nova-olive-600: #5b5b4b;
-  --nf-nova-olive-500: #7c7c67;
-  --nf-nova-olive-400: #abab9c;
-  --nf-nova-olive-300: #d8d8d0;
-  --nf-nova-olive-200: #e8e8e3;
-  --nf-nova-olive-100: #f4f4f0;
-  --nf-nova-olive-50: #fbfbf9;
-
-  /* Nova mist: a pale blue-green grey. */
-  --nf-nova-mist-950: #090b0c;
-  --nf-nova-mist-900: #161b1d;
-  --nf-nova-mist-800: #22292b;
-  --nf-nova-mist-700: #394447;
-  --nf-nova-mist-600: #4b585b;
-  --nf-nova-mist-500: #67787c;
-  --nf-nova-mist-400: #9ca8ab;
-  --nf-nova-mist-300: #d0d6d8;
-  --nf-nova-mist-200: #e3e7e8;
-  --nf-nova-mist-100: #f1f3f3;
-  --nf-nova-mist-50: #f9fbfb;
-
-  /* Nova taupe: a brown grey. */
-  --nf-nova-taupe-950: #0c0a09;
-  --nf-nova-taupe-900: #1d1816;
-  --nf-nova-taupe-800: #2b2422;
-  --nf-nova-taupe-700: #473c39;
-  --nf-nova-taupe-600: #5b4f4b;
-  --nf-nova-taupe-500: #7c6d67;
-  --nf-nova-taupe-400: #aba09c;
-  --nf-nova-taupe-300: #d8d2d0;
-  --nf-nova-taupe-200: #e8e4e3;
-  --nf-nova-taupe-100: #f3f1f1;
-  --nf-nova-taupe-50: #fbfaf9;
-
-  /* Nova red: errors, 600 on paper and 400 on the dark scheme. */
-  --nf-nova-red-600: #e7000b;
-  --nf-nova-red-400: #ff6467;
-
-  /* Nova green and amber: success and warnings, 700 on paper and 400 on the dark scheme. */
-  --nf-nova-green-700: #008236;
-  --nf-nova-green-400: #05df72;
-  --nf-nova-amber-700: #bb4d00;
-  --nf-nova-amber-400: #ffb900;
-
-  --nf-white: #ffffff;
 
   /* Typography. */
   --nf-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
@@ -499,68 +177,19 @@
   --nf-font-hand: 'Architects Daughter', 'Segoe Print', 'Bradley Hand', cursive;
 
   /*
-   * XP typography, after XP.css: its pixelated MS Sans Serif and Perfect DOS VGA 437, bundled in
-   * `fonts.css`, then the system faces of the era as fallbacks.
+   * Faces that several themes set text in. The pixelated MS Sans Serif, Perfect DOS VGA 437, NF
+   * Segment and Selawik, Microsoft's open metric match for Segoe UI, are bundled; the others are
+   * system faces, with common ones as fallbacks.
    */
   --nf-font-ms-sans-serif: 'Pixelated MS Sans Serif', Tahoma, Arial, sans-serif;
-  --nf-font-trebuchet: 'Trebuchet MS', 'Lucida Grande', sans-serif;
   --nf-font-dos-vga: 'Perfect DOS VGA 437', 'Lucida Console', 'Courier New', monospace;
   --nf-font-palatino: 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
   --nf-font-comic: 'Comic Sans MS', 'Comic Neue', cursive;
-
-  /*
-   * System typography, after system.css: Giles Booth's recreations of Chicago 12 and Geneva 9,
-   * bundled in `fonts.css`, then the Mac's own faces where a system still has them. Monaco and
-   * New York are not bundled.
-   */
-  --nf-font-chicago: ChiKareGo2, Chicago, Charcoal, 'Geneva', sans-serif;
-  --nf-font-geneva: FindersKeepers, Geneva, 'Helvetica Neue', Arial, sans-serif;
-  --nf-font-monaco: Monaco, Menlo, 'Courier New', monospace;
-  --nf-font-new-york: 'New York', 'Times New Roman', Times, serif;
-
-  /*
-   * Vista typography: the system faces Vista introduced, which are not free to share. Selawik,
-   * Microsoft's open metric match for Segoe UI, is bundled in `fonts.css` and stands in for it;
-   * common faces stand in for the others.
-   */
   --nf-font-segoe-ui: 'Segoe UI', Selawik, 'Helvetica Neue', Arial, sans-serif;
   --nf-font-consolas: Consolas, 'Lucida Console', Menlo, monospace;
   --nf-font-cambria: Cambria, Constantia, Georgia, serif;
   --nf-font-segoe-print: 'Segoe Print', 'Segoe Script', 'Bradley Hand', cursive;
-
-  /*
-   * Windows Phone typography: Segoe WP, the phone's face, which is not bundled; Segoe UI and
-   * Selawik stand in for it, then common faces.
-   */
-  --nf-font-segoe-wp: 'Segoe WP', 'Segoe UI', Selawik, 'Helvetica Neue', Arial, sans-serif;
-
-  /*
-   * MiniDisc typography: Helvetica for the printed labels, Perfect DOS VGA 437 for the LCD's
-   * bitmap characters and NF Segment, a seven-segment face drawn for North Foundry and bundled in
-   * `fonts.css`, for its digits.
-   */
-  --nf-font-helvetica: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --nf-font-segment: 'NF Segment', 'Perfect DOS VGA 437', 'Courier New', monospace;
-
-  /*
-   * KITT typography: Barlow Semi Condensed, bundled in `fonts.css`, for the labels printed on the
-   * dashboard, then the condensed technical faces a system may have.
-   */
-  --nf-font-barlow-condensed:
-    'Barlow Semi Condensed', 'DIN Condensed', Bahnschrift, 'Arial Narrow', 'Roboto Condensed',
-    sans-serif;
-
-  /*
-   * Pocket 89 typography: NF Pocket and its fixed-width cut, pixel faces drawn for North Foundry
-   * and bundled in `fonts.css`. An em is eight pixels, so sizes that are multiples of eight, or of
-   * four on a dense screen, are the crisp ones.
-   */
-  --nf-font-pocket: 'NF Pocket', 'Courier New', monospace;
-  --nf-font-pocket-mono: 'NF Pocket Mono', 'Courier New', monospace;
-
-  /* Nova typography: Geist and Geist Mono by Vercel, bundled in `fonts.css`. */
-  --nf-font-geist: Geist, ui-sans-serif, system-ui, sans-serif;
-  --nf-font-geist-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
 
   --nf-weight-book: 450;
   --nf-weight-medium: 500;
@@ -613,19 +242,8 @@
   --nf-measure: 64ch;
   --nf-gutter: clamp(1rem, 0.5rem + 2.4vw, 3rem);
   --nf-page-max: 76rem;
-  --nf-section-space: clamp(4rem, 3rem + 5vw, 8rem);
 
-  --nf-border-hairline: 1px;
-
-  --nf-radius-sm: 0.125rem;
   --nf-radius-md: 0.25rem;
-
-  /* Nova's radii, after shadcn-vue: a base of ten pixels and the steps around it. */
-  --nf-radius-nova-xs: 0.25rem;
-  --nf-radius-nova-sm: 0.375rem;
-  --nf-radius-nova-md: 0.5rem;
-  --nf-radius-nova-lg: 0.625rem;
-  --nf-radius-nova-xl: 0.875rem;
 
   /*
    * Only floating layers cast shadows. On a dark ground they read as depth, not decoration; on
@@ -634,51 +252,14 @@
   --nf-shadow-float-dark: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 18px 40px -12px rgb(0 0 0 / 0.7);
   --nf-shadow-float-light: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 18px 40px -12px rgb(14 17 22 / 0.18);
 
-  /* Nova menus: Tailwind's medium shadow, under a hairline that the theme's chrome draws. */
-  --nf-shadow-float-nova: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-
   /* XP menus and windows: a short, hard drop shadow to the lower right. */
   --nf-shadow-float-xp: 2px 2px 4px rgb(0 0 0 / 0.35);
 
   /* 98 menus and windows cast no shadow: their bevel alone lifts them. */
   --nf-shadow-float-none: 0 0 0 transparent;
 
-  /*
-   * After system.css: System 6 menus and windows cast a hard ink shadow two pixels to the lower
-   * right, black on the white screen and white on the inverted one.
-   */
-  --nf-shadow-float-system: 2px 2px 0 #000000;
-  --nf-shadow-float-system-dark: 2px 2px 0 #f9fafc;
-
-  /*
-   * After 7.css: Vista menus cast a short shadow to the lower right; Aero windows a dark hairline
-   * and a shadow that spreads to the lower right. Caption text on glass sits in a wide white halo,
-   * eight shadows deep.
-   */
-  --nf-shadow-float-vista: 4px 4px 3px -2px rgb(0 0 0 / 0.5);
-  /*
-   * MiniDisc panels stand a few millimetres off the enclosure: a bright top edge, then a short,
-   * soft shadow below.
-   */
-  --nf-shadow-float-minidisc:
-    0 1px 0 rgb(255 255 255 / 0.45) inset, 0 4px 10px -2px rgb(18 20 24 / 0.45),
-    0 1px 2px rgb(18 20 24 / 0.35);
-  /* KITT panels are bolted to the dashboard: a hairline of light on top, a short hard shadow. */
-  --nf-shadow-float-kitt:
-    0 1px 0 rgb(255 255 255 / 0.14) inset, 0 6px 14px -2px rgb(0 0 0 / 0.8),
-    0 1px 3px rgb(0 0 0 / 0.7);
-  --nf-shadow-window-vista: 0 0 0 1px rgb(0 0 0 / 0.7), 2px 2px 10px 1px rgb(0 0 0 / 0.7);
-  --nf-glow-light-vista:
-    0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff,
-    0 0 10px #fff, 0 0 10px #fff;
-  --nf-glow-dark-vista: 0 0 8px rgb(0 0 0 / 0.9), 0 0 3px rgb(0 0 0 / 0.8);
-
   /* Aero glass, after 7.css: what lies behind it, slightly blurred. */
   --nf-backdrop-glass: blur(4px);
-
-  --nf-duration-fast: 120ms;
-  --nf-duration-base: 220ms;
-  --nf-duration-slow: 480ms;
 
   --nf-ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

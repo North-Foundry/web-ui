@@ -24,8 +24,123 @@
  *
  * Every selector carries the theme's attribute, and the blocks match `.dark` and `.paper` elements
  * too, so each one outranks its North Foundry counterpart and the scheme classes nest as they do
- * there. This file only refers to primitives.
+ * there. Its tokens only refer to primitives.
  */
+
+/*
+ * The primitives that only this theme reads. Those it shares with others are in `primitives.css`.
+ * The steps its sample in a theme menu shows are in `theme-samples.css`.
+ */
+[data-theme='nova'] {
+  /*
+   * Tailwind CSS's grey families, which shadcn-vue offers as base colours, one per accent. They are
+   * whole ramps, kept to Tailwind's values even where another family has a step close by. Neutral:
+   * pure grey.
+   */
+  --nf-nova-neutral-800: #262626;
+  --nf-nova-neutral-700: #404040;
+  --nf-nova-neutral-600: #525252;
+  --nf-nova-neutral-400: #a1a1a1;
+  --nf-nova-neutral-300: #d4d4d4;
+  --nf-nova-neutral-100: #f5f5f5;
+  --nf-nova-neutral-50: #fafafa;
+
+  /* Stone: a warm, sandy grey. */
+  --nf-nova-stone-950: #0c0a09;
+  --nf-nova-stone-900: #1c1917;
+  --nf-nova-stone-800: #292524;
+  --nf-nova-stone-700: #44403b;
+  --nf-nova-stone-600: #57534d;
+  --nf-nova-stone-400: #a6a09b;
+  --nf-nova-stone-300: #d6d3d1;
+  --nf-nova-stone-200: #e7e5e4;
+  --nf-nova-stone-100: #f5f5f4;
+  --nf-nova-stone-50: #fafaf9;
+
+  /* Zinc: a cool, faintly blue grey. */
+  --nf-nova-zinc-950: #09090b;
+  --nf-nova-zinc-900: #18181b;
+  --nf-nova-zinc-800: #27272a;
+  --nf-nova-zinc-700: #3f3f46;
+  --nf-nova-zinc-600: #52525c;
+  --nf-nova-zinc-400: #9f9fa9;
+  --nf-nova-zinc-300: #d4d4d8;
+  --nf-nova-zinc-200: #e4e4e7;
+  --nf-nova-zinc-100: #f4f4f5;
+  --nf-nova-zinc-50: #fafafa;
+
+  /* Mauve: a purple grey. */
+  --nf-nova-mauve-950: #0c090c;
+  --nf-nova-mauve-900: #1d161e;
+  --nf-nova-mauve-800: #2a212c;
+  --nf-nova-mauve-700: #463947;
+  --nf-nova-mauve-600: #594c5b;
+  --nf-nova-mauve-400: #a89ea9;
+  --nf-nova-mauve-300: #d7d0d7;
+  --nf-nova-mauve-200: #e7e4e7;
+  --nf-nova-mauve-100: #f3f1f3;
+  --nf-nova-mauve-50: #fafafa;
+
+  /* Olive: a green-yellow grey. */
+  --nf-nova-olive-950: #0c0c09;
+  --nf-nova-olive-900: #1d1d16;
+  --nf-nova-olive-800: #2b2b22;
+  --nf-nova-olive-700: #474739;
+  --nf-nova-olive-600: #5b5b4b;
+  --nf-nova-olive-400: #abab9c;
+  --nf-nova-olive-300: #d8d8d0;
+  --nf-nova-olive-200: #e8e8e3;
+  --nf-nova-olive-100: #f4f4f0;
+  --nf-nova-olive-50: #fbfbf9;
+
+  /* Mist: a pale blue-green grey. */
+  --nf-nova-mist-950: #090b0c;
+  --nf-nova-mist-900: #161b1d;
+  --nf-nova-mist-800: #22292b;
+  --nf-nova-mist-700: #394447;
+  --nf-nova-mist-600: #4b585b;
+  --nf-nova-mist-400: #9ca8ab;
+  --nf-nova-mist-300: #d0d6d8;
+  --nf-nova-mist-200: #e3e7e8;
+  --nf-nova-mist-100: #f1f3f3;
+  --nf-nova-mist-50: #f9fbfb;
+
+  /* Taupe: a brown grey. */
+  --nf-nova-taupe-950: #0c0a09;
+  --nf-nova-taupe-900: #1d1816;
+  --nf-nova-taupe-800: #2b2422;
+  --nf-nova-taupe-700: #473c39;
+  --nf-nova-taupe-600: #5b4f4b;
+  --nf-nova-taupe-400: #aba09c;
+  --nf-nova-taupe-300: #d8d2d0;
+  --nf-nova-taupe-200: #e8e4e3;
+  --nf-nova-taupe-100: #f3f1f1;
+  --nf-nova-taupe-50: #fbfaf9;
+
+  /* Red: errors, 600 on paper and 400 on the dark scheme. */
+  --nf-nova-red-600: #e7000b;
+  --nf-nova-red-400: #ff6467;
+
+  /* Green and Amber: success and warnings, 700 on paper and 400 on the dark scheme. */
+  --nf-nova-green-700: #008236;
+  --nf-nova-green-400: #05df72;
+  --nf-nova-amber-700: #bb4d00;
+  --nf-nova-amber-400: #ffb900;
+
+  /* Type: Geist and Geist Mono by Vercel, bundled. */
+  --nf-font-geist: Geist, ui-sans-serif, system-ui, sans-serif;
+  --nf-font-geist-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+
+  /* Radii, after shadcn-vue: a base of ten pixels and the steps around it. */
+  --nf-radius-nova-xs: 0.25rem;
+  --nf-radius-nova-sm: 0.375rem;
+  --nf-radius-nova-md: 0.5rem;
+  --nf-radius-nova-lg: 0.625rem;
+  --nf-radius-nova-xl: 0.875rem;
+
+  /* Shadow: Tailwind's medium one, under a hairline that the chrome draws. */
+  --nf-shadow-float-nova: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
 
 /* Shared by every scheme; the ramp is the default accent's, neutral. */
 [data-theme='nova'] {

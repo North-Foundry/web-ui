@@ -20,9 +20,52 @@
  * classes nest as they do there.
  *
  * Besides the shared contract, control scale included, it adds chrome tokens (`--metal-*`,
- * `--lcd-*`, `--led-*`, `--progress-*`) that only `minidisc-chrome.css` reads. This file only
- * refers to primitives.
+ * `--lcd-*`, `--led-*`, `--progress-*`) that only `minidisc-chrome.css` reads. Its tokens only
+ * refer to primitives.
  */
+
+/*
+ * The primitives that only this theme reads. Those it shares with others are in `primitives.css`.
+ * The steps its sample in a theme menu shows are in `theme-samples.css`.
+ */
+[data-theme='minidisc'] {
+  /* Red and Steel: the error text on dark metal and the Ice Blue enclosure's shadow. */
+  --nf-red-200: #ffccc7;
+  --nf-steel-575: #6a8399;
+
+  /* Olive: the reflective green LCD, from its highlight to its unlit segments. */
+  --nf-olive-100: #d3e5bc;
+  --nf-olive-200: #bed3a5;
+  --nf-olive-300: #9bae89;
+  --nf-olive-400: #82966c;
+
+  /* Cobalt: the electric blue of the transport keys and indicators, and Ice Blue's deep blue. */
+  --nf-cobalt-450: #4e74f0;
+  --nf-cobalt-650: #1238c4;
+  --nf-cobalt-800: #00278b;
+  --nf-cobalt-850: #0a1f7a;
+
+  /* Ochre and Orange: the Titanium accent's amber LCD and warm indicators. */
+  --nf-ochre-500: #ce8c33;
+  --nf-orange-300: #ffa35c;
+  --nf-orange-500: #ff7a1a;
+
+  /* Glacier: the Ice Blue accent's backlit LCD, its unlit segments and ink. */
+  --nf-glacier-300: #86bedd;
+  --nf-glacier-850: #0a2c45;
+  --nf-glacier-900: #062338;
+
+  /* Type: Helvetica for the printed labels. */
+  --nf-font-helvetica: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /*
+   * Shadow: panels stand a few millimetres off the enclosure, with a bright top edge and a short,
+   * soft shadow below.
+   */
+  --nf-shadow-float-minidisc:
+    0 1px 0 rgb(255 255 255 / 0.45) inset, 0 4px 10px -2px rgb(18 20 24 / 0.45),
+    0 1px 2px rgb(18 20 24 / 0.35);
+}
 
 /* Shared by every accent and scheme. */
 [data-theme='minidisc'] {

@@ -11,8 +11,9 @@ source of conventions; read applicable documents before editing:
   file layout with barrel-only `index.ts`, grouped multi-line Tailwind class
   lists, canonical Tailwind classes over arbitrary values, `rounded` for the
   theme's corner, and a brief comment on every function and method.
-- `.agents/docs/design-tokens.md` — the three tiers of CSS tokens, palette
-  naming, colour-scheme rules, themes and the control scale.
+- `.agents/docs/design-tokens.md` — the three tiers of CSS tokens, where a
+  variable is declared, palette naming, colour-scheme rules, themes and the
+  control scale.
 - `.agents/docs/ui.md` — the UI package README as a linked component catalog,
   with brief purpose descriptions and no usage or implementation details.
 
@@ -21,3 +22,24 @@ match all documents present; index only documents inside `.agents/`. Other
 changes do not require an index review.
 
 Apply these conventions rather than introducing competing ones.
+
+## Adding or changing a CSS variable
+
+Every time you add, move or remove a variable in `src/styles/`, check that:
+
+1. No existing variable already does the job: look in `primitives.css`, in
+   `theme-samples.css` and at the top of every theme.
+2. It is declared where it is read. `primitives.css` holds only what the base or
+   more than one theme reads; what a single theme reads goes at the top of that
+   theme's file; what its sample in a theme menu reads too goes in
+   `theme-samples.css`.
+3. Its neighbours are still in the right place: a primitive that a second theme
+   starts to read moves to `primitives.css`, and one left with a single theme
+   moves to that theme.
+4. Something reads it, and it is declared once. Delete what nothing reads.
+5. It sits in its group, with an empty line between groups, as
+   `design-tokens.md` describes.
+
+Then run `yarn test`: the `theme-primitives`, `theme-bundles` and
+`theme-catalog` tests check points 2 to 4 for primitives and that each theme
+works on its own. Change the stylesheets to satisfy them, never the tests.

@@ -11,12 +11,27 @@
  *
  * Active on any element with `data-theme="windows-7"`, usually `<html>`, in the Windows Vista
  * theme's two colour schemes. It must come after `windows-vista.css`, whose rules it overrides at
- * the same specificity. Like it, this file only refers to primitives.
+ * the same specificity. Like there, its tokens only refer to primitives.
  *
  * Credits: the close button and the Sky blue are 7.css's, by Khang Nguyen Duy
  * (https://github.com/khang-nd/7.css), MIT licence, copyright 2021 Khang Nguyen Duy; the notice
  * is in the package's `THIRD_PARTY_NOTICES.md`. The dark scheme's blue glass is North Foundry's.
  */
+
+/*
+ * The primitives that only this theme reads. Those it shares with others are in `primitives.css`.
+ */
+[data-theme='windows-7'] {
+  /*
+   * Ember and Citron: the close button, resting, pressed and under the pointer, and the glow at its
+   * foot.
+   */
+  --nf-ember-350: #e0a197;
+  --nf-ember-375: #d1a894;
+  --nf-ember-700: #d42809;
+  --nf-citron-100: #f4e676;
+  --nf-citron-300: #dcc03f;
+}
 
 /* Shared by both schemes. */
 [data-theme='windows-7'] {

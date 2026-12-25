@@ -10,6 +10,46 @@
  * The values are the primitives the theme itself uses, in the colour scheme on screen. The
  * `theme-catalog` test in `storybook` compares them with the theme's tokens.
  */
+
+/*
+ * The primitives that only a sample and its own theme read: here, and not in the theme, because a
+ * menu shows them before the theme is loaded.
+ */
+:root {
+  /* Sand, Ash and White: the grounds of Windows XP, Windows 8.1 and Nova. */
+  --nf-sand-100: #ece9d8;
+  --nf-ash-50: #f0f0f0;
+  --nf-white: #ffffff;
+
+  /* Marine: the Windows 98 title bar's sky blue and navy. */
+  --nf-marine-500: #1084d0;
+  --nf-marine-900: #000080;
+
+  /* Cobalt and Scarlet: the keys of MiniDisc and the lamps of KITT. */
+  --nf-cobalt-550: #004bff;
+  --nf-scarlet-500: #ff3018;
+
+  /* Pocket 89's screens: Pea, the yellow-green one, whole, and a tone of each of the others. */
+  --nf-pea-200: #c6d665;
+  --nf-pea-500: #93ad1c;
+  --nf-pea-700: #2a5a2b;
+  --nf-pea-900: #0f300f;
+  --nf-pewter-500: #a0a58c;
+  --nf-lagoon-500: #3dbba5;
+
+  /* Nova's greys: the default accent's ground and ink, and the middle step of each accent. */
+  --nf-nova-neutral-950: #0a0a0a;
+  --nf-nova-neutral-900: #171717;
+  --nf-nova-neutral-500: #737373;
+  --nf-nova-neutral-200: #e5e5e5;
+  --nf-nova-stone-500: #79716b;
+  --nf-nova-zinc-500: #71717b;
+  --nf-nova-mauve-500: #79697b;
+  --nf-nova-olive-500: #7c7c67;
+  --nf-nova-mist-500: #67787c;
+  --nf-nova-taupe-500: #7c6d67;
+}
+
 [data-theme-sample='north-foundry'] {
   --sample-ground: light-dark(var(--nf-graphite-50), var(--nf-graphite-950));
   --sample-ink: light-dark(var(--nf-blue-750), var(--nf-blue-350));

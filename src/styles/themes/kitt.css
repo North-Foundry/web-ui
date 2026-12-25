@@ -12,9 +12,45 @@
  * each one outranks its North Foundry counterpart and the scheme classes nest as they do there.
  *
  * Besides the shared contract, control scale included, it adds chrome tokens (`--plastic-*`,
- * `--glass-*`, `--lamp-*`) that only `kitt-chrome.css` reads. This file only refers to
+ * `--glass-*`, `--lamp-*`) that only `kitt-chrome.css` reads. Its tokens only refer to
  * primitives.
  */
+
+/*
+ * The primitives that only this theme reads. Those it shares with others are in `primitives.css`.
+ * The steps its sample in a theme menu shows are in `theme-samples.css`.
+ */
+[data-theme='kitt'] {
+  /* Amber and Ochre: the hot core of an amber lamp and its unlit lens. */
+  --nf-amber-150: #ffe4a0;
+  --nf-ochre-850: #5e3600;
+
+  /* Scarlet: the red lamps, from the text on a lit key to a lamp that is off. */
+  --nf-scarlet-200: #ffb29c;
+  --nf-scarlet-400: #ff5033;
+  --nf-scarlet-900: #410500;
+  --nf-scarlet-950: #320400;
+
+  /* Lime: the green status lamps. */
+  --nf-lime-300: #a4f24d;
+  --nf-lime-400: #79d82c;
+
+  /*
+   * Type: Barlow Semi Condensed, bundled, for the labels printed on the dashboard, then the
+   * condensed technical faces a system may have.
+   */
+  --nf-font-barlow-condensed:
+    'Barlow Semi Condensed', 'DIN Condensed', Bahnschrift, 'Arial Narrow', 'Roboto Condensed',
+    sans-serif;
+
+  /*
+   * Shadow: panels are bolted to the dashboard, with a hairline of light on top and a short hard
+   * shadow.
+   */
+  --nf-shadow-float-kitt:
+    0 1px 0 rgb(255 255 255 / 0.14) inset, 0 6px 14px -2px rgb(0 0 0 / 0.8),
+    0 1px 3px rgb(0 0 0 / 0.7);
+}
 
 /* Shared by both schemes. */
 [data-theme='kitt'] {

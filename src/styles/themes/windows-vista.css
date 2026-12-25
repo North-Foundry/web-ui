@@ -21,7 +21,7 @@
  * `--switch-on`, `--field-*`, `--window-*`, `--menu-*` (check cell and radio jewel included),
  * `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`, `--tree-*`, `--progress-*`, `--spinner-*`,
  * `--tab-*`, `--groupbox-*`, `--toast-*`, `--tooltip-*`) that only `windows-vista-chrome.css`
- * reads. This file only refers to primitives and to 7.css's artwork in `images/windows-vista/`.
+ * reads. Its tokens only refer to primitives and to 7.css's artwork in `images/windows-vista/`.
  *
  * Credits: built on 7.css by Khang Nguyen Duy (https://github.com/khang-nd/7.css), itself built on
  * XP.css by Adam Hammad (https://github.com/botoxparty/XP.css) and 98.css by Jordan Scales
@@ -30,6 +30,73 @@
  * the badges, the date picker, the number field, the dialog's close button, the menus' tick and
  * submenu arrow and the spinner are North Foundry's own designs.
  */
+
+/*
+ * The primitives that only this theme reads. Those it shares with others are in `primitives.css`.
+ */
+[data-theme='windows-vista'],
+[data-theme='windows-7'] {
+  /* Graphite: a neutral between the shared steps. */
+  --nf-graphite-150: #ccd3db;
+
+  /*
+   * Aero: the glass tint, the hover and pressed blues of buttons and fields, the cyan glow of a
+   * default button and the radio button's bead.
+   */
+  --nf-aero-50: #def9fa;
+  --nf-aero-200: #34deff;
+  --nf-aero-250: #7cd3eb;
+  --nf-aero-400: #68b3db;
+  --nf-aero-525: #4580c4;
+  --nf-aero-550: #1985c0;
+  --nf-aero-600: #3c7fb1;
+  --nf-aero-700: #16638f;
+  --nf-aero-800: #27506d;
+
+  /*
+   * Steel: the blue-grey edges of fields, push buttons and check boxes, resting, hovered and
+   * pressed.
+   */
+  --nf-steel-250: #b5cfe7;
+  --nf-steel-300: #a4c9e3;
+  --nf-steel-550: #6d91ab;
+  --nf-steel-600: #5586a3;
+
+  /* Indigo: the check mark, and the jewel and its rim on a chosen menu radio item. */
+  --nf-indigo-700: #4a5f97;
+  --nf-indigo-800: #333583;
+  --nf-indigo-900: #1a1490;
+
+  /* Citron: the fill of a paused progress bar. */
+  --nf-citron-200: #e6df1b;
+
+  /*
+   * Teal: the spinner, after Windows 7's busy pointer, sampled from 7.css's copy of it. The glint
+   * that runs round the ring and the teal glass it lights, from its dark sides to its aqua base.
+   */
+  --nf-teal-100: #a9f9f8;
+  --nf-teal-200: #50efe6;
+  --nf-teal-300: #11d7d0;
+  --nf-teal-400: #55cdbd;
+  --nf-teal-600: #35a099;
+  --nf-teal-700: #337c7c;
+  --nf-teal-900: #1e4d50;
+
+  /*
+   * Shadows, after 7.css: menus cast a short one to the lower right; Aero windows a dark hairline
+   * and one that spreads to the lower right. Caption text on glass sits in a wide halo, eight
+   * shadows deep on the light one.
+   */
+  --nf-shadow-float-vista: 4px 4px 3px -2px rgb(0 0 0 / 0.5);
+  --nf-shadow-window-vista: 0 0 0 1px rgb(0 0 0 / 0.7), 2px 2px 10px 1px rgb(0 0 0 / 0.7);
+  --nf-glow-light-vista:
+    0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff, 0 0 10px #fff,
+    0 0 10px #fff, 0 0 10px #fff;
+  --nf-glow-dark-vista: 0 0 8px rgb(0 0 0 / 0.9), 0 0 3px rgb(0 0 0 / 0.8);
+
+  /* Motion: how fast a hovered control lights up. */
+  --nf-duration-fast: 120ms;
+}
 
 /* Shared by both schemes. */
 :is([data-theme='windows-vista'], [data-theme='windows-7']) {

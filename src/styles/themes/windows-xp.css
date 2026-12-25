@@ -16,7 +16,7 @@
  * `--control-foreground`, `--control-*-glow`, `--badge-*`, `--calendar-*`, `--check-*`,
  * `--field-*`, `--go-*`, `--window-*`, `--menu-*`, `--dropdown-*`, `--scrollbar-*`,
  * `--trackbar-*`, `--groupbox-*`, `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`,
- * `--toast-*`, `--tooltip-*`, `--switch-grip`) that only `windows-xp-chrome.css` reads. This file only refers to primitives.
+ * `--toast-*`, `--tooltip-*`, `--switch-grip`) that only `windows-xp-chrome.css` reads. Its tokens only refer to primitives.
  *
  * Credits: built on XP.css by Adam Hammad (https://github.com/botoxparty/XP.css), itself an
  * extension of 98.css by Jordan Scales (https://github.com/jdan/98.css). MIT licence, copyright
@@ -25,6 +25,42 @@
  * field, the chat input, the popover, the dialog's close button, the menus' tick and submenu arrow
  * and the spinner's hourglass are North Foundry's own designs.
  */
+
+/*
+ * The primitives that only this theme reads. Those it shares with others are in `primitives.css`.
+ * The steps its sample in a theme menu shows are in `theme-samples.css`.
+ */
+[data-theme='windows-xp'] {
+  /*
+   * Sand and Luna: a bevel shade and the progress bar's edge; the field edge and the title bar's
+   * blues.
+   */
+  --nf-sand-200: #d8d0c4;
+  --nf-sand-600: #716f64;
+  --nf-luna-400: #7f9db9;
+  --nf-luna-500: #0066ff;
+  --nf-luna-850: #003c74;
+
+  /* Iris: the drop-down arrow button and the scroll bar. The arrow's faces reuse blue steps. */
+  --nf-iris-350: #8cb0f8;
+  --nf-iris-400: #97aee2;
+  --nf-iris-500: #7d9df1;
+  --nf-iris-600: #838fda;
+  --nf-iris-850: #4d6185;
+
+  /* Amber and Ember: the glow around a hovered control and the close button's foot. */
+  --nf-amber-100: #fff0cf;
+  --nf-ember-800: #a92e0d;
+
+  /* Green: the glossy fill of a progress bar and the chat input's Go button. */
+  --nf-green-100: #acedad;
+  --nf-green-200: #8fe791;
+  --nf-green-300: #7be47d;
+  --nf-green-400: #4cda50;
+
+  /* Type, after XP.css: the face of a caption, not bundled. */
+  --nf-font-trebuchet: 'Trebuchet MS', 'Lucida Grande', sans-serif;
+}
 
 /* Shared by both schemes. */
 [data-theme='windows-xp'] {

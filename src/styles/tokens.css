@@ -1,6 +1,7 @@
 /* Framework-agnostic North Foundry tokens, without Tailwind. */
 @import './fonts.css';
 @import './primitives.css';
+@import './theme-samples.css';
 @import './themes/north-foundry.css';
 @import './themes/nova.css';
 @import './themes/windows-xp.css';

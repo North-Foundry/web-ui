@@ -8,8 +8,8 @@ below it.
 
 | Tier | File | Name | Holds |
 | --- | --- | --- | --- |
-| Primitives | `primitives.css` | `--nf-<family>-<step>`, `--nf-<name>` | Raw values only |
-| Semantic | `themes/<theme>.css` | shadcn-vue contract + editorial extension, no prefix | `var(--nf-*)` only |
+| Primitives | `primitives.css`, or the only theme that reads them | `--nf-<family>-<step>`, `--nf-<name>` | Raw values only |
+| Semantic | `themes/<theme>.css`, after its own primitives | shadcn-vue contract + editorial extension, no prefix | `var(--nf-*)` only |
 | Component | the component's own styles | `--<component>-<role>` | `var()` of a semantic token |
 
 `tailwind.css` bridges semantic tokens to utilities as `--color-<token>`, `--text-*` and so on.
@@ -55,7 +55,8 @@ follows an empty line unless it opens the block.
   `hourglass.css`, has a file of its own that both bundles import, and each font family has a
   stylesheet beside its files in `fonts/`.
 - `theme-samples.css` holds the colours that stand for each theme and accent in a menu. They are the
-  primitives the theme itself uses, available before its stylesheet is loaded.
+  primitives the theme itself uses, available before its stylesheet is loaded: it declares those that
+  only a sample and its own theme read.
 - `src/themes/`, published as `@north-foundry/web-ui/themes`, is the catalog of the themes for
   applications: names, accents, which schemes each has and how to load its stylesheet. It holds no
   colour, and the package's main entry leaves it out, so an application bundles the themes only if
@@ -66,6 +67,12 @@ follows an empty line unless it opens the block.
 
 ## Primitives
 
+- `primitives.css` holds what the base or more than one theme reads. A primitive that a single theme
+  reads is declared at the top of that theme's file, under the theme's own selector, so an
+  application loads it with the theme: Nova's greys and radii are in `themes/nova.css`. If its sample
+  reads it too, it is in `theme-samples.css`. Windows 7 and Vista count as one theme. When a second
+  theme starts to read a primitive, move it to `primitives.css`. The `theme-primitives` test in
+  `storybook` checks all this, and that no primitive is unused or declared twice.
 - Colour families: `graphite` (neutrals), `navy` (low-chroma blue tints), `blue` (the accent),
   `cyan` (syntax strings only), `red` (errors only) and the single `pencil`. The Windows XP theme
   adds `sand` (window faces), `luna` (title-bar blues), `iris` (drop-down arrow and scroll bar),
@@ -107,9 +114,9 @@ follows an empty line unless it opens the block.
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
   between two existing ones.
-- A family lists only the steps in use. To use a new colour, add a step here first; no other file
-  may write a hex colour that is not a primitive value. Before adding one, check the nearest
-  existing step: a difference under about 2.5 ΔE in OKLab is not visible, so reuse the step.
+- A family lists only the steps in use. To use a new colour, add a primitive first, in the file the
+  rule above gives; nothing else may write a hex colour that is not a primitive value. Before adding
+  one, check the nearest existing step, in the themes too: a difference under about 2.5 ΔE in OKLab is not visible, so reuse the step.
 
 ## Semantic tokens
 

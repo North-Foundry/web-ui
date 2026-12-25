@@ -13,14 +13,25 @@
  * Every selector carries `[data-theme='windows-phone']`, so each one outranks its North Foundry
  * counterpart and the scheme classes nest as they do there. Besides the shared contract, control
  * scale included, it adds chrome tokens (`--control-*`, `--field-*`, `--menu-*`, `--track`,
- * `--scrollbar-*`, `--toast-*`, `--window-body`) that only `windows-phone-chrome.css` reads. This
- * file only refers to primitives.
+ * `--scrollbar-*`, `--toast-*`, `--window-body`) that only `windows-phone-chrome.css` reads. Its
+ * tokens only refer to primitives.
  *
  * The values follow the Windows Phone 8 theme resources, whose greys are white or black at a set
  * opacity: here they are mixed onto the ground in sRGB, which gives the same solid colour. The
  * accent is the phone's cobalt. The light theme's secondary text is darkened from 40% to 60% black
  * so it stays legible.
  */
+
+/*
+ * The primitives that only this theme reads. Those it shares with others are in `primitives.css`.
+ */
+[data-theme='windows-phone'] {
+  /*
+   * Type: Segoe WP, the phone's face, which is not bundled; Segoe UI and Selawik stand in for it,
+   * then common faces.
+   */
+  --nf-font-segoe-wp: 'Segoe WP', 'Segoe UI', Selawik, 'Helvetica Neue', Arial, sans-serif;
+}
 
 /* Shared by both schemes. */
 [data-theme='windows-phone'] {
