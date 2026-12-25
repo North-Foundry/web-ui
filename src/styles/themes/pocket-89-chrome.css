@@ -303,7 +303,9 @@
     [data-slot='collapsible-trigger']
   ):focus-visible,
 [data-theme='pocket-89']
-  :is([data-slot='input-group'], [data-slot='chat-input']):has(:is(input, textarea):focus-visible),
+  :is([data-slot='input-group'], [data-slot='chat-input']):has(
+    :is(input, textarea, [contenteditable]):focus-visible
+  ),
 [data-theme='pocket-89'] [data-slot='slider-thumb']:focus-visible,
 [data-theme='pocket-89']
   [data-sonner-toast] :is([data-button], [data-cancel], [data-close-button]):focus-visible {
@@ -314,7 +316,8 @@
 
 /* A field's own control leaves the frame, and its tone, to the group around it. */
 [data-theme='pocket-89']
-  :is([data-slot='input-group'], [data-slot='chat-input']) :is(input, textarea) {
+  :is([data-slot='input-group'], [data-slot='chat-input'])
+  :is(input, textarea, [contenteditable]) {
   color: inherit;
 
   &:focus-visible {

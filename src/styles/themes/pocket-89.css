@@ -131,6 +131,13 @@
   --rule: var(--pocket-pale);
   --rule-strong: var(--pocket-deep);
 
+  /* Syntax: the two tones that read as text. */
+  --syntax-property: var(--pocket-ink);
+  --syntax-operator: var(--pocket-deep);
+  --syntax-keyword: var(--pocket-ink);
+  --syntax-string: var(--pocket-deep);
+  --syntax-number: var(--pocket-deep);
+
   /* Editorial. */
   --signal: var(--pocket-deep);
   --signal-soft: var(--pocket-pale);

@@ -25,6 +25,17 @@ Every component also has a path of its own, named as its folder: `@north-foundry
 `@north-foundry/web-ui/data-table`. A bundler keeps only what you use from either; the path also spares
 the development server from reading the rest.
 
+### The code editor
+
+`CodeEditor` is built on CodeMirror 6, which only the applications that use it install:
+
+```bash
+npm install @codemirror/autocomplete @codemirror/commands @codemirror/language @codemirror/lint @codemirror/state @codemirror/view @lezer/highlight
+```
+
+It is only at its own path, `@north-foundry/web-ui/code-editor`: the main entry leaves it out. The
+language and its completions are CodeMirror extensions, passed in `extensions`.
+
 ## Styles
 
 The stylesheet goes after Tailwind's.

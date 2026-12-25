@@ -265,6 +265,11 @@
   --control-hover: color-mix(in oklab, var(--field-foreground) 12%, transparent);
   --accent: color-mix(in oklab, var(--field-foreground) 12%, transparent);
   --accent-foreground: var(--field-foreground);
+  --syntax-property: var(--field-syntax-property);
+  --syntax-operator: var(--field-syntax-operator);
+  --syntax-keyword: var(--field-syntax-keyword);
+  --syntax-string: var(--field-syntax-string);
+  --syntax-number: var(--field-syntax-number);
 }
 
 [data-theme='windows-phone']

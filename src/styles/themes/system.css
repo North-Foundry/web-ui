@@ -127,6 +127,13 @@
   --rule: var(--nf-graphite-25);
   --rule-strong: var(--nf-graphite-25);
 
+  /* Syntax: all ink, told apart by weight. */
+  --syntax-property: var(--nf-graphite-25);
+  --syntax-operator: var(--nf-graphite-25);
+  --syntax-keyword: var(--nf-graphite-25);
+  --syntax-string: var(--nf-graphite-25);
+  --syntax-number: var(--nf-graphite-25);
+
   /* Editorial. */
   --signal: var(--nf-graphite-25);
   --signal-soft: color-mix(in oklab, var(--nf-graphite-25) 14%, transparent);
@@ -229,6 +236,13 @@
 
   --rule: var(--nf-black);
   --rule-strong: var(--nf-black);
+
+  /* Syntax: all ink, told apart by weight. */
+  --syntax-property: var(--nf-black);
+  --syntax-operator: var(--nf-black);
+  --syntax-keyword: var(--nf-black);
+  --syntax-string: var(--nf-black);
+  --syntax-number: var(--nf-black);
 
   /* Editorial. */
   --signal: var(--nf-black);

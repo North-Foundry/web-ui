@@ -414,6 +414,11 @@
   --foreground: var(--glass-ink);
   --muted-foreground: var(--glass-ink-soft);
   --destructive: var(--glass-alert);
+  --syntax-property: var(--glass-ink);
+  --syntax-operator: var(--glass-ink);
+  --syntax-keyword: var(--glass-ink);
+  --syntax-string: var(--glass-ink);
+  --syntax-number: var(--glass-ink);
   border: 1px solid var(--glass-frame);
   border-radius: calc(var(--radius) - 1px);
   background: var(--kt-glass);
@@ -435,7 +440,7 @@
     border-color: color-mix(in oklab, var(--glass-frame) 60%, var(--glass-ink));
   }
 
-  &:is(:focus-visible, :has(:is(input, textarea):focus-visible)) {
+  &:is(:focus-visible, :has(:is(input, textarea, [contenteditable]):focus-visible)) {
     border-color: var(--lamp-amber-bright);
     outline: none;
     box-shadow:
@@ -444,7 +449,7 @@
       var(--kt-bloom-amber);
   }
 
-  &:is([aria-invalid='true'], :has(:is(input, textarea)[aria-invalid='true'])) {
+  &:is([aria-invalid='true'], :has(:is(input, textarea, [contenteditable])[aria-invalid='true'])) {
     border-color: var(--lamp-red-bright);
     box-shadow: var(--kt-glass-shadow), var(--kt-invalid);
   }
@@ -469,7 +474,7 @@
   :is([data-slot='input'], [data-slot='textarea'])[aria-invalid='true']:focus-visible,
 [data-theme='kitt']
   :is([data-slot='input-group'], [data-slot='number-field-content']):has(
-    :is(input, textarea)[aria-invalid='true']:focus-visible
+    :is(input, textarea, [contenteditable])[aria-invalid='true']:focus-visible
   ) {
   outline: var(--kt-focus);
   outline-offset: 2px;

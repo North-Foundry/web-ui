@@ -113,6 +113,13 @@
   --rule: color-mix(in srgb, var(--nf-graphite-25) 25%, var(--nf-black));
   --rule-strong: color-mix(in srgb, var(--nf-graphite-25) 60%, var(--nf-black));
 
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-aero-350);
+  --syntax-operator: var(--nf-red-400);
+  --syntax-keyword: var(--nf-violet-400);
+  --syntax-string: var(--nf-green-450);
+  --syntax-number: var(--nf-amber-400);
+
   /* Editorial. */
   --signal: var(--nf-luna-550);
   --signal-soft: color-mix(in oklab, var(--nf-luna-550) 20%, transparent);
@@ -155,6 +162,11 @@
   --field-focus-edge: var(--nf-graphite-25);
   --field-foreground: var(--nf-black);
   --field-placeholder: var(--nf-sand-650);
+  --field-syntax-property: var(--nf-blue-750);
+  --field-syntax-operator: var(--nf-red-600);
+  --field-syntax-keyword: var(--nf-violet-700);
+  --field-syntax-string: var(--nf-green-650);
+  --field-syntax-number: var(--nf-ochre-750);
 
   /* Tooltips are the inverse of the page: light grey, black text. */
   --menu-face: var(--nf-graphite-100);
@@ -219,6 +231,13 @@
   --rule: color-mix(in srgb, var(--nf-black) 15%, var(--nf-graphite-25));
   --rule-strong: color-mix(in srgb, var(--nf-black) 50%, var(--nf-graphite-25));
 
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-blue-750);
+  --syntax-operator: var(--nf-red-600);
+  --syntax-keyword: var(--nf-violet-700);
+  --syntax-string: var(--nf-green-650);
+  --syntax-number: var(--nf-ochre-750);
+
   /* Editorial. */
   --signal: var(--nf-luna-550);
   --signal-soft: color-mix(in oklab, var(--nf-luna-550) 20%, transparent);
@@ -261,6 +280,11 @@
   --field-focus-edge: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
   --field-foreground: color-mix(in srgb, var(--nf-black) 87%, var(--nf-graphite-25));
   --field-placeholder: var(--nf-sand-650);
+  --field-syntax-property: var(--nf-blue-750);
+  --field-syntax-operator: var(--nf-red-600);
+  --field-syntax-keyword: var(--nf-violet-700);
+  --field-syntax-string: var(--nf-green-650);
+  --field-syntax-number: var(--nf-ochre-750);
 
   /* Tooltips are the inverse of the page: the chrome grey, white text. */
   --menu-face: var(--nf-silver-900);

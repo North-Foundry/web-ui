@@ -95,6 +95,13 @@
 
   --ring: var(--nf-amber-300);
 
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-aero-350);
+  --syntax-operator: var(--nf-red-400);
+  --syntax-keyword: var(--nf-violet-400);
+  --syntax-string: var(--nf-green-450);
+  --syntax-number: var(--nf-amber-400);
+
   /* Editorial. */
   --signal: var(--nf-amber-400);
   --signal-soft: color-mix(in oklab, var(--nf-amber-400) 18%, transparent);

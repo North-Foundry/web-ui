@@ -74,7 +74,8 @@ follows an empty line unless it opens the block.
   theme starts to read a primitive, move it to `primitives.css`. The `theme-primitives` test in
   `storybook` checks all this, and that no primitive is unused or declared twice.
 - Colour families: `graphite` (neutrals), `navy` (low-chroma blue tints), `blue` (the accent),
-  `cyan` (syntax strings only), `red` (errors only) and the single `pencil`. The Windows XP theme
+  `cyan` (strings in a code well), `violet` (syntax keywords only), `red` (errors, and the operators
+  of code) and the single `pencil`. The Windows XP theme
   adds `sand` (window faces), `luna` (title-bar blues), `iris` (drop-down arrow and scroll bar),
   `amber` (hover glow, a tab's hot edge and the tooltip's yellow), `ember` (the close button's red,
   on the destructive badge and a failed progress bar) and `green` (check marks, the progress bar's
@@ -126,6 +127,10 @@ follows an empty line unless it opens the block.
   an error. Themes without colour for states set both to their ink and tell them apart by shape.
 - `--success` marks something that worked: icons, frames and, with `--success-foreground`, the filled
   `success` button and badge. It is a state, not a second accent: the main action stays `--primary`.
+- `--syntax-property`, `-operator`, `-keyword`, `-string` and `-number` colour the words of a query or
+  a script on the page's own ground, as `text-syntax-*`; `--code-*` are for a well that is dark in both
+  schemes. A theme with a single ink gives them that ink, and the code editor sets keywords heavier.
+  Where a theme's fields have a ground of their own, as KITT's glass, its chrome sets them again there.
 - Tokens that do not depend on the ground (`--radius`, `--font-family-*`, `--code-*`) are defined
   once, in the shared `:root` block.
 - Names describe a role, never a colour or a mood: `--signal`, not `--blue` or `--sky`.

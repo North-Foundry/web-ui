@@ -302,6 +302,13 @@
   --rule: var(--nf-graphite-600);
   --rule-strong: var(--nf-graphite-400);
 
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-aero-350);
+  --syntax-operator: var(--nf-red-400);
+  --syntax-keyword: var(--nf-violet-400);
+  --syntax-string: var(--nf-green-450);
+  --syntax-number: var(--nf-amber-400);
+
   /* Editorial. */
   --signal: var(--nf-luna-450);
   --signal-soft: color-mix(in oklab, var(--nf-luna-450) 16%, transparent);
@@ -508,6 +515,13 @@
 
   --rule: var(--nf-sand-400);
   --rule-strong: var(--nf-sand-600);
+
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-blue-750);
+  --syntax-operator: var(--nf-red-600);
+  --syntax-keyword: var(--nf-violet-700);
+  --syntax-string: var(--nf-green-650);
+  --syntax-number: var(--nf-ochre-750);
 
   /* Editorial. */
   --signal: var(--nf-luna-550);

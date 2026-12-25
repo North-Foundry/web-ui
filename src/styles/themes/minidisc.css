@@ -135,6 +135,13 @@
   --rule: color-mix(in srgb, var(--nf-alloy-500) 60%, var(--nf-graphite-200));
   --rule-strong: var(--nf-alloy-750);
 
+  /* Syntax: the printed ink, told apart by weight. */
+  --syntax-property: var(--nf-graphite-850);
+  --syntax-operator: var(--nf-graphite-850);
+  --syntax-keyword: var(--nf-graphite-850);
+  --syntax-string: var(--nf-graphite-850);
+  --syntax-number: var(--nf-graphite-850);
+
   /* Editorial. */
   --signal: var(--nf-cobalt-550);
   --signal-soft: color-mix(in oklab, var(--nf-cobalt-550) 18%, transparent);
@@ -265,6 +272,13 @@
   --rule: color-mix(in srgb, var(--nf-alloy-850) 60%, var(--nf-alloy-600));
   --rule-strong: var(--nf-graphite-850);
 
+  /* Syntax: the printed ink, told apart by weight. */
+  --syntax-property: var(--nf-graphite-50);
+  --syntax-operator: var(--nf-graphite-50);
+  --syntax-keyword: var(--nf-graphite-50);
+  --syntax-string: var(--nf-graphite-50);
+  --syntax-number: var(--nf-graphite-50);
+
   /* Editorial. */
   --signal: var(--nf-orange-500);
   --signal-soft: color-mix(in oklab, var(--nf-orange-500) 18%, transparent);
@@ -394,6 +408,13 @@
 
   --rule: color-mix(in srgb, var(--nf-steel-575) 60%, var(--nf-steel-150));
   --rule-strong: var(--nf-graphite-600);
+
+  /* Syntax: the printed ink, told apart by weight. */
+  --syntax-property: var(--nf-graphite-850);
+  --syntax-operator: var(--nf-graphite-850);
+  --syntax-keyword: var(--nf-graphite-850);
+  --syntax-string: var(--nf-graphite-850);
+  --syntax-number: var(--nf-graphite-850);
 
   /* Editorial. */
   --signal: var(--nf-cobalt-650);

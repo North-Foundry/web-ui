@@ -363,6 +363,11 @@
   --foreground: var(--lcd-ink);
   --muted-foreground: var(--lcd-ink-soft);
   --destructive: var(--lcd-alert);
+  --syntax-property: var(--lcd-ink);
+  --syntax-operator: var(--lcd-ink);
+  --syntax-keyword: var(--lcd-ink);
+  --syntax-string: var(--lcd-ink);
+  --syntax-number: var(--lcd-ink);
   border: 1px solid var(--metal-edge);
   border-radius: calc(var(--radius) - 1px);
   background: var(--md-lcd);

@@ -97,6 +97,10 @@
   --nf-iris-200: #c8d6fb;
   --nf-iris-300: #b8cbf6;
 
+  /* Violet: syntax highlighting only, for keywords; 400 on dark grounds and 700 on light ones. */
+  --nf-violet-400: #bd9ff2;
+  --nf-violet-700: #714ca6;
+
   /*
    * Amber: a hovered control's glow, a tab's hot edge and indicator lamps; 50 is the pale yellow of
    * a tooltip.
