@@ -24,6 +24,7 @@ covers installation and imports.
 - [DatePicker](https://github.com/North-Foundry/web-ui/tree/main/src/components/date-picker) — A field that opens a month calendar to pick a date.
 - [Dialog](https://github.com/North-Foundry/web-ui/tree/main/src/components/dialog) — A modal window for a task or details, closed with its X, Escape or a click outside.
 - [DitherUnderlay](https://github.com/North-Foundry/web-ui/tree/main/src/brand/dither-underlay) — Decorative dithered textures and gradients.
+- [Draggable](https://github.com/North-Foundry/web-ui/tree/main/src/components/draggable) — Blocks to drag with the mouse, and the places to drop them on.
 - [DropdownMenu](https://github.com/North-Foundry/web-ui/tree/main/src/components/dropdown-menu) — A menu of actions, options and submenus opened from a trigger.
 - [Empty](https://github.com/North-Foundry/web-ui/tree/main/src/components/empty) — What stands where content would be: nothing yet, nothing found, loading or failed.
 - [Field](https://github.com/North-Foundry/web-ui/tree/main/src/components/field) — Field sets, groups and fields that join a label, a control, its help and its errors.
