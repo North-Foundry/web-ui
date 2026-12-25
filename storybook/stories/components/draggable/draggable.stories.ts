@@ -3,21 +3,21 @@
  */
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import Files from './examples/Files.vue';
+import FeedTheCat from './examples/FeedTheCat.vue';
 import LaunchSite from './examples/LaunchSite.vue';
 
 /**
- * Files to drag into a folder that takes them and an archive that sends them back.
+ * A cat to feed. It takes what it likes and sends vegetables back.
  */
 const meta = {
   title: 'Components/Draggable',
-  component: Files,
+  component: FeedTheCat,
   args: { count: 1, disabled: false },
   argTypes: {
     count: { control: { type: 'number', min: 1 } },
     disabled: { control: 'boolean' },
   },
-} satisfies Meta<typeof Files>;
+} satisfies Meta<typeof FeedTheCat>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -35,7 +35,7 @@ export const LaunchDay: Story = {
 };
 
 /**
- * The smallest use: files, a folder that takes them and an archive that sends them back. A count
- * beside the pointer says how many things travel together.
+ * The smallest use: one place, and food that it takes or sends back. The cat opens its mouth through
+ * `data-drop-over`, and a count beside the pointer says how many things travel together.
  */
 export const Simple: Story = {};
