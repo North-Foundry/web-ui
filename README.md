@@ -77,7 +77,8 @@ yarn check-package # lint the packed package with publint
 ```
 
 Release `@north-foundry/web-ui` by raising `version` in `package.json`, committing the change and
-pushing a tag such as `v0.3.2`. The publish workflow runs every check, builds the package
-and publishes it to npm. A version cannot be published twice. Storybook is deployed to
+pushing a tag such as `v0.3.2`. The publish workflow runs every check, builds the package,
+publishes it to npm and creates the GitHub release, whose notes list the `feat`, `fix`, `perf` and
+breaking commits since the previous tag. A version cannot be published twice. Storybook is deployed to
 [storybook.northfoundry.eu](https://storybook.northfoundry.eu) with `yarn deploy:storybook` after
 `yarn exec wrangler login`.

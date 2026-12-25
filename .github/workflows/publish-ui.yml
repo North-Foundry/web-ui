@@ -1,5 +1,6 @@
-# Publishes @north-foundry/web-ui to npm when a tag such as v0.1.0 is pushed. npm trusts this
-# file by its name, so there is no token to keep: renaming it means changing the package's settings too.
+# Publishes @north-foundry/web-ui to npm when a tag such as v0.1.0 is pushed, then creates its GitHub
+# release. npm trusts this file by its name, so there is no token to keep: renaming it means changing
+# the package's settings too.
 name: Publish UI
 
 on:
@@ -43,3 +44,28 @@ jobs:
       # in through GitHub.
       - run: yarn pack --out "$RUNNER_TEMP/ui.tgz"
       - run: npm publish "$RUNNER_TEMP/ui.tgz" --access public
+
+  # Comes after npm, so a release never announces a version that cannot be installed.
+  release:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The notes need the commits and tags before this one.
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: node scripts/release-notes.ts "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
