@@ -6,7 +6,9 @@ projects below, whose authors we thank. Each project is MIT licensed and its not
 licence requires; the fonts the System theme bundles are under Creative Commons Attribution and are
 credited in its section. The Windows Phone theme is North Foundry's own recreation, drawn after
 Windows Phone 8's published theme resources, and contains no third-party code or artwork; it names
-Segoe WP and Segoe UI only as fonts a system may already have and bundles Selawik, credited below. The MiniDisc theme is North
+Segoe WP and Segoe UI only as fonts a system may already have and bundles Selawik, credited below. The
+Nova theme follows shadcn-vue's style and bundles Geist and Geist Mono, credited below too. The
+MiniDisc theme is North
 Foundry's own design, after the industrial design of portable MiniDisc recorders; its seven-segment
 face, NF Segment, was drawn for North Foundry. Its display is set in Perfect DOS VGA 437 by Zeh
 Fernando ([zeh.dev](http://zeh.dev)), offered as a free font on
@@ -248,6 +250,80 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   Regular, Semibold and Bold weights are bundled in `src/styles/fonts/windows-vista/`, renamed and
   otherwise unmodified.
 - Licence: SIL Open Font License 1.1, in `src/styles/fonts/windows-vista/LICENSE`.
+
+## shadcn-vue and shadcn/ui
+
+- Author: unovue ([unovue](https://github.com/unovue)), porting shadcn/ui by shadcn
+  ([shadcn-ui](https://github.com/shadcn-ui/ui), MIT, Copyright (c) 2023 shadcn).
+- Project: [shadcn-vue](https://github.com/unovue/shadcn-vue),
+  [shadcn-vue.com](https://www.shadcn-vue.com).
+- Used in: `src/styles/themes/nova.css` and `src/styles/themes/nova-chrome.css`, whose colour roles,
+  measurements and shapes follow its Nova style.
+
+```text
+MIT License
+
+Copyright (c) 2023 unovue
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Tailwind CSS
+
+- Author: Tailwind Labs ([tailwindlabs](https://github.com/tailwindlabs)).
+- Project: [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) 4.
+- Used in: the Nova families in `src/styles/primitives.css`, which are its neutral, stone, zinc,
+  mauve, olive, mist and taupe colours and two steps each of its red, green and amber, written as hexadecimal values.
+
+```text
+MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Geist and Geist Mono
+
+- Author: Vercel, with basement.studio, and the Geist Project Authors
+  ([vercel](https://github.com/vercel)).
+- Project: [Geist](https://github.com/vercel/geist-font), in the variable subsets that
+  [Fontsource](https://fontsource.org) 5.3.1 distributes.
+- Used in: the Nova theme's text and code. The Latin and Latin Extended subsets, upright and italic,
+  are bundled in `src/styles/fonts/nova/`, renamed and otherwise unmodified.
+- Licence: SIL Open Font License 1.1, in `src/styles/fonts/nova/LICENSE`.
 
 ## Barlow Semi Condensed
 

@@ -384,6 +384,114 @@
   --nf-lagoon-700: #0b5f5a;
   --nf-lagoon-900: #05302f;
 
+  /*
+   * Nova theme colours, used only by `themes/nova.css`: Tailwind CSS's grey families, which
+   * shadcn-vue offers as base colours, one per accent, with the red it marks errors in. They are
+   * whole ramps, kept to Tailwind's values even where another family has a step close by.
+   */
+  /* Nova neutral: pure grey. */
+  --nf-nova-neutral-950: #0a0a0a;
+  --nf-nova-neutral-900: #171717;
+  --nf-nova-neutral-800: #262626;
+  --nf-nova-neutral-700: #404040;
+  --nf-nova-neutral-600: #525252;
+  --nf-nova-neutral-500: #737373;
+  --nf-nova-neutral-400: #a1a1a1;
+  --nf-nova-neutral-300: #d4d4d4;
+  --nf-nova-neutral-200: #e5e5e5;
+  --nf-nova-neutral-100: #f5f5f5;
+  --nf-nova-neutral-50: #fafafa;
+
+  /* Nova stone: a warm, sandy grey. */
+  --nf-nova-stone-950: #0c0a09;
+  --nf-nova-stone-900: #1c1917;
+  --nf-nova-stone-800: #292524;
+  --nf-nova-stone-700: #44403b;
+  --nf-nova-stone-600: #57534d;
+  --nf-nova-stone-500: #79716b;
+  --nf-nova-stone-400: #a6a09b;
+  --nf-nova-stone-300: #d6d3d1;
+  --nf-nova-stone-200: #e7e5e4;
+  --nf-nova-stone-100: #f5f5f4;
+  --nf-nova-stone-50: #fafaf9;
+
+  /* Nova zinc: a cool, faintly blue grey. */
+  --nf-nova-zinc-950: #09090b;
+  --nf-nova-zinc-900: #18181b;
+  --nf-nova-zinc-800: #27272a;
+  --nf-nova-zinc-700: #3f3f46;
+  --nf-nova-zinc-600: #52525c;
+  --nf-nova-zinc-500: #71717b;
+  --nf-nova-zinc-400: #9f9fa9;
+  --nf-nova-zinc-300: #d4d4d8;
+  --nf-nova-zinc-200: #e4e4e7;
+  --nf-nova-zinc-100: #f4f4f5;
+  --nf-nova-zinc-50: #fafafa;
+
+  /* Nova mauve: a purple grey. */
+  --nf-nova-mauve-950: #0c090c;
+  --nf-nova-mauve-900: #1d161e;
+  --nf-nova-mauve-800: #2a212c;
+  --nf-nova-mauve-700: #463947;
+  --nf-nova-mauve-600: #594c5b;
+  --nf-nova-mauve-500: #79697b;
+  --nf-nova-mauve-400: #a89ea9;
+  --nf-nova-mauve-300: #d7d0d7;
+  --nf-nova-mauve-200: #e7e4e7;
+  --nf-nova-mauve-100: #f3f1f3;
+  --nf-nova-mauve-50: #fafafa;
+
+  /* Nova olive: a green-yellow grey. */
+  --nf-nova-olive-950: #0c0c09;
+  --nf-nova-olive-900: #1d1d16;
+  --nf-nova-olive-800: #2b2b22;
+  --nf-nova-olive-700: #474739;
+  --nf-nova-olive-600: #5b5b4b;
+  --nf-nova-olive-500: #7c7c67;
+  --nf-nova-olive-400: #abab9c;
+  --nf-nova-olive-300: #d8d8d0;
+  --nf-nova-olive-200: #e8e8e3;
+  --nf-nova-olive-100: #f4f4f0;
+  --nf-nova-olive-50: #fbfbf9;
+
+  /* Nova mist: a pale blue-green grey. */
+  --nf-nova-mist-950: #090b0c;
+  --nf-nova-mist-900: #161b1d;
+  --nf-nova-mist-800: #22292b;
+  --nf-nova-mist-700: #394447;
+  --nf-nova-mist-600: #4b585b;
+  --nf-nova-mist-500: #67787c;
+  --nf-nova-mist-400: #9ca8ab;
+  --nf-nova-mist-300: #d0d6d8;
+  --nf-nova-mist-200: #e3e7e8;
+  --nf-nova-mist-100: #f1f3f3;
+  --nf-nova-mist-50: #f9fbfb;
+
+  /* Nova taupe: a brown grey. */
+  --nf-nova-taupe-950: #0c0a09;
+  --nf-nova-taupe-900: #1d1816;
+  --nf-nova-taupe-800: #2b2422;
+  --nf-nova-taupe-700: #473c39;
+  --nf-nova-taupe-600: #5b4f4b;
+  --nf-nova-taupe-500: #7c6d67;
+  --nf-nova-taupe-400: #aba09c;
+  --nf-nova-taupe-300: #d8d2d0;
+  --nf-nova-taupe-200: #e8e4e3;
+  --nf-nova-taupe-100: #f3f1f1;
+  --nf-nova-taupe-50: #fbfaf9;
+
+  /* Nova red: errors, 600 on paper and 400 on the dark scheme. */
+  --nf-nova-red-600: #e7000b;
+  --nf-nova-red-400: #ff6467;
+
+  /* Nova green and amber: success and warnings, 700 on paper and 400 on the dark scheme. */
+  --nf-nova-green-700: #008236;
+  --nf-nova-green-400: #05df72;
+  --nf-nova-amber-700: #bb4d00;
+  --nf-nova-amber-400: #ffb900;
+
+  --nf-white: #ffffff;
+
   /* Typography. */
   --nf-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   --nf-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -450,6 +558,10 @@
   --nf-font-pocket: 'NF Pocket', 'Courier New', monospace;
   --nf-font-pocket-mono: 'NF Pocket Mono', 'Courier New', monospace;
 
+  /* Nova typography: Geist and Geist Mono by Vercel, bundled in `fonts.css`. */
+  --nf-font-geist: Geist, ui-sans-serif, system-ui, sans-serif;
+  --nf-font-geist-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+
   --nf-weight-book: 450;
   --nf-weight-medium: 500;
   --nf-weight-semibold: 600;
@@ -508,12 +620,22 @@
   --nf-radius-sm: 0.125rem;
   --nf-radius-md: 0.25rem;
 
+  /* Nova's radii, after shadcn-vue: a base of ten pixels and the steps around it. */
+  --nf-radius-nova-xs: 0.25rem;
+  --nf-radius-nova-sm: 0.375rem;
+  --nf-radius-nova-md: 0.5rem;
+  --nf-radius-nova-lg: 0.625rem;
+  --nf-radius-nova-xl: 0.875rem;
+
   /*
    * Only floating layers cast shadows. On a dark ground they read as depth, not decoration; on
    * paper the same lift needs far less black.
    */
   --nf-shadow-float-dark: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 18px 40px -12px rgb(0 0 0 / 0.7);
   --nf-shadow-float-light: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 18px 40px -12px rgb(14 17 22 / 0.18);
+
+  /* Nova menus: Tailwind's medium shadow, under a hairline that the theme's chrome draws. */
+  --nf-shadow-float-nova: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 
   /* XP menus and windows: a short, hard drop shadow to the lower right. */
   --nf-shadow-float-xp: 2px 2px 4px rgb(0 0 0 / 0.35);

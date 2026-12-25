@@ -14,6 +14,7 @@ import {
 } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 
+import { useExposedLayer } from '../../lib/layer';
 import { useScheme } from '../../lib/scheme';
 import { cn } from '../../lib/utils';
 import {
@@ -49,11 +50,12 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 const rootContext = injectSelectRootContext();
 const scheme = useScheme(rootContext.triggerElement, rootContext.open);
+const layer = useExposedLayer();
 </script>
 
 <template>
   <SelectPortal>
-    <div :class="scheme" class="contents">
+    <div ref="layer" :class="scheme" class="contents">
       <SelectContent
         data-slot="select-content"
         v-bind="{ ...$attrs, ...forwarded }"

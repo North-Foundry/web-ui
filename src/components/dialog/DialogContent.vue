@@ -20,6 +20,7 @@ import {
 } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 
+import { useExposedLayer } from '../../lib/layer';
 import { useScheme } from '../../lib/scheme';
 import { cn } from '../../lib/utils';
 import {
@@ -72,11 +73,12 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 const rootContext = injectDialogRootContext();
 const scheme = useScheme(rootContext.triggerElement, rootContext.open);
+const layer = useExposedLayer();
 </script>
 
 <template>
   <DialogPortal>
-    <div :class="scheme" class="contents">
+    <div ref="layer" :class="scheme" class="contents">
       <DialogOverlay data-slot="dialog-overlay" :class="alertDialogOverlayClasses" />
       <DialogContent
         data-slot="dialog-content"

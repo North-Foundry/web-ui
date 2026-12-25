@@ -1,0 +1,657 @@
+/*
+ * Nova theme chrome: the shapes that colour tokens cannot carry — tighter padding, tinted buttons
+ * for success and errors, round badges, hairlines around floating panels, the grey band under a dialog's buttons.
+ *
+ * Colours, measurements and shapes follow the Nova style of shadcn-vue by unovue, a Vue port of
+ * shadcn/ui by shadcn (both MIT, https://www.shadcn-vue.com), and the grey families of Tailwind CSS
+ * by Tailwind Labs (MIT). See `THIRD_PARTY_NOTICES.md`.
+ *
+ * Applies only inside `[data-theme='nova']` and finds components by their `data-slot` (and, for
+ * buttons and badges, `data-variant` and `data-size`). It reads the chrome tokens of `nova.css`, so
+ * it follows the scheme it is placed in, and never the accent. The rules are deliberately outside
+ * any cascade layer: they must win over the components' Tailwind utilities. The components already
+ * share shadcn's bones, so only what differs is here.
+ *
+ * Checked menu items keep their mark at the start, where the components draw it.
+ */
+
+/*
+ * Buttons: flat, with a transparent frame that focus and errors colour, and a nudge while pressed.
+ * A menu trigger does not move, since its menu would open away from it.
+ */
+[data-theme='nova']
+  :is(
+    [data-slot='button'],
+    [data-slot='toggle-group-item'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  ) {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  box-shadow: none;
+
+  &:is([data-size='default'], [data-size='lg']) {
+    gap: 0.375rem;
+    padding-inline: 0.625rem;
+  }
+
+  &[data-size='sm'] {
+    gap: 0.25rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--nf-radius-nova-md);
+    font-size: 0.8rem;
+  }
+
+  &[data-size='icon-sm'] {
+    border-radius: var(--nf-radius-nova-md);
+  }
+
+  &:active:not([aria-haspopup]) {
+    translate: 0 1px;
+  }
+
+  &:focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+    box-shadow: 0 0 0 3px var(--danger-soft);
+  }
+}
+
+[data-theme='nova']
+  :is(
+    [data-slot='button'],
+    [data-slot='toggle-group-item'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  )[data-variant='outline'] {
+  background-color: var(--outline-face);
+
+  &:not(:focus-visible, [aria-invalid='true']) {
+    border-color: var(--outline-edge);
+  }
+
+  &:is(:hover, [data-state='open']) {
+    background-color: var(--outline-hover);
+    color: var(--foreground);
+  }
+}
+
+[data-theme='nova']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  )[data-variant='ghost'] {
+  &:hover {
+    background-color: var(--ghost-hover);
+    color: var(--foreground);
+  }
+
+  &[data-state='open'] {
+    background-color: var(--muted);
+    color: var(--foreground);
+  }
+}
+
+/*
+ * Success and destructive buttons and badges are tinted, not filled. On paper their ink is darker
+ * than the colour itself, to read on the tint.
+ */
+[data-theme='nova']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  )[data-variant='destructive'] {
+  background-color: var(--danger-soft);
+  color: var(--danger-ink);
+
+  &:hover {
+    background-color: var(--danger-soft-hover);
+  }
+
+  &:focus-visible {
+    border-color: color-mix(in oklab, var(--destructive) 40%, transparent);
+    box-shadow: 0 0 0 3px var(--danger-soft);
+  }
+}
+
+[data-theme='nova']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  )[data-variant='success'] {
+  background-color: var(--success-soft);
+  color: var(--success-ink);
+
+  &:hover {
+    background-color: var(--success-soft-hover);
+  }
+
+  &:focus-visible {
+    border-color: color-mix(in oklab, var(--success) 40%, transparent);
+    box-shadow: 0 0 0 3px var(--success-soft);
+  }
+}
+
+/* The jump button floats over text, so its face is opaque. */
+[data-theme='nova'] [data-slot='message-scroller-button'] {
+  background-color: var(--popover);
+  border-color: var(--hairline);
+}
+
+/* In a group the frames overlap and a line parts filled buttons, whose fill reaches their edge. */
+[data-theme='nova'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
+  --button-group-overlap: 1px;
+  --button-group-separator: block;
+
+  & > [data-variant]:not([data-variant='outline']) {
+    background-clip: border-box;
+  }
+
+  & > [data-slot][data-size] {
+    translate: none;
+  }
+}
+
+[data-theme='nova'] [data-slot='button-group-text'] {
+  padding-inline: 0.625rem;
+  box-shadow: none;
+}
+
+/*
+ * The chosen button of a toggle group is filled with the quiet grey.
+ */
+[data-theme='nova']
+  [data-slot='toggle-group']
+  > [data-slot='toggle-group-item'][data-variant][data-state='on'] {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
+/* Badges are pills. */
+[data-theme='nova'] [data-slot='badge'] {
+  height: 1.25rem;
+  border-radius: 9999px;
+
+  &[data-variant='success'] {
+    background-color: var(--success-soft);
+    color: var(--success-ink);
+  }
+
+  &[data-variant='success']:is(a):hover {
+    background-color: var(--success-soft-hover);
+  }
+
+  &[data-variant='destructive'] {
+    background-color: var(--danger-soft);
+    color: var(--danger-ink);
+  }
+
+  &[data-variant='destructive']:is(a):hover {
+    background-color: var(--danger-soft-hover);
+  }
+}
+
+/* Fields: flat and see-through on paper, faintly lit on the dark scheme, filled when disabled. */
+[data-theme='nova']
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='input-group'],
+    [data-slot='select-trigger'],
+    [data-slot='native-select'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger'],
+    [data-slot='number-field-input'],
+    [data-slot='numpad-readout']
+  ) {
+  background-color: var(--field);
+
+  &:not(:focus-visible, :has(:focus-visible), [aria-invalid='true'], :has([aria-invalid='true'])) {
+    box-shadow: none;
+  }
+
+  &:is(:disabled, :has([data-slot='input-group-control']:disabled)) {
+    background-color: var(--field-disabled);
+  }
+}
+
+[data-theme='nova'] [data-slot='input-group']:hover:not(:has(:focus-visible, [aria-invalid='true'])) {
+  border-color: var(--input);
+}
+
+[data-theme='nova'] :is([data-slot='input'], [data-slot='textarea']) {
+  padding-inline: 0.625rem;
+}
+
+[data-theme='nova'] :is([data-slot='select-trigger'], [data-slot='combobox-trigger']) {
+  gap: 0.375rem;
+  padding-inline: 0.625rem 0.5rem;
+
+  &:hover:not(:disabled) {
+    background-color: color-mix(in oklab, var(--field), var(--outline-hover) 50%);
+  }
+
+  &[data-size='sm'] {
+    border-radius: var(--nf-radius-nova-md);
+  }
+}
+
+/* Small controls set inside fields and headings take the radius that sits in theirs. */
+[data-theme='nova']
+  :is(
+    [data-slot='input-group'] [data-slot='button']:is([data-size='xs'], [data-size='icon-xs']),
+    [data-slot='number-field-increment'],
+    [data-slot='number-field-decrement'],
+    [data-slot='data-table-sort'],
+    [data-slot='breadcrumb-link'],
+    [data-slot='toaster'] [data-close-button]
+  ) {
+  border-radius: var(--nf-radius-nova-sm);
+}
+
+/* Check boxes keep a four-pixel corner; a chosen radio button fills, with a pale dot. */
+[data-theme='nova'] [data-slot='checkbox'] {
+  border-radius: var(--nf-radius-nova-xs);
+}
+
+[data-theme='nova'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
+  &:not(:focus-visible, [aria-invalid='true']) {
+    box-shadow: none;
+  }
+
+  &:not([data-state='checked'], [data-state='indeterminate']) {
+    background-color: var(--field);
+  }
+}
+
+[data-theme='nova'] [data-slot='radio-group-item'][data-state='checked'] {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* The switch is a little smaller, and its thumb fills it. */
+[data-theme='nova'] [data-slot='switch'] {
+  width: 2rem;
+  height: 1.15rem;
+  border-width: 1px;
+
+  &:not(:focus-visible, [aria-invalid='true']) {
+    box-shadow: none;
+  }
+
+  &[data-state='unchecked'] {
+    background-color: var(--switch-off);
+  }
+}
+
+[data-theme='nova'] [data-slot='switch-thumb'] {
+  box-shadow: none;
+
+  &[data-state='unchecked'] {
+    background-color: var(--switch-thumb-off);
+  }
+
+  &[data-state='checked'] {
+    translate: calc(100% - 2px) 0;
+  }
+
+  &[data-state='checked']:dir(rtl) {
+    translate: calc(2px - 100%) 0;
+  }
+}
+
+/* Sliders and progress bars are thin lines. */
+[data-theme='nova'] :is([data-slot='slider-track'], [data-slot='progress']) {
+  background-color: var(--muted);
+}
+
+[data-theme='nova'] [data-slot='progress'] {
+  height: 0.25rem;
+}
+
+[data-theme='nova'] [data-slot='slider-track'] {
+  &[data-orientation='horizontal'] {
+    height: 0.25rem;
+  }
+
+  &[data-orientation='vertical'] {
+    width: 0.25rem;
+  }
+}
+
+[data-theme='nova'] [data-slot='slider-thumb'] {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-color: var(--ring);
+  background-color: var(--nf-white);
+
+  &:not(:hover, :focus-visible) {
+    box-shadow: none;
+  }
+
+  /* A finger needs more than twelve pixels. */
+  &::after {
+    position: absolute;
+    inset: -0.5rem;
+    content: '';
+  }
+}
+
+/* Tabs: the box holds its tabs three pixels in, so their corners follow its own. */
+[data-theme='nova'] [data-slot='tabs-list']:not([data-variant='border'], [data-variant='lift']) {
+  border-radius: var(--radius);
+}
+
+[data-theme='nova'] [data-slot='tabs-list']:not([data-variant='border'], [data-variant='lift']) [data-slot='tabs-trigger'] {
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--nf-radius-nova-md);
+
+  &:not([data-state='active'], :hover) {
+    color: color-mix(in oklab, var(--foreground) 60%, transparent);
+  }
+
+  &[data-state='active'] {
+    background-color: var(--tab-face);
+  }
+
+  &[data-state='active']:not(:focus-visible) {
+    border-color: var(--tab-edge);
+  }
+}
+
+/* Underlined tabs are quiet until chosen, over a line in the text colour. */
+[data-theme='nova'] [data-slot='tabs-list'][data-variant='border'] [data-slot='tabs-trigger'] {
+  padding-inline: 0.5rem;
+
+  &[data-state='active'] {
+    border-block-end-color: var(--foreground);
+  }
+}
+
+/* Raised tabs and their panel share the corners of the box. */
+[data-theme='nova'] [data-slot='tabs-list'][data-variant='lift'] [data-slot='tabs-trigger'] {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+[data-theme='nova'] [data-slot='tabs-content'][data-variant='lift'] {
+  border-radius: var(--radius);
+}
+
+/* Floating panels are edged by a hairline of the text colour laid over what is behind them. */
+[data-theme='nova']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='menubar-content'],
+    [data-slot='menubar-sub-content'],
+    [data-slot='select-content'],
+    [data-slot='combobox-content'],
+    [data-slot='popover-content'],
+    [data-slot='dialog-content'],
+    [data-slot='alert-dialog-content'],
+    [data-sonner-toast]
+  ) {
+  border-color: var(--hairline);
+  background-clip: padding-box;
+}
+
+[data-theme='nova']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'],
+    [data-slot='context-menu-item'],
+    [data-slot='context-menu-sub-trigger'],
+    [data-slot='context-menu-checkbox-item'],
+    [data-slot='context-menu-radio-item'],
+    [data-slot='menubar-item'],
+    [data-slot='menubar-sub-trigger'],
+    [data-slot='menubar-checkbox-item'],
+    [data-slot='menubar-radio-item'],
+    [data-slot='select-item'],
+    [data-slot='combobox-item']
+  ) {
+  gap: 0.375rem;
+  padding-block: 0.25rem;
+  border-radius: var(--nf-radius-nova-md);
+}
+
+[data-theme='nova']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='context-menu-item'],
+    [data-slot='context-menu-sub-trigger'],
+    [data-slot='menubar-item'],
+    [data-slot='menubar-sub-trigger']
+  ):not([data-inset]) {
+  padding-inline: 0.375rem;
+}
+
+[data-theme='nova'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
+  padding-inline-start: 0.375rem;
+}
+
+[data-theme='nova']
+  :is([data-slot='dropdown-menu-item'], [data-slot='context-menu-item'], [data-slot='menubar-item'])[data-variant='destructive'][data-highlighted] {
+  background-color: var(--danger-soft);
+}
+
+[data-theme='nova']
+  :is(
+    [data-slot='dropdown-menu-label'],
+    [data-slot='context-menu-label'],
+    [data-slot='menubar-label'],
+    [data-slot='select-label']
+  ) {
+  padding-block: 0.25rem;
+  font-weight: var(--nf-weight-medium);
+
+  &:not([data-inset]) {
+    padding-inline: 0.375rem;
+  }
+}
+
+[data-theme='nova'] [data-slot='menubar'] {
+  gap: 0.125rem;
+  height: var(--control-size);
+  padding: 0.1875rem;
+}
+
+[data-theme='nova'] [data-slot='menubar-trigger'] {
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--nf-radius-nova-sm);
+}
+
+[data-theme='nova'] [data-slot='popover-content']:not(:has([data-slot='date-picker-calendar'])) {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* Dialogs: a rounder panel, tight padding and a grey band under the buttons; the page blurs. */
+[data-theme='nova'] :is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay']) {
+  backdrop-filter: var(--nf-backdrop-glass);
+}
+
+[data-theme='nova'] :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+  --dialog-inset: 1rem;
+
+  padding: var(--dialog-inset);
+  border-radius: var(--nf-radius-nova-xl);
+  box-shadow: none;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  animation-duration: 100ms;
+
+  /* Without a body that scrolls, a dialog taller than the screen scrolls as a whole. */
+  &:not(:has([data-slot='dialog-body'])) {
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+[data-theme='nova'] :is([data-slot='dialog-header'], [data-slot='alert-dialog-header']) {
+  text-align: start;
+}
+
+[data-theme='nova'] :is([data-slot='dialog-title'], [data-slot='alert-dialog-title']) {
+  font-size: 1rem;
+  font-weight: var(--nf-weight-medium);
+  line-height: 1.25;
+}
+
+[data-theme='nova'] [data-slot='dialog-content']:has(> [data-slot='dialog-close-button']) [data-slot='dialog-title'] {
+  padding-inline-end: 1.75rem;
+}
+
+[data-theme='nova'] :is([data-slot='dialog-footer'], [data-slot='alert-dialog-footer']) {
+  margin: 0 calc(-1 * var(--dialog-inset)) calc(-1 * var(--dialog-inset));
+  padding: var(--dialog-inset);
+  border-block-start: 1px solid var(--border);
+  border-radius: 0 0 var(--nf-radius-nova-xl) var(--nf-radius-nova-xl);
+  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+}
+
+[data-theme='nova'] [data-slot='dialog-close-button'] {
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  width: var(--control-size-sm);
+  height: var(--control-size-sm);
+  place-items: center;
+  border-radius: var(--nf-radius-nova-md);
+  opacity: 1;
+
+  &:hover {
+    background-color: var(--ghost-hover);
+  }
+}
+
+/* Tooltips and keys. */
+[data-theme='nova'] [data-slot='tooltip-content'] {
+  border-radius: var(--nf-radius-nova-md);
+}
+
+[data-theme='nova'] [data-slot='kbd'] {
+  border: 0;
+  border-radius: var(--nf-radius-nova-sm);
+}
+
+/* Tables: a line under every row, a taller heading and quiet hover and selection. */
+[data-theme='nova'] [data-slot='table-header'] > tr:last-child > * {
+  border-block-end-color: var(--border);
+}
+
+[data-theme='nova'] :is([data-slot='table-head'], [data-slot='table-cell'], [data-slot='table-row-header']) {
+  padding-inline: 0.5rem;
+}
+
+[data-theme='nova'] [data-slot='table-head'] {
+  height: 2.5rem;
+}
+
+[data-theme='nova'] [data-slot='table-body'] > tr:not(:last-child) > * {
+  border-block-end: 1px solid var(--border);
+}
+
+[data-theme='nova'] [data-slot='table-footer'] {
+  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+
+  & > tr:first-child > * {
+    border-block-start-color: var(--border);
+  }
+}
+
+/* Lines of every kind are the border's grey. */
+[data-theme='nova'] :is([data-slot='separator'], [data-slot='field-separator-line']) {
+  background-color: var(--border);
+}
+
+/* Accordions sit closer together. */
+[data-theme='nova'] [data-slot='accordion-trigger'] {
+  padding-block: 0.625rem;
+}
+
+/* The sidebar is half a step away from the page, so its current row shows, and focus is Nova's ring. */
+[data-theme='nova'],
+[data-theme='nova'].dark,
+[data-theme='nova'] .dark {
+  --sidebar: var(--nova-900);
+}
+
+[data-theme='nova'].paper,
+[data-theme='nova'] .paper {
+  --sidebar: var(--nova-50);
+}
+
+[data-theme='nova']
+  [data-sidebar='sidebar']
+  :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--sidebar-ring);
+}
+
+/*
+ * Trees: a thin line drops from an open branch and turns in to each of its children. The pieces
+ * bridge the gaps between rows and columns, and stop just short of the chevron or the content.
+ */
+[data-theme='nova'] :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+  --tree-line: var(--rule-strong);
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline-start: calc(50% - 0.5px);
+    pointer-events: none;
+  }
+}
+
+/* An ancestor's line runs through the row, as does the row's own while siblings follow. */
+[data-theme='nova'] [data-slot='tree-view-guide']:is([data-guide='line'], [data-guide='tee'])::before {
+  content: '';
+  inset-block: 0 -1px;
+  width: 1px;
+  background: var(--tree-line);
+}
+
+/* The turn towards the row: past the empty toggle column on a leaf, up to the chevron on a branch. */
+[data-theme='nova'] [data-slot='tree-view-guide']:is([data-guide='tee'], [data-guide='elbow'])::after {
+  content: '';
+  inset-block: 0 50%;
+  width: 2.125rem;
+  border-block-end: 1px solid var(--tree-line);
+}
+
+[data-theme='nova'] [data-slot='tree-view-guide'][data-guide='elbow']::after {
+  border-inline-start: 1px solid var(--tree-line);
+  border-end-start-radius: var(--radius);
+}
+
+[data-theme='nova'] [data-slot='tree-view-guide']:has(+ [data-branch])::after {
+  width: 0.875rem;
+}
+
+/* An open branch starts the line under its chevron. */
+[data-theme='nova'] [data-expanded] > [data-slot='tree-view-toggle'][data-lines]::before {
+  content: '';
+  inset-block: calc(50% + 0.5rem) -1px;
+  width: 1px;
+  background: var(--tree-line);
+}

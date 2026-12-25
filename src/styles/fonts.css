@@ -28,6 +28,9 @@
  * system lacks it, Selawik stands in: Microsoft's open face with the same metrics (SIL Open Font
  * License 1.1, see `fonts/windows-vista/LICENSE`).
  *
+ * The Nova theme is set in Geist and Geist Mono by Vercel (SIL Open Font License 1.1, see
+ * `fonts/nova/LICENSE`), in the Latin subsets.
+ *
  * Each family has its own stylesheet beside its files, so a theme imported on its own brings only
  * the faces it uses. A browser downloads a face only when a page uses it.
  */
@@ -35,6 +38,8 @@
 @import './fonts/north-foundry/ibm-plex-mono.css';
 @import './fonts/north-foundry/newsreader.css';
 @import './fonts/north-foundry/architects-daughter.css';
+@import './fonts/nova/geist.css';
+@import './fonts/nova/geist-mono.css';
 @import './fonts/windows-xp/ms-sans-serif.css';
 @import './fonts/windows-xp/perfect-dos-vga-437.css';
 @import './fonts/windows-vista/selawik.css';

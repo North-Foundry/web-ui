@@ -7,7 +7,7 @@ import { createElement } from 'react';
 import { Select } from 'storybook/internal/components';
 import { addons, types, useGlobals } from 'storybook/manager-api';
 
-import { accentFor, accentsOf } from './accents';
+import { accentFor, themeFor } from '@north-foundry/web-ui/themes';
 
 const ADDON_ID = 'north-foundry/accent';
 
@@ -17,16 +17,17 @@ const ADDON_ID = 'north-foundry/accent';
  */
 function AccentMenu() {
   const [globals, updateGlobals, storyGlobals] = useGlobals();
-  const accents = accentsOf(globals.theme);
+  const theme = themeFor(globals.theme);
+  const accents = theme.accents ?? [];
   if (accents.length === 0) {
     return null;
   }
-  const accent = accentFor(globals.theme, globals.accent);
+  const accent = accentFor(theme, globals.accent)?.value;
   return createElement(Select, {
     key: `${globals.theme}-${accent}`,
     ariaLabel: 'Accent',
     disabled: 'accent' in storyGlobals,
-    options: accents,
+    options: accents.map(({ value, name }) => ({ value, title: name })),
     defaultOptions: accent,
     onSelect: (value) => updateGlobals({ accent: value }),
   });

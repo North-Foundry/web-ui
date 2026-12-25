@@ -1,0 +1,123 @@
+/*
+ * A sample of each theme for a menu that offers them, there before the theme's own stylesheet is
+ * loaded: `data-theme-sample` names the theme and, for one of its accents, `data-accent-sample`
+ * the accent.
+ *
+ *   --sample-ground   the theme's `--background`
+ *   --sample-ink      the theme's `--primary`
+ *   --sample-accent   the colour that tells an accent from the others
+ *
+ * The values are the primitives the theme itself uses, in the colour scheme on screen. The
+ * `theme-catalog` test in `storybook` compares them with the theme's tokens.
+ */
+[data-theme-sample='north-foundry'] {
+  --sample-ground: light-dark(var(--nf-graphite-50), var(--nf-graphite-950));
+  --sample-ink: light-dark(var(--nf-blue-750), var(--nf-blue-350));
+}
+
+[data-theme-sample='nova'] {
+  --sample-ground: light-dark(var(--nf-white), var(--nf-nova-neutral-950));
+  --sample-ink: light-dark(var(--nf-nova-neutral-900), var(--nf-nova-neutral-200));
+}
+
+[data-theme-sample='windows-98'] {
+  --sample-ground: light-dark(var(--nf-silver-200), var(--nf-graphite-800));
+  --sample-ink: light-dark(var(--nf-marine-900), var(--nf-marine-500));
+}
+
+[data-theme-sample='windows-xp'] {
+  --sample-ground: light-dark(var(--nf-sand-100), var(--nf-graphite-900));
+  --sample-ink: light-dark(var(--nf-blue-700), var(--nf-luna-450));
+}
+
+[data-theme-sample='windows-vista'] {
+  --sample-ground: light-dark(var(--nf-graphite-50), var(--nf-graphite-900));
+  --sample-ink: light-dark(var(--nf-blue-700), var(--nf-aero-350));
+}
+
+[data-theme-sample='windows-7'] {
+  --sample-ground: light-dark(var(--nf-graphite-50), var(--nf-graphite-900));
+  --sample-ink: light-dark(var(--nf-blue-700), var(--nf-aero-350));
+}
+
+[data-theme-sample='windows-8-1'] {
+  --sample-ground: light-dark(var(--nf-ash-50), var(--nf-silver-900));
+  --sample-ink: light-dark(var(--nf-blue-700), var(--nf-aero-350));
+}
+
+[data-theme-sample='windows-phone'] {
+  --sample-ground: light-dark(var(--nf-graphite-25), var(--nf-black));
+  --sample-ink: var(--nf-luna-550);
+}
+
+[data-theme-sample='system'] {
+  --sample-ground: light-dark(var(--nf-graphite-25), var(--nf-black));
+  --sample-ink: light-dark(var(--nf-black), var(--nf-graphite-25));
+}
+
+[data-theme-sample='pocket-89'] {
+  --sample-ground: light-dark(var(--nf-pea-200), var(--nf-pea-900));
+  --sample-ink: light-dark(var(--nf-pea-700), var(--nf-pea-500));
+}
+
+[data-theme-sample='minidisc'] {
+  --sample-ground: var(--nf-graphite-200);
+  --sample-ink: var(--nf-cobalt-550);
+}
+
+[data-theme-sample='kitt'] {
+  --sample-ground: color-mix(in srgb, var(--nf-silver-900) 30%, var(--nf-black));
+  --sample-ink: var(--nf-scarlet-500);
+}
+
+[data-theme-sample='nova'][data-accent-sample='neutral'] {
+  --sample-accent: var(--nf-nova-neutral-500);
+}
+
+[data-theme-sample='nova'][data-accent-sample='stone'] {
+  --sample-accent: var(--nf-nova-stone-500);
+}
+
+[data-theme-sample='nova'][data-accent-sample='zinc'] {
+  --sample-accent: var(--nf-nova-zinc-500);
+}
+
+[data-theme-sample='nova'][data-accent-sample='mauve'] {
+  --sample-accent: var(--nf-nova-mauve-500);
+}
+
+[data-theme-sample='nova'][data-accent-sample='olive'] {
+  --sample-accent: var(--nf-nova-olive-500);
+}
+
+[data-theme-sample='nova'][data-accent-sample='mist'] {
+  --sample-accent: var(--nf-nova-mist-500);
+}
+
+[data-theme-sample='nova'][data-accent-sample='taupe'] {
+  --sample-accent: var(--nf-nova-taupe-500);
+}
+
+[data-theme-sample='pocket-89'][data-accent-sample='green'] {
+  --sample-accent: var(--nf-pea-500);
+}
+
+[data-theme-sample='pocket-89'][data-accent-sample='grey'] {
+  --sample-accent: var(--nf-pewter-500);
+}
+
+[data-theme-sample='pocket-89'][data-accent-sample='teal'] {
+  --sample-accent: var(--nf-lagoon-500);
+}
+
+[data-theme-sample='minidisc'][data-accent-sample='silver'] {
+  --sample-accent: var(--nf-graphite-200);
+}
+
+[data-theme-sample='minidisc'][data-accent-sample='titanium'] {
+  --sample-accent: var(--nf-alloy-600);
+}
+
+[data-theme-sample='minidisc'][data-accent-sample='ice-blue'] {
+  --sample-accent: var(--nf-steel-150);
+}

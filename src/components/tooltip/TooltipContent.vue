@@ -14,6 +14,7 @@ import {
 } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 
+import { useExposedLayer } from '../../lib/layer';
 import { useScheme } from '../../lib/scheme';
 import { cn } from '../../lib/utils';
 import { tooltipArrowClasses, tooltipContentClasses } from './TooltipContent';
@@ -33,11 +34,12 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 const rootContext = injectTooltipRootContext();
 const scheme = useScheme(rootContext.trigger, rootContext.open);
+const layer = useExposedLayer();
 </script>
 
 <template>
   <TooltipPortal>
-    <div :class="scheme" class="contents">
+    <div ref="layer" :class="scheme" class="contents">
       <TooltipContent
         data-slot="tooltip-content"
         v-bind="{ ...$attrs, ...forwarded }"

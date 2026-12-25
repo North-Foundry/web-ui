@@ -14,6 +14,7 @@ import {
 } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 
+import { useExposedLayer } from '../../lib/layer';
 import { useScheme } from '../../lib/scheme';
 import { cn } from '../../lib/utils';
 import { alertDialogOverlayClasses } from '../alert-dialog/AlertDialogContent';
@@ -60,6 +61,7 @@ const props = withDefaults(
 
 const { isMobile, state, openMobile, setOpenMobile, wrapper } = useSidebar();
 const scheme = useScheme(wrapper, openMobile);
+const layer = useExposedLayer();
 </script>
 
 <template>
@@ -75,7 +77,7 @@ const scheme = useScheme(wrapper, openMobile);
 
   <DialogRoot v-else-if="isMobile" :open="openMobile" @update:open="setOpenMobile">
     <DialogPortal>
-      <div :class="scheme" class="contents">
+      <div ref="layer" :class="scheme" class="contents">
         <DialogOverlay data-slot="sidebar-overlay" :class="alertDialogOverlayClasses" />
         <!--
           The class of the sidebar places it beside the page, so the drawer leaves it out.

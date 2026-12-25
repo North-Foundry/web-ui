@@ -13,6 +13,7 @@ import {
   type ReferenceElement,
 } from 'reka-ui';
 import { useId } from 'vue';
+import { useExposedLayer } from '../../lib/layer';
 import { cn } from '../../lib/utils';
 import { calendarSurfaceOverlayClasses, calendarSurfaceVariants } from './CalendarSurface';
 import CalendarSurfaceBody from './CalendarSurfaceBody.vue';
@@ -41,6 +42,7 @@ const emit = defineEmits<{
   closeAutoFocus: [event: Event];
 }>();
 const titleId = useId();
+const layer = useExposedLayer();
 
 /**
  * Starts in the editor's first field; other content keeps the default first focusable element.
@@ -91,7 +93,7 @@ function focusField(event: Event): void {
 
   <DialogRoot v-else v-model:open="open">
     <DialogPortal>
-      <div :class="scheme" class="contents">
+      <div ref="layer" :class="scheme" class="contents">
         <DialogOverlay :class="calendarSurfaceOverlayClasses" />
         <DialogContent
           v-if="view"

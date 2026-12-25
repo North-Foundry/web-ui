@@ -13,6 +13,7 @@ import {
 } from 'reka-ui';
 import { type HTMLAttributes, toValue } from 'vue';
 
+import { useExposedLayer } from '../../lib/layer';
 import { useScheme } from '../../lib/scheme';
 import { cn } from '../../lib/utils';
 import { dropdownMenuContentClasses } from './DropdownMenuContent';
@@ -37,11 +38,12 @@ const rootContext = injectDropdownMenuRootContext();
  * than the one present when this panel was set up.
  */
 const scheme = useScheme(() => toValue(rootContext.triggerElement), rootContext.open);
+const layer = useExposedLayer();
 </script>
 
 <template>
   <DropdownMenuPortal>
-    <div :class="scheme" class="contents">
+    <div ref="layer" :class="scheme" class="contents">
       <DropdownMenuContent
         data-slot="dropdown-menu-content"
         v-bind="{ ...$attrs, ...forwarded }"

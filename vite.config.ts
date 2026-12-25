@@ -19,7 +19,7 @@ export default defineConfig({
     minify: false,
     target: 'es2022',
     lib: {
-      entry: globSync(['index.ts', '{components,brand,easter-eggs}/*/index.ts'], { cwd: src }).map(
+      entry: globSync(['index.ts', 'themes/index.ts', '{components,brand,easter-eggs}/*/index.ts'], { cwd: src }).map(
         (file) => `${src}/${file}`,
       ),
       formats: ['es'],

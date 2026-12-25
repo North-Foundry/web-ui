@@ -54,8 +54,15 @@ follows an empty line unless it opens the block.
 - A theme reads nothing from another theme's files. What two themes share, such as the keyframes in
   `hourglass.css`, has a file of its own that both bundles import, and each font family has a
   stylesheet beside its files in `fonts/`.
-- A new theme adds its bundle and its imports in `tokens.css` and `index.css`. The
-  `theme-bundles` test in `storybook` checks that every bundle stands on its own.
+- `theme-samples.css` holds the colours that stand for each theme and accent in a menu. They are the
+  primitives the theme itself uses, available before its stylesheet is loaded.
+- `src/themes/`, published as `@north-foundry/web-ui/themes`, is the catalog of the themes for
+  applications: names, accents, which schemes each has and how to load its stylesheet. It holds no
+  colour, and the package's main entry leaves it out, so an application bundles the themes only if
+  it asks for them.
+- A new theme adds its bundle, its imports in `tokens.css` and `index.css`, its entry in the catalog
+  and its sample. The `theme-bundles` and `theme-catalog` tests in `storybook` check that every
+  bundle stands on its own and that catalog and samples match the stylesheets.
 
 ## Primitives
 
@@ -94,6 +101,8 @@ follows an empty line unless it opens the block.
   families. The Pocket 89 theme uses only its own three families of four steps, one per accent:
   `pea`, `pewter` and `lagoon`. A console's screen shows four tones and no more, so it reuses no
   other primitive colour, and no other theme reads them.
+  The Nova theme uses its own `nova-*` families, Tailwind CSS's seven greys with its red, green and
+  amber, kept at Tailwind's values even where another family has a step close by.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -132,6 +141,13 @@ follows an empty line unless it opens the block.
   sidebar and the tree's lines.
   Each of its selectors starts with `:root:not([data-theme])`. It is unlayered like every chrome, so
   it leaves alone what a caller sets with a class, such as a dialog's width.
+- `themes/nova.css` follows the Nova style of shadcn-vue, in the seven accents that are its base
+  colours: `neutral` (the default), `stone`, `zinc`, `mauve`, `olive`, `mist` and `taupe`. Each accent
+  sets only one ramp, `--nova-50` to `--nova-950`, and both schemes write the whole contract in it.
+  Its chrome tokens (`--hairline`, `--outline-*`, `--ghost-hover`, `--success-*`,
+  `--danger-*`, `--field`, `--field-disabled`, `--tab-*`, `--switch-*`) are read only by
+  `themes/nova-chrome.css`, which keeps to what differs from the components' own utilities. It has a
+  ten-pixel radius, Nova's 24 to 36 pixel controls, and sets text in Geist and Geist Mono.
 - `themes/windows-xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,
   `--control-foreground`, `--control-*-glow`, `--badge-*`, `--calendar-*`, `--check-*`, `--field-*`,
   `--go-*`, `--window-*`, `--menu-*`, `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`,
@@ -249,7 +265,7 @@ follows an empty line unless it opens the block.
 - No font is loaded from a remote service, by the package, Storybook or an application. A family that
   is not bundled is named only as a face the system may have, with a fallback after it.
 - Storybook switches theme from the toolbar's Theme menu and, for a theme that has accents, accent
-  from the Accent menu beside it. A new accent is listed in `storybook/.storybook/accents.ts`.
+  from the Accent menu beside it. Both menus read the theme catalog.
 
 ## Control scale
 

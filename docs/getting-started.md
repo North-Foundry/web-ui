@@ -58,3 +58,20 @@ To ship only the classes of the components you use, name each of them:
 
 Set `data-theme` on `<html>` to change theme, such as `data-theme="windows-98"`. Without it the page
 is in the North Foundry theme.
+
+Every font a theme uses comes with it, so the page asks no font service for one.
+
+To let people choose, `@north-foundry/web-ui/themes` lists the themes with their names, accents and
+schemes. Each one but the default has a `load` that brings its stylesheet when it is picked:
+
+```ts
+import { accentFor, themeFor } from '@north-foundry/web-ui/themes';
+
+const theme = themeFor('nova');
+await theme.load?.();
+document.documentElement.dataset.theme = theme.value;
+document.documentElement.dataset.accent = accentFor(theme, 'stone')?.value ?? '';
+```
+
+An element with `data-theme-sample="nova"` has that theme's colours in `--sample-ground` and
+`--sample-ink`, before its stylesheet is loaded; `data-accent-sample` adds `--sample-accent`.

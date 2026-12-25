@@ -8,6 +8,7 @@ import type { ContextMenuSubContentEmits, ContextMenuSubContentProps } from 'rek
 import { ContextMenuPortal, ContextMenuSubContent, useForwardPropsEmits } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 
+import { useExposedLayer } from '../../lib/layer';
 import { cn } from '../../lib/utils';
 import { contextMenuContentClasses } from './ContextMenuContent';
 import { useContextMenuScheme } from './useContextMenuScheme';
@@ -24,11 +25,12 @@ const delegatedProps = reactiveOmit(props, 'class');
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 const scheme = useContextMenuScheme();
+const layer = useExposedLayer();
 </script>
 
 <template>
   <ContextMenuPortal>
-    <div :class="scheme" class="contents">
+    <div ref="layer" :class="scheme" class="contents">
       <ContextMenuSubContent
         data-slot="context-menu-sub-content"
         v-bind="{ ...$attrs, ...forwarded }"

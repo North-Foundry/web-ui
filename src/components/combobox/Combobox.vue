@@ -23,6 +23,7 @@ import {
 } from 'reka-ui';
 import { type HTMLAttributes, computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 
+import { useExposedLayer } from '../../lib/layer';
 import { useScheme } from '../../lib/scheme';
 import { cn } from '../../lib/utils';
 import { selectTriggerClasses } from '../select/SelectTrigger';
@@ -191,6 +192,7 @@ const showEmpty = computed(
 const root = useTemplateRef<{ highlightFirstItem?: () => void }>('root');
 const trigger = useTemplateRef('trigger');
 const scheme = useScheme(() => unrefElement(trigger) as HTMLElement | undefined, open);
+const layer = useExposedLayer();
 
 watch(visibleOptions, async () => {
   if (!query.value.trim()) {
@@ -282,7 +284,7 @@ function displayQuery(): string {
     </ComboboxAnchor>
 
     <ComboboxPortal>
-      <div :class="scheme" class="contents">
+      <div ref="layer" :class="scheme" class="contents">
         <ComboboxContent
           data-slot="combobox-content"
           position="popper"

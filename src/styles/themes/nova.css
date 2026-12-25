@@ -1,0 +1,346 @@
+/*
+ * Nova theme — shadcn-vue's compact style: quiet greys, near-black or near-white actions, ten-pixel
+ * corners and small controls. Colour is kept for errors.
+ *
+ * Colours, measurements and shapes follow the Nova style of shadcn-vue by unovue, a Vue port of
+ * shadcn/ui by shadcn (both MIT, https://www.shadcn-vue.com), and the grey families of Tailwind CSS
+ * by Tailwind Labs (MIT). See `THIRD_PARTY_NOTICES.md`.
+ *
+ * Active under `[data-theme='nova']`, usually on `<html>`. Its accents are shadcn-vue's base
+ * colours: they share every shape and differ only in the tint of their greys. `data-accent`, on the
+ * same element, picks one:
+ *
+ * - `neutral`, the default: pure grey;
+ * - `stone`: a warm, sandy grey;
+ * - `zinc`: a cool, faintly blue grey;
+ * - `mauve`: a purple grey;
+ * - `olive`: a green-yellow grey;
+ * - `mist`: a pale blue-green grey;
+ * - `taupe`: a brown grey.
+ *
+ * Neutral is the theme's own block, so it also applies without the attribute or with an accent the
+ * theme does not have. An accent sets one ramp, `--nova-50` to `--nova-950`; both schemes write the
+ * contract of `north-foundry.css` in it.
+ *
+ * Every selector carries the theme's attribute, and the blocks match `.dark` and `.paper` elements
+ * too, so each one outranks its North Foundry counterpart and the scheme classes nest as they do
+ * there. This file only refers to primitives.
+ */
+
+/* Shared by every scheme; the ramp is the default accent's, neutral. */
+[data-theme='nova'] {
+  --nova-50: var(--nf-nova-neutral-50);
+  --nova-100: var(--nf-nova-neutral-100);
+  --nova-200: var(--nf-nova-neutral-200);
+  --nova-300: var(--nf-nova-neutral-300);
+  --nova-400: var(--nf-nova-neutral-400);
+  --nova-500: var(--nf-nova-neutral-500);
+  --nova-600: var(--nf-nova-neutral-600);
+  --nova-700: var(--nf-nova-neutral-700);
+  --nova-800: var(--nf-nova-neutral-800);
+  --nova-900: var(--nf-nova-neutral-900);
+  --nova-950: var(--nf-nova-neutral-950);
+
+  --radius: var(--nf-radius-nova-lg);
+
+  /* Control scale: Nova's 24, 28, 32 and 36 pixels, the last three being the XP scale's heights. */
+  --control-size-xs: var(--nf-control-xs);
+  --control-size-sm: var(--nf-control-xp-sm);
+  --control-size: var(--nf-control-xp-md);
+  --control-size-lg: var(--nf-control-xp-lg);
+  --control-text: var(--nf-text-control);
+  --control-leading: var(--nf-leading-control);
+  --control-text-touch: var(--nf-text-control-touch);
+  --control-leading-touch: var(--nf-leading-control-touch);
+
+  --font-family-sans: var(--nf-font-geist);
+  --font-family-mono: var(--nf-font-geist-mono);
+  --font-family-serif: var(--nf-font-serif);
+  --font-family-hand: var(--nf-font-hand);
+
+  /* Code: a dark well on either ground, with North Foundry's cool syntax colours. */
+  --code-background: var(--nova-950);
+  --code-foreground: var(--nova-100);
+  --code-border: var(--nova-800);
+  --code-comment: var(--nova-400);
+  --code-keyword: var(--nf-blue-400);
+  --code-string: var(--nf-cyan-300);
+  --code-constant: var(--nf-blue-300);
+  --code-function: var(--nova-50);
+  --code-parameter: var(--nova-200);
+  --code-punctuation: var(--nova-300);
+}
+
+/* The other accents. */
+[data-theme='nova'][data-accent='stone'] {
+  --nova-50: var(--nf-nova-stone-50);
+  --nova-100: var(--nf-nova-stone-100);
+  --nova-200: var(--nf-nova-stone-200);
+  --nova-300: var(--nf-nova-stone-300);
+  --nova-400: var(--nf-nova-stone-400);
+  --nova-500: var(--nf-nova-stone-500);
+  --nova-600: var(--nf-nova-stone-600);
+  --nova-700: var(--nf-nova-stone-700);
+  --nova-800: var(--nf-nova-stone-800);
+  --nova-900: var(--nf-nova-stone-900);
+  --nova-950: var(--nf-nova-stone-950);
+}
+
+[data-theme='nova'][data-accent='zinc'] {
+  --nova-50: var(--nf-nova-zinc-50);
+  --nova-100: var(--nf-nova-zinc-100);
+  --nova-200: var(--nf-nova-zinc-200);
+  --nova-300: var(--nf-nova-zinc-300);
+  --nova-400: var(--nf-nova-zinc-400);
+  --nova-500: var(--nf-nova-zinc-500);
+  --nova-600: var(--nf-nova-zinc-600);
+  --nova-700: var(--nf-nova-zinc-700);
+  --nova-800: var(--nf-nova-zinc-800);
+  --nova-900: var(--nf-nova-zinc-900);
+  --nova-950: var(--nf-nova-zinc-950);
+}
+
+[data-theme='nova'][data-accent='mauve'] {
+  --nova-50: var(--nf-nova-mauve-50);
+  --nova-100: var(--nf-nova-mauve-100);
+  --nova-200: var(--nf-nova-mauve-200);
+  --nova-300: var(--nf-nova-mauve-300);
+  --nova-400: var(--nf-nova-mauve-400);
+  --nova-500: var(--nf-nova-mauve-500);
+  --nova-600: var(--nf-nova-mauve-600);
+  --nova-700: var(--nf-nova-mauve-700);
+  --nova-800: var(--nf-nova-mauve-800);
+  --nova-900: var(--nf-nova-mauve-900);
+  --nova-950: var(--nf-nova-mauve-950);
+}
+
+[data-theme='nova'][data-accent='olive'] {
+  --nova-50: var(--nf-nova-olive-50);
+  --nova-100: var(--nf-nova-olive-100);
+  --nova-200: var(--nf-nova-olive-200);
+  --nova-300: var(--nf-nova-olive-300);
+  --nova-400: var(--nf-nova-olive-400);
+  --nova-500: var(--nf-nova-olive-500);
+  --nova-600: var(--nf-nova-olive-600);
+  --nova-700: var(--nf-nova-olive-700);
+  --nova-800: var(--nf-nova-olive-800);
+  --nova-900: var(--nf-nova-olive-900);
+  --nova-950: var(--nf-nova-olive-950);
+}
+
+[data-theme='nova'][data-accent='mist'] {
+  --nova-50: var(--nf-nova-mist-50);
+  --nova-100: var(--nf-nova-mist-100);
+  --nova-200: var(--nf-nova-mist-200);
+  --nova-300: var(--nf-nova-mist-300);
+  --nova-400: var(--nf-nova-mist-400);
+  --nova-500: var(--nf-nova-mist-500);
+  --nova-600: var(--nf-nova-mist-600);
+  --nova-700: var(--nf-nova-mist-700);
+  --nova-800: var(--nf-nova-mist-800);
+  --nova-900: var(--nf-nova-mist-900);
+  --nova-950: var(--nf-nova-mist-950);
+}
+
+[data-theme='nova'][data-accent='taupe'] {
+  --nova-50: var(--nf-nova-taupe-50);
+  --nova-100: var(--nf-nova-taupe-100);
+  --nova-200: var(--nf-nova-taupe-200);
+  --nova-300: var(--nf-nova-taupe-300);
+  --nova-400: var(--nf-nova-taupe-400);
+  --nova-500: var(--nf-nova-taupe-500);
+  --nova-600: var(--nf-nova-taupe-600);
+  --nova-700: var(--nf-nova-taupe-700);
+  --nova-800: var(--nf-nova-taupe-800);
+  --nova-900: var(--nf-nova-taupe-900);
+  --nova-950: var(--nf-nova-taupe-950);
+}
+
+/* Dark scheme. */
+[data-theme='nova'],
+[data-theme='nova'].dark,
+[data-theme='nova'] .dark {
+  color-scheme: dark;
+
+  /* Surfaces and text. */
+  --background: var(--nova-950);
+  --foreground: var(--nova-50);
+
+  --card: var(--nova-900);
+  --card-foreground: var(--nova-50);
+
+  --popover: var(--nova-900);
+  --popover-foreground: var(--nova-50);
+
+  --muted: var(--nova-800);
+  --muted-foreground: var(--nova-400);
+
+  --faint-foreground: var(--nova-400);
+
+  /* Actions. */
+  --primary: var(--nova-200);
+  --primary-foreground: var(--nova-900);
+
+  --secondary: var(--nova-800);
+  --secondary-foreground: var(--nova-50);
+
+  --accent: var(--nova-800);
+  --accent-foreground: var(--nova-50);
+
+  --success: var(--nf-nova-green-400);
+  --success-foreground: var(--nova-950);
+
+  --warning: var(--nf-nova-amber-400);
+
+  --destructive: var(--nf-nova-red-400);
+  --destructive-foreground: var(--nova-950);
+
+  /* Lines and focus. */
+  --border: color-mix(in oklab, var(--nf-white) 10%, transparent);
+  --input: color-mix(in oklab, var(--nf-white) 15%, transparent);
+  --ring: var(--nova-500);
+
+  --rule: color-mix(in oklab, var(--nf-white) 10%, transparent);
+  --rule-strong: var(--nova-600);
+
+  /* Editorial: Nova has no accent hue, so the signal is its strongest grey. */
+  --signal: var(--nova-50);
+  --signal-soft: var(--nova-800);
+
+  --link: var(--nova-50);
+  --link-decoration: var(--nova-500);
+
+  --selection: var(--nova-200);
+  --selection-foreground: var(--nova-900);
+
+  --annotation: var(--nova-400);
+  --float-shadow: var(--nf-shadow-float-nova);
+
+  --scrim: color-mix(in oklab, var(--nf-black) 10%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nova-700);
+  --tone-ink-2: var(--nova-600);
+  --tone-ink-3: var(--nova-500);
+  --tone-ink-4: var(--nova-300);
+  --tone-ink-5: var(--nova-50);
+
+  --tone-signal-1: var(--nova-800);
+  --tone-signal-2: var(--nova-600);
+  --tone-signal-3: var(--nova-400);
+  --tone-signal-4: var(--nova-300);
+  --tone-signal-5: var(--nova-100);
+
+  /* Chrome, read only by `nova-chrome.css`. */
+  --hairline: color-mix(in oklab, var(--foreground) 10%, transparent);
+  --outline-face: color-mix(in oklab, var(--nf-white) 4.5%, transparent);
+  --outline-edge: var(--input);
+  --outline-hover: color-mix(in oklab, var(--nf-white) 7.5%, transparent);
+  --ghost-hover: color-mix(in oklab, var(--nova-800) 50%, transparent);
+  --success-ink: var(--success);
+  --success-soft: color-mix(in oklab, var(--success) 20%, transparent);
+  --success-soft-hover: color-mix(in oklab, var(--success) 30%, transparent);
+  --danger-ink: var(--destructive);
+  --danger-soft: color-mix(in oklab, var(--nf-nova-red-400) 20%, transparent);
+  --danger-soft-hover: color-mix(in oklab, var(--nf-nova-red-400) 30%, transparent);
+  --field: color-mix(in oklab, var(--nf-white) 4.5%, transparent);
+  --field-disabled: color-mix(in oklab, var(--nf-white) 12%, transparent);
+  --tab-face: color-mix(in oklab, var(--nf-white) 4.5%, transparent);
+  --tab-edge: var(--input);
+  --switch-off: color-mix(in oklab, var(--nf-white) 12%, transparent);
+  --switch-thumb-off: var(--foreground);
+}
+
+/* Paper scheme. */
+[data-theme='nova'].paper,
+[data-theme='nova'] .paper {
+  color-scheme: light;
+
+  /* Surfaces and text. */
+  --background: var(--nf-white);
+  --foreground: var(--nova-950);
+
+  --card: var(--nf-white);
+  --card-foreground: var(--nova-950);
+
+  --popover: var(--nf-white);
+  --popover-foreground: var(--nova-950);
+
+  --muted: var(--nova-100);
+  --muted-foreground: var(--nova-500);
+
+  --faint-foreground: var(--nova-500);
+
+  /* Actions. */
+  --primary: var(--nova-900);
+  --primary-foreground: var(--nova-50);
+
+  --secondary: var(--nova-100);
+  --secondary-foreground: var(--nova-900);
+
+  --accent: var(--nova-100);
+  --accent-foreground: var(--nova-900);
+
+  --success: var(--nf-nova-green-700);
+  --success-foreground: var(--nf-white);
+
+  --warning: var(--nf-nova-amber-700);
+
+  --destructive: var(--nf-nova-red-600);
+  --destructive-foreground: var(--nf-white);
+
+  /* Lines and focus. */
+  --border: var(--nova-200);
+  --input: var(--nova-200);
+  --ring: var(--nova-400);
+
+  --rule: var(--nova-200);
+  --rule-strong: var(--nova-300);
+
+  /* Editorial: Nova has no accent hue, so the signal is its strongest grey. */
+  --signal: var(--nova-950);
+  --signal-soft: var(--nova-100);
+
+  --link: var(--nova-950);
+  --link-decoration: var(--nova-400);
+
+  --selection: var(--nova-900);
+  --selection-foreground: var(--nova-50);
+
+  --annotation: var(--nova-500);
+  --float-shadow: var(--nf-shadow-float-nova);
+
+  --scrim: color-mix(in oklab, var(--nf-black) 10%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nova-200);
+  --tone-ink-2: var(--nova-300);
+  --tone-ink-3: var(--nova-500);
+  --tone-ink-4: var(--nova-800);
+  --tone-ink-5: var(--nova-950);
+
+  --tone-signal-1: var(--nova-200);
+  --tone-signal-2: var(--nova-400);
+  --tone-signal-3: var(--nova-500);
+  --tone-signal-4: var(--nova-700);
+  --tone-signal-5: var(--nova-900);
+
+  /* Chrome, read only by `nova-chrome.css`. */
+  --hairline: color-mix(in oklab, var(--foreground) 10%, transparent);
+  --outline-face: var(--nf-white);
+  --outline-edge: var(--border);
+  --outline-hover: var(--nova-100);
+  --ghost-hover: var(--nova-100);
+  --success-ink: color-mix(in oklab, var(--success) 75%, var(--foreground));
+  --success-soft: color-mix(in oklab, var(--success) 10%, transparent);
+  --success-soft-hover: color-mix(in oklab, var(--success) 20%, transparent);
+  --danger-ink: color-mix(in oklab, var(--destructive) 75%, var(--foreground));
+  --danger-soft: color-mix(in oklab, var(--nf-nova-red-600) 10%, transparent);
+  --danger-soft-hover: color-mix(in oklab, var(--nf-nova-red-600) 20%, transparent);
+  --field: transparent;
+  --field-disabled: color-mix(in oklab, var(--nova-200) 50%, transparent);
+  --tab-face: var(--nf-white);
+  --tab-edge: transparent;
+  --switch-off: var(--input);
+  --switch-thumb-off: var(--background);
+}

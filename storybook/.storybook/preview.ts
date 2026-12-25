@@ -2,7 +2,7 @@ import './preview.css';
 
 import type { Decorator, Preview } from '@storybook/vue3-vite';
 
-import { accentFor } from './accents';
+import { accentFor, themeFor, themes } from '@north-foundry/web-ui/themes';
 
 /**
  * Backgrounds offered in the toolbar, one per colour scheme of the theme. Both paint the canvas
@@ -46,7 +46,7 @@ const withTheme: Decorator = (story, context) => {
  * The menu itself is in `manager.ts`, since it changes with the theme.
  */
 const withAccent: Decorator = (story, context) => {
-  const accent = accentFor(context.globals.theme, context.globals.accent);
+  const accent = accentFor(themeFor(context.globals.theme), context.globals.accent)?.value;
   const root = document.documentElement;
   if (accent) {
     root.dataset.accent = accent;
@@ -54,6 +54,20 @@ const withAccent: Decorator = (story, context) => {
     delete root.dataset.accent;
   }
   return story();
+};
+
+/** What each theme follows, beside its name in the toolbar. */
+const origins: Record<string, string> = {
+  nova: 'after shadcn-vue',
+  'pocket-89': '4 tones',
+  system: 'after system.css',
+  'windows-98': 'after 98.css',
+  'windows-xp': 'after XP.css',
+  'windows-vista': 'after 7.css',
+  'windows-7': 'after 7.css',
+  'windows-8-1': 'after Aero2',
+  'windows-phone': 'Metro',
+  kitt: '1982',
 };
 
 /** Global settings shared by every story: marks are small, so they read better centred. */
@@ -65,19 +79,7 @@ const preview: Preview = {
       toolbar: {
         title: 'Theme',
         icon: 'paintbrush',
-        items: [
-          { value: 'north-foundry', title: 'North Foundry' },
-          { value: 'pocket-89', title: 'Pocket 89', right: '4 tones' },
-          { value: 'system', title: 'System', right: 'after system.css' },
-          { value: 'windows-98', title: 'Windows 98', right: 'after 98.css' },
-          { value: 'windows-xp', title: 'Windows XP', right: 'after XP.css' },
-          { value: 'windows-vista', title: 'Windows Vista', right: 'after 7.css' },
-          { value: 'windows-7', title: 'Windows 7', right: 'after 7.css' },
-          { value: 'windows-8-1', title: 'Windows 8.1', right: 'after Aero2' },
-          { value: 'windows-phone', title: 'Windows Phone', right: 'Metro' },
-          { value: 'minidisc', title: 'MiniDisc' },
-          { value: 'kitt', title: 'KITT', right: '1982' },
-        ],
+        items: themes.map(({ value, name }) => ({ value, title: name, right: origins[value] })),
         dynamicTitle: true,
       },
     },

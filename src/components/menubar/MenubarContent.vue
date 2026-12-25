@@ -8,6 +8,7 @@ import type { MenubarContentEmits, MenubarContentProps } from 'reka-ui';
 import { MenubarContent, MenubarPortal, useForwardPropsEmits } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 
+import { useExposedLayer } from '../../lib/layer';
 import { cn } from '../../lib/utils';
 import { menubarContentClasses } from './MenubarContent';
 import { useMenubarScheme } from './useMenubarScheme';
@@ -31,11 +32,12 @@ const delegatedProps = reactiveOmit(props, 'class');
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 const scheme = useMenubarScheme();
+const layer = useExposedLayer();
 </script>
 
 <template>
   <MenubarPortal>
-    <div :class="scheme" class="contents">
+    <div ref="layer" :class="scheme" class="contents">
       <MenubarContent
         data-slot="menubar-content"
         v-bind="{ ...$attrs, ...forwarded }"
