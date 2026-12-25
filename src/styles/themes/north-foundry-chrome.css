@@ -1,7 +1,7 @@
 /*
  * North Foundry chrome: how the default theme shapes the components whose utilities are not enough.
- * It covers the dialog, the alert dialog and the sidebar only; every other component is drawn by its
- * utilities.
+ * It covers the dialog, the alert dialog, the sidebar and the tree's lines only; every other
+ * component is drawn by its utilities.
  *
  * The rules are unlayered, so they win over those utilities, and apply only without `data-theme`, so
  * they never reach another theme.
@@ -197,4 +197,53 @@
   inset-inline-start: calc(-0.625rem - 1px);
   width: 1px;
   background: var(--signal);
+}
+
+/*
+ * Trees: a thin line drops from an open branch and turns in to each of its children. The pieces
+ * bridge the gaps between rows and columns, and stop just short of the chevron or the content.
+ */
+:root:not([data-theme]) :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+  --tree-line: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline-start: calc(50% - 0.5px);
+    pointer-events: none;
+  }
+}
+
+/* An ancestor's line runs through the row, as does the row's own while siblings follow. */
+:root:not([data-theme]) [data-slot='tree-view-guide']:is([data-guide='line'], [data-guide='tee'])::before {
+  content: '';
+  inset-block: 0 -1px;
+  width: 1px;
+  background: var(--tree-line);
+}
+
+/* The turn towards the row: past the empty toggle column on a leaf, up to the chevron on a branch. */
+:root:not([data-theme]) [data-slot='tree-view-guide']:is([data-guide='tee'], [data-guide='elbow'])::after {
+  content: '';
+  inset-block: 0 50%;
+  width: 2.125rem;
+  border-block-end: 1px solid var(--tree-line);
+}
+
+:root:not([data-theme]) [data-slot='tree-view-guide'][data-guide='elbow']::after {
+  border-inline-start: 1px solid var(--tree-line);
+  border-end-start-radius: var(--radius);
+}
+
+:root:not([data-theme]) [data-slot='tree-view-guide']:has(+ [data-branch])::after {
+  width: 0.875rem;
+}
+
+/* An open branch starts the line under its chevron. */
+:root:not([data-theme]) [data-expanded] > [data-slot='tree-view-toggle'][data-lines]::before {
+  content: '';
+  inset-block: calc(50% + 0.5rem) -1px;
+  width: 1px;
+  background: var(--tree-line);
 }

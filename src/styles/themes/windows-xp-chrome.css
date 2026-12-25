@@ -777,7 +777,7 @@
  */
 [data-theme='windows-xp']
   [data-slot='tree-view-item']:not([data-indent='1'])
-  [data-slot='tree-view-toggle']::before {
+  [data-slot='tree-view-toggle'][data-lines]::before {
   content: '';
   top: 50%;
   right: 0;
@@ -788,14 +788,14 @@
 
 [data-theme='windows-xp']
   [data-slot='tree-view-item']:not([data-indent='1'])
-  [data-slot='tree-view-toggle'][data-branch]::before {
+  [data-slot='tree-view-toggle'][data-lines][data-branch]::before {
   right: 50%;
 }
 
 /* An open branch drops a line from its box to its first child. */
 [data-theme='windows-xp']
   [data-slot='tree-view-item'][data-expanded]
-  [data-slot='tree-view-toggle']::after {
+  [data-slot='tree-view-toggle'][data-lines]::after {
   content: '';
   top: 50%;
   bottom: 0;

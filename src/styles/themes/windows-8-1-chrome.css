@@ -521,6 +521,50 @@
   }
 }
 
+/*
+ * The tree's lines are thin and solid, as flat as the rest. They bridge the edge of each row.
+ */
+[data-theme='windows-8-1'] :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+  --tree-line: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline-start: calc(50% - 0.5px);
+    pointer-events: none;
+  }
+
+  &:is([data-guide='line'], [data-guide='tee'])::before {
+    content: '';
+    inset-block: -1px -1px;
+    width: 1px;
+    background: var(--tree-line);
+  }
+
+  &:is([data-guide='tee'], [data-guide='elbow'])::after {
+    content: '';
+    inset-block: -1px calc(50% - 0.5px);
+    width: 2.125rem;
+    border-block-end: 1px solid var(--tree-line);
+  }
+
+  &[data-guide='elbow']::after {
+    border-inline-start: 1px solid var(--tree-line);
+  }
+
+  &:has(+ [data-branch])::after {
+    width: 0.875rem;
+  }
+
+  [data-expanded] > &[data-lines]::before {
+    content: '';
+    inset-block: calc(50% + 6px) -1px;
+    width: 1px;
+    background: var(--tree-line);
+  }
+}
+
 /* Check boxes and radio buttons, after Aero2: thirteen pixels, flat, with a plain dark mark. */
 [data-theme='windows-8-1'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
   width: 13px;

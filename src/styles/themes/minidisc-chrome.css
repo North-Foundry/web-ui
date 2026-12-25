@@ -1633,8 +1633,48 @@
   }
 }
 
-[data-theme='minidisc'] [data-slot='tree-view-guide'] {
-  border-color: var(--lcd-unlit);
+/*
+ * The tree's lines are thin strokes of the LCD, square at the turns, and invert with a selected row.
+ */
+[data-theme='minidisc'] :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+  --tree-line: var(--muted-foreground);
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline-start: calc(50% - 0.5px);
+    pointer-events: none;
+  }
+
+  &:is([data-guide='line'], [data-guide='tee'])::before {
+    content: '';
+    inset-block: 0 -1px;
+    width: 1px;
+    background: var(--tree-line);
+  }
+
+  &:is([data-guide='tee'], [data-guide='elbow'])::after {
+    content: '';
+    inset-block: 0 calc(50% - 0.5px);
+    width: 2.125rem;
+    border-block-end: 1px solid var(--tree-line);
+  }
+
+  &[data-guide='elbow']::after {
+    border-inline-start: 1px solid var(--tree-line);
+  }
+
+  &:has(+ [data-branch])::after {
+    width: 0.875rem;
+  }
+
+  [data-expanded] > &[data-lines]::before {
+    content: '';
+    inset-block: calc(50% + 0.5rem) -1px;
+    width: 1px;
+    background: var(--tree-line);
+  }
 }
 
 /*

@@ -128,7 +128,8 @@ follows an empty line unless it opens the block.
   `[data-theme='<name>']`, usually set on `<html>`, and defines the same token set in the same two
   schemes; each of its selectors carries the attribute so it outranks the default.
 - `themes/north-foundry-chrome.css` holds the few shapes of the default theme that a component's
-  utilities cannot give without reaching the other themes: today the dialog, the alert dialog and the sidebar.
+  utilities cannot give without reaching the other themes: today the dialog, the alert dialog, the
+  sidebar and the tree's lines.
   Each of its selectors starts with `:root:not([data-theme])`. It is unlayered like every chrome, so
   it leaves alone what a caller sets with a class, such as a dialog's width.
 - `themes/windows-xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,

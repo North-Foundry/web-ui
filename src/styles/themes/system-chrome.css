@@ -725,6 +725,50 @@
 }
 
 /*
+ * The tree's lines are one solid pixel of the ink, as the frames around them.
+ */
+[data-theme='system'] :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+  --tree-line: var(--foreground);
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline-start: calc(50% - 0.5px);
+    pointer-events: none;
+  }
+
+  &:is([data-guide='line'], [data-guide='tee'])::before {
+    content: '';
+    inset-block: 0 0;
+    width: 1px;
+    background: var(--tree-line);
+  }
+
+  &:is([data-guide='tee'], [data-guide='elbow'])::after {
+    content: '';
+    inset-block: 0 calc(50% - 0.5px);
+    width: 2.125rem;
+    border-block-end: 1px solid var(--tree-line);
+  }
+
+  &[data-guide='elbow']::after {
+    border-inline-start: 1px solid var(--tree-line);
+  }
+
+  &:has(+ [data-branch])::after {
+    width: 0.875rem;
+  }
+
+  [data-expanded] > &[data-lines]::before {
+    content: '';
+    inset-block: calc(50% + 6px) 0;
+    width: 1px;
+    background: var(--tree-line);
+  }
+}
+
+/*
  * Accordions are rows of a framed list, opened by the triangle of the Mac's lists: it points at the
  * heading, and down at the section once open. A pressed heading inverts.
  */

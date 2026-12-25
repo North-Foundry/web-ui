@@ -621,6 +621,50 @@
 }
 
 /*
+ * The tree's lines are flat two-pixel strokes with square turns, in the row's secondary colour.
+ */
+[data-theme='windows-phone'] :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+  --tree-line: color-mix(in srgb, var(--muted-foreground) 60%, transparent);
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline-start: calc(50% - 1px);
+    pointer-events: none;
+  }
+
+  &:is([data-guide='line'], [data-guide='tee'])::before {
+    content: '';
+    inset-block: 0 -1px;
+    width: 2px;
+    background: var(--tree-line);
+  }
+
+  &:is([data-guide='tee'], [data-guide='elbow'])::after {
+    content: '';
+    inset-block: 0 calc(50% - 1px);
+    width: 2.125rem;
+    border-block-end: 2px solid var(--tree-line);
+  }
+
+  &[data-guide='elbow']::after {
+    border-inline-start: 2px solid var(--tree-line);
+  }
+
+  &:has(+ [data-branch])::after {
+    width: 0.875rem;
+  }
+
+  [data-expanded] > &[data-lines]::before {
+    content: '';
+    inset-block: calc(50% + 0.5rem) -1px;
+    width: 2px;
+    background: var(--tree-line);
+  }
+}
+
+/*
  * Accordions, after the phone's expander: large light headings with nothing around them, and the
  * open section hangs from a vertical line. Pressed, a heading takes the accent.
  */

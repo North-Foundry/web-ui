@@ -1,11 +1,13 @@
 <script setup lang="ts" generic="T extends Record<string, any>">
 /**
  * An accessible tree of nested items, on Reka UI's tree: arrow keys move and open branches, Enter
- * and Space select, and a click selects a row and opens or closes its branch.
+ * and Space select, and a click selects a row and opens or closes its branch. With `multiple`, a click
+ * on the chevron only opens or closes the branch and one elsewhere on the row only selects, since
+ * looking inside a branch must not change what is chosen.
  *
  * Every row carries its indent columns as `tree-view-guide` cells, each told by `data-guide` which
- * connector it would draw, so a theme can add the dotted lines of a classic tree without changing
- * the markup. The default theme only indents with them.
+ * connector it draws, so each theme has lines of its own without changing the markup.
+ * `:lines="false"` turns them off in every theme: the columns go blank and only indent.
  *
  * The large size is for trees people work in rather than browse: each row has room for a
  * description and for controls, such as one that adds a child.
@@ -30,7 +32,7 @@ import {
   treeViewToggleClasses,
 } from './TreeView';
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   /** The root items. */
   items: T[];
   /** A stable, unique key per item; expanded branches are tracked by it. */
@@ -59,10 +61,12 @@ const props = defineProps<{
   size?: 'default' | 'lg';
   /** The second line of a large row. */
   getDescription?: (item: T) => string | undefined;
+  /** Joins the rows with connector lines, drawn in the theme's own style. */
+  lines?: boolean;
   /** Disables the whole tree. */
   disabled?: boolean;
   class?: HTMLAttributes['class'];
-}>();
+}>(), { lines: true });
 
 const emits = defineEmits<{
   'update:modelValue': [value: T | T[]];
@@ -82,7 +86,7 @@ defineSlots<{
   actions?: (props: { item: T; isSelected: boolean }) => unknown;
 }>();
 
-const delegatedProps = reactiveOmit(props, 'class', 'getLabel', 'getDescription', 'size');
+const delegatedProps = reactiveOmit(props, 'class', 'getLabel', 'getDescription', 'size', 'lines');
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 /**
@@ -93,6 +97,21 @@ function labelOf(item: T): string {
     return props.getLabel(item);
   }
   return String(item.label ?? item.title ?? item.name ?? props.getKey(item));
+}
+
+/**
+ * Cancels the half of a click that is not meant in a tree with several choices: opening the branch
+ * when the row was clicked, selecting the row when its chevron was. Keys do one thing already.
+ */
+function keepApart(action: 'select' | 'toggle', event: CustomEvent<{ originalEvent: Event }>): void {
+  const click = event.detail.originalEvent;
+  if (!props.multiple || click.type !== 'click') {
+    return;
+  }
+  const onChevron = (click.target as Element).closest('[data-slot=tree-view-toggle][data-branch]') !== null;
+  if (onChevron !== (action === 'toggle')) {
+    event.preventDefault();
+  }
 }
 </script>
 
@@ -113,12 +132,14 @@ function labelOf(item: T): string {
       data-slot="tree-view-item"
       :data-size="size ?? 'default'"
       :class="treeViewItemClasses"
+      @select="keepApart('select', $event)"
+      @toggle="keepApart('toggle', $event)"
     >
       <span
         v-for="(guide, column) in row.guides"
         :key="column"
         data-slot="tree-view-guide"
-        :data-guide="guide"
+        :data-guide="lines ? guide : 'blank'"
         aria-hidden="true"
         :class="treeViewGuideClasses"
       />
@@ -126,6 +147,7 @@ function labelOf(item: T): string {
       <span
         data-slot="tree-view-toggle"
         :data-branch="row.item.hasChildren ? '' : undefined"
+        :data-lines="lines ? '' : undefined"
         aria-hidden="true"
         :class="treeViewToggleClasses"
       >

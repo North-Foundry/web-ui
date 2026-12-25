@@ -1,9 +1,8 @@
 /**
- * What an indent column draws in front of a row. Themes without connector lines leave every column
- * blank; they only indent.
+ * What an indent column draws in front of a row, in the style of each theme.
  *
  * - `line`: a vertical line, because an ancestor further left still has siblings below.
- * - `blank`: nothing, because that ancestor was the last of its siblings.
+ * - `blank`: nothing, because that ancestor was the last of its siblings or the tree has no lines.
  * - `tee`: the row's own connector, with more siblings below it.
  * - `elbow`: the row's own connector, as the last of its siblings.
  */
@@ -89,6 +88,7 @@ export const treeViewItemClasses = `
   flex
   items-center
   gap-1.5
+  shrink-0
 
   h-control-sm
   pr-2
@@ -119,7 +119,7 @@ export const treeViewItemClasses = `
 `;
 
 /**
- * An indent column. It only takes room here; a theme with connector lines draws them in it.
+ * An indent column. It only takes room here; each theme's chrome draws the connector line in it.
  */
 export const treeViewGuideClasses = `
   self-stretch

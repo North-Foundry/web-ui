@@ -507,6 +507,50 @@
   }
 }
 
+/*
+ * The tree's lines are two pixels thick, as every edge of the theme, and invert with a selected row.
+ */
+[data-theme='pocket-89'] :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+  --tree-line: var(--muted-foreground);
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline-start: calc(50% - 1px);
+    pointer-events: none;
+  }
+
+  &:is([data-guide='line'], [data-guide='tee'])::before {
+    content: '';
+    inset-block: 0 0;
+    width: 2px;
+    background: var(--tree-line);
+  }
+
+  &:is([data-guide='tee'], [data-guide='elbow'])::after {
+    content: '';
+    inset-block: 0 calc(50% - 1px);
+    width: 2.125rem;
+    border-block-end: 2px solid var(--tree-line);
+  }
+
+  &[data-guide='elbow']::after {
+    border-inline-start: 2px solid var(--tree-line);
+  }
+
+  &:has(+ [data-branch])::after {
+    width: 0.875rem;
+  }
+
+  [data-expanded] > &[data-lines]::before {
+    content: '';
+    inset-block: calc(50% + 9px) 0;
+    width: 2px;
+    background: var(--tree-line);
+  }
+}
+
 /* Check boxes are nine pixels square with a tick; radio buttons are larger, round, with a dot. */
 [data-theme='pocket-89'] [data-slot='checkbox'] {
   width: 18px;

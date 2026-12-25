@@ -79,6 +79,7 @@ const opened = ['app', 'app/api', 'app/api/hello', 'components', 'components/ui'
 interface TreeViewStoryArgs {
   multiple: boolean;
   propagateSelect: boolean;
+  lines: boolean;
   disabled: boolean;
 }
 
@@ -91,11 +92,13 @@ const meta = {
   args: {
     multiple: false,
     propagateSelect: false,
+    lines: true,
     disabled: false,
   },
   argTypes: {
     multiple: { control: 'boolean' },
     propagateSelect: { control: 'boolean' },
+    lines: { control: 'boolean' },
     disabled: { control: 'boolean' },
   },
   /**
@@ -130,6 +133,7 @@ const meta = {
           :get-key="getKey"
           :multiple="args.multiple"
           :propagate-select="args.propagateSelect"
+          :lines="args.lines"
           :disabled="args.disabled"
         />
         <p class="text-sm text-muted-foreground">Selected: {{ summary() }}</p>
@@ -180,6 +184,38 @@ export const Overview: Story = {
             :default-value="layout"
           />
         </section>
+      </div>
+    `,
+  }),
+};
+
+/** The same tree with its connector lines, as by default, and without them. */
+export const Lines: Story = {
+  parameters: { controls: { disable: true } },
+  /**
+   * Puts both trees side by side.
+   */
+  render: () => ({
+    components: { TreeView },
+    /**
+     * Exposes the sample data to the template.
+     */
+    setup() {
+      return { files, getKey, opened };
+    },
+    template: `
+      <div class="flex flex-wrap gap-6">
+        <div v-for="lines in [true, false]" :key="String(lines)" class="flex w-72 flex-col gap-2">
+          <p class="text-sm text-muted-foreground">{{ lines ? 'With lines' : 'Without lines' }}</p>
+          <TreeView
+            :aria-label="lines ? 'Files with lines' : 'Files without lines'"
+            class="rounded border border-border bg-card"
+            :items="files"
+            :get-key="getKey"
+            :default-expanded="opened"
+            :lines="lines"
+          />
+        </div>
       </div>
     `,
   }),
