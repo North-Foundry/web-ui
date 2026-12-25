@@ -106,6 +106,9 @@ application stylesheet.
 - Names stay out of Tailwind's theme namespaces (`--color-*`, `--font-*`, `--text-*`,
   `--shadow-*`, `--radius-*`, ...) so the bridge can map them without collisions. That is why the
   theme uses `--font-family-sans` and `--float-shadow`.
+- `--radius` is the one corner a theme sets. `rounded` reads it, and `rounded-xs` to `rounded-4xl`
+  are shares of it (`sm` half, `md` the same, `lg` double), so a square theme squares them all. Use
+  `rounded` by default, a step only where a part must differ, and `rounded-full` for circles.
 - `--tone-ink-1…5` and `--tone-signal-1…5` are ordered ramps for generative artwork, running from
   the step nearest the ground to the one in strongest contrast with it on either scheme.
 

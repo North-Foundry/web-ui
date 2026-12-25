@@ -26,6 +26,14 @@
 /* Viewports too low to stack a tall panel, such as a phone on its side. */
 @custom-variant short (@media (height < 30rem));
 
+/*
+ * `rounded` reads the theme's radius. `reference` keeps Tailwind from declaring `--radius` itself,
+ * which would point the variable at itself.
+ */
+@theme inline reference {
+  --radius: var(--radius);
+}
+
 @theme inline {
   --animate-progress-indeterminate: progress-indeterminate 1.5s ease-in-out infinite;
 
@@ -186,8 +194,18 @@
   --tracking-snug: var(--nf-tracking-snug);
   --tracking-label: var(--nf-tracking-label);
 
-  --radius-sm: var(--nf-radius-sm);
+  /*
+   * Every corner derives from the theme's `--radius`: `rounded` is that radius, the named steps are
+   * smaller or larger shares of it, and a square theme squares them all.
+   */
+  --radius-xs: calc(var(--radius) * 0.5);
+  --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 2);
+  --radius-xl: calc(var(--radius) * 3);
+  --radius-2xl: calc(var(--radius) * 4);
+  --radius-3xl: calc(var(--radius) * 6);
+  --radius-4xl: calc(var(--radius) * 8);
 
   --shadow-float: var(--float-shadow);
 
