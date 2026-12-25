@@ -6,6 +6,8 @@ import vue from '@vitejs/plugin-vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 
+import { alertDialogContentClasses } from '../../src/components/alert-dialog/AlertDialogContent';
+
 type DialogModule = typeof import('../../src/components/dialog/index.ts');
 type ButtonModule = typeof import('../../src/components/button/index.ts');
 
@@ -78,6 +80,15 @@ test('the body starts at the line of underlined tabs placed before it', async ()
   // As much as the dialog's gap goes from between the two to inside the part that scrolls.
   assert.match(html, new RegExp(`${afterTabs}:-mt-4\\b`));
   assert.match(html, new RegExp(`${afterTabs}:pt-4\\b`));
+});
+
+test('the small dialog is as wide as an alert dialog', () => {
+  const width = /sm:max-w-\S+/;
+
+  assert.equal(
+    width.exec(dialog.dialogContentVariants({ size: 'sm' }))?.[0],
+    width.exec(alertDialogContentClasses)?.[0],
+  );
 });
 
 test('each size has a width of its own and the default is the one without a size', () => {

@@ -2,7 +2,7 @@ import { type VariantProps, cva } from 'class-variance-authority';
 
 /**
  * Returns the dialog's own classes on top of the surface it shares with the alert dialog: its width
- * and its height.
+ * and its height. `sm` is as wide as an alert dialog, so every confirmation has the same width.
  *
  * With a `DialogBody` the panel is never taller than a comfortable window, nor than the screen, and
  * the body scrolls. `fullHeight` makes it as tall as the screen whatever it holds, less a margin
@@ -16,7 +16,7 @@ export const dialogContentVariants = cva(
   {
     variants: {
       size: {
-        sm: 'sm:max-w-sm',
+        sm: 'sm:max-w-lg',
         default: 'sm:max-w-[min(100%-2rem,40rem)]',
         lg: 'sm:max-w-[min(100%-2rem,50rem)]',
         xl: 'sm:max-w-[min(100%-2rem,71.25rem)]',
