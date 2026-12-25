@@ -270,6 +270,11 @@ export function startDrag(event: PointerEvent, options: DragOptions): (() => voi
     if (move.pointerId !== event.pointerId) {
       return;
     }
+    // The release went unnoticed, for example outside the window.
+    if ((move.buttons & 1) === 0) {
+      cancel();
+      return;
+    }
     const horizontal = move.clientX - event.clientX;
     const vertical = move.clientY - event.clientY;
     if (!replica) {

@@ -76,8 +76,8 @@ const createEvent = (type: string, fields: object) =>
 /**
  * Sends a pointer event to the page at a point.
  */
-const point = (type: string, clientX: number, clientY: number) =>
-  page.dispatchEvent(createEvent(type, { clientX, clientY }));
+const point = (type: string, clientX: number, clientY: number, buttons = 1) =>
+  page.dispatchEvent(createEvent(type, { clientX, clientY, buttons }));
 
 /**
  * Presses on a source that accepts only the destination named "folder".
@@ -173,6 +173,18 @@ describe('dragging', () => {
       expect(drop).not.toHaveBeenCalled();
       expect(appended.at(-1)!.animations).toHaveLength(1);
     }
+  });
+
+  it('returns to the source when the release went unnoticed', () => {
+    const { drop } = press();
+    hover('folder');
+    point('pointermove', 260, 90);
+    point('pointermove', 270, 95, 0);
+    expect(appended[0]!.animations).toHaveLength(1);
+    expect(underPointer!.attributes.has('data-drop-over')).toBe(false);
+
+    point('pointerup', 270, 95);
+    expect(drop).not.toHaveBeenCalled();
   });
 
   it('leaves alone other buttons, touch, and a press an inner block already follows', () => {
