@@ -12,8 +12,8 @@
  * each one outranks its North Foundry counterpart and the scheme classes nest as they do there.
  *
  * Besides the shared contract, control scale included, it adds chrome tokens (`--plastic-*`,
- * `--glass-*`, `--lamp-*`, `--readout-font`) that only `kitt-chrome.css` reads. This file only
- * refers to primitives.
+ * `--glass-*`, `--lamp-*`) that only `kitt-chrome.css` reads. This file only refers to
+ * primitives.
  */
 
 /* Shared by both schemes. */
@@ -36,7 +36,7 @@
   --font-family-mono: var(--nf-font-mono);
   --font-family-serif: var(--nf-font-serif);
   --font-family-hand: var(--nf-font-hand);
-  --readout-font: var(--nf-font-segment);
+  --font-family-segment: var(--nf-font-segment);
 }
 
 /* The lamps, the displays and what follows from them, the same in both schemes. */

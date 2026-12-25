@@ -40,8 +40,8 @@ function matchCountry(country: Country, query: string): boolean {
             {{ selected ? 'Current · ' : '' }}{{ option.region }}
           </span>
         </span>
-        <span v-if="highlighted && !selected" class="mono text-xs text-muted-foreground">Enter ↵</span>
-        <span v-else class="mono text-xs text-muted-foreground">{{ option.dial }}</span>
+        <span v-if="highlighted && !selected" class="font-mono text-xs text-muted-foreground">Enter ↵</span>
+        <span v-else class="font-mono text-xs text-muted-foreground">{{ option.dial }}</span>
       </template>
     </Combobox>
   </div>

@@ -216,7 +216,7 @@ const meta = {
             </DialogFooter>
           </DialogContent>
         </Dialog>
-        <p class="mono text-caption text-muted-foreground">saved: {{ saved }}</p>
+        <p class="font-mono text-caption text-muted-foreground">saved: {{ saved }}</p>
       </div>
     `,
   }),

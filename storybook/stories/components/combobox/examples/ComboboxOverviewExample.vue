@@ -26,7 +26,7 @@ function isUnavailable(material: string): boolean {
       <p class="label">.{{ scheme }}</p>
 
       <div class="flex flex-col gap-3">
-        <p class="mono text-caption text-muted-foreground">sizes</p>
+        <p class="font-mono text-caption text-muted-foreground">sizes</p>
         <div class="flex flex-wrap items-center gap-3">
           <Combobox
             v-for="size in ['default', 'sm']"
@@ -40,12 +40,12 @@ function isUnavailable(material: string): boolean {
       </div>
 
       <div class="flex flex-col gap-3">
-        <p class="mono text-caption text-muted-foreground">disabled option</p>
+        <p class="font-mono text-caption text-muted-foreground">disabled option</p>
         <Combobox :options="materials" :option-disabled="isUnavailable" placeholder="Choose a material" class="w-56" />
       </div>
 
       <div class="flex flex-col gap-3">
-        <p class="mono text-caption text-muted-foreground">invalid, disabled</p>
+        <p class="font-mono text-caption text-muted-foreground">invalid, disabled</p>
         <div class="flex flex-wrap items-center gap-3">
           <Combobox :options="countries" option-label="name" option-key="code" placeholder="Required" aria-invalid="true" class="w-44" />
           <Combobox :options="countries" option-label="name" option-key="code" placeholder="Disabled" disabled class="w-44" />

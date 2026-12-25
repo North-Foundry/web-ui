@@ -40,7 +40,7 @@ const value = ref<Country | null>(null);
         :aria-invalid="props.invalid || undefined"
         class="w-full"
       />
-      <p class="mono text-caption text-muted-foreground">value: {{ value?.code ?? 'null' }}</p>
+      <p class="font-mono text-caption text-muted-foreground">value: {{ value?.code ?? 'null' }}</p>
     </div>
   </div>
 </template>

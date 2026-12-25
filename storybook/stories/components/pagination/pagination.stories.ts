@@ -70,7 +70,7 @@ export const Overview: Story = {
           :class="scheme"
           class="flex flex-col items-start gap-8 bg-background p-10 text-foreground"
         >
-          <p class="mono text-caption text-muted-foreground">.{{ scheme }}</p>
+          <p class="font-mono text-caption text-muted-foreground">.{{ scheme }}</p>
           ${examples}
         </section>
       </div>

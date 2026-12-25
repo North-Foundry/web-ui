@@ -1971,7 +1971,7 @@
 [data-theme='minidisc'] [data-segment] {
   position: relative;
   display: inline-block;
-  font-family: var(--lcd-segment-font);
+  font-family: var(--font-family-segment);
   font-variant-numeric: tabular-nums;
   line-height: 1;
   letter-spacing: 0.04em;

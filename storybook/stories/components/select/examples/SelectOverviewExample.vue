@@ -24,7 +24,7 @@ import { materials, zones } from './data';
       <p class="label">.{{ scheme }}</p>
 
       <div class="flex flex-col gap-3">
-        <p class="mono text-caption text-muted-foreground">sizes</p>
+        <p class="font-mono text-caption text-muted-foreground">sizes</p>
         <div class="flex flex-wrap items-center gap-3">
           <Select v-for="size in ['default', 'sm']" :key="size" default-value="Cobalt">
             <SelectTrigger :size="size" class="w-44">
@@ -40,7 +40,7 @@ import { materials, zones } from './data';
       </div>
 
       <div class="flex flex-col gap-3">
-        <p class="mono text-caption text-muted-foreground">groups, disabled item</p>
+        <p class="font-mono text-caption text-muted-foreground">groups, disabled item</p>
         <Select>
           <SelectTrigger class="w-56">
             <SelectValue placeholder="Choose a finish" />
@@ -63,7 +63,7 @@ import { materials, zones } from './data';
       </div>
 
       <div class="flex flex-col gap-3">
-        <p class="mono text-caption text-muted-foreground">long list</p>
+        <p class="font-mono text-caption text-muted-foreground">long list</p>
         <Select default-value="UTC+1">
           <SelectTrigger class="w-56">
             <SelectValue />
@@ -75,7 +75,7 @@ import { materials, zones } from './data';
       </div>
 
       <div class="flex flex-col gap-3">
-        <p class="mono text-caption text-muted-foreground">invalid, disabled</p>
+        <p class="font-mono text-caption text-muted-foreground">invalid, disabled</p>
         <div class="flex flex-wrap items-center gap-3">
           <Select>
             <SelectTrigger aria-invalid="true" class="w-44">

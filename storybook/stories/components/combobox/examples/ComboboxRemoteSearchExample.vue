@@ -64,8 +64,8 @@ const selected = computed(() => (value.value ? `${value.value.name} <${value.val
           </span>
         </template>
       </Combobox>
-      <p class="mono text-caption text-muted-foreground">value: {{ selected }}</p>
-      <p class="mono text-caption text-muted-foreground">
+      <p class="font-mono text-caption text-muted-foreground">value: {{ selected }}</p>
+      <p class="font-mono text-caption text-muted-foreground">
         requests: {{ log.sent }} · aborted: {{ log.aborted }} · last: “{{ log.last }}”
       </p>
     </div>

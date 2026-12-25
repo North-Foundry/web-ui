@@ -151,11 +151,18 @@
   --color-tone-signal-5: var(--tone-signal-5);
 
   /*
-   * Font families are applied with the `sans`, `mono`, `serif` and `hand` utilities, so the
-   * `font-*` family utilities are removed. Font weights survive the reset. Preflight's defaults
-   * still need the families.
+   * Font families: `font-sans` for the interface, `font-mono` for code and data, `font-serif` for
+   * editorial display text, `font-hand` for annotations. The theme chooses the face behind each.
+   * A face that only some themes have is named after itself, as `font-segment` is; elsewhere its
+   * class leaves the inherited font alone.
    */
   --font-*: initial;
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+  --font-serif: var(--font-family-serif);
+  --font-hand: var(--font-family-hand);
+  --font-segment: var(--font-family-segment);
+
   --default-font-family: var(--font-family-sans);
   --default-mono-font-family: var(--font-family-mono);
 

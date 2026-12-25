@@ -96,7 +96,7 @@ onBeforeUnmount(() => clearTimeout(timer));
       <span>{{ generating ? 'Generating a reply…' : 'Idle' }}</span>
       <span>{{ message.length }} characters</span>
     </div>
-    <ol class="mono flex flex-col gap-1 text-caption text-muted-foreground">
+    <ol class="font-mono flex flex-col gap-1 text-caption text-muted-foreground">
       <li v-for="(entry, index) in log" :key="index" class="wrap-break-word">{{ entry }}</li>
     </ol>
   </div>

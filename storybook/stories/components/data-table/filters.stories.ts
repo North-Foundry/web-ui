@@ -129,7 +129,7 @@ export const Menu: Story = {
     template: `
       <div class="flex w-240 max-w-[calc(100vw-2rem)] flex-col gap-6">
         <DataTable ${shared} searchable :items="manyInvoices">${presenters}</DataTable>
-        <pre class="mono wrap-anywhere whitespace-pre-wrap rounded-md bg-code p-3 text-caption text-code-foreground">filters: {{ JSON.stringify(filters) }}\nsearch: {{ JSON.stringify(search) }}</pre>
+        <pre class="font-mono wrap-anywhere whitespace-pre-wrap rounded-md bg-code p-3 text-caption text-code-foreground">filters: {{ JSON.stringify(filters) }}\nsearch: {{ JSON.stringify(search) }}</pre>
       </div>
     `,
   }),
@@ -146,7 +146,7 @@ export const Headings: Story = {
     template: `
       <div class="flex w-240 max-w-[calc(100vw-2rem)] flex-col gap-6">
         <DataTable ${shared} filter-display="heading" searchable :items="manyInvoices">${presenters}</DataTable>
-        <pre class="mono wrap-anywhere whitespace-pre-wrap rounded-md bg-code p-3 text-caption text-code-foreground">filters: {{ JSON.stringify(filters) }}\nsearch: {{ JSON.stringify(search) }}</pre>
+        <pre class="font-mono wrap-anywhere whitespace-pre-wrap rounded-md bg-code p-3 text-caption text-code-foreground">filters: {{ JSON.stringify(filters) }}\nsearch: {{ JSON.stringify(search) }}</pre>
       </div>
     `,
   }),
@@ -175,7 +175,7 @@ export const ServerFilters: Story = {
     template: `
       <div class="flex w-240 max-w-[calc(100vw-2rem)] flex-col gap-6">
         <DataTable ${shared} searchable :load="load">${presenters}</DataTable>
-        <pre class="mono wrap-anywhere whitespace-pre-wrap rounded-md bg-code p-3 text-caption text-code-foreground">call {{ calls }}: load({{ JSON.stringify(received, null, 2) }})</pre>
+        <pre class="font-mono wrap-anywhere whitespace-pre-wrap rounded-md bg-code p-3 text-caption text-code-foreground">call {{ calls }}: load({{ JSON.stringify(received, null, 2) }})</pre>
       </div>
     `,
   }),

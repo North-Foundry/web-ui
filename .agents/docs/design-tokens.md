@@ -15,9 +15,10 @@ below it.
 `tailwind.css` bridges semantic tokens to utilities as `--color-<token>`, `--text-*` and so on.
 Its only literal values are the line heights paired with the text scale.
 
-Font families are the exception: `utilities.css` declares them as the `sans`, `mono`, `serif` and
-`hand` utilities, and the bridge removes Tailwind's `font-*` family utilities so there is one way
-to set a family. Utilities shared by applications are declared in the package root, never in an
+Font families keep Tailwind's names, `font-sans`, `font-mono`, `font-serif` and `font-hand`, and the
+theme chooses the face behind each through `--font-family-*`. A face that only some themes have is
+named after itself: KITT and MiniDisc set `--font-family-segment` for `font-segment`, which leaves the
+inherited font alone in the other themes. Utilities shared by applications are declared in the package root, never in an
 application stylesheet.
 
 ### Order in a theme
@@ -210,8 +211,8 @@ follows an empty line unless it opens the block.
 - `themes/kitt.css` follows the dashboard of a 1982 television car: moulded black plastic, smoked
   glass, backlit keys and lamps in red, amber and green. The dark scheme is the cabin at night, the
   paper one the same cabin in daylight, with charcoal plastic, brighter print and less bloom; the
-  displays stay dark in both. Its chrome tokens (`--plastic-*`, `--glass-*`, `--lamp-*`,
-  `--readout-font`) exist only in that theme and are read only by `themes/kitt-chrome.css`, which
+  displays stay dark in both. Its chrome tokens (`--plastic-*`, `--glass-*`, `--lamp-*`)
+  exist only in that theme and are read only by `themes/kitt-chrome.css`, which
   mixes its materials from them as `--kt-*` recipes and scales its motion by `--kt-motion` (0 with
   reduced motion). The default button is the lit red key, `secondary` the amber one, `outline` the
   plain black one; badges are green, amber, red and unlit in the order of their variants. It adds

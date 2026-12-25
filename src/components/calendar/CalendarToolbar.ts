@@ -82,7 +82,7 @@ export const calendarShortcutClasses = `
   ms-auto
   ps-4
 
-  mono
+  font-mono
   text-[11px]
   text-muted-foreground
 `;

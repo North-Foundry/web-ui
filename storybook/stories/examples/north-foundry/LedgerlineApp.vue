@@ -186,7 +186,7 @@ function saveEntry(): void {
             @click="view = item.id"
           >
             {{ item.name }}
-            <span v-if="item.id === 'rules'" class="mono text-[0.78125rem] font-normal">
+            <span v-if="item.id === 'rules'" class="font-mono text-[0.78125rem] font-normal">
               {{ activeRules }}<span class="sr-only"> active</span>
             </span>
           </Button>
@@ -195,7 +195,7 @@ function saveEntry(): void {
         <div class="hidden px-1.5 pb-0.5 sm:mt-auto sm:block">
           <p class="mb-1.75 flex items-baseline justify-between text-caption font-medium">
             Budget
-            <span class="mono text-[0.78125rem] font-normal text-muted-foreground">
+            <span class="font-mono text-[0.78125rem] font-normal text-muted-foreground">
               {{ budget }}%
             </span>
           </p>
@@ -295,7 +295,7 @@ function saveEntry(): void {
                 </Badge>
                 <span
                   :class="[
-                    'mono text-[0.78125rem] whitespace-nowrap',
+                    'font-mono text-[0.78125rem] whitespace-nowrap',
                     entry.id !== selected && 'text-faint-foreground',
                   ]"
                 >
