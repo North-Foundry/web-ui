@@ -411,8 +411,9 @@
   --nf-font-new-york: 'New York', 'Times New Roman', Times, serif;
 
   /*
-   * Vista typography: the system faces Vista introduced. None is bundled; Selawik, Microsoft's
-   * open metric match for Segoe UI, and common faces stand in where they are missing.
+   * Vista typography: the system faces Vista introduced, which are not free to share. Selawik,
+   * Microsoft's open metric match for Segoe UI, is bundled in `fonts.css` and stands in for it;
+   * common faces stand in for the others.
    */
   --nf-font-segoe-ui: 'Segoe UI', Selawik, 'Helvetica Neue', Arial, sans-serif;
   --nf-font-consolas: Consolas, 'Lucida Console', Menlo, monospace;

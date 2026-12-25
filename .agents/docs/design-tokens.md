@@ -194,7 +194,7 @@ follows an empty line unless it opens the block.
   `themes/windows-phone-chrome.css`; menus, lists and the calendar open in the page's own colours,
   framed in the text colour, and tooltips take the inverse of the page.
   It keeps North Foundry's control scale and sets text in Segoe WP, falling back to Segoe UI and
-  Selawik; no font is bundled.
+  then to Selawik, bundled in `styles/fonts/windows-vista/`.
 - `themes/minidisc.css` follows Japanese portable MiniDisc recorders of 1997 to 2003, in three
   accents: `silver` (the default), `titanium` and `ice-blue`. Each maps every colour token to
   primitives once for both schemes, which differ only in the display's light: the dark scheme

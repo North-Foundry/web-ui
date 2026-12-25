@@ -5,8 +5,8 @@ Windows 7, Windows 8.1, Windows 98 and System themes are recreations built on th
 projects below, whose authors we thank. Each project is MIT licensed and its notice follows, as its
 licence requires; the fonts the System theme bundles are under Creative Commons Attribution and are
 credited in its section. The Windows Phone theme is North Foundry's own recreation, drawn after
-Windows Phone 8's published theme resources, and contains no third-party code or artwork; it bundles
-no font and names Segoe WP only as a font an app may already have. The MiniDisc theme is North
+Windows Phone 8's published theme resources, and contains no third-party code or artwork; it names
+Segoe WP and Segoe UI only as fonts a system may already have and bundles Selawik, credited below. The MiniDisc theme is North
 Foundry's own design, after the industrial design of portable MiniDisc recorders; its seven-segment
 face, NF Segment, was drawn for North Foundry. Its display is set in Perfect DOS VGA 437 by Zeh
 Fernando ([zeh.dev](http://zeh.dev)), offered as a free font on
@@ -239,6 +239,15 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 - Used in: the North Foundry theme, and the themes that take one of its families. Bundled in
   `src/styles/fonts/north-foundry/` as WOFF2 Latin subsets.
 - Licence: SIL Open Font License 1.1, in `src/styles/fonts/north-foundry/LICENSE`.
+
+## Selawik
+
+- Author: Microsoft Corporation. Selawik is a trademark of Microsoft Corporation.
+- Project: [Selawik](https://github.com/microsoft/Selawik) 1.01.
+- Used in: the Windows Vista, 7, 8.1 and Phone themes, where a system lacks Segoe UI. The Light,
+  Regular, Semibold and Bold weights are bundled in `src/styles/fonts/windows-vista/`, renamed and
+  otherwise unmodified.
+- Licence: SIL Open Font License 1.1, in `src/styles/fonts/windows-vista/LICENSE`.
 
 ## Barlow Semi Condensed
 

@@ -24,6 +24,10 @@
  * The Pocket 89 theme is set in NF Pocket, a proportional pixel face drawn for North Foundry with
  * the accented letters of Western European languages, and in its fixed-width cut, NF Pocket Mono.
  *
+ * The Windows Vista, 7, 8.1 and Phone themes ask for Segoe UI, which is not free to share. Where a
+ * system lacks it, Selawik stands in: Microsoft's open face with the same metrics (SIL Open Font
+ * License 1.1, see `fonts/windows-vista/LICENSE`).
+ *
  * Each family has its own stylesheet beside its files, so a theme imported on its own brings only
  * the faces it uses. A browser downloads a face only when a page uses it.
  */
@@ -33,6 +37,7 @@
 @import './fonts/north-foundry/architects-daughter.css';
 @import './fonts/windows-xp/ms-sans-serif.css';
 @import './fonts/windows-xp/perfect-dos-vga-437.css';
+@import './fonts/windows-vista/selawik.css';
 @import './fonts/system/system.css';
 @import './fonts/minidisc/nf-segment.css';
 @import './fonts/kitt/barlow-semi-condensed.css';

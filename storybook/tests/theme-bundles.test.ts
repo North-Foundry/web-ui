@@ -40,16 +40,16 @@ function definitions(css: string) {
   };
 }
 
-/** The first family of each font stack the theme's tokens choose. */
-function chosenFamilies(css: string): string[] {
+/** The font stacks the theme's tokens choose, each a list of families in order. */
+function chosenStacks(css: string): string[][] {
   const stacks = collect(css, /var\((--nf-font-[\w-]+)\)/g);
 
   return [...stacks].map((stack) => {
-    const value = new RegExp(`${stack}:\\s*'?([^',;]+)`).exec(base);
+    const value = new RegExp(`${stack}:\\s*([^;]+);`).exec(base);
 
     assert.ok(value, `${stack} is not a primitive`);
 
-    return value[1]!;
+    return value[1]!.split(',').map((family) => family.trim().replaceAll("'", ''));
   });
 }
 
@@ -73,8 +73,9 @@ test('the base carries no theme but the default', () => {
 
 test('the base brings every font face the default theme sets text in', () => {
   const theme = readStylesheet(resolve(styles, 'themes', `${defaultTheme}.css`));
+  const preferred = chosenStacks(theme).map(([family]) => family!);
 
-  assert.deepEqual([...definitions(base).faces].sort(), [...new Set(chosenFamilies(theme))].sort());
+  assert.deepEqual([...definitions(base).faces].sort(), [...new Set(preferred)].sort());
 });
 
 test('no stylesheet loads anything from a remote server', () => {
@@ -112,9 +113,10 @@ describe.each(themes)('the %s theme on its own', (theme) => {
   });
 
   test('brings the font faces it sets text in that the base lacks, and only those', () => {
-    const needed = chosenFamilies(bundle).filter((family) => {
-      return everything.faces.has(family) && !definitions(base).faces.has(family);
-    });
+    // The first bundled family of a stack is enough: those after it are never reached.
+    const needed = chosenStacks(bundle)
+      .map((stack) => stack.find((family) => everything.faces.has(family)))
+      .filter((family) => family && !definitions(base).faces.has(family));
 
     assert.deepEqual([...definitions(bundle).faces].sort(), [...new Set(needed)].sort());
   });
