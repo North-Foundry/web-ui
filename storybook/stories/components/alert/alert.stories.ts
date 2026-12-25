@@ -2,7 +2,7 @@
  * Stories for the shadcn-vue alert on the North Foundry theme.
  */
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { CircleX, Info, RotateCw, TriangleAlert, X } from '@lucide/vue';
+import { CircleCheck, CircleX, Info, RotateCw, TriangleAlert, X } from '@lucide/vue';
 
 import {
   Alert,
@@ -23,7 +23,7 @@ interface AlertStoryArgs {
   action: boolean;
 }
 
-const variants: Variant[] = ['default', 'warning', 'destructive'];
+const variants: Variant[] = ['default', 'warning', 'success', 'destructive'];
 
 /**
  * A single alert with every story control, on the scheme picked in the Backgrounds toolbar.
@@ -48,7 +48,9 @@ const meta = {
    * Shows the alert at a comfortable reading width.
    */
   render: (args) => ({
-    components: { Alert, AlertAction, AlertDescription, AlertTitle, Button, CircleX, Info, TriangleAlert },
+    components: {
+      Alert, AlertAction, AlertDescription, AlertTitle, Button, CircleCheck, CircleX, Info, TriangleAlert,
+    },
     /**
      * Exposes the story args to the template.
      */
@@ -61,6 +63,7 @@ const meta = {
           <template v-if="args.icon">
             <CircleX v-if="args.variant === 'destructive'" aria-hidden="true" />
             <TriangleAlert v-else-if="args.variant === 'warning'" aria-hidden="true" />
+            <CircleCheck v-else-if="args.variant === 'success'" aria-hidden="true" />
             <Info v-else aria-hidden="true" />
           </template>
           <AlertTitle v-if="args.title">{{ args.title }}</AlertTitle>
@@ -96,6 +99,7 @@ export const Overview: Story = {
       AlertDescription,
       AlertTitle,
       Button,
+      CircleCheck,
       CircleX,
       Info,
       RotateCw,
@@ -147,6 +151,12 @@ export const Overview: Story = {
             <AlertAction>
               <Button variant="outline" size="sm">Verify</Button>
             </AlertAction>
+          </Alert>
+
+          <Alert variant="success">
+            <CircleCheck aria-hidden="true" />
+            <AlertTitle>The server accepted the connection</AlertTitle>
+            <AlertDescription>TLS 1.3, answered in 42 ms.</AlertDescription>
           </Alert>
 
           <Alert variant="destructive">

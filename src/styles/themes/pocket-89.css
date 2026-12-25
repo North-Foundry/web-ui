@@ -86,6 +86,8 @@
   --destructive: var(--pocket-ink);
   --destructive-foreground: var(--pocket-ground);
   --warning: var(--pocket-ink);
+  --success: var(--pocket-ink);
+  --success-foreground: var(--pocket-ground);
 
   /* Lines and focus. */
   --border: var(--pocket-deep);

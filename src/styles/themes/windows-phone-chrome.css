@@ -38,7 +38,8 @@
       [data-variant='default'],
       [data-variant='outline'],
       [data-variant='secondary'],
-      [data-variant='destructive']
+      [data-variant='destructive'],
+      [data-variant='success']
     ),
     [data-slot='dropdown-menu-trigger']:not([data-variant]),
     [data-sonner-toast] :is([data-button], [data-cancel])
@@ -75,7 +76,7 @@
 }
 
 /*
- * The default and destructive buttons are filled: the accent, or the phone's red, with white text.
+ * The default, destructive and success buttons are filled: the accent, red or green.
  * Pressed, they fill with the text colour instead, the label taking the ground's.
  */
 [data-theme='windows-phone']
@@ -84,7 +85,7 @@
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot$='-trigger']
-  ):is([data-variant='default'], [data-variant='destructive']) {
+  ):is([data-variant='default'], [data-variant='destructive'], [data-variant='success']) {
   border-color: var(--primary);
   background: var(--primary);
   color: var(--primary-foreground);
@@ -93,6 +94,12 @@
     border-color: var(--destructive);
     background: var(--destructive);
     color: var(--destructive-foreground);
+  }
+
+  &[data-variant='success'] {
+    border-color: var(--success);
+    background: var(--success);
+    color: var(--success-foreground);
   }
 
   &:not(:disabled):hover {
@@ -105,6 +112,12 @@
     border-color: color-mix(in oklab, var(--destructive) 85%, var(--destructive-foreground));
     background: color-mix(in oklab, var(--destructive) 85%, var(--destructive-foreground));
     color: var(--destructive-foreground);
+  }
+
+  &[data-variant='success']:not(:disabled):hover {
+    border-color: color-mix(in oklab, var(--success) 85%, var(--success-foreground));
+    background: color-mix(in oklab, var(--success) 85%, var(--success-foreground));
+    color: var(--success-foreground);
   }
 
   &:not(:disabled):is(:active, [data-state='open']) {

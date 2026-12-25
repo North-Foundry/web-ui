@@ -149,7 +149,8 @@
       [data-variant='default'],
       [data-variant='outline'],
       [data-variant='secondary'],
-      [data-variant='destructive']
+      [data-variant='destructive'],
+      [data-variant='success']
     ),
     [data-slot='dropdown-menu-trigger']:not([data-variant]),
     [data-sonner-toast] :is([data-button], [data-cancel])
@@ -212,7 +213,7 @@
     [data-slot='alert-dialog-action'],
     [data-slot='alert-dialog-cancel'],
     [data-slot$='-trigger']
-  ):is([data-variant='default'], [data-variant='destructive']) {
+  ):is([data-variant='default'], [data-variant='destructive'], [data-variant='success']) {
   --md-anodised: var(--led);
   --md-anodised-light: var(--led-glow);
   --md-anodised-deep: var(--led-deep);
@@ -237,6 +238,13 @@
     --md-anodised: var(--led-record);
     --md-anodised-light: color-mix(in oklab, var(--led-record) 60%, var(--metal-highlight));
     --md-anodised-deep: color-mix(in oklab, var(--led-record) 60%, var(--metal-edge));
+    --md-anodised-ink: var(--led-record-ink);
+  }
+
+  &[data-variant='success'] {
+    --md-anodised: var(--nf-green-650);
+    --md-anodised-light: color-mix(in oklab, var(--nf-green-650) 88%, var(--metal-highlight));
+    --md-anodised-deep: color-mix(in oklab, var(--nf-green-650) 65%, var(--metal-edge));
     --md-anodised-ink: var(--led-record-ink);
   }
 
@@ -1549,6 +1557,11 @@
   &[data-variant='destructive'] {
     --md-badge-lamp: var(--led-record);
     --md-badge-glow: color-mix(in oklab, var(--led-record) 55%, var(--metal-highlight));
+  }
+
+  &[data-variant='success'] {
+    --md-badge-lamp: var(--nf-green-450);
+    --md-badge-glow: color-mix(in oklab, var(--nf-green-450) 55%, var(--metal-highlight));
   }
 
   &[data-variant='secondary'] {

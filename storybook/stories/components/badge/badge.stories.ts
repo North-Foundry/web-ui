@@ -15,7 +15,7 @@ interface BadgeStoryArgs {
   label: string;
 }
 
-const variants: Variant[] = ['default', 'secondary', 'destructive', 'outline'];
+const variants: Variant[] = ['default', 'secondary', 'destructive', 'success', 'outline'];
 
 /**
  * A single badge with every story control, on the scheme picked in the Backgrounds toolbar.

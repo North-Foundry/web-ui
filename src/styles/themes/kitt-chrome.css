@@ -147,7 +147,8 @@
       [data-variant='default'],
       [data-variant='outline'],
       [data-variant='secondary'],
-      [data-variant='destructive']
+      [data-variant='destructive'],
+      [data-variant='success']
     ),
     [data-slot='dropdown-menu-trigger']:not([data-variant]),
     :is([data-slot='date-picker-header'], [data-slot='calendar-toolbar'])
@@ -288,6 +289,30 @@
   --kt-cap-ink: var(--lamp-print);
   --kt-cap-ink-hover: var(--lamp-print);
   --kt-cap-light: var(--kt-bloom-red);
+  font-weight: 700;
+}
+
+/* The success key is lit green, the lamp that says a thing is running. */
+[data-theme='kitt']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger']
+  )[data-variant='success'] {
+  --kt-cap: linear-gradient(180deg, var(--lamp-green-core), var(--lamp-green) 55%);
+  --kt-cap-hover: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--lamp-green-core) 70%, var(--plastic-ink-bright)),
+    var(--lamp-green-core) 55%
+  );
+  --kt-cap-down: var(--lamp-green);
+  --kt-cap-edge: var(--lamp-green-core);
+  --kt-cap-edge-hover: var(--plastic-ink-bright);
+  --kt-cap-ink: var(--lamp-print);
+  --kt-cap-ink-hover: var(--lamp-print);
+  --kt-cap-light: 0 0 8px color-mix(in oklab, var(--lamp-green) var(--lamp-bloom), transparent);
   font-weight: 700;
 }
 
@@ -1623,7 +1648,7 @@
 
 /*
  * Badges are status lamps: a rectangular lens and its legend behind a chip of dark glass. Default
- * is green, on line; secondary amber, standing by; destructive red; outline is off.
+ * and success are green, on line; secondary amber, standing by; destructive red; outline is off.
  *
  * Barlow's capitals sit low in their line, so the line is raised by a pixel to centre them in the
  * chip; the lens, as tall as the capitals, and the icons are lowered back beside them. The end

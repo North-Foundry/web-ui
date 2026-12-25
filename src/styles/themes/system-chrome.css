@@ -59,7 +59,8 @@
       [data-variant='default'],
       [data-variant='outline'],
       [data-variant='secondary'],
-      [data-variant='destructive']
+      [data-variant='destructive'],
+      [data-variant='success']
     ),
     [data-slot='dropdown-menu-trigger']:not([data-variant]),
     [data-sonner-toast] :is([data-button], [data-cancel])
@@ -1026,8 +1027,8 @@
 }
 
 /*
- * Badges, which System 6 lacks: our own design, small square labels in Geneva. The default and
- * destructive badges are inverted ink, the secondary one a framed white label and the outline one
+ * Badges, which System 6 lacks: our own design, small square labels in Geneva. The default,
+ * destructive and success badges are inverted ink, the secondary one a framed white label and the outline one
  * a dotted frame. As a link, a badge inverts while pressed.
  */
 [data-theme='system'] [data-slot='badge'] {
@@ -1038,7 +1039,7 @@
   font-weight: 400;
   transition: none;
 
-  &:is([data-variant='default'], [data-variant='destructive']) {
+  &:is([data-variant='default'], [data-variant='destructive'], [data-variant='success']) {
     background: var(--control-edge);
     color: var(--control-face);
   }

@@ -71,6 +71,8 @@
   --destructive: var(--nf-red-700);
   --destructive-foreground: var(--nf-graphite-25);
   --warning: var(--nf-ochre-750);
+  --success: var(--nf-green-650);
+  --success-foreground: var(--nf-graphite-25);
   /* Lines and focus. */
   --border: var(--nf-alloy-500);
   --input: var(--nf-alloy-750);
@@ -175,6 +177,8 @@
   --destructive: var(--nf-red-200);
   --destructive-foreground: var(--nf-ochre-950);
   --warning: var(--nf-amber-200);
+  --success: var(--nf-green-450);
+  --success-foreground: var(--nf-graphite-950);
   /* Lines and focus. */
   --border: var(--nf-alloy-850);
   --input: var(--nf-graphite-850);
@@ -279,6 +283,8 @@
   --destructive: var(--nf-red-700);
   --destructive-foreground: var(--nf-graphite-25);
   --warning: var(--nf-ochre-750);
+  --success: var(--nf-green-650);
+  --success-foreground: var(--nf-graphite-25);
   /* Lines and focus. */
   --border: var(--nf-steel-575);
   --input: var(--nf-graphite-600);

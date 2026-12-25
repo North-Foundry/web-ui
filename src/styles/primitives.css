@@ -150,14 +150,19 @@
   --nf-ember-700: #d42809;
   --nf-ember-800: #a92e0d;
 
-  /* Green: check marks, the glossy fill of a progress bar and the chat input's Go button. */
+  /*
+   * Green: check marks, the glossy fill of a progress bar and the chat input's Go button. 450 is
+   * every theme's `--success` on a dark ground and 650 on a light one.
+   */
   --nf-green-100: #acedad;
   --nf-green-200: #8fe791;
   --nf-green-300: #7be47d;
   --nf-green-400: #4cda50;
+  --nf-green-450: #61cb7c;
   --nf-green-500: #2ed330;
   --nf-green-550: #06b025;
   --nf-green-600: #21a121;
+  --nf-green-650: #137738;
   --nf-green-700: #107c10;
 
   /*

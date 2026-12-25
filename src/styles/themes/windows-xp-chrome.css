@@ -117,6 +117,42 @@
   }
 }
 
+/* Success is the push button moulded in green. */
+[data-theme='windows-xp']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger']
+  )[data-variant='success'] {
+  border: 1px solid var(--control-edge);
+  border-radius: 3px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--success) 88%, var(--nf-graphite-25)),
+    var(--success) 45%,
+    var(--success) 86%,
+    color-mix(in oklab, var(--success) 80%, var(--nf-graphite-950))
+  );
+  box-shadow: none;
+  font-weight: 400;
+  transition: none;
+
+  &:not(:disabled):hover {
+    box-shadow: var(--control-hover-glow);
+  }
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    background: color-mix(in oklab, var(--success) 88%, var(--nf-graphite-950));
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    box-shadow: var(--control-focus-glow);
+  }
+}
+
 /* Ghost buttons are flat toolbar buttons that raise a frame on hover. */
 [data-theme='windows-xp'] [data-slot='button'][data-variant='ghost'] {
   border: 1px solid transparent;

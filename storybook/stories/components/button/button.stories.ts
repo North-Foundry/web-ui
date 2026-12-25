@@ -19,7 +19,7 @@ interface ButtonStoryArgs {
   disabled: boolean;
 }
 
-const variants: Variant[] = ['default', 'secondary', 'outline', 'ghost', 'destructive', 'link'];
+const variants: Variant[] = ['default', 'secondary', 'outline', 'ghost', 'destructive', 'success', 'link'];
 const textSizes: Size[] = ['xs', 'sm', 'default', 'lg'];
 const iconSizes: Size[] = ['icon-xs', 'icon-sm', 'icon', 'icon-lg'];
 

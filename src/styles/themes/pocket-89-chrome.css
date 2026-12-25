@@ -172,7 +172,7 @@
     color: var(--pocket-ink);
   }
 
-  &:is([data-variant='default'], [data-slot='chat-input-submit']) {
+  &:is([data-variant='default'], [data-variant='success'], [data-slot='chat-input-submit']) {
     --pk-face: var(--pocket-deep);
 
     color: var(--pocket-ground);
@@ -945,7 +945,7 @@
   font-weight: 400;
   transition: none;
 
-  &[data-variant='default'] {
+  &:is([data-variant='default'], [data-variant='success']) {
     --pk-face: var(--pocket-deep);
 
     color: var(--pocket-ground);
@@ -1969,7 +1969,7 @@
   }
 
   /* On a filled ground, a key is only its outline. */
-  :is([data-slot='tooltip-content'], [data-variant='default'], [data-variant='destructive']) & {
+  :is([data-slot='tooltip-content'], [data-variant='default'], [data-variant='destructive'], [data-variant='success']) & {
     --pk-edge: currentColor;
     --pk-face: transparent;
 

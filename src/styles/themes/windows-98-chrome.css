@@ -80,7 +80,7 @@
   }
 }
 
-/* Destructive keeps its fill but takes the bevel. */
+/* Destructive and success keep their fill but take the bevel. */
 [data-theme='windows-98']
   :is(
     [data-slot='button'],
@@ -88,7 +88,7 @@
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
     [data-slot$='-trigger']
-  )[data-variant='destructive'] {
+  ):is([data-variant='destructive'], [data-variant='success']) {
   border: 0;
   border-radius: 0;
   box-shadow: var(--bevel-raised);
@@ -1195,7 +1195,7 @@
     color: var(--window-title-foreground);
   }
 
-  &:is([data-variant='secondary'], [data-variant='destructive']) {
+  &:is([data-variant='secondary'], [data-variant='destructive'], [data-variant='success']) {
     box-shadow:
       inset -1px -1px var(--bevel-dark),
       inset 1px 1px var(--bevel-highlight);

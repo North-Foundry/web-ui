@@ -123,6 +123,8 @@
   --muted-foreground: var(--nf-steel-500);
   --destructive: var(--nf-scarlet-400);
   --warning: var(--nf-amber-400);
+  --success: var(--nf-lime-400);
+  --success-foreground: var(--nf-black);
   --faint-foreground: var(--nf-sand-550);
   /* Lines. */
   --border: var(--nf-alloy-750);
@@ -169,6 +171,8 @@
   --muted-foreground: var(--nf-silver-300);
   --destructive: color-mix(in oklab, var(--nf-scarlet-400) 70%, var(--nf-scarlet-200));
   --warning: var(--nf-amber-300);
+  --success: var(--nf-lime-400);
+  --success-foreground: var(--nf-black);
   --faint-foreground: color-mix(in srgb, var(--nf-silver-300) 60%, var(--nf-steel-500));
   /* Lines. */
   --border: var(--nf-alloy-600);

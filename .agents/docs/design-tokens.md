@@ -100,6 +100,8 @@ application stylesheet.
   `.paper`. Adding a token to one scheme means adding it to the other.
 - `--warning` colours the frame and icon of something that works but needs care, `--destructive`
   an error. Themes without colour for states set both to their ink and tell them apart by shape.
+- `--success` marks something that worked: icons, frames and, with `--success-foreground`, the filled
+  `success` button and badge. It is a state, not a second accent: the main action stays `--primary`.
 - Tokens that do not depend on the ground (`--radius`, `--font-family-*`, `--code-*`) are defined
   once, in the shared `:root` block.
 - Names describe a role, never a colour or a mood: `--signal`, not `--blue` or `--sky`.

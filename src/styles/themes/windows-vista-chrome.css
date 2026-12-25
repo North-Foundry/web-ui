@@ -155,7 +155,7 @@
   }
 }
 
-/* Destructive keeps its fill under the push button's gloss and takes its shape. */
+/* Destructive and success keep their fill under the push button's gloss and take its shape. */
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is(
     [data-slot='button'],
@@ -163,7 +163,7 @@
     [data-slot='alert-dialog-cancel'],
     [data-slot='message-scroller-button'],
     [data-slot$='-trigger']
-  )[data-variant='destructive'] {
+  ):is([data-variant='destructive'], [data-variant='success']) {
   border: 1px solid var(--control-edge);
   border-radius: 3px;
   background-image: var(--control-gloss);
@@ -1223,7 +1223,7 @@
   font-weight: 400;
   transition: none;
 
-  &:is([data-variant='default'], [data-variant='destructive']) {
+  &:is([data-variant='default'], [data-variant='destructive'], [data-variant='success']) {
     border-color: var(--badge-edge);
     background: var(--badge-gloss);
     background-color: var(--badge-tint);
@@ -1235,6 +1235,11 @@
   &[data-variant='destructive'] {
     border-color: var(--badge-alert-edge);
     background-color: var(--badge-alert-tint);
+  }
+
+  &[data-variant='success'] {
+    border-color: color-mix(in oklab, var(--nf-green-650) 65%, var(--nf-graphite-950));
+    background-color: var(--nf-green-650);
   }
 
   &[data-variant='secondary'] {

@@ -54,6 +54,15 @@ export const alertVariants = cva(
 
           [&>svg]:text-warning
         `,
+        success: `
+          border-success
+
+          bg-card
+
+          text-card-foreground
+
+          [&>svg]:text-success
+        `,
         destructive: `
           border-destructive
 

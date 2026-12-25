@@ -77,6 +77,18 @@ export const badgeVariants = cva(
 
           dark:focus-visible:ring-destructive/40
         `,
+        success: `
+          border-transparent
+
+          bg-success
+
+          text-success-foreground
+
+          [a&]:hover:bg-success/90
+          focus-visible:ring-success/20
+
+          dark:focus-visible:ring-success/40
+        `,
         outline: `
           border-border
 

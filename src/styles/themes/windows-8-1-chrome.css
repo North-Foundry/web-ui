@@ -146,6 +146,32 @@
   }
 }
 
+/* Success is the same block in green. */
+[data-theme='windows-8-1']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger']
+  )[data-variant='success'] {
+  border: 1px solid color-mix(in oklab, var(--success) 80%, var(--nf-graphite-950));
+  border-radius: 0;
+  background: var(--success);
+  color: var(--success-foreground);
+  font-weight: 400;
+  box-shadow: none;
+  transition: none;
+
+  &:not(:disabled):hover {
+    background: color-mix(in oklab, var(--success) 90%, var(--nf-graphite-25));
+  }
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    background: color-mix(in oklab, var(--success) 85%, var(--nf-graphite-950));
+  }
+}
+
 /* Ghost buttons are toolbar buttons: nothing at rest, a list row's sky blue under the pointer. */
 [data-theme='windows-8-1']
   :is([data-slot='button'], [data-slot$='-trigger'])[data-variant='ghost'] {

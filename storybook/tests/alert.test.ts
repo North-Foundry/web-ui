@@ -42,12 +42,14 @@ async function render(props: Record<string, unknown> = {}): Promise<string> {
 test('an alert carries its variant on data-variant, default when none is given', async () => {
   assert.match(await render(), /data-slot="alert"[^>]*data-variant="default"/);
   assert.match(await render({ variant: 'warning' }), /data-variant="warning"/);
+  assert.match(await render({ variant: 'success' }), /data-variant="success"/);
   assert.match(await render({ variant: 'destructive' }), /data-variant="destructive"/);
 });
 
 test('only a destructive alert interrupts screen readers, unless the caller sets the role', async () => {
   assert.match(await render(), /role="status"/);
   assert.match(await render({ variant: 'warning' }), /role="status"/);
+  assert.match(await render({ variant: 'success' }), /role="status"/);
   assert.match(await render({ variant: 'destructive' }), /role="alert"/);
   assert.match(await render({ variant: 'destructive', role: 'status' }), /role="status"/);
 });
