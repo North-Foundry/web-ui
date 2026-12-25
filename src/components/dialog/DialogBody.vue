@@ -6,6 +6,9 @@
  * `data-scrolled` marks it once its content has moved under the header. While it overflows with
  * nothing in it to focus, such as a long text, it is a region named by the title in the tab order,
  * so the keyboard can scroll it.
+ *
+ * When its content changes height, as when switching tabs, the dialog moves to the new one smoothly;
+ * `:animate-height="false"` makes it change at once.
  */
 import { useMutationObserver, useResizeObserver } from '@vueuse/core';
 import { injectDialogRootContext } from 'reka-ui';
@@ -13,8 +16,12 @@ import { computed, type HTMLAttributes, onMounted, ref, useTemplateRef } from 'v
 
 import { cn } from '../../lib/utils';
 import { dialogBodyClasses } from './DialogBody';
+import { useBodyResize } from './useBodyResize';
 
-const props = defineProps<{ class?: HTMLAttributes['class'] }>();
+const props = withDefaults(
+  defineProps<{ class?: HTMLAttributes['class']; animateHeight?: boolean }>(),
+  { animateHeight: true },
+);
 
 /**
  * What the Tab key can reach inside the body, which then scrolls to it by itself.
@@ -63,6 +70,7 @@ function measure(): void {
 onMounted(measure);
 useResizeObserver(body, measure);
 useMutationObserver(body, measure, { childList: true, characterData: true, subtree: true });
+useBodyResize(body, () => props.animateHeight);
 </script>
 
 <template>

@@ -29,6 +29,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Textarea,
 } from '@north-foundry/web-ui';
 
@@ -38,6 +42,7 @@ interface DialogStoryArgs {
   showCloseButton: boolean;
   size: DialogContentVariants['size'];
   fullHeight: boolean;
+  animateHeight: boolean;
 }
 
 const components = {
@@ -60,6 +65,10 @@ const components = {
   TableHead,
   TableHeader,
   TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Textarea,
 };
 
@@ -168,6 +177,7 @@ const meta = {
     showCloseButton: true,
     size: 'default',
     fullHeight: false,
+    animateHeight: true,
   },
   argTypes: {
     title: { control: 'text' },
@@ -175,6 +185,7 @@ const meta = {
     showCloseButton: { control: 'boolean' },
     size: { control: 'inline-radio', options: ['sm', 'default', 'lg', 'xl'] },
     fullHeight: { control: 'boolean' },
+    animateHeight: { control: 'boolean' },
   },
   /**
    * Centres the trigger and the saved name on the canvas.
@@ -227,7 +238,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** One dialog, with its copy and close button as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {
+  parameters: { controls: { exclude: ['animateHeight'] } },
+};
 
 /** A dialog that opens at once, so its window can be looked at without a click. */
 export const Open: Story = {
@@ -540,6 +553,65 @@ export const LongContent: Story = {
             <DialogFooter>
               <DialogClose as-child>
                 <Button>Accept</Button>
+              </DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </div>
+    `,
+  }),
+};
+
+/**
+ * Tabs of different heights: the dialog moves from one to the other instead of jumping, unless
+ * `animate-height` is off.
+ */
+export const ChangingHeight: Story = {
+  parameters: { controls: { include: ['animateHeight'] } },
+  /**
+   * Renders a short tab next to a longer one.
+   */
+  render: (args) => ({
+    components,
+    /**
+     * Exposes the story args, the open state and the longer tab's fields to the template.
+     */
+    setup() {
+      return { args, open: ref(true), fields: shippingFields.slice(0, 4) };
+    },
+    template: `
+      <div class="grid min-h-96 place-items-center p-12">
+        <Button variant="outline" @click="open = true">Open again</Button>
+        <Dialog v-model:open="open">
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Edit client</DialogTitle>
+              <DialogDescription>Switch tabs to see the window follow its content.</DialogDescription>
+            </DialogHeader>
+            <DialogBody :animate-height="args.animateHeight">
+              <Tabs default-value="general">
+                <TabsList aria-label="Client sections">
+                  <TabsTrigger value="general">General</TabsTrigger>
+                  <TabsTrigger value="shipping">Shipping</TabsTrigger>
+                </TabsList>
+                <TabsContent value="general" class="grid gap-2">
+                  <Label for="dialog-tab-name">Name</Label>
+                  <Input id="dialog-tab-name" placeholder="Harbour Press" />
+                </TabsContent>
+                <TabsContent value="shipping" class="grid gap-4">
+                  <div v-for="(field, index) in fields" :key="field" class="grid gap-2">
+                    <Label :for="'dialog-tab-' + index">{{ field }}</Label>
+                    <Input :id="'dialog-tab-' + index" />
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </DialogBody>
+            <DialogFooter>
+              <DialogClose as-child>
+                <Button variant="outline">Cancel</Button>
+              </DialogClose>
+              <DialogClose as-child>
+                <Button>Save changes</Button>
               </DialogClose>
             </DialogFooter>
           </DialogContent>
