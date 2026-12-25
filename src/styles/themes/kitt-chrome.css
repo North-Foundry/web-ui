@@ -1486,7 +1486,8 @@
 }
 
 [data-theme='kitt'] [data-slot='tabs-content']:not([data-variant]) {
-  padding: 0.875rem;
+  --tabs-panel-padding: 0.875rem;
+
   border: 1px solid var(--plastic-edge);
   border-radius: calc(var(--radius) + 1px);
   background: var(--kt-plastic);
@@ -1531,7 +1532,8 @@
 }
 
 [data-theme='kitt'] [data-slot='tabs-content'][data-variant='lift'] {
-  padding: 0.875rem;
+  --tabs-panel-padding: 0.875rem;
+
   border: 1px solid var(--plastic-edge);
   border-radius: calc(var(--radius) + 1px);
   background: var(--kt-strip);

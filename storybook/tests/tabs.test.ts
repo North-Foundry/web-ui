@@ -107,3 +107,34 @@ test('underlined tabs keep a wider gap than keys in a tray, and folder tabs none
   assert.match(await root('box'), /\bgap-2\b/);
   assert.match(await root('lift'), /\bgap-0\b/);
 });
+
+test('framed panels keep their content off the edge, unless the caller sets a padding', async () => {
+  assert.match(tag(await tabs(), 'tabs-content'), /p-\(--tabs-panel-padding\)/);
+  assert.match(tag(await tabs('lift'), 'tabs-content'), /p-\(--tabs-panel-padding,/);
+  for (const variant of ['box', 'border'] as const) {
+    assert.doesNotMatch(tag(await tabs(variant), 'tabs-content'), /--tabs-panel-padding/);
+  }
+
+  const bare = await ssr(() =>
+    h(ui.Tabs, { defaultValue: 'a' }, () => h(ui.TabsContent, { value: 'a', class: 'p-0' })),
+  );
+  assert.doesNotMatch(tag(bare, 'tabs-content'), /--tabs-panel-padding/);
+});
+
+test('a theme that frames the panel gives it a padding through the variable', () => {
+  const themes = `${root}src/styles/themes/`;
+  let framed = 0;
+  for (const file of readdirSync(themes).filter((name) => name.endsWith('-chrome.css'))) {
+    const css = readFileSync(`${themes}${file}`, 'utf8');
+    // The rule that places the panel over its row of tabs, or KITT's for the theme's own kind.
+    const rules = css.matchAll(
+      /\[data-slot='tabs-content'\]:not\([^{]*\) \{\n([^}]*(?:z-index: 2|--kt-plastic\))[^}]*)\}/g,
+    );
+    for (const [, body] of rules) {
+      framed += 1;
+      assert.match(body, /--tabs-panel-padding: /, file);
+      assert.doesNotMatch(body, /^ {2}padding: /m, file);
+    }
+  }
+  assert.equal(framed, 8);
+});

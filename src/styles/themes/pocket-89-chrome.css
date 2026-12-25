@@ -834,6 +834,8 @@
 
 [data-theme='pocket-89']
   [data-slot='tabs-content']:not([data-variant='box'], [data-variant='border']) {
+  --tabs-panel-padding: 0.75rem;
+
   position: relative;
   z-index: 2;
 }

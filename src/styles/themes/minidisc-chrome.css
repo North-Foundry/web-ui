@@ -1354,9 +1354,10 @@
 
 [data-theme='minidisc']
   [data-slot='tabs-content']:not([data-variant='box'], [data-variant='border']) {
+  --tabs-panel-padding: 0.75rem;
+
   position: relative;
   z-index: 2;
-  padding: 0.75rem;
   border: 1px solid var(--metal-edge);
   border-radius: var(--radius);
   background: var(--md-brush), linear-gradient(180deg, var(--metal-light), var(--metal-face));

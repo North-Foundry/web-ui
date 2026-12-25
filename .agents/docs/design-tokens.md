@@ -39,6 +39,8 @@ follows an empty line unless it opens the block.
   theme but the default one. A
   theme that frames its buttons sets `--button-group-overlap` to its frame's width in its chrome,
   so neighbours share an edge, and `--button-group-separator: block` if filled buttons need a line.
+- A theme that frames the panel of tabs without a kind sets `--tabs-panel-padding` on it in its chrome,
+  never `padding`: the component reads it in a utility, so a class of the caller still wins.
 - `sidebar.css` holds the sidebar's component tokens (`--sidebar`, `--sidebar-accent` for a row under
   the pointer, `--sidebar-active` for the current one, ...), read from semantic ones, and the few
   rules that every theme with a chrome shares. A theme sets the tokens in its chrome if its sidebar

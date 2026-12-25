@@ -988,6 +988,8 @@
 
 [data-theme='windows-xp']
   [data-slot='tabs-content']:not([data-variant='box'], [data-variant='border']) {
+  --tabs-panel-padding: 0.75rem;
+
   position: relative;
   z-index: 2;
   border: 1px solid var(--tab-panel-edge);
