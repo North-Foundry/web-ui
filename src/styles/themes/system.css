@@ -90,11 +90,13 @@
   --accent: var(--nf-graphite-25);
   --accent-foreground: var(--nf-black);
 
-  --destructive: var(--nf-graphite-25);
-  --destructive-foreground: var(--nf-black);
-  --warning: var(--nf-graphite-25);
   --success: var(--nf-graphite-25);
   --success-foreground: var(--nf-black);
+
+  --warning: var(--nf-graphite-25);
+
+  --destructive: var(--nf-graphite-25);
+  --destructive-foreground: var(--nf-black);
 
   /* Lines and focus. */
   --border: var(--nf-graphite-25);
@@ -191,11 +193,13 @@
   --accent: var(--nf-black);
   --accent-foreground: var(--nf-graphite-25);
 
-  --destructive: var(--nf-black);
-  --destructive-foreground: var(--nf-graphite-25);
-  --warning: var(--nf-black);
   --success: var(--nf-black);
   --success-foreground: var(--nf-graphite-25);
+
+  --warning: var(--nf-black);
+
+  --destructive: var(--nf-black);
+  --destructive-foreground: var(--nf-graphite-25);
 
   /* Lines and focus. */
   --border: var(--nf-black);

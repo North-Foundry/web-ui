@@ -44,32 +44,44 @@
 [data-theme='kitt'] .dark,
 [data-theme='kitt'] .paper {
   color-scheme: dark;
+
   /* Actions: the red lamp, the amber lamp, and a dim red behind the pointer. */
   --primary: var(--nf-scarlet-500);
   --primary-foreground: var(--nf-black);
+
   --secondary: var(--nf-ochre-850);
   --secondary-foreground: var(--nf-amber-300);
+
   --accent: var(--nf-red-750);
   --accent-foreground: var(--nf-scarlet-200);
+
   --destructive-foreground: var(--nf-black);
+
   --ring: var(--nf-amber-300);
+
   /* Editorial. */
   --signal: var(--nf-amber-400);
   --signal-soft: color-mix(in oklab, var(--nf-amber-400) 18%, transparent);
+
   --link: var(--nf-amber-300);
   --link-decoration: var(--nf-amber-450);
+
   /* Selected text is a lit field with dark characters. */
   --selection: var(--nf-amber-400);
   --selection-foreground: var(--nf-black);
+
   --annotation: var(--nf-amber-300);
   --float-shadow: var(--nf-shadow-float-kitt);
+
   --scrim: color-mix(in oklab, var(--nf-black) 72%, transparent);
+
   /* Tones of the signal: an amber lamp coming on. */
   --tone-signal-1: var(--nf-ochre-950);
   --tone-signal-2: var(--nf-ochre-850);
   --tone-signal-3: var(--nf-ochre-700);
   --tone-signal-4: var(--nf-amber-400);
   --tone-signal-5: var(--nf-amber-150);
+
   /*
    * Smoked glass: its face and the warm tint in its depth, the metal frame, lit, secondary and
    * disabled characters, alerts, unlit segments and the lit field behind selected characters.
@@ -84,10 +96,12 @@
   --glass-unlit: color-mix(in srgb, var(--nf-ochre-850) 45%, var(--nf-black));
   --glass-select: var(--nf-amber-400);
   --glass-select-ink: var(--nf-black);
+
   /* Red glass, for readouts and the scanner: its face, characters and unlit segments. */
   --glass-red-face: color-mix(in srgb, var(--nf-scarlet-950) 40%, var(--nf-black));
   --glass-red-ink: var(--nf-scarlet-400);
   --glass-red-unlit: color-mix(in srgb, var(--nf-scarlet-900) 75%, var(--nf-black));
+
   /* Lamps: the hot core, the light, the lens in half light and in shade, and the lamp when off. */
   --lamp-red-core: var(--nf-scarlet-200);
   --lamp-red-bright: var(--nf-scarlet-400);
@@ -104,6 +118,7 @@
   --lamp-green-core: var(--nf-lime-300);
   --lamp-green: var(--nf-lime-400);
   --lamp-green-off: var(--nf-olive-900);
+
   /* Dark print on a lit lens. */
   --lamp-print: var(--nf-black);
 }
@@ -115,28 +130,39 @@
   /* Surfaces and print: black plastic, a shade lighter where a panel stands off it. */
   --background: color-mix(in srgb, var(--nf-silver-900) 30%, var(--nf-black));
   --foreground: var(--nf-silver-200);
+
   --card: color-mix(in srgb, var(--nf-silver-900) 68%, var(--nf-black));
   --card-foreground: var(--nf-silver-200);
+
   --popover: var(--nf-silver-900);
   --popover-foreground: var(--nf-silver-200);
+
   --muted: var(--nf-silver-900);
   --muted-foreground: var(--nf-steel-500);
-  --destructive: var(--nf-scarlet-400);
-  --warning: var(--nf-amber-400);
+
+  --faint-foreground: var(--nf-sand-550);
+
   --success: var(--nf-lime-400);
   --success-foreground: var(--nf-black);
-  --faint-foreground: var(--nf-sand-550);
+
+  --warning: var(--nf-amber-400);
+
+  --destructive: var(--nf-scarlet-400);
+
   /* Lines. */
   --border: var(--nf-alloy-750);
   --input: var(--nf-alloy-600);
+
   --rule: var(--nf-alloy-850);
   --rule-strong: var(--nf-alloy-500);
+
   /* Tones of the ink, rising out of the plastic. */
   --tone-ink-1: var(--nf-alloy-850);
   --tone-ink-2: var(--nf-alloy-700);
   --tone-ink-3: var(--nf-sand-650);
   --tone-ink-4: var(--nf-steel-500);
   --tone-ink-5: var(--nf-silver-200);
+
   /*
    * Moulded plastic, from the glint along a bevel to the shadow under it: the bright rim, the
    * metallic edge, the shine, the lit, plain and deep faces, and the shadow.
@@ -148,11 +174,13 @@
   --plastic-face: color-mix(in srgb, var(--nf-silver-900) 68%, var(--nf-black));
   --plastic-deep: color-mix(in srgb, var(--nf-silver-900) 30%, var(--nf-black));
   --plastic-shadow: var(--nf-black);
+
   /* Print: labels, secondary, under the pointer and disabled. */
   --plastic-ink: var(--nf-silver-200);
   --plastic-ink-soft: color-mix(in oklab, var(--nf-steel-500) 70%, var(--nf-steel-400));
   --plastic-ink-bright: var(--nf-graphite-50);
   --plastic-ink-off: var(--nf-sand-650);
+
   /* How far a lamp's light spreads around it. */
   --lamp-bloom: 45%;
 }
@@ -163,28 +191,39 @@
   /* Surfaces and print: charcoal plastic, a shade lighter where a panel stands off it. */
   --background: var(--nf-alloy-850);
   --foreground: var(--nf-graphite-75);
+
   --card: color-mix(in srgb, var(--nf-alloy-750) 45%, var(--nf-alloy-850));
   --card-foreground: var(--nf-graphite-75);
+
   --popover: color-mix(in srgb, var(--nf-alloy-750) 45%, var(--nf-alloy-850));
   --popover-foreground: var(--nf-graphite-75);
+
   --muted: var(--nf-alloy-750);
   --muted-foreground: var(--nf-silver-300);
-  --destructive: color-mix(in oklab, var(--nf-scarlet-400) 70%, var(--nf-scarlet-200));
-  --warning: var(--nf-amber-300);
+
+  --faint-foreground: color-mix(in srgb, var(--nf-silver-300) 60%, var(--nf-steel-500));
+
   --success: var(--nf-lime-400);
   --success-foreground: var(--nf-black);
-  --faint-foreground: color-mix(in srgb, var(--nf-silver-300) 60%, var(--nf-steel-500));
+
+  --warning: var(--nf-amber-300);
+
+  --destructive: color-mix(in oklab, var(--nf-scarlet-400) 70%, var(--nf-scarlet-200));
+
   /* Lines. */
   --border: var(--nf-alloy-600);
   --input: var(--nf-alloy-500);
+
   --rule: var(--nf-alloy-700);
   --rule-strong: var(--nf-sand-550);
+
   /* Tones of the ink, rising out of the plastic. */
   --tone-ink-1: var(--nf-alloy-700);
   --tone-ink-2: var(--nf-alloy-500);
   --tone-ink-3: var(--nf-steel-500);
   --tone-ink-4: var(--nf-silver-300);
   --tone-ink-5: var(--nf-graphite-75);
+
   /* Moulded plastic, from the glint along a bevel to the shadow under it. */
   --plastic-rim: var(--nf-silver-300);
   --plastic-edge: var(--nf-alloy-500);
@@ -193,11 +232,13 @@
   --plastic-face: color-mix(in srgb, var(--nf-alloy-750) 25%, var(--nf-alloy-850));
   --plastic-deep: var(--nf-silver-900);
   --plastic-shadow: var(--nf-black);
+
   /* Print: labels, secondary, under the pointer and disabled. */
   --plastic-ink: var(--nf-graphite-75);
   --plastic-ink-soft: var(--nf-silver-300);
   --plastic-ink-bright: var(--nf-graphite-25);
   --plastic-ink-off: var(--nf-sand-550);
+
   /* Daylight swallows the halo. */
   --lamp-bloom: 12%;
 }

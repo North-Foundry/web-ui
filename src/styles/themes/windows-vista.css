@@ -268,11 +268,13 @@
   --accent: var(--nf-navy-700);
   --accent-foreground: var(--nf-graphite-25);
 
-  --destructive: var(--nf-red-400);
-  --destructive-foreground: var(--nf-graphite-950);
-  --warning: var(--nf-amber-400);
   --success: var(--nf-green-450);
   --success-foreground: var(--nf-graphite-950);
+
+  --warning: var(--nf-amber-400);
+
+  --destructive: var(--nf-red-400);
+  --destructive-foreground: var(--nf-graphite-950);
 
   /* Lines and focus. */
   --border: var(--nf-graphite-600);
@@ -615,11 +617,13 @@
   --accent: var(--nf-aero-100);
   --accent-foreground: var(--nf-graphite-950);
 
-  --destructive: var(--nf-red-600);
-  --destructive-foreground: var(--nf-graphite-25);
-  --warning: var(--nf-ochre-750);
   --success: var(--nf-green-650);
   --success-foreground: var(--nf-graphite-25);
+
+  --warning: var(--nf-ochre-750);
+
+  --destructive: var(--nf-red-600);
+  --destructive-foreground: var(--nf-graphite-25);
 
   /* Lines and focus. */
   --border: var(--nf-graphite-150);
@@ -910,6 +914,7 @@
   --dropdown-glyph-disabled: var(--nf-steel-400);
   --dropdown-list-edge: var(--nf-graphite-200);
   --dropdown-list-shadow: 4px 4px 3px -2px var(--nf-sand-500);
+
   /* The line after a group's heading, after the group headers of Vista's Explorer. */
   --dropdown-group-line: var(--nf-steel-300);
 

@@ -68,43 +68,57 @@
   /* Surfaces and text. */
   --background: var(--pocket-ground);
   --foreground: var(--pocket-ink);
+
   --card: var(--pocket-ground);
   --card-foreground: var(--pocket-ink);
+
   --popover: var(--pocket-ground);
   --popover-foreground: var(--pocket-ink);
+
   --muted: var(--pocket-ground);
   --muted-foreground: var(--pocket-deep);
+
   --faint-foreground: var(--pocket-deep);
 
   /* Actions. */
   --primary: var(--pocket-deep);
   --primary-foreground: var(--pocket-ground);
+
   --secondary: var(--pocket-pale);
   --secondary-foreground: var(--pocket-ink);
+
   --accent: var(--pocket-pale);
   --accent-foreground: var(--pocket-ink);
-  --destructive: var(--pocket-ink);
-  --destructive-foreground: var(--pocket-ground);
-  --warning: var(--pocket-ink);
+
   --success: var(--pocket-ink);
   --success-foreground: var(--pocket-ground);
+
+  --warning: var(--pocket-ink);
+
+  --destructive: var(--pocket-ink);
+  --destructive-foreground: var(--pocket-ground);
 
   /* Lines and focus. */
   --border: var(--pocket-deep);
   --input: var(--pocket-ink);
   --ring: var(--pocket-ink);
+
   --rule: var(--pocket-pale);
   --rule-strong: var(--pocket-deep);
 
   /* Editorial. */
   --signal: var(--pocket-deep);
   --signal-soft: var(--pocket-pale);
+
   --link: var(--pocket-deep);
   --link-decoration: var(--pocket-deep);
+
   --selection: var(--pocket-ink);
   --selection-foreground: var(--pocket-ground);
+
   --annotation: var(--pocket-deep);
   --float-shadow: var(--nf-shadow-float-none);
+
   --scrim: color-mix(in oklab, var(--pocket-ink) 55%, transparent);
 
   /* Tones. */
@@ -113,6 +127,7 @@
   --tone-ink-3: var(--pocket-deep);
   --tone-ink-4: var(--pocket-deep);
   --tone-ink-5: var(--pocket-ink);
+
   --tone-signal-1: var(--pocket-pale);
   --tone-signal-2: var(--pocket-pale);
   --tone-signal-3: var(--pocket-deep);

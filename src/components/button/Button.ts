@@ -55,18 +55,6 @@ export const buttonVariants = cva(
 
           hover:bg-primary/90
         `,
-        destructive: `
-          bg-destructive
-
-          text-destructive-foreground
-
-          shadow-xs
-
-          hover:bg-destructive/90
-          focus-visible:ring-destructive/20
-
-          dark:focus-visible:ring-destructive/40
-        `,
         success: `
           bg-success
 
@@ -78,6 +66,18 @@ export const buttonVariants = cva(
           focus-visible:ring-success/20
 
           dark:focus-visible:ring-success/40
+        `,
+        destructive: `
+          bg-destructive
+
+          text-destructive-foreground
+
+          shadow-xs
+
+          hover:bg-destructive/90
+          focus-visible:ring-destructive/20
+
+          dark:focus-visible:ring-destructive/40
         `,
         outline: `
           border

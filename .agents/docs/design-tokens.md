@@ -20,6 +20,13 @@ Font families are the exception: `utilities.css` declares them as the `sans`, `m
 to set a family. Utilities shared by applications are declared in the package root, never in an
 application stylesheet.
 
+### Order in a theme
+
+`themes/north-foundry.css` is the reference: every theme lists the semantic tokens in its order. A
+colour and its `-foreground` stay together, and one empty line separates each group from the next,
+as in `tailwind.css`. The states come in the order `success`, `warning`, `destructive`. A comment
+follows an empty line unless it opens the block.
+
 ## Stylesheets
 
 - `base.css` is what every application needs: primitives, the default theme and its chrome, the

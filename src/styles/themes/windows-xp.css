@@ -250,11 +250,13 @@
   --accent: var(--nf-blue-700);
   --accent-foreground: var(--nf-graphite-25);
 
-  --destructive: var(--nf-red-400);
-  --destructive-foreground: var(--nf-graphite-950);
-  --warning: var(--nf-amber-400);
   --success: var(--nf-green-450);
   --success-foreground: var(--nf-graphite-950);
+
+  --warning: var(--nf-amber-400);
+
+  --destructive: var(--nf-red-400);
+  --destructive-foreground: var(--nf-graphite-950);
 
   /* Lines and focus. */
   --border: var(--nf-graphite-600);
@@ -414,6 +416,7 @@
     var(--nf-iris-850) 60%,
     var(--nf-graphite-600)
   );
+
   /* XP.css's pixel chevrons and the same ones turned, drawn in `--nf-graphite-100`. */
   --scrollbar-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%23d9dee5' d='M8 5h1M7 6h3M6 7h5M5 8h3M9 8h3M4 9h3M10 9h3M5 10h1M11 10h1'/%3E%3C/svg%3E");
   --scrollbar-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%23d9dee5' d='M5 6h1M11 6h1M4 7h3M10 7h3M5 8h3M9 8h3M6 9h5M7 10h3M8 11h1'/%3E%3C/svg%3E");
@@ -454,11 +457,13 @@
   --accent: var(--nf-blue-700);
   --accent-foreground: var(--nf-graphite-25);
 
-  --destructive: var(--nf-red-600);
-  --destructive-foreground: var(--nf-graphite-25);
-  --warning: var(--nf-ochre-750);
   --success: var(--nf-green-650);
   --success-foreground: var(--nf-graphite-25);
+
+  --warning: var(--nf-ochre-750);
+
+  --destructive: var(--nf-red-600);
+  --destructive-foreground: var(--nf-graphite-25);
 
   /* Lines and focus. */
   --border: var(--nf-sand-400);
@@ -545,6 +550,7 @@
   --menu-edge: var(--nf-sand-400);
   --menu-heading: var(--nf-luna-650);
   --dropdown-list-edge: var(--nf-graphite-950);
+
   /* The line after a group's heading, after the Windows Vista theme's group headers. */
   --dropdown-group-line: var(--nf-luna-300);
 
@@ -615,6 +621,7 @@
   --scrollbar-grip-light: var(--nf-graphite-50);
   --scrollbar-grip-dark: var(--nf-iris-350);
   --scrollbar-button: var(--dropdown-arrow);
+
   /* XP.css's pixel chevrons and the same ones turned, drawn in `--nf-iris-850`. */
   --scrollbar-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M8 5h1M7 6h3M6 7h5M5 8h3M9 8h3M4 9h3M10 9h3M5 10h1M11 10h1'/%3E%3C/svg%3E");
   --scrollbar-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 17 17' shape-rendering='crispEdges'%3E%3Cpath stroke='%234d6185' d='M5 6h1M11 6h1M4 7h3M10 7h3M5 8h3M9 8h3M6 9h5M7 10h3M8 11h1'/%3E%3C/svg%3E");
