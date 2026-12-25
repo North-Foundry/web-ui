@@ -3,21 +3,20 @@
  */
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import FeedTheCat from './examples/FeedTheCat.vue';
 import LaunchSite from './examples/LaunchSite.vue';
+import TaskBoard from './examples/TaskBoard.vue';
 
 /**
- * A cat to feed. It takes what it likes and sends vegetables back.
+ * Tasks to drag between the columns of a board, one of which takes only two.
  */
 const meta = {
   title: 'Components/Draggable',
-  component: FeedTheCat,
-  args: { count: 1, disabled: false },
+  component: TaskBoard,
+  args: { disabled: false },
   argTypes: {
-    count: { control: { type: 'number', min: 1 } },
     disabled: { control: 'boolean' },
   },
-} satisfies Meta<typeof FeedTheCat>;
+} satisfies Meta<typeof TaskBoard>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -35,7 +34,7 @@ export const LaunchDay: Story = {
 };
 
 /**
- * The smallest use: one place, and food that it takes or sends back. The cat opens its mouth through
- * `data-drop-over`, and a count beside the pointer says how many things travel together.
+ * A task board: tasks to drag between columns, one of which has a limit and sends back what exceeds
+ * it. Each task's menu does the same without a mouse.
  */
 export const Simple: Story = {};
