@@ -549,6 +549,44 @@ export const LongContent: Story = {
   }),
 };
 
+/** A name without spaces wider than the dialog: it breaks, and the buttons stay in place. */
+export const LongName: Story = {
+  parameters: { controls: { disable: true } },
+  /**
+   * Renders a confirmation about a file with a very long name.
+   */
+  render: () => ({
+    components,
+    /**
+     * Exposes the open state and the file name to the template.
+     */
+    setup() {
+      return { open: ref(true), file: `quarterly-report-${'0123456789abcdef'.repeat(5)}.pdf` };
+    },
+    template: `
+      <div class="grid min-h-96 place-items-center p-12">
+        <Button variant="outline" @click="open = true">Open again</Button>
+        <Dialog v-model:open="open">
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Delete {{ file }}?</DialogTitle>
+              <DialogDescription>{{ file }} moves to the bin, where it stays for 30 days.</DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <DialogClose as-child>
+                <Button variant="outline">Cancel</Button>
+              </DialogClose>
+              <DialogClose as-child>
+                <Button variant="destructive">Delete</Button>
+              </DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </div>
+    `,
+  }),
+};
+
 /** Triggers on a dark band and on a paper band, to compare the window on both schemes. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },

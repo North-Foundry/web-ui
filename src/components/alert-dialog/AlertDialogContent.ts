@@ -26,6 +26,7 @@ export const alertDialogContentClasses = `
   left-1/2
   z-50
   grid
+  grid-cols-1
   gap-4
   -translate-x-1/2
   -translate-y-1/2

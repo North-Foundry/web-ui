@@ -96,3 +96,15 @@ test('the header and footer take the alert dialog layout and their own slots', a
   assert.match(html, /data-slot="dialog-header" class="flex flex-col gap-2/);
   assert.match(html, /data-slot="dialog-footer" class="flex flex-col-reverse gap-2/);
 });
+
+test('a name wider than the dialog breaks instead of widening its column', async () => {
+  const title = await render(() =>
+    h(dialog.Dialog, { open: true }, () => h(dialog.DialogTitle, null, () => 'Delete a file')),
+  );
+  const { alertDialogContentClasses } = await server.ssrLoadModule(
+    '/src/components/alert-dialog/AlertDialogContent.ts',
+  ) as { alertDialogContentClasses: string };
+
+  assert.match(title, /class="[^"]*\bwrap-anywhere\b/);
+  assert.match(alertDialogContentClasses, /\bgrid-cols-1\b/);
+});
