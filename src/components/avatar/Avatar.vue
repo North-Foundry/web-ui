@@ -3,6 +3,9 @@
  * A person's picture in a circle, falling back to the initials of `name` while the picture
  * loads, when it fails or when there is none. Decorative by default, since the name usually sits
  * next to it; pass `labelled` when the avatar stands alone so assistive technology reads the name.
+ *
+ * The initials sit on a tint of the text colour around them, so the circle stands out on any
+ * surface, a highlighted row included.
  */
 import { AvatarFallback, AvatarImage, AvatarRoot } from 'reka-ui';
 import { type HTMLAttributes, computed } from 'vue';
@@ -30,7 +33,7 @@ const initials = computed(() => initialsOf(props.name));
     :class="cn(avatarVariants({ size }), props.class)"
   >
     <AvatarImage v-if="src" :src="src" alt="" class="aspect-square size-full object-cover" />
-    <AvatarFallback class="flex size-full items-center justify-center bg-accent font-medium text-accent-foreground">
+    <AvatarFallback class="flex size-full items-center justify-center bg-current/15 font-medium">
       {{ initials }}
     </AvatarFallback>
   </AvatarRoot>
