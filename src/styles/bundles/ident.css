@@ -1,0 +1,8 @@
+/*
+ * The Ident theme on its own: its fonts, tokens and chrome. Import it after `base.css` and set
+ * `data-theme="ident"` on `<html>`.
+ */
+@import '../fonts/ident/jost.css';
+@import '../fonts/ident/nunito-sans.css';
+@import '../themes/ident.css';
+@import '../themes/ident-chrome.css';

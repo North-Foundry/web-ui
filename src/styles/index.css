@@ -8,8 +8,8 @@
  * Primitives, semantic tokens, the Tailwind bridge and every theme's chrome. It has to come after
  * `tailwindcss` so the theme's utilities are part of the same build. Set `data-theme` on `<html>`
  * to switch theme: `nova`, `windows-xp`, `windows-vista`, `windows-7`, `windows-8-1`, `windows-98`,
- * `system`, `platinum`, `aqua`, `windows-phone`, `valentine`, `divisumma`, `teletext`, `minidisc`,
- * `kitt` or `pocket-89`. A theme with accents takes one from `data-accent` on the same element: Nova has
+ * `system`, `platinum`, `aqua`, `windows-phone`, `valentine`, `divisumma`, `teletext`, `ident`,
+ * `minidisc`, `kitt` or `pocket-89`. A theme with accents takes one from `data-accent` on the same element: Nova has
  * `neutral` (the default), `stone`, `zinc`, `mauve`, `olive`, `mist` and `taupe`; MiniDisc has
  * `silver` (the default), `titanium` and `ice-blue`; Pocket 89 has `green` (the default), `grey` and
  * `teal`.
@@ -41,5 +41,6 @@
 @import './themes/windows-phone-chrome.css';
 @import './themes/minidisc-chrome.css';
 @import './themes/teletext-chrome.css';
+@import './themes/ident-chrome.css';
 @import './themes/kitt-chrome.css';
 @import './themes/pocket-89-chrome.css';

@@ -1,0 +1,1107 @@
+/*
+ * Ident theme chrome: the shapes that colour tokens cannot carry — a slanted key between stripes, a
+ * quarter of a rainbow in the corner of a window, stripes for whatever fills up, rings for the focus
+ * and for waiting, and the glass of a picture tube in front of it all.
+ *
+ * Applies only inside `[data-theme='ident']` and finds components by their `data-slot` (and, for
+ * buttons, `data-variant`). Everything is drawn in the `--id-*` tokens of `ident.css`, so it follows
+ * the scheme it is placed in. The rules are deliberately outside any cascade layer: they must win over
+ * the components' Tailwind utilities, which live in the `utilities` layer.
+ *
+ * Light is kept for titles, keys and shapes. Text, lists and fields stay sharp.
+ *
+ * All of it is North Foundry's own drawing.
+ */
+
+/*
+ * Recipes, set on the parts that use them, because each part gives them its own direction: a property
+ * set higher up would reach them with the direction already worked out.
+ */
+[data-theme='ident']
+  :is(
+    [data-slot='progress-indicator'],
+    [data-slot='slider-range'],
+    [data-slot='dialog-content'],
+    [data-slot='alert-dialog-content']
+  ) {
+  /* Four stripes along a bar, each parted from the next by a gap. */
+  --id-stripes:
+    linear-gradient(
+      var(--id-way, 180deg),
+      var(--id-stripe-1) 0 22%,
+      transparent 0 26%,
+      var(--id-stripe-2) 0 48%,
+      transparent 0 52%,
+      var(--id-stripe-3) 0 74%,
+      transparent 0 78%,
+      var(--id-stripe-4) 0
+    );
+
+  /* A quarter of a rainbow around the top corner at the end side. */
+  --id-arc:
+    radial-gradient(
+      circle at var(--id-arc-side, 100%) 0,
+      transparent 47px,
+      var(--id-stripe-1) 48px 53px,
+      transparent 54px 57px,
+      var(--id-stripe-2) 58px 63px,
+      transparent 64px 67px,
+      var(--id-stripe-3) 68px 74px,
+      transparent 75px 78px,
+      var(--id-stripe-4) 79px 86px,
+      transparent 87px
+    );
+}
+
+/*
+ * The glass, over a page whose own scheme is the dark one: fine lines, corners that round off, edges
+ * a little darker and a reflection at the top. It never takes the pointer, does not move, and goes
+ * for whoever asks for more contrast and in print.
+ */
+[data-theme='ident']:root:not(.paper) {
+  --id-halo:
+    drop-shadow(-0.6px 0 var(--nf-ident-gun-red))
+    drop-shadow(0.6px 0 var(--nf-ident-gun-blue))
+    drop-shadow(0 0 4px color-mix(in srgb, var(--nf-ident-orange) 32%, transparent))
+    drop-shadow(0 0 14px color-mix(in srgb, var(--nf-ident-red) 24%, transparent));
+  --id-glow:
+    -0.8px 0 var(--nf-ident-gun-red),
+    0.8px 0 var(--nf-ident-gun-blue),
+    0 0 9px color-mix(in srgb, var(--nf-ident-yellow) 30%, transparent),
+    0 0 24px color-mix(in srgb, var(--nf-ident-orange) 20%, transparent);
+
+  &::after {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    border-radius: 22px / 20px;
+    background:
+      linear-gradient(168deg, color-mix(in srgb, var(--nf-ident-sheet) 4%, transparent), transparent 26%),
+      repeating-linear-gradient(
+        color-mix(in srgb, var(--nf-black) 13.5%, transparent) 0 1px,
+        transparent 1px 3px
+      );
+    box-shadow:
+      0 0 0 40px var(--nf-black),
+      inset 0 0 0 1px color-mix(in srgb, var(--nf-ident-sheet) 9%, transparent),
+      inset 0 0 24px color-mix(in srgb, var(--nf-black) 55%, transparent),
+      inset 0 0 120px color-mix(in srgb, var(--nf-black) 36%, transparent);
+    content: '';
+    pointer-events: none;
+  }
+}
+
+@media print, (prefers-contrast: more), (forced-colors: active) {
+  [data-theme='ident']:root:not(.paper)::after {
+    display: none;
+  }
+}
+
+/* What is read at a glance is in the display face. */
+[data-theme='ident']
+  :is(
+    h1,
+    h2,
+    h3,
+    [data-slot='button'],
+    [data-slot='toggle-group-item'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot='dropdown-menu-trigger'],
+    [data-slot='popover-trigger'],
+    [data-slot='dialog-trigger'],
+    [data-slot='alert-dialog-trigger'],
+    [data-slot='dialog-title'],
+    [data-slot='alert-dialog-title'],
+    [data-slot='card-title'],
+    [data-slot='empty-title'],
+    [data-slot='alert-title'],
+    [data-slot='item-title'],
+    [data-slot='label'],
+    [data-slot='field-label'],
+    [data-slot='field-legend'],
+    [data-slot='badge'],
+    [data-slot='tabs-trigger'],
+    [data-slot='accordion-trigger'],
+    [data-slot='menubar-trigger'],
+    [data-slot='table-head'],
+    [data-slot='stepper-title'],
+    [data-slot='date-picker-heading'],
+    [data-slot='date-picker-weekday'],
+    [data-sidebar='group-label']
+  ) {
+  font-family: var(--id-display);
+  font-weight: 600;
+}
+
+/* Titles glow. */
+[data-theme='ident']
+  :is(
+    [data-slot='dialog-title'],
+    [data-slot='alert-dialog-title'],
+    [data-slot='card-title'],
+    [data-slot='empty-title'],
+    [data-slot='calendar-toolbar'] h2
+  ) {
+  color: var(--id-title);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-shadow: var(--id-glow);
+}
+
+[data-theme='ident'] :is([data-slot='dialog-title'], [data-slot='alert-dialog-title']) {
+  font-size: 1.5rem;
+  line-height: 1.75rem;
+}
+
+[data-theme='ident'] [data-slot='card-title'] {
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+}
+
+/* Buttons are capsules with an orange line, filled with yellow light under the pointer. */
+[data-theme='ident']
+  :is(
+    [data-slot='button'],
+    [data-slot='toggle-group-item'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot='chat-input-submit'],
+    [data-slot='dropdown-menu-trigger'],
+    [data-slot='popover-trigger'],
+    [data-slot='dialog-trigger'],
+    [data-slot='alert-dialog-trigger']
+  ) {
+  --id-face: transparent;
+  --id-label: var(--id-ink);
+  --id-frame: var(--id-edge);
+
+  border: 2px solid var(--id-frame);
+  border-radius: 99px;
+  background: var(--id-face);
+  color: var(--id-label);
+  box-shadow: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+
+  &[data-variant='secondary'] {
+    --id-face: var(--nf-ident-violet);
+    --id-label: var(--nf-ident-sheet);
+    --id-frame: var(--nf-ident-violet);
+  }
+
+  &[data-variant='success'] {
+    --id-face: var(--nf-ident-green);
+    --id-label: var(--nf-ident-umber);
+    --id-frame: var(--nf-ident-green);
+  }
+
+  &[data-variant='destructive'] {
+    --id-label: var(--id-bad);
+    --id-frame: var(--id-bad);
+  }
+
+  &:is([data-variant='ghost'], [data-variant='link']) {
+    --id-label: inherit;
+    --id-frame: transparent;
+  }
+
+  &:not(:disabled):is(:hover, [data-state='open']) {
+    --id-face: var(--id-stripe-1);
+    --id-label: var(--nf-ident-umber);
+    --id-frame: var(--id-stripe-1);
+    --muted-foreground: currentColor;
+  }
+
+  &[data-variant='ghost']:not(:disabled):is(:hover, [data-state='open']) {
+    --id-face: var(--id-row);
+    --id-label: var(--id-ink);
+    --id-frame: transparent;
+  }
+
+  &[data-variant='destructive']:not(:disabled):is(:hover, [data-state='open']) {
+    --id-face: var(--id-slab);
+    --id-label: var(--id-slab-ink);
+    --id-frame: var(--id-slab);
+  }
+
+  &:not(:disabled):active {
+    --id-face: var(--id-stripe-2);
+    --id-label: var(--nf-ident-umber);
+    --id-frame: var(--id-stripe-2);
+  }
+
+  &[data-variant='link'],
+  &[data-variant='link']:not(:disabled):is(:hover, :active, [data-state='open']) {
+    --id-face: transparent;
+    --id-label: var(--id-title);
+    --id-frame: transparent;
+  }
+
+  &[aria-invalid='true']:not(:disabled) {
+    --id-frame: var(--id-bad);
+  }
+}
+
+/*
+ * The main one is a slanted red slab with a stripe above and below. The shape is drawn behind the
+ * label, so the button keeps its own box, and the focus rings go around it whole.
+ */
+[data-theme='ident']
+  :is(
+    [data-slot='button'][data-variant='default'],
+    [data-slot='dropdown-menu-trigger'][data-variant='default'],
+    [data-slot='popover-trigger'][data-variant='default'],
+    [data-slot='dialog-trigger'][data-variant='default'],
+    [data-slot='alert-dialog-trigger'][data-variant='default'],
+    [data-slot='alert-dialog-action']:not([data-variant='destructive']),
+    [data-slot='chat-input-submit']
+  ) {
+  --id-slant: 0.75rem;
+  --id-label: var(--id-slab-ink);
+
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  border-radius: 8px;
+  background: none;
+  filter: var(--id-halo);
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: -2px;
+    background:
+      linear-gradient(
+        var(--id-plate, var(--id-slab)) 0 2px,
+        transparent 0 4px,
+        var(--id-plate, var(--id-slab)) 0 calc(100% - 4px),
+        transparent 0 calc(100% - 2px),
+        var(--id-plate, var(--id-slab)) 0
+      );
+    clip-path: polygon(0 0, calc(100% - var(--id-slant)) 0, 100% 100%, var(--id-slant) 100%);
+    content: '';
+  }
+
+  &:not(:disabled):is(:hover, [data-state='open']) {
+    --id-plate: var(--id-stripe-1);
+  }
+
+  &:not(:disabled):active {
+    --id-plate: var(--id-stripe-2);
+  }
+
+  &:is([data-size='xs'], [data-size^='icon'], [data-slot='chat-input-submit']) {
+    --id-slant: 0.375rem;
+  }
+
+  &:not([data-size='xs'], [data-size^='icon'], [data-slot='chat-input-submit']) {
+    padding-inline: 1.375rem;
+  }
+
+  &:disabled {
+    filter: none;
+  }
+
+  /* Next to others in a group it is a plain block, or its slant would open a gap. */
+  [data-slot='button-group'] > & {
+    --id-slant: 0rem;
+
+    filter: none;
+    padding-inline: 1rem;
+  }
+}
+
+/* Keyboard focus is two rings of the stripes, parted by the ground. */
+[data-theme='ident']
+  :is(
+    [data-slot='button'],
+    [data-slot='toggle-group-item'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot='chat-input-submit'],
+    [data-slot='dropdown-menu-trigger'],
+    [data-slot='select-trigger'],
+    [data-slot='native-select'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger'],
+    [data-slot='popover-trigger'],
+    [data-slot='dialog-trigger'],
+    [data-slot='alert-dialog-trigger'],
+    [data-slot='dialog-close-button'],
+    [data-slot='input'],
+    [data-slot='number-field-input'],
+    [data-slot='textarea'],
+    [data-slot='checkbox'],
+    [data-slot='radio-group-item'],
+    [data-slot='switch'],
+    [data-slot='slider-thumb'],
+    [data-slot='tabs-trigger']
+  ):focus-visible,
+[data-theme='ident']
+  :is([data-slot='input-group'], [data-slot='chat-input']):has(
+    :is(input, textarea, [contenteditable]):focus-visible
+  ),
+[data-theme='ident']
+  [data-slot='number-field'][data-variant='joined']
+  > [data-slot='button-group']:has(> [data-slot='input']:focus-visible) {
+  outline: 2px solid var(--id-edge);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2px var(--id-ground),
+    0 0 0 4px var(--id-edge),
+    0 0 0 6px var(--id-ground),
+    0 0 0 8px var(--id-stripe-3);
+}
+
+/* Fields are capsules too, with a softer line, and taller ones have the corners of a panel. */
+[data-theme='ident']
+  :is(
+    [data-slot='input'],
+    [data-slot='number-field-input'],
+    [data-slot='textarea'],
+    [data-slot='numpad-readout'],
+    [data-slot='input-group'],
+    [data-slot='chat-input'],
+    [data-slot='combobox-search'],
+    [data-slot='select-trigger'],
+    [data-slot='native-select'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  ) {
+  border: 2px solid color-mix(in oklab, var(--id-edge) 78%, var(--id-ground));
+  border-radius: 99px;
+  background: var(--id-ground);
+  color: var(--id-ink);
+  box-shadow: none;
+
+  &:is([data-state='open'], [data-slot]:hover:not(:disabled)) {
+    border-color: var(--id-edge);
+  }
+
+  &:is([aria-invalid='true'], :has([aria-invalid='true'])):not(:disabled) {
+    border-color: var(--id-bad);
+  }
+}
+
+/* What opens a list stands a little further in; a field keeps its own room, which may centre it. */
+[data-theme='ident']
+  :is(
+    [data-slot='select-trigger'],
+    [data-slot='native-select'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  ) {
+  padding-inline-start: 0.875rem;
+}
+
+[data-theme='ident']
+  :is(
+    [data-slot='textarea'],
+    [data-slot='chat-input'],
+    [data-slot='input-group']:has(textarea, [data-slot='code-editor'], [data-align^='block'])
+  ) {
+  border-radius: var(--radius);
+}
+
+/* What a field's group holds leaves the line to the group. */
+[data-theme='ident'] :is([data-slot='input-group'], [data-slot='chat-input'])
+  :is(input, textarea, [contenteditable]) {
+  border: 0;
+  background: none;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+/* Check boxes and radio buttons: a line, filled with light once chosen. */
+[data-theme='ident'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
+  border: 2px solid var(--id-edge);
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-theme='ident'] [data-slot='checkbox'] {
+  border-radius: 5px;
+
+  &:is([data-state='checked'], [data-state='indeterminate']) {
+    border-color: var(--id-lead);
+    background: var(--id-lead);
+    color: var(--id-lead-ink);
+  }
+}
+
+[data-theme='ident'] [data-slot='radio-group-item'][data-state='checked'] {
+  border-color: var(--id-lead);
+}
+
+[data-theme='ident'] :is([data-slot='checkbox'], [data-slot='radio-group-item'])[aria-invalid='true'] {
+  border-color: var(--id-bad);
+}
+
+/* A switch is a sun that crosses a striped sky. */
+[data-theme='ident'] [data-slot='switch'] {
+  border: 2px solid var(--id-quiet);
+  background: transparent;
+  box-shadow: none;
+
+  &[data-state='checked'] {
+    border-color: var(--id-edge);
+    background: repeating-linear-gradient(var(--id-stripe-3) 0 2px, transparent 0 4px);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--id-bad);
+  }
+}
+
+[data-theme='ident'] [data-slot='switch-thumb'] {
+  background: var(--id-quiet);
+  box-shadow: none;
+  scale: 0.875;
+
+  &[data-state='checked'] {
+    background: var(--id-stripe-1);
+    box-shadow: 0 0 0 2px var(--id-ground);
+    filter: var(--id-halo);
+  }
+}
+
+/* Bars fill with the four stripes. */
+[data-theme='ident'] [data-slot='progress'] {
+  height: 14px;
+  background: var(--id-row);
+}
+
+[data-theme='ident'] [data-slot='progress-indicator'] {
+  border-start-end-radius: 99px;
+  border-end-end-radius: 99px;
+  background: var(--id-stripes);
+
+  [data-status='paused'] > & {
+    background: repeating-linear-gradient(var(--id-warn) 0 2px, transparent 0 4px);
+  }
+
+  [data-status='error'] > & {
+    background: var(--id-bad);
+  }
+}
+
+[data-theme='ident'] [data-slot='slider-track'] {
+  background: var(--id-row);
+
+  &[data-orientation='horizontal'] {
+    height: 10px;
+  }
+
+  &[data-orientation='vertical'] {
+    width: 10px;
+  }
+}
+
+[data-theme='ident'] [data-slot='slider-range'] {
+  background: var(--id-stripes);
+
+  &[data-orientation='vertical'] {
+    --id-way: 90deg;
+  }
+}
+
+[data-theme='ident'] [data-slot='slider-thumb'] {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  background: var(--id-title);
+  box-shadow: 0 0 0 3px var(--id-ground);
+
+  &:not([data-disabled]):hover {
+    background: var(--id-ink);
+  }
+}
+
+/* Waiting is a set of rings, with a light that spreads from the middle. */
+@property --id-wave {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+[data-theme='ident'] [data-slot='spinner'] {
+  background:
+    radial-gradient(
+      closest-side,
+      currentColor 22%,
+      transparent 25% 39%,
+      currentColor 42% 58%,
+      transparent 61% 77%,
+      currentColor 80% 97%,
+      transparent
+    );
+  mask:
+    radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--nf-black) 32%, transparent) calc(var(--id-wave) - 50%),
+      var(--nf-black) var(--id-wave),
+      color-mix(in srgb, var(--nf-black) 32%, transparent) calc(var(--id-wave) + 30%)
+    );
+  animation: ident-wave 1.3s linear infinite;
+
+  & > svg {
+    display: none;
+  }
+}
+
+@keyframes ident-wave {
+  from {
+    --id-wave: -20%;
+  }
+
+  to {
+    --id-wave: 150%;
+  }
+}
+
+/* A skeleton is a set of dim stripes. */
+[data-theme='ident'] [data-slot='skeleton'] {
+  background: repeating-linear-gradient(var(--id-row) 0 5px, transparent 0 8px);
+}
+
+/* Badges are small capsules, with a line in the colour of what they say. */
+[data-theme='ident'] [data-slot='badge'] {
+  border: 2px solid var(--id-quiet);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--id-ink);
+  box-shadow: none;
+
+  &[data-variant='default'] {
+    border-color: var(--id-lead);
+    background: var(--id-lead);
+    color: var(--id-lead-ink);
+  }
+
+  &[data-variant='secondary'] {
+    border-color: var(--nf-ident-violet);
+    background: var(--nf-ident-violet);
+    color: var(--nf-ident-sheet);
+  }
+
+  &[data-variant='success'] {
+    border-color: var(--id-good);
+  }
+
+  &:is([data-variant='destructive'], [aria-invalid='true']) {
+    border-color: var(--id-bad);
+    background: transparent;
+    color: var(--id-bad);
+  }
+}
+
+/* Avatars are the bull's-eye of a ring. */
+[data-theme='ident'] [data-slot='avatar'] {
+  box-shadow:
+    0 0 0 1px var(--id-ground),
+    0 0 0 2.5px var(--id-edge);
+
+  & > :not(img) {
+    background: var(--id-row);
+    color: var(--id-ink);
+    font-family: var(--id-display);
+    font-weight: 600;
+  }
+}
+
+/*
+ * Tabs are words with three stripes under the chosen one. As folder tabs they stand on the panel's
+ * line, and in a tray the chosen one is a capsule of light.
+ */
+[data-theme='ident'] [data-slot='tabs']:not([data-variant='box'], [data-variant='border']) {
+  gap: 0;
+}
+
+[data-theme='ident'] [data-slot='tabs-list'] {
+  height: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+[data-theme='ident'] [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border']) {
+  gap: 4px;
+  margin-block-end: 0;
+}
+
+[data-theme='ident'] [data-slot='tabs-list']:not([data-variant='box']) [data-slot='tabs-trigger'] {
+  padding: 6px 14px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--id-quiet);
+  box-shadow: none;
+
+  &:not(:disabled):hover {
+    color: var(--id-ink);
+  }
+
+  &[data-state='active'] {
+    background:
+      linear-gradient(
+          var(--id-stripe-1) 0 2px,
+          transparent 0 3px,
+          var(--id-stripe-2) 0 5px,
+          transparent 0 6px,
+          var(--id-stripe-3) 0
+        )
+        center bottom 2px / calc(100% - 28px) 8px no-repeat;
+    color: var(--id-ink);
+  }
+}
+
+[data-theme='ident'] [data-slot='tabs-content']:not([data-variant='box'], [data-variant='border']) {
+  --tabs-panel-padding: 1rem;
+
+  border: 1px solid var(--id-line);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--id-panel);
+  box-shadow: none;
+}
+
+[data-theme='ident'] [data-slot='tabs-list'][data-variant='box'] {
+  padding: 3px;
+  border: 2px solid var(--id-line);
+  border-radius: 99px;
+
+  & [data-slot='tabs-trigger'] {
+    border: 0;
+    border-radius: 99px;
+    color: var(--id-quiet);
+    box-shadow: none;
+
+    &:not(:disabled):hover {
+      color: var(--id-ink);
+    }
+
+    &[data-state='active'] {
+      background: var(--id-lead);
+      color: var(--id-lead-ink);
+    }
+  }
+}
+
+/* Menus and lists are panels with a warm line, and the row in use lights up. */
+[data-theme='ident']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='select-content'],
+    [data-slot='combobox-content'],
+    [data-slot='popover-content'],
+    [data-slot='date-picker-content']
+  ) {
+  border: 2px solid var(--id-edge);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--id-panel);
+  color: var(--id-ink);
+  font-family: var(--font-family-sans);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--nf-ident-umber) 35%, transparent);
+}
+
+[data-theme='ident'] [data-slot='combobox-search'] {
+  margin: 4px;
+}
+
+[data-theme='ident'] [data-slot='menubar'] {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+[data-theme='ident'] [data-slot='menubar-trigger'] {
+  border-radius: 99px;
+
+  &[data-state='open'] {
+    background: var(--id-lead);
+    color: var(--id-lead-ink);
+  }
+}
+
+/* Tooltips are a strip of cream light, without an arrow; they may run over several lines. */
+[data-theme='ident'] [data-slot='tooltip-content'] {
+  border-radius: var(--radius);
+  background: var(--id-ink);
+  color: var(--id-ground);
+  font-weight: 700;
+
+  /* Reka sets the arrow's display inline, so it is hidden rather than removed. */
+  [data-slot='tooltip-arrow'] {
+    visibility: hidden;
+  }
+}
+
+/*
+ * Windows have a quarter of a rainbow in the corner, around the button that closes them. They open
+ * from a bright line and shut to it, as a television does.
+ */
+[data-theme='ident'] :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+  border: 2px solid var(--id-stripe-3);
+  border-radius: calc(var(--radius) + 8px);
+  background: var(--id-arc) no-repeat, var(--id-panel);
+  color: var(--id-ink);
+  box-shadow: 0 0 34px color-mix(in srgb, var(--id-stripe-3) 22%, transparent);
+
+  &:dir(rtl) {
+    --id-arc-side: 0%;
+  }
+
+  &:not([data-side])[data-state='open'] {
+    animation: ident-open 0.42s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  &:not([data-side])[data-state='closed'] {
+    animation: ident-shut 0.3s ease-in forwards;
+  }
+}
+
+@keyframes ident-open {
+  from {
+    scale: 0.4 0.006;
+    filter: brightness(3);
+  }
+
+  40% {
+    scale: 1 0.006;
+    filter: brightness(3);
+  }
+}
+
+@keyframes ident-shut {
+  60% {
+    scale: 1 0.006;
+    filter: brightness(3);
+    opacity: 1;
+  }
+
+  to {
+    scale: 0 0.006;
+    filter: brightness(3);
+    opacity: 0;
+  }
+}
+
+[data-theme='ident'] :is([data-slot='dialog-header'], [data-slot='alert-dialog-header']) {
+  padding-inline-end: 72px;
+  text-align: start;
+}
+
+[data-theme='ident'] [data-slot='dialog-close-button'] {
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--id-ink);
+  opacity: 1;
+
+  &:hover {
+    background: var(--id-stripe-1);
+    color: var(--nf-ident-umber);
+  }
+}
+
+/* Cards are plain panels: the stripes are for what stands out. */
+[data-theme='ident'] [data-slot='card'] {
+  border-color: var(--id-line);
+  border-radius: calc(var(--radius) + 8px);
+  box-shadow: none;
+}
+
+/* Toasts come on with the four stripes at their start, and a line in the colour of their kind. */
+[data-theme='ident'] [data-sonner-toast] {
+  --id-kind: var(--id-edge);
+
+  padding: 14px 16px 14px 40px;
+  border: 2px solid var(--id-kind);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(
+        90deg,
+        var(--id-stripe-1) 0 4px,
+        transparent 0 6px,
+        var(--id-stripe-2) 0 10px,
+        transparent 0 12px,
+        var(--id-stripe-3) 0 16px,
+        transparent 0 18px,
+        var(--id-stripe-4) 0
+      )
+      left 6px top 0 / 22px 100% no-repeat,
+    var(--id-panel);
+  color: var(--id-ink);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--nf-ident-umber) 35%, transparent);
+
+  &:has([data-close-button]) {
+    padding-right: 40px;
+  }
+
+  &[data-type='success'] {
+    --id-kind: var(--id-good);
+  }
+
+  &[data-type='warning'] {
+    --id-kind: var(--id-warn);
+  }
+
+  &[data-type='error'] {
+    --id-kind: var(--id-bad);
+  }
+
+  & [data-title] {
+    font-family: var(--id-display);
+    font-weight: 600;
+  }
+
+  & [data-icon] {
+    color: var(--id-kind);
+  }
+
+  & :is([data-button], [data-cancel]) {
+    border: 2px solid var(--id-edge);
+    border-radius: 99px;
+    background: transparent;
+    color: var(--id-ink);
+    font-family: var(--id-display);
+    font-weight: 600;
+
+    &:hover {
+      border-color: var(--id-stripe-1);
+      background: var(--id-stripe-1);
+      color: var(--nf-ident-umber);
+    }
+  }
+}
+
+[data-theme='ident'] [data-slot='alert'] {
+  border-width: 2px;
+  border-radius: var(--radius);
+}
+
+/* A choice card lights its line once its control is on. */
+[data-theme='ident'] [data-slot='field-label']:has(> [data-slot='field']) {
+  border-radius: var(--radius);
+
+  &:has([data-state='checked']) {
+    border-color: var(--id-lead);
+    background: color-mix(in oklab, var(--id-row) 60%, transparent);
+  }
+}
+
+/* The picture of an empty page is a sun that sets in stripes. */
+[data-theme='ident'] [data-slot='empty-media'][data-variant='icon'] {
+  width: 112px;
+  height: 58px;
+  border: 0;
+  border-bottom: 3px solid var(--id-stripe-3);
+  border-radius: 0;
+  background: radial-gradient(circle at 50% 100%, var(--id-stripe-1) 48px, transparent 48.7px);
+  color: var(--nf-ident-umber);
+  box-shadow: none;
+  filter: var(--id-halo);
+  mask:
+    linear-gradient(
+      var(--nf-black) 0 34px,
+      transparent 0 36px,
+      var(--nf-black) 0 41px,
+      transparent 0 44px,
+      var(--nf-black) 0 48px,
+      transparent 0 52px,
+      var(--nf-black) 0
+    );
+
+  & svg {
+    translate: 0 -5px;
+  }
+}
+
+/* Separators are a pair of thin stripes. */
+[data-theme='ident']
+  :is(
+    [data-slot='dropdown-menu-separator'],
+    [data-slot='menubar-separator'],
+    [data-slot='context-menu-separator'],
+    [data-slot='select-separator'],
+    [data-slot='separator'],
+    [data-slot='field-separator-line']
+  ) {
+  background: linear-gradient(
+    var(--id-way, 180deg),
+    var(--id-edge) 0 1px,
+    transparent 0 2px,
+    var(--id-line) 0
+  );
+
+  &[data-orientation='vertical'] {
+    --id-way: 90deg;
+
+    width: 3px;
+  }
+
+  &:not([data-orientation='vertical']) {
+    height: 3px;
+  }
+}
+
+/* Date pickers: the chosen day is a disc of light, and today a ring. */
+[data-theme='ident'] :is([data-slot='date-picker-day'], [data-slot='date-picker-period']) {
+  border-radius: 99px;
+
+  &[data-today]:not([data-selected]) {
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--id-edge);
+    color: var(--id-ink);
+  }
+
+  &[data-selected] {
+    background: var(--id-lead);
+    color: var(--id-lead-ink);
+    font-weight: 700;
+  }
+}
+
+/* Events of a calendar are small and full of text, so their corners stay clear of it. */
+[data-theme='ident'] [data-slot='calendar-event'] {
+  --radius-lg: 6px;
+  --radius: 6px;
+}
+
+/* Button groups: neighbours share one line and only the ends are round. */
+[data-theme='ident'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
+  --button-group-overlap: 2px;
+  --joined-focus: none;
+}
+
+[data-theme='ident'] [data-slot='number-field'][data-variant='joined'] > [data-slot='button-group'] {
+  border-radius: 99px;
+
+  & > [data-slot='input']:focus-visible {
+    box-shadow: none;
+  }
+}
+
+/* Stacked, the ends keep the corners of a panel: full rounds would make an egg of the group. */
+[data-theme='ident']
+  :is([data-slot='button-group'], [data-slot='toggle-group'])[data-orientation='vertical']
+  > * {
+  border-radius: var(--radius);
+}
+
+/* Two filled neighbours are parted by a line of the ground. */
+[data-theme='ident']
+  [data-slot='button-group'][data-orientation='horizontal']
+  > :is([data-variant='default'], [data-variant='secondary'], [data-variant='success']):not(:first-child) {
+  border-inline-start-color: var(--id-ground);
+}
+
+[data-theme='ident'] [data-slot='button-group-text'] {
+  border: 2px solid var(--id-edge);
+  border-radius: 99px;
+  background: none;
+  color: var(--id-quiet);
+  box-shadow: none;
+}
+
+[data-theme='ident']
+  [data-slot='toggle-group']
+  > [data-slot='toggle-group-item'][data-variant][data-state='on'] {
+  --muted-foreground: currentColor;
+  --id-face: var(--id-lead);
+  --id-label: var(--id-lead-ink);
+  --id-frame: var(--id-lead);
+}
+
+[data-theme='ident'] [data-slot='kbd'] {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: none;
+  color: var(--id-quiet);
+  font-family: var(--id-display);
+  font-weight: 600;
+  box-shadow: none;
+
+  :is(
+      :disabled,
+      [data-highlighted],
+      [data-slot='button'],
+      [data-slot='tooltip-content'],
+      [data-slot='input-group']
+    )
+    & {
+    color: inherit;
+  }
+}
+
+/* The chosen row of a table or a tree has the light at its start. */
+[data-theme='ident'] [data-slot='table-row'][data-state='selected'] > :first-child {
+  box-shadow: inset 4px 0 0 var(--id-lead);
+}
+
+[data-theme='ident'] [data-slot='tree-view-item'] {
+  padding-inline: 0.75rem;
+  border-radius: 99px;
+
+  &[data-selected] {
+    --muted-foreground: currentColor;
+
+    background: var(--id-lead);
+    color: var(--id-lead-ink);
+  }
+}
+
+/* Sidebars are the evening's programmes: violet headings and the one that is on lit up. */
+[data-theme='ident'],
+[data-theme='ident'] :is(.dark, .paper) {
+  --sidebar: var(--id-panel);
+  --sidebar-foreground: var(--id-ink);
+  --sidebar-accent: var(--id-row);
+  --sidebar-accent-foreground: var(--id-ink);
+  --sidebar-active: var(--id-lead);
+  --sidebar-active-foreground: var(--id-lead-ink);
+  --sidebar-border: var(--id-line);
+}
+
+/* A row's icon stands clear of the round end, in line with the heading above it. */
+[data-theme='ident'] [data-sidebar='group-label'] {
+  padding-inline-start: 0.875rem;
+  color: var(--id-loud);
+}
+
+[data-theme='ident'] :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  border-radius: 99px;
+
+  /* A tall row holds a picture, round as its end. */
+  &:not([data-size='lg']) {
+    padding-inline-start: 0.875rem;
+  }
+
+  &[data-active] {
+    --muted-foreground: currentColor;
+  }
+}
+
+[data-theme='ident'] :is([data-sidebar='menu-badge'], [data-sidebar='menu-action']) {
+  right: 0.5rem;
+}
+
+/* Scroll bars are a thin strip of the line's colour. */
+[data-theme='ident'],
+[data-theme='ident'] * {
+  scrollbar-color: var(--id-edge) transparent;
+}

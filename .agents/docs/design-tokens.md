@@ -126,6 +126,8 @@ follows an empty line unless it opens the block.
   The Teletext theme adds the `teletext-*` singles: the colours of a page, at full strength and at the
   half strength of Level 2.5, and two greys. They are named by colour, without steps, because the
   medium fixes them; its blue is `luna-700` and its yellow is with the theme samples.
+  The Ident theme adds the `ident-*` singles: the faded colours of the film, what lies in the dark of
+  the screen, the sheet, inks and lines of the poster, and the red and blue guns of the tube.
   The Nova theme uses its own `nova-*` families, Tailwind CSS's seven greys with its red, green and
   amber, kept at Tailwind's values even where another family has a step close by.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
@@ -303,6 +305,18 @@ follows an empty line unless it opens the block.
   `variant="border"` take the four colours of the remote control's keys and toasts are newsflashes.
   An invalid field has an exclamation mark as well as red. Nothing slides or fades. It is set in
   Bedstead, bundled in three widths in `styles/fonts/teletext/`.
+- `themes/ident.css` follows the station idents of television around 1984, in North Foundry's own
+  drawing. Each scheme sets only the `--id-*` tokens, and the contract and
+  `themes/ident-chrome.css` are written in them: dark is the ident on the screen, paper the same
+  drawing as a printed poster, without glow (`--id-halo`, `--id-glow`). The main button is a slanted
+  red slab between two stripes, drawn on `::before` so that its box and focus stay whole; whatever
+  fills up has the four stripes of `--id-stripes`, and windows have the arc of `--id-arc`. When the
+  page's own scheme is the dark one, `:root::after` lays the glass of a picture tube over it: fine
+  lines, rounded corners and darker edges. The glass never moves nor takes the pointer, and it goes
+  in print, with forced colours and for `prefers-contrast: more`. Glow is for titles, keys and
+  shapes; text, fields and lists stay sharp. Buttons, fields and the
+  rows of a list are capsules, so a row's icon stands further in than elsewhere. Titles are in Jost and text in Nunito Sans, bundled in
+  `styles/fonts/ident/`.
 - `themes/kitt.css` follows the dashboard of a 1982 television car: moulded black plastic, smoked
   glass, backlit keys and lamps in red, amber and green. The dark scheme is the cabin at night, the
   paper one the same cabin in daylight, with charcoal plastic, brighter print and less bloom; the

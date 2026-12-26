@@ -30,6 +30,9 @@ calculator and contains no third-party artwork or logo; it bundles the National 
 credited below.
 The Teletext theme is North Foundry's own drawing, after the teletext pages of several broadcasters,
 and contains no third-party code, artwork or logo; it bundles the Bedstead fonts, credited below.
+The Ident theme is North Foundry's own drawing, after the look of television idents of the 1980s, and
+contains no third-party code, artwork or logo; it bundles the Jost and Nunito Sans fonts, credited
+below.
 
 Paths below are those of the repository: in the npm package, `src/styles/` is `dist/styles/`.
 
@@ -389,6 +392,17 @@ SOFTWARE.
   ultra-condensed one for double-height titles. Latin subsets are bundled in
   `src/styles/fonts/teletext/`, converted to WOFF2.
 - Licence: public domain, by the CC0 1.0 dedication in `src/styles/fonts/teletext/LICENSE`.
+
+## Jost and Nunito Sans
+
+- Authors: The Jost Project Authors (Jost); The Nunito Sans Project Authors (Nunito Sans).
+- Projects: [Jost](https://github.com/indestructible-type/Jost) and
+  [Nunito Sans](https://github.com/Fonthausen/NunitoSans), in the subsets that
+  [Fontsource](https://fontsource.org) 6.0.0 distributes.
+- Used in: the Ident theme, Jost for titles, keys and labels, Nunito Sans for text and fields. Two
+  weights of each, Latin and Latin Extended, are bundled in `src/styles/fonts/ident/`, renamed and
+  otherwise unmodified.
+- Licence: SIL Open Font License 1.1, in `src/styles/fonts/ident/LICENSE`.
 
 ## Barlow Semi Condensed
 

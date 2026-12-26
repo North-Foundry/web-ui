@@ -45,6 +45,12 @@
   /* Teletext's yellow, one of the eight colours a page could show. */
   --nf-teletext-yellow: #ffff00;
 
+  /* Ident: its night with the yellow of a title, and its paper with the red of the main key. */
+  --nf-ident-night: #0c0809;
+  --nf-ident-yellow: #f0c661;
+  --nf-ident-paper: #f7e8c0;
+  --nf-ident-slab: #b3352c;
+
   /* Pocket 89's screens: Pea, the yellow-green one, whole, and a tone of each of the others. */
   --nf-pea-200: #c6d665;
   --nf-pea-500: #93ad1c;
@@ -144,6 +150,11 @@
 [data-theme-sample='teletext'] {
   --sample-ground: light-dark(var(--nf-white), var(--nf-black));
   --sample-ink: light-dark(var(--nf-luna-700), var(--nf-teletext-yellow));
+}
+
+[data-theme-sample='ident'] {
+  --sample-ground: light-dark(var(--nf-ident-paper), var(--nf-ident-night));
+  --sample-ink: light-dark(var(--nf-ident-slab), var(--nf-ident-yellow));
 }
 
 [data-theme-sample='kitt'] {

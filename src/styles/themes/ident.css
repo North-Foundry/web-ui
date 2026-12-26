@@ -1,0 +1,228 @@
+/*
+ * Ident theme — the station idents of television around 1984: flat cream, yellow, orange, red and
+ * violet shapes with light behind them, parallel stripes and concentric rings, filmed on a black
+ * ground and seen through the glass of a picture tube.
+ *
+ * Active on any element with `data-theme="ident"`, usually `<html>`. It defines the same semantic
+ * contract as `north-foundry.css`, in the same two colour schemes:
+ *
+ * - dark, the ident on the screen, on the themed element and on any `.dark` element inside it;
+ * - paper, an invention: the same drawing printed as a poster, with neither glow nor glass, on any
+ *   `.paper` element inside it or on the themed element itself.
+ *
+ * Each scheme only sets the `--id-*` tokens; the whole contract, and `ident-chrome.css`, are written
+ * in them. Every shape is North Foundry's own drawing; nothing is copied from a station's ident.
+ */
+
+/*
+ * The primitives that only this theme reads. The four that its sample in a theme menu shows are in
+ * `theme-samples.css`.
+ */
+[data-theme='ident'] {
+  /* The colours of the film, a little faded, with the yellow and the slab red of the sample. */
+  --nf-ident-cream: #f5e6bd;
+  --nf-ident-orange: #e5853f;
+  --nf-ident-red: #d24a3c;
+  --nf-ident-violet: #7657b4;
+  --nf-ident-green: #7fb069;
+
+  /* On the screen: what glows less, or lies in the dark. */
+  --nf-ident-sand: #cdb084;
+  --nf-ident-lilac: #b39ae0;
+  --nf-ident-coral: #ff7f70;
+  --nf-ident-dusk: #171011;
+  --nf-ident-ember: #2e1715;
+  --nf-ident-rim: #55301f;
+
+  /* On paper: the sheet, the inks and the lines. */
+  --nf-ident-sheet: #fff4d6;
+  --nf-ident-honey: #fbdc94;
+  --nf-ident-crease: #d9b57c;
+  --nf-ident-umber: #2a1210;
+  --nf-ident-bark: #75452a;
+  --nf-ident-rust: #b9531a;
+  --nf-ident-plum: #5f3f9c;
+  --nf-ident-moss: #3f6b35;
+
+  /* The two guns of the tube that miss each other at the edge of a shape. */
+  --nf-ident-gun-red: rgb(255 40 70 / 0.3);
+  --nf-ident-gun-blue: rgb(40 150 255 / 0.3);
+
+  /* Type: Jost for what is read at a glance, Nunito Sans for the rest. */
+  --nf-font-ident: 'Nunito Sans', 'Avenir Next', 'Segoe UI', sans-serif;
+  --nf-font-ident-display: Jost, Futura, 'Century Gothic', sans-serif;
+}
+
+/* Shared by both schemes. */
+[data-theme='ident'] {
+  --radius: 0.875rem;
+
+  /* Control scale: the default one. */
+  --control-size-xs: var(--nf-control-xs);
+  --control-size-sm: var(--nf-control-sm);
+  --control-size: var(--nf-control-md);
+  --control-size-lg: var(--nf-control-lg);
+  --control-text: var(--nf-text-control);
+  --control-leading: var(--nf-leading-control);
+  --control-text-touch: var(--nf-text-control-touch);
+  --control-leading-touch: var(--nf-leading-control-touch);
+
+  --font-family-sans: var(--nf-font-ident);
+  --font-family-mono: var(--nf-font-mono);
+  --font-family-serif: var(--nf-font-ident);
+  --font-family-hand: var(--nf-font-ident);
+
+  /* The face of titles, keys and labels. */
+  --id-display: var(--nf-font-ident-display);
+
+  /* The four stripes, from the light outwards. */
+  --id-stripe-1: var(--nf-ident-yellow);
+  --id-stripe-2: var(--nf-ident-orange);
+  --id-stripe-3: var(--nf-ident-red);
+  --id-stripe-4: var(--nf-ident-violet);
+
+  /* The main key, the same in both schemes. */
+  --id-slab: var(--nf-ident-slab);
+  --id-slab-ink: var(--nf-ident-sheet);
+}
+
+/* The contract, in the colours of whichever scheme is set where it applies. */
+[data-theme='ident'],
+[data-theme='ident'] .dark,
+[data-theme='ident'] .paper {
+  /* Surfaces and text. */
+  --background: var(--id-ground);
+  --foreground: var(--id-ink);
+
+  --card: var(--id-panel);
+  --card-foreground: var(--id-ink);
+
+  --popover: var(--id-panel);
+  --popover-foreground: var(--id-ink);
+
+  --muted: var(--id-row);
+  --muted-foreground: var(--id-quiet);
+
+  --faint-foreground: var(--id-quiet);
+
+  /* Actions. */
+  --primary: var(--id-lead);
+  --primary-foreground: var(--id-lead-ink);
+
+  --secondary: var(--nf-ident-violet);
+  --secondary-foreground: var(--nf-ident-sheet);
+
+  --accent: var(--id-row);
+  --accent-foreground: var(--id-ink);
+
+  --success: var(--id-good);
+  --success-foreground: var(--id-ground);
+
+  --warning: var(--id-warn);
+
+  --destructive: var(--id-bad);
+  --destructive-foreground: var(--id-ground);
+
+  /* Lines and focus. */
+  --border: var(--id-line);
+  --input: var(--id-edge);
+  --ring: var(--id-edge);
+
+  --rule: var(--id-line);
+  --rule-strong: var(--id-edge);
+
+  /* Syntax: the words of a query or a script, on a field's ground. */
+  --syntax-property: var(--id-quiet);
+  --syntax-operator: var(--id-bad);
+  --syntax-keyword: var(--id-loud);
+  --syntax-string: var(--id-good);
+  --syntax-number: var(--id-warn);
+
+  /* Editorial. */
+  --signal: var(--id-title);
+  --signal-soft: var(--id-row);
+
+  --link: var(--id-title);
+  --link-decoration: var(--id-edge);
+
+  --selection: var(--id-stripe-1);
+  --selection-foreground: var(--nf-ident-umber);
+
+  --annotation: var(--id-loud);
+  --float-shadow: var(--nf-shadow-float-none);
+
+  --scrim: color-mix(in oklab, var(--nf-ident-night) 76%, transparent);
+
+  /* Tones of the ink and of the signal. */
+  --tone-ink-1: var(--id-row);
+  --tone-ink-2: var(--id-line);
+  --tone-ink-3: color-mix(in oklab, var(--id-line), var(--id-quiet));
+  --tone-ink-4: var(--id-quiet);
+  --tone-ink-5: var(--id-ink);
+
+  --tone-signal-1: var(--id-row);
+  --tone-signal-2: var(--id-line);
+  --tone-signal-3: var(--id-stripe-3);
+  --tone-signal-4: var(--id-stripe-2);
+  --tone-signal-5: var(--id-title);
+}
+
+/* Dark scheme: the ident on the screen. */
+[data-theme='ident'],
+[data-theme='ident'].dark,
+[data-theme='ident'] .dark {
+  color-scheme: dark;
+
+  /* The page, a panel on it and a row in use, then the main, quiet and loud words and a title. */
+  --id-ground: var(--nf-ident-night);
+  --id-panel: var(--nf-ident-dusk);
+  --id-row: var(--nf-ident-ember);
+  --id-ink: var(--nf-ident-cream);
+  --id-quiet: var(--nf-ident-sand);
+  --id-loud: var(--nf-ident-lilac);
+  --id-title: var(--nf-ident-yellow);
+
+  /* What is chosen, and the lines around what can be used and around what only holds something. */
+  --id-lead: var(--nf-ident-yellow);
+  --id-lead-ink: var(--nf-ident-umber);
+  --id-edge: var(--nf-ident-orange);
+  --id-line: var(--nf-ident-rim);
+
+  --id-good: var(--nf-ident-green);
+  --id-warn: var(--nf-ident-yellow);
+  --id-bad: var(--nf-ident-coral);
+
+  /* The light behind a shape and behind a title. */
+  --id-halo:
+    drop-shadow(0 0 4px color-mix(in srgb, var(--nf-ident-orange) 32%, transparent))
+    drop-shadow(0 0 14px color-mix(in srgb, var(--nf-ident-red) 24%, transparent));
+  --id-glow:
+    0 0 9px color-mix(in srgb, var(--nf-ident-yellow) 30%, transparent),
+    0 0 24px color-mix(in srgb, var(--nf-ident-orange) 20%, transparent);
+}
+
+/* Paper scheme: the poster. */
+[data-theme='ident'].paper,
+[data-theme='ident'] .paper {
+  color-scheme: light;
+
+  --id-ground: var(--nf-ident-paper);
+  --id-panel: var(--nf-ident-sheet);
+  --id-row: var(--nf-ident-honey);
+  --id-ink: var(--nf-ident-umber);
+  --id-quiet: var(--nf-ident-bark);
+  --id-loud: var(--nf-ident-plum);
+  --id-title: var(--nf-ident-slab);
+
+  --id-lead: var(--nf-ident-slab);
+  --id-lead-ink: var(--nf-ident-sheet);
+  --id-edge: var(--nf-ident-rust);
+  --id-line: var(--nf-ident-crease);
+
+  --id-good: var(--nf-ident-moss);
+  --id-warn: var(--nf-ident-bark);
+  --id-bad: var(--nf-ident-slab);
+
+  --id-halo: none;
+  --id-glow: none;
+}

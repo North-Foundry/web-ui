@@ -83,6 +83,11 @@ export const themes: readonly Theme[] = [
     load: () => import('@north-foundry/web-ui/themes/teletext.css'),
   },
   {
+    value: 'ident',
+    name: 'Ident',
+    load: () => import('@north-foundry/web-ui/themes/ident.css'),
+  },
+  {
     value: 'kitt',
     name: 'KITT',
     scheme: 'dark',

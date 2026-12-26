@@ -75,6 +75,7 @@ const groups: Record<string, string> = {
   valentine: 'Olivetti 1969',
   divisumma: 'Olivetti 1973',
   teletext: 'TV 1974',
+  ident: 'TV 1984',
   kitt: '1982',
   'pocket-89': '1989',
   minidisc: '1997',

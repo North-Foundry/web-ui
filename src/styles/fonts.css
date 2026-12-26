@@ -48,6 +48,10 @@
  * of teletext decoders (public domain, see `fonts/teletext/LICENSE`): the semi-condensed cut for text,
  * the regular one for code and the ultra-condensed one for double-height titles.
  *
+ * The Ident theme's titles, keys and labels are in Jost by the Jost Project Authors, and its text in
+ * Nunito Sans by the Nunito Sans Project Authors (both SIL Open Font License 1.1, see
+ * `fonts/ident/LICENSE`), in the Latin subsets.
+ *
  * Each family has its own stylesheet beside its files, so a theme imported on its own brings only
  * the faces it uses. A browser downloads a face only when a page uses it.
  */
@@ -74,3 +78,5 @@
 @import './fonts/teletext/bedstead.css';
 @import './fonts/teletext/bedstead-semi-condensed.css';
 @import './fonts/teletext/bedstead-ultra-condensed.css';
+@import './fonts/ident/jost.css';
+@import './fonts/ident/nunito-sans.css';
