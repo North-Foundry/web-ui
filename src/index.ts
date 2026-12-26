@@ -40,6 +40,7 @@ export * from './components/combobox';
 export * from './components/context-menu';
 export * from './components/progress';
 export * from './components/radio-group';
+export * from './components/resizable';
 export * from './components/select';
 export * from './components/separator';
 export * from './components/sheet';

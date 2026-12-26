@@ -46,6 +46,7 @@ covers installation and imports.
 - [Popover](https://github.com/North-Foundry/web-ui/tree/main/src/components/popover) — A floating panel opened from a control, for content that needs room.
 - [Progress](https://github.com/North-Foundry/web-ui/tree/main/src/components/progress) — A bar showing how much of a task is done, and whether it is paused or has failed.
 - [RadioGroup](https://github.com/North-Foundry/web-ui/tree/main/src/components/radio-group) — Controls for choosing one option from a visible set.
+- [Resizable](https://github.com/North-Foundry/web-ui/tree/main/src/components/resizable) — Panels that share a space, resized by dragging the line between them.
 - [ScrollArea](https://github.com/North-Foundry/web-ui/tree/main/src/components/scroll-area) — A region that scrolls its content behind a slim scroll bar drawn the same in every browser.
 - [Select](https://github.com/North-Foundry/web-ui/tree/main/src/components/select) — A menu for choosing one option from a list.
 - [Separator](https://github.com/North-Foundry/web-ui/tree/main/src/components/separator) — A line that divides blocks of content or items in a row.
