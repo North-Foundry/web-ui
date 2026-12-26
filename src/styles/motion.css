@@ -8,6 +8,11 @@
  * gaps, so where one view dissolves the other shows through, cell by cell. Each strip has an
  * empty column at both ends, or the browser would smear one end onto the other, and the solid part
  * runs under the nearer one.
+ *
+ * The `tube` effects shut the element as the picture of an old television: in the first half of the
+ * sweep, from 0 to 1, its height falls to a line, which fills with the colour of its text, and in the
+ * second half the line goes. Two views that change together meet at the line, one shutting to it as
+ * the other opens from it.
  */
 @property --motion-sweep {
   syntax: '<number>';
@@ -58,5 +63,33 @@
         black calc(var(--motion-edge) + 0.3rem),
         transparent calc(var(--motion-edge) + 0.3rem)
       );
+  }
+
+  [data-motion^='tube-'] {
+    --motion-sweep: 0;
+    --motion-shut: clamp(0, 2 * var(--motion-sweep), 1);
+    --motion-fade: clamp(0, 2 * var(--motion-sweep) - 1, 1);
+
+    box-shadow: inset 0 0 0 100vmax
+      color-mix(in srgb, currentColor calc(100% * pow(var(--motion-shut), 5)), transparent);
+    filter: brightness(calc(1 + var(--motion-shut)));
+    scale: var(--motion-line) max(0.006, 1 - var(--motion-shut));
+  }
+
+  /*
+   * The picture leans towards the reader as it shuts, and its line runs off both sides, gone early: it
+   * lies over the view that opens behind it.
+   */
+  [data-motion='tube-near'] {
+    --motion-line: calc(1 + 0.06 * var(--motion-shut) + 0.4 * var(--motion-fade));
+
+    opacity: pow(1 - var(--motion-fade), 3);
+  }
+
+  /* The picture draws back, and its line closes on a spot in the middle. */
+  [data-motion='tube-far'] {
+    --motion-line: calc((1 - 0.06 * var(--motion-shut)) * (1 - var(--motion-fade)));
+
+    opacity: calc(1 - var(--motion-fade) * var(--motion-fade));
   }
 }

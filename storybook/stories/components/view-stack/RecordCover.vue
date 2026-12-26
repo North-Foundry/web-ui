@@ -51,6 +51,18 @@ defineProps<{ art: CoverArt }>();
       <path d="M33 0v100M66 0v100M0 50h100" stroke="#b9ae8c" stroke-width="0.7" />
       <path d="M57 38l6 6m0-6l-6 6" stroke="#c4412b" stroke-width="2.4" />
     </g>
+    <g v-else-if="art === 'tower'">
+      <rect width="100" height="100" fill="#0c0809" />
+      <g fill="none" stroke-width="3.5">
+        <circle cx="50" cy="44" r="36" stroke="#7657b4" />
+        <circle cx="50" cy="44" r="29" stroke="#d24a3c" />
+        <circle cx="50" cy="44" r="22" stroke="#e5853f" />
+        <circle cx="50" cy="44" r="15" stroke="#f0c661" />
+      </g>
+      <path d="M49 16h2l1 24h-4z M47.5 48h5l3 42h-11z" fill="#f5e6bd" />
+      <circle cx="50" cy="44" r="7" fill="#f5e6bd" />
+      <path d="M0 88h100v3H0z" fill="#d24a3c" />
+    </g>
     <g v-else>
       <rect width="100" height="100" fill="#2b2a5a" />
       <rect

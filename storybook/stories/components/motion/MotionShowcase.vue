@@ -20,6 +20,8 @@ const effects: { effect: MotionEffect; art: CoverArt; text: string }[] = [
   { effect: 'far', art: 'atlas', text: 'Shrinks away from you and fades.' },
   { effect: 'dither-start', art: 'static', text: 'Dissolves towards the start.' },
   { effect: 'dither-end', art: 'static', text: 'Dissolves towards the end.' },
+  { effect: 'tube-near', art: 'tower', text: 'Shuts to a bright line that runs past you.' },
+  { effect: 'tube-far', art: 'tower', text: 'Shuts to a line, then to a distant spot.' },
 ];
 
 const stages = useTemplateRef('stages');
@@ -36,12 +38,12 @@ function playAll(): void {
   <div class="mx-auto flex min-h-dvh max-w-5xl flex-col justify-center gap-6 p-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="text-lg font-medium">Eight ways to leave, and to come back</h1>
+        <h1 class="text-lg font-medium">Ten ways to leave, and to come back</h1>
         <p class="text-sm text-muted-foreground">Press a cover to take it off its record.</p>
       </div>
       <Button @click="playAll"><RotateCcw />Play all</Button>
     </div>
-    <div class="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4">
+    <div class="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-5">
       <button
         v-for="({ effect, art, text }, index) in effects"
         :key="effect"

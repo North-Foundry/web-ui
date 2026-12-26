@@ -19,7 +19,7 @@ const meta = {
   title: 'Components/ViewStack',
   args: { animation: 'cube' },
   argTypes: {
-    animation: { control: 'inline-radio', options: ['slide', 'depth', 'cube', 'dither'] },
+    animation: { control: 'inline-radio', options: ['slide', 'depth', 'cube', 'dither', 'tube'] },
   },
   /**
    * Puts the shelf in the middle of the screen.

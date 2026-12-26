@@ -1,5 +1,5 @@
 /** The drawing on a record's cover. */
-export type CoverArt = 'harbour' | 'foundry' | 'atlas' | 'static';
+export type CoverArt = 'harbour' | 'foundry' | 'atlas' | 'static' | 'tower';
 
 export interface VinylRecord {
   id: CoverArt;

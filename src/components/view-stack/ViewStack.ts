@@ -10,8 +10,10 @@ import type { MotionEffect } from '../motion/Motion';
  * - `depth`: it goes into the next view and comes back out of it.
  * - `cube`: the views are faces of a cube that turns.
  * - `dither`: the current view dissolves into pixels and leaves the next one in their place.
+ * - `tube`: the current view shuts to a bright line, as the picture of an old television, and the
+ *   next one opens from it.
  */
-export type ViewStackAnimation = 'slide' | 'depth' | 'cube' | 'dither';
+export type ViewStackAnimation = 'slide' | 'depth' | 'cube' | 'dither' | 'tube';
 
 /** Whether the next view is after the current one or before it. */
 export type ViewDirection = 'forward' | 'back';
@@ -38,6 +40,10 @@ export const viewStackEffects: Record<
   dither: {
     forward: { enter: 'dither-end', leave: 'dither-start' },
     back: { enter: 'dither-start', leave: 'dither-end' },
+  },
+  tube: {
+    forward: { enter: 'tube-far', leave: 'tube-near' },
+    back: { enter: 'tube-near', leave: 'tube-far' },
   },
 };
 

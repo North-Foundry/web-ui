@@ -17,6 +17,8 @@ const effects: MotionEffect[] = [
   'far',
   'dither-start',
   'dither-end',
+  'tube-near',
+  'tube-far',
 ];
 
 interface MotionStoryArgs {

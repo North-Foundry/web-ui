@@ -64,6 +64,15 @@ describe('direction', () => {
     }
   });
 
+  test('a tube shuts to its line before the line goes', () => {
+    const css = readFileSync(new URL('../../src/styles/motion.css', import.meta.url), 'utf8');
+    assert.match(css, /--motion-shut: clamp\(0, 2 \* var\(--motion-sweep\), 1\)/);
+    assert.match(css, /--motion-fade: clamp\(0, 2 \* var\(--motion-sweep\) - 1, 1\)/);
+    for (const effect of Object.values(viewStackEffects.tube.forward)) {
+      assert.ok(css.includes(`[data-motion='${effect}'] {`));
+    }
+  });
+
   test('the two halves of a dither fill each other\'s gaps', () => {
     const css = readFileSync(new URL('../../src/styles/motion.css', import.meta.url), 'utf8');
     const strips = [...css.matchAll(/%3Cpath d='([^']+)'/g)].map(([, path]) => {

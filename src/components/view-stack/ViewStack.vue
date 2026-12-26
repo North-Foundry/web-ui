@@ -22,7 +22,7 @@ const props = withDefaults(
   defineProps<{
     /** The value of the view on screen. */
     view: string;
-    /** `slide`, `depth`, `cube` or `dither`. */
+    /** `slide`, `depth`, `cube`, `dither` or `tube`. */
     animation?: ViewStackAnimation;
     class?: HTMLAttributes['class'];
   }>(),
