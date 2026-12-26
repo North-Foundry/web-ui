@@ -44,7 +44,7 @@ export function useNumpadPanel({
   rules: { describe, fault, range },
 }: NumpadPanelOptions) {
   const field = injectNumberFieldRootContext();
-  const { props: settings } = injectNumberFieldSettings();
+  const { props: settings, stepsOnly } = injectNumberFieldSettings();
   const { input } = edit;
 
   /** Whether a number that breaks a rule has been confirmed, which is when it is an error. */
@@ -88,7 +88,7 @@ export function useNumpadPanel({
    * Opens the numpad, with the focus on the keys if asked, and notes what the focus goes back to.
    */
   function show(enter: boolean, opener?: HTMLElement): void {
-    if (settings.disabled || settings.readonly || !input.value) {
+    if (settings.disabled || settings.readonly || stepsOnly.value || !input.value) {
       return;
     }
     entering = enter;

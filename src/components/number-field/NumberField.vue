@@ -4,7 +4,8 @@
  * with its buttons. Bind the value with `v-model`; `null` means empty.
  *
  * Each theme places the buttons its own way; `variant="joined"` asks for a minus button, the value
- * and a plus button side by side in all of them.
+ * and a plus button side by side in all of them. In any look, `steps-only` keeps the value from
+ * being typed: the buttons, the arrow keys and the wheel still step it, unlike with `readonly`.
  */
 import { reactiveOmit } from '@vueuse/core';
 import type { NumberFieldRootEmits, NumberFieldRootProps } from 'reka-ui';
@@ -21,20 +22,25 @@ import {
 
 const props = withDefaults(
   defineProps<
-    NumberFieldRootProps & { class?: HTMLAttributes['class']; variant?: NumberFieldVariant }
+    NumberFieldRootProps & {
+      class?: HTMLAttributes['class'];
+      stepsOnly?: boolean;
+      variant?: NumberFieldVariant;
+    }
   >(),
   /* Left out it is on, as in reka-ui, instead of the `false` Vue gives an absent boolean. */
   { stepSnapping: undefined, variant: 'default' },
 );
 const emits = defineEmits<NumberFieldRootEmits>();
 
-const delegatedProps = reactiveOmit(props, 'class', 'variant');
+const delegatedProps = reactiveOmit(props, 'class', 'stepsOnly', 'variant');
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 provideNumberFieldSettings({
   numpad: shallowRef(),
   props,
+  stepsOnly: computed(() => props.stepsOnly),
   variant: computed(() => props.variant),
 });
 </script>

@@ -20,6 +20,7 @@ interface NumberFieldStoryArgs {
   step: number;
   format: 'plain' | 'currency' | 'percent' | 'unit';
   variant: 'default' | 'joined';
+  stepsOnly: boolean;
   disabled: boolean;
 }
 
@@ -52,6 +53,7 @@ const meta = {
     step: 1,
     format: 'plain',
     variant: 'default',
+    stepsOnly: false,
     disabled: false,
   },
   argTypes: {
@@ -60,6 +62,7 @@ const meta = {
     step: { control: 'number' },
     format: { control: 'inline-radio', options: Object.keys(formats) },
     variant: { control: 'inline-radio', options: ['default', 'joined'] },
+    stepsOnly: { control: 'boolean' },
     disabled: { control: 'boolean' },
   },
   /**
@@ -85,6 +88,7 @@ const meta = {
           :step="args.step"
           :format-options="formats[args.format]"
           :variant="args.variant"
+          :steps-only="args.stepsOnly"
           :disabled="args.disabled"
         >
           <Label for="quantity">Quantity</Label>
@@ -133,12 +137,13 @@ export const Overview: Story = {
           { label: 'At its maximum', value: 10, max: 10 },
           { label: 'Disabled', value: 3, disabled: true },
           {
-            label: 'Joined',
+            label: 'Joined, by steps only',
             value: 100,
             min: 70,
             max: 150,
             step: 10,
             format: { style: 'unit', unit: 'percent' },
+            stepsOnly: true,
             variant: 'joined',
           },
           { label: 'Joined at its maximum', value: 10, max: 10, variant: 'joined' },
@@ -166,6 +171,7 @@ export const Overview: Story = {
             :format-options="sample.format"
             :disabled="sample.disabled"
             :variant="sample.variant"
+            :steps-only="sample.stepsOnly"
           >
             <Label>{{ sample.label }}</Label>
             <NumberFieldContent>

@@ -106,3 +106,16 @@ test('a field keeps the look of its theme unless it asks for the joined one', as
   assert.match(html, /data-slot="number-field"[^>]*data-variant="default"/);
   assert.doesNotMatch(html, /data-slot="button/);
 });
+
+test('a field that only moves by steps keeps its keys and buttons and is not read-only', async () => {
+  for (const variant of ['default', 'joined']) {
+    const html = await render({ defaultValue: 100, stepsOnly: true, variant });
+    const input = html.match(/<input[^>]*>/)?.[0] ?? '';
+
+    assert.match(input, /role="spinbutton"/);
+    assert.match(input, /tabindex="0"/);
+    assert.match(input, /inputmode="none"/);
+    assert.doesNotMatch(input.replace(/ class="[^"]*"/, ''), /readonly|disabled/);
+    assert.doesNotMatch(html.replace(/ class="[^"]*"/g, ''), /<button[^>]* disabled/);
+  }
+});

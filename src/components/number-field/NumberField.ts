@@ -26,6 +26,8 @@ export interface NumberFieldNumpadHandle {
 interface NumberFieldSettings {
   numpad: ShallowRef<NumberFieldNumpadHandle | undefined>;
   props: NumberFieldRootProps;
+  /** Whether the value only moves by steps and cannot be typed. */
+  stepsOnly: ComputedRef<boolean>;
   variant: ComputedRef<NumberFieldVariant>;
 }
 
@@ -80,6 +82,13 @@ export const numberFieldClasses = {
     right-1
   `,
 };
+
+/**
+ * Classes of the input while the value cannot be typed: no text cursor, since there is nothing to
+ * edit, though it still takes the focus for the keys that step it. Some themes colour the cursor,
+ * hence the importance.
+ */
+export const stepsOnlyInputClasses = 'cursor-default caret-transparent!';
 
 /**
  * Classes of the joined variant's parts. They are a button group of outline buttons around an

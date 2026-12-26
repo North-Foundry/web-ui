@@ -14,7 +14,7 @@ const props = withDefaults(
   { label: 'Numeric keypad' },
 );
 
-const { numpad, props: field } = injectNumberFieldSettings();
+const { numpad, props: field, stepsOnly } = injectNumberFieldSettings();
 
 /**
  * Opens the numpad, or closes it if it is open.
@@ -34,7 +34,7 @@ function toggle(event: MouseEvent): void {
     :aria-label="label"
     :aria-expanded="numpad?.open.value ?? false"
     :aria-controls="numpad?.open.value ? numpad.id : undefined"
-    :disabled="field.disabled || field.readonly"
+    :disabled="field.disabled || field.readonly || stepsOnly"
     :class="props.class"
     @click="toggle"
   >
