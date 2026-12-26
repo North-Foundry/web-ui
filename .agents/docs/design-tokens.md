@@ -133,7 +133,7 @@ follows an empty line unless it opens the block.
   The Ident theme adds the `ident-*` singles: the faded colours of the film, what lies in the dark of
   the screen, the sheet, inks and lines of the poster, and the red and blue guns of the tube.
   The Sandpost theme uses its own `sandpost-*` families: `dune` for its paper, `dusk` for its night,
-  `mist` for secondary text, `gold` and `sky`; its cobalt is `blue-750`.
+  `mist` for secondary text, `gold`, `sky` and the `red` of its night; its cobalt is `blue-750`.
   The New York theme uses its own `new-york-*` families, Tailwind CSS's seven greys with its red,
   green and amber, kept at Tailwind's values even where another family has a step close by.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
@@ -181,7 +181,9 @@ follows an empty line unless it opens the block.
 - `themes/sandpost.css` is the look of the Sandpost application, after its icon. Blue is what one can
   do and gold is where one is: gold is too pale for text on paper, so `--signal` stays blue and
   `--current-mark` is the gold of the current row, tab and menu item. An application may read it with
-  a fallback, `var(--current-mark, var(--primary))`, for a mark of its own. Its chrome tokens
+  a fallback, `var(--current-mark, var(--primary))`, for a mark of its own. `--destructive`
+  is one red in both schemes; at night `--destructive-ink` is a lighter one that `text-destructive` and
+  `border-destructive` read, and that a theme may leave out. Its chrome tokens
   (`--key-*`, `--field-*`, `--cast`, `--stripe-blue`) are read only by `themes/sandpost-chrome.css`,
   which cuts corners in one square step with `corner-shape: notch` (rounded as little where a browser
   lacks it) and gives buttons a darker foot, fields a shaded top and dialogs an airmail edge. The

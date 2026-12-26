@@ -104,6 +104,10 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 
+  /* A theme whose red is too deep for words on its ground gives them, and edges, one of their own. */
+  --text-color-destructive: var(--destructive-ink, var(--destructive));
+  --border-color-destructive: var(--destructive-ink, var(--destructive));
+
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);

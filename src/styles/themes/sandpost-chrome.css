@@ -197,8 +197,8 @@
   }
 
   &[aria-invalid='true']:focus-visible {
-    border-color: var(--destructive);
-    box-shadow: 0 0 0 2px var(--destructive);
+    border-color: var(--destructive-ink);
+    box-shadow: 0 0 0 2px var(--destructive-ink);
   }
 }
 

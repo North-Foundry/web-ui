@@ -30,6 +30,7 @@
   --nf-sandpost-dusk-750: #232d43;
   --nf-sandpost-dusk-700: #2c364b;
   --nf-sandpost-dusk-600: #404b62;
+  --nf-sandpost-red-400: #f2645a;
 
   /* Mist: secondary text, 250 and 350 at night, 500 and 600 on paper; 50 is the ivory of night text. */
   --nf-sandpost-mist-50: #f3efe6;
@@ -131,8 +132,10 @@
 
   --warning: var(--nf-amber-400);
 
-  --destructive: var(--nf-red-400);
-  --destructive-foreground: var(--nf-sandpost-dusk-900);
+  /* The same red as on paper; words and thin lines need a lighter one to be read at night. */
+  --destructive: var(--nf-red-600);
+  --destructive-foreground: var(--nf-white);
+  --destructive-ink: var(--nf-sandpost-red-400);
 
   /* Lines and focus. */
   --border: var(--nf-sandpost-dusk-700);
@@ -231,6 +234,7 @@
 
   --destructive: var(--nf-red-600);
   --destructive-foreground: var(--nf-white);
+  --destructive-ink: var(--nf-red-600);
 
   /* Lines and focus. */
   --border: var(--nf-sandpost-dune-200);

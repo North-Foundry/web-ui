@@ -86,7 +86,7 @@ export const codeEditorTheme = EditorView.theme({
     textDecorationStyle: 'wavy',
     textUnderlineOffset: '3px',
   },
-  '.cm-lintRange-error': { textDecorationColor: 'var(--destructive)' },
+  '.cm-lintRange-error': { textDecorationColor: 'var(--destructive-ink, var(--destructive))' },
   '.cm-lintRange-warning': { textDecorationColor: 'var(--warning)' },
   '.cm-lintRange-info': { textDecorationColor: 'var(--muted-foreground)' },
 
@@ -134,7 +134,7 @@ export const codeEditorTheme = EditorView.theme({
   },
   [`${TOOLTIP}.cm-tooltip-lint`]: { padding: '0.125rem 0' },
   '.cm-diagnostic': { marginLeft: '0', padding: '0.25rem 0.5rem', borderLeftWidth: '3px' },
-  '.cm-diagnostic-error': { borderLeftColor: 'var(--destructive)' },
+  '.cm-diagnostic-error': { borderLeftColor: 'var(--destructive-ink, var(--destructive))' },
   '.cm-diagnostic-warning': { borderLeftColor: 'var(--warning)' },
   '.cm-diagnostic-info': { borderLeftColor: 'var(--muted-foreground)' },
 });
