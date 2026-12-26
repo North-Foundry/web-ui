@@ -378,6 +378,59 @@
 }
 
 /*
+ * A joined number field is that same box: framed buttons would clash with a text box that has no
+ * frame of its own. The input spans the whole group, so its frame, once focused, goes around
+ * everything, and the group's outline buttons lie over its ends as the bare ones above.
+ */
+[data-theme='windows-phone']
+  [data-slot='number-field'][data-variant='joined']
+  [data-slot='button-group'] {
+  --button-group-overlap: 0px;
+
+  position: relative;
+
+  &:has(input:disabled) {
+    --field-foreground: var(--control-disabled);
+  }
+
+  & > [data-slot='input'] {
+    padding-inline: 2.25rem;
+  }
+
+  & > [data-slot='button'][data-variant] {
+    position: absolute;
+    /* Above the input even while it has the focus, which raises it in a group. */
+    z-index: 4;
+    top: 50%;
+    left: 0.25rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 0;
+    color: var(--field-foreground);
+    translate: 0 -50%;
+
+    &:last-child {
+      right: 0.25rem;
+      left: auto;
+    }
+
+    &:not(:disabled):hover {
+      background: color-mix(in oklab, var(--field-foreground) 12%, transparent);
+      color: var(--field-foreground);
+    }
+
+    &:not(:disabled):active {
+      background: var(--control-pressed);
+      color: var(--control-pressed-foreground);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+    }
+  }
+}
+
+/*
  * Field sets are titled by a light, large header with no box around them, as the phone grouped its
  * settings. Field labels sit just above their controls; rules between fields are thin.
  */
