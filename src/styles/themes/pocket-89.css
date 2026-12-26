@@ -57,7 +57,7 @@
   /*
    * Control scale: the default heights, which leave the pixel frames room. The face is wide and
    * tall for its size, so text is twelve pixels, a step below the other themes, and its font face
-   * draws it at eleven. Touch text keeps sixteen, below which a phone zooms into a field.
+   * draws it at nine. Touch text keeps sixteen, below which a phone zooms into a field.
    */
   --control-size-xs: var(--nf-control-xs);
   --control-size-sm: var(--nf-control-sm);
