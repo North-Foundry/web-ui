@@ -166,7 +166,6 @@
   --face-pressed: var(--nf-graphite-950);
   --face-pressed-foreground: var(--nf-graphite-25);
   --edge: var(--nf-black);
-  --edge-default: var(--nf-ash-300);
   --edge-soft: var(--nf-ash-500);
 
   --bevel-light: var(--nf-ash-600);
@@ -284,7 +283,6 @@
   --face-pressed: var(--nf-ash-500);
   --face-pressed-foreground: var(--nf-graphite-25);
   --edge: var(--nf-black);
-  --edge-default: var(--nf-black);
   --edge-soft: var(--nf-ash-500);
 
   --bevel-light: var(--nf-graphite-25);

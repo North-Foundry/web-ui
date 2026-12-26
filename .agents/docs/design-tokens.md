@@ -226,12 +226,11 @@ follows an empty line unless it opens the block.
   bevels in charcoal. Its chrome tokens (`--face*`, `--edge*`, `--bevel*`, `--ridges`, `--chosen*`,
   `--ink-*`, `--window-body`, `--panel`, `--tab`, `--field*`, `--focus-halo`, `--trough`, `--etch`,
   `--list`, `--tooltip*`, `--caption-font`) exist only in that theme and are read only by
-  `themes/platinum-chrome.css`. The `default` button is grey like the others and wears a second
-  outline, three pixels wide, outside its box; in button groups, input groups and the chat input,
-  where that would lie over a neighbour, it is lavender. The destructive and success buttons are
-  told by their ink. It shares the XP control scale and is set in Gudea, bundled in
-  `styles/fonts/platinum/` in place of the Mac's Charcoal, with descriptions in Geneva or, where a
-  system lacks it, in Aqua's Istok Web.
+  `themes/platinum-chrome.css`. The `default` button is lavender, not grey with Mac OS 9's second
+  outline, which would pass for the focus. The destructive and success buttons are told by their
+  ink. It shares the XP control scale and is set in Gudea, bundled in `styles/fonts/platinum/` in
+  place of the Mac's Charcoal, with descriptions in Geneva or, where a system lacks it, in Aqua's
+  Istok Web.
 - `themes/aqua.css` follows the Aqua of the first Mac OS X, in North Foundry's own drawing: capsules of
   gel, pinstripes on windows and menus, a blue cap on pop-up menus, a centred title bar with its red
   button at the left. The dark scheme, which Mac OS X never had, puts the same gel over graphite. Its

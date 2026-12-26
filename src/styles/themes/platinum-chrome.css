@@ -14,8 +14,9 @@
 
 /*
  * Push buttons are grey faces with cut corners, a black outline and a bevel, and turn dark with
- * white text while pressed. The default one wears a second outline around it; the destructive and
- * the success ones, which Mac OS 9 lacked, are told by their ink. A button used as a menu trigger
+ * white text while pressed. The default one is lavender: Mac OS 9 gave it a second outline, which
+ * here would pass for the focus. The destructive and the success ones, which Mac OS 9 lacked, are
+ * told by their ink. A button used as a menu trigger
  * through `as-child` carries the trigger's `data-slot`, so any `*-trigger` with a button variant
  * counts too.
  */
@@ -44,9 +45,9 @@
   font-weight: 700;
 
   &[data-variant='default'] {
-    --default-ring: 0 0 0 2px var(--face), 0 0 0 3px var(--edge-default);
-
-    box-shadow: var(--bevel), var(--default-ring);
+    background: var(--chosen);
+    color: var(--chosen-foreground);
+    box-shadow: var(--chosen-bevel);
   }
 
   &[data-variant='destructive'] {
@@ -64,32 +65,20 @@
   &:not(:disabled):is(:active, [data-state='open']) {
     background: var(--face-pressed);
     color: var(--face-pressed-foreground);
-    box-shadow: var(--bevel-pressed), var(--default-ring, 0 0 transparent);
+    box-shadow: var(--bevel-pressed);
+  }
+
+  &[data-variant='default']:not(:disabled):hover {
+    background: color-mix(in srgb, var(--chosen) 85%, var(--nf-graphite-25));
+  }
+
+  &[data-variant='default']:not(:disabled):is(:active, [data-state='open']) {
+    background: var(--chosen-pressed);
+    color: var(--nf-graphite-25);
   }
 
   &[aria-invalid='true'] {
     border-color: var(--destructive);
-  }
-}
-
-/* Where a second outline would lie over a neighbour, the default button is lavender instead. */
-[data-theme='platinum']
-  :is(
-    [data-slot='button-group'],
-    [data-slot='toggle-group'],
-    [data-slot='input-group'],
-    [data-slot='chat-input']
-  )
-  [data-variant='default']:is([data-slot='button'], [data-slot='chat-input-submit'], [data-slot$='-trigger']) {
-  --default-ring: 0 0 transparent;
-
-  background: var(--chosen);
-  color: var(--chosen-foreground);
-  box-shadow: var(--chosen-bevel);
-
-  &:not(:disabled):is(:hover, :active, [data-state='open']) {
-    background: var(--chosen-pressed);
-    color: var(--nf-graphite-25);
   }
 }
 
@@ -130,11 +119,6 @@
   &:focus-visible {
     outline: none;
     box-shadow: var(--bevel), var(--focus-halo);
-  }
-
-  /* The default button's focus goes around its second outline. */
-  &[data-variant='default']:focus-visible {
-    box-shadow: var(--bevel), var(--default-ring, 0 0 transparent), 0 0 0 5px var(--ring);
   }
 }
 
