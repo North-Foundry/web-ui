@@ -1,8 +1,10 @@
 import type { Theme } from './theme';
 
 /**
- * Every theme of the package, the default first. The stylesheets are imported by their published
- * names, so an application's bundler gives each a file of its own, fetched when it is picked.
+ * Every theme of the package, in the order menus show them: North Foundry's own, the default first,
+ * then Apple's systems, Windows and the devices, each group from the oldest to the newest. The
+ * stylesheets are imported by their published names, so an application's bundler gives each a file
+ * of its own, fetched when it is picked.
  */
 export const themes: readonly Theme[] = [
   { value: 'north-foundry', name: 'North Foundry' },
@@ -19,6 +21,21 @@ export const themes: readonly Theme[] = [
       { value: 'taupe', name: 'Taupe' },
     ],
     load: () => import('@north-foundry/web-ui/themes/nova.css'),
+  },
+  {
+    value: 'system',
+    name: 'System',
+    load: () => import('@north-foundry/web-ui/themes/system.css'),
+  },
+  {
+    value: 'platinum',
+    name: 'Platinum',
+    load: () => import('@north-foundry/web-ui/themes/platinum.css'),
+  },
+  {
+    value: 'aqua',
+    name: 'Aqua',
+    load: () => import('@north-foundry/web-ui/themes/aqua.css'),
   },
   {
     value: 'windows-98',
@@ -41,29 +58,20 @@ export const themes: readonly Theme[] = [
     load: () => import('@north-foundry/web-ui/themes/windows-7.css'),
   },
   {
-    value: 'windows-8-1',
-    name: 'Windows 8.1',
-    load: () => import('@north-foundry/web-ui/themes/windows-8-1.css'),
-  },
-  {
     value: 'windows-phone',
     name: 'Windows Phone',
     load: () => import('@north-foundry/web-ui/themes/windows-phone.css'),
   },
   {
-    value: 'system',
-    name: 'System',
-    load: () => import('@north-foundry/web-ui/themes/system.css'),
+    value: 'windows-8-1',
+    name: 'Windows 8.1',
+    load: () => import('@north-foundry/web-ui/themes/windows-8-1.css'),
   },
   {
-    value: 'platinum',
-    name: 'Platinum',
-    load: () => import('@north-foundry/web-ui/themes/platinum.css'),
-  },
-  {
-    value: 'aqua',
-    name: 'Aqua',
-    load: () => import('@north-foundry/web-ui/themes/aqua.css'),
+    value: 'kitt',
+    name: 'KITT',
+    scheme: 'dark',
+    load: () => import('@north-foundry/web-ui/themes/kitt.css'),
   },
   {
     value: 'pocket-89',
@@ -85,12 +93,6 @@ export const themes: readonly Theme[] = [
     ],
     schemes: false,
     load: () => import('@north-foundry/web-ui/themes/minidisc.css'),
-  },
-  {
-    value: 'kitt',
-    name: 'KITT',
-    scheme: 'dark',
-    load: () => import('@north-foundry/web-ui/themes/kitt.css'),
   },
 ];
 
