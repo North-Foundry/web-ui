@@ -1747,6 +1747,8 @@
 /* Button groups are push buttons joined in a row, whose neighbours share an edge. */
 [data-theme='platinum'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 1px;
+  --joined-focus: var(--focus-halo);
+  --joined-focus-radius: 3px;
 }
 
 [data-theme='platinum'] [data-slot='button-group-text'] {

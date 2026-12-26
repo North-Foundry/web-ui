@@ -2059,6 +2059,7 @@
 /* Button groups: a row of keys cut from one plate, sharing the dark line between them. */
 [data-theme='minidisc'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 1px;
+  --joined-focus: 0 0 0 2px color-mix(in oklab, var(--led) 70%, transparent);
 }
 
 [data-theme='minidisc'] [data-slot='button-group-text'] {

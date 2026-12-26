@@ -1979,6 +1979,15 @@
 /* Button groups: neighbours share one bar. */
 [data-theme='pocket-89'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 2px;
+  --joined-focus: none;
+}
+
+/* The focus of a joined number field is the dashed frame, around the whole group. */
+[data-theme='pocket-89']
+  [data-slot='number-field'][data-variant='joined']
+  > [data-slot='button-group']:has(> [data-slot='input']:focus-visible) {
+  outline: 2px dashed var(--pocket-ink);
+  outline-offset: 2px;
 }
 
 [data-theme='pocket-89'] [data-slot='button-group-text'] {

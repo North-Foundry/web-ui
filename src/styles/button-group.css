@@ -37,11 +37,50 @@
   }
 }
 
-/* The value of a joined number field also lies below its buttons, until it needs its own frame. */
+/*
+ * A joined number field is one control, so the focus of its value is drawn around the whole group
+ * and never around the value alone. Each theme's chrome sets how, as its own fields show it:
+ * `--joined-focus` is the frame's shadow and `--joined-focus-radius` its corners. The default theme,
+ * which has no chrome, gets the look of the component's input.
+ */
+[data-slot='number-field'][data-variant='joined'] > [data-slot='button-group'] {
+  position: relative;
+  isolation: isolate;
+
+  &:has(> [data-slot='input']:focus-visible)::after {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    border-radius: var(--joined-focus-radius, var(--radius));
+    box-shadow: var(
+      --joined-focus,
+      inset 0 0 0 1px var(--ring),
+      0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent)
+    );
+    content: '';
+    pointer-events: none;
+  }
+
+  /* What the theme draws outside the value goes, and its coloured sides stay under the buttons. */
+  & > [data-slot='input']:focus-visible {
+    outline: none;
+    clip-path: inset(0);
+  }
+}
+
+/* The default theme's edges meet without overlapping, so there the sides keep their colour. */
+:root:not([data-theme])
+  [data-slot='number-field'][data-variant='joined']
+  > [data-slot='button-group']
+  > [data-slot='input']:focus-visible:not([aria-invalid='true']) {
+  border-color: var(--input);
+}
+
+/* The value also lies below its buttons, until it needs a frame of its own to be invalid. */
 [data-theme]
   [data-slot='number-field'][data-variant='joined']
   [data-slot='button-group']
-  > [data-slot='input']:not(:focus-visible, [aria-invalid='true']) {
+  > [data-slot='input']:not([aria-invalid='true']) {
   z-index: -1;
 }
 

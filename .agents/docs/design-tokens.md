@@ -39,6 +39,9 @@ follows an empty line unless it opens the block.
   theme but the default one. A
   theme that frames its buttons sets `--button-group-overlap` to its frame's width in its chrome,
   so neighbours share an edge, and `--button-group-separator: block` if filled buttons need a line.
+  It also draws the focus of a joined number field around the whole group, never around the value
+  alone: a theme's chrome sets that frame in `--joined-focus`, and its corners in
+  `--joined-focus-radius` where they differ from `--radius`.
 - A theme that frames the panel of tabs without a kind sets `--tabs-panel-padding` on it in its chrome,
   never `padding`: the component reads it in a utility, so a class of the caller still wins.
 - `sidebar.css` holds the sidebar's component tokens (`--sidebar`, `--sidebar-accent` for a row under

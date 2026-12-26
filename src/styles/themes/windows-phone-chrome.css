@@ -386,6 +386,8 @@
   [data-slot='number-field'][data-variant='joined']
   [data-slot='button-group'] {
   --button-group-overlap: 0px;
+  /* The box's own frame already goes around everything. */
+  --joined-focus: none;
 
   position: relative;
 

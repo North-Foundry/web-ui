@@ -2394,6 +2394,8 @@
 /* Button groups: neighbours share one edge, and the one under the pointer shows its own whole. */
 [data-theme='windows-8-1'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 1px;
+  --joined-focus: inset 0 0 0 1px var(--field-edge-focus);
+  --joined-focus-radius: 0;
 }
 
 [data-theme='windows-8-1'] [data-slot='button-group-text'] {

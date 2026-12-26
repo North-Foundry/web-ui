@@ -2361,6 +2361,8 @@
 /* Button groups: a bank of keys in one housing, sharing the edge between them. */
 [data-theme='kitt'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 1px;
+  --joined-focus:
+    inset 0 0 0 1px var(--lamp-amber-bright), 0 0 0 1px var(--lamp-amber-bright), var(--kt-bloom-amber);
 }
 
 [data-theme='kitt'] [data-slot='button-group-text'] {

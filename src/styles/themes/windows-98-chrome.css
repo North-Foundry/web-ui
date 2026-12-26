@@ -2440,6 +2440,11 @@
  * Button groups: the bevels sit side by side, as on 98's toolbars, so the pieces need no line
  * between them. Text is a flat plate in the same etched edge as a status bar's panes.
  */
+[data-theme='windows-98'] [data-slot='button-group'] {
+  --joined-focus: inset 0 0 0 1px var(--ring);
+  --joined-focus-radius: 0;
+}
+
 [data-theme='windows-98'] [data-slot='button-group-text'] {
   border: 0;
   background: var(--control-face);

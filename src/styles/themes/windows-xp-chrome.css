@@ -2609,6 +2609,8 @@
 /* Button groups: neighbours share one edge, and text is a plate of the button's own plastic. */
 [data-theme='windows-xp'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 1px;
+  --joined-focus: inset 0 0 0 1px var(--ring);
+  --joined-focus-radius: 3px;
 }
 
 [data-theme='windows-xp'] [data-slot='button-group-text'] {

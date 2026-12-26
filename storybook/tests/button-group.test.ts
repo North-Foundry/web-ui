@@ -92,3 +92,18 @@ test('text stays below the controls it joins, so their frames keep every edge', 
   assert.ok(raised, 'the control under the pointer comes forward');
   assert.match(raised[0], /:not\([^{]*\[data-slot='button-group-text'\]/);
 });
+
+test('the focus of a joined number field goes around the whole group in every theme', () => {
+  const css = readFileSync(`${root}src/styles/button-group.css`, 'utf8');
+  assert.match(css, /&:has\(> \[data-slot='input'\]:focus-visible\)::after \{/);
+
+  const themes = `${root}src/styles/themes/`;
+  const chromes = readdirSync(themes).filter((file) => /(?<!north-foundry)-chrome\.css$/.test(file));
+  for (const file of chromes) {
+    // Windows 7 is drawn by the Vista chrome, and Nova keeps the look of the default theme's input.
+    if (file === 'windows-7-chrome.css' || file === 'nova-chrome.css') {
+      continue;
+    }
+    assert.match(readFileSync(themes + file, 'utf8'), /--joined-focus:/, file);
+  }
+});

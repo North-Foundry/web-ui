@@ -1686,6 +1686,8 @@
 /* Button groups are one capsule in segments, whose neighbours share an edge. */
 [data-theme='divisumma'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 2px;
+  --joined-focus: var(--focus-halo);
+  --joined-focus-radius: 999px;
 
   /* Standing on end, a capsule would cut into the labels of its first and last button. */
   &[data-orientation='vertical'] > * {

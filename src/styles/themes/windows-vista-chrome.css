@@ -2788,6 +2788,8 @@
 :is([data-theme='windows-vista'], [data-theme='windows-7'])
   :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 1px;
+  --joined-focus: inset 0 0 0 1px var(--ring);
+  --joined-focus-radius: 3px;
 
   /* The gloss and its fades are drawn on layers of their own, which follow the joined corners. */
   &[data-orientation] > :is([data-variant], [data-slot='select-trigger']) {

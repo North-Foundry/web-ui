@@ -1703,6 +1703,8 @@
 /* Button groups are keys joined in a row, whose neighbours share an edge. */
 [data-theme='valentine'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
   --button-group-overlap: 1px;
+  --joined-focus: var(--focus-halo);
+  --joined-focus-radius: 5px;
 }
 
 [data-theme='valentine'] [data-slot='button-group-text'] {
