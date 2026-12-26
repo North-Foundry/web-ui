@@ -28,6 +28,10 @@
   --nf-cobalt-550: #004bff;
   --nf-scarlet-500: #ff3018;
 
+  /* Lavender: the accent of Platinum, for what is chosen and for an open menu. */
+  --nf-lavender-400: #9999ff;
+  --nf-lavender-600: #6666cc;
+
   /* Pocket 89's screens: Pea, the yellow-green one, whole, and a tone of each of the others. */
   --nf-pea-200: #c6d665;
   --nf-pea-500: #93ad1c;
@@ -92,6 +96,11 @@
 [data-theme-sample='system'] {
   --sample-ground: light-dark(var(--nf-graphite-25), var(--nf-black));
   --sample-ink: light-dark(var(--nf-black), var(--nf-graphite-25));
+}
+
+[data-theme-sample='platinum'] {
+  --sample-ground: light-dark(var(--nf-ash-100), var(--nf-ash-850));
+  --sample-ink: light-dark(var(--nf-lavender-600), var(--nf-lavender-400));
 }
 
 [data-theme-sample='aqua'] {

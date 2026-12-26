@@ -1,0 +1,1929 @@
+/*
+ * Platinum theme chrome: the shapes that colour tokens cannot carry — push buttons with cut corners,
+ * pop-up menus with a pair of arrows, ridged title bars, slanted tabs, group boxes and lavender
+ * scroll thumbs.
+ *
+ * Applies only inside `[data-theme='platinum']` and finds components by their `data-slot` (and, for
+ * buttons, `data-variant`). It reads the chrome tokens of `platinum.css`, so it follows the scheme it
+ * is placed in. The rules are deliberately outside any cascade layer: they must win over the
+ * components' Tailwind utilities, which live in the `utilities` layer.
+ *
+ * Every shape is North Foundry's own drawing. The switch, the badges, the toasts, the stepper, the
+ * chat input and the large calendar, which Mac OS 9 lacked, are made from its parts.
+ */
+
+/*
+ * Push buttons are grey faces with cut corners, a black outline and a bevel, and turn dark with
+ * white text while pressed. The default one wears a second outline around it; the destructive and
+ * the success ones, which Mac OS 9 lacked, are told by their ink. A button used as a menu trigger
+ * through `as-child` carries the trigger's `data-slot`, so any `*-trigger` with a button variant
+ * counts too.
+ */
+[data-theme='platinum']
+  :is(
+    [data-slot='button'],
+    [data-slot='toggle-group-item'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot='chat-input-submit'],
+    [data-slot$='-trigger']
+  ):is(
+    [data-variant='default'],
+    [data-variant='outline'],
+    [data-variant='secondary'],
+    [data-variant='destructive'],
+    [data-variant='success']
+  ),
+[data-theme='platinum'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--face);
+  color: var(--face-foreground);
+  box-shadow: var(--bevel);
+  font-weight: 700;
+
+  &[data-variant='default'] {
+    --default-ring: 0 0 0 2px var(--face), 0 0 0 3px var(--edge-default);
+
+    box-shadow: var(--bevel), var(--default-ring);
+  }
+
+  &[data-variant='destructive'] {
+    color: var(--ink-destructive);
+  }
+
+  &[data-variant='success'] {
+    color: var(--ink-success);
+  }
+
+  &:not(:disabled):hover {
+    background: color-mix(in srgb, var(--face) 88%, var(--nf-graphite-25));
+  }
+
+  &:not(:disabled):is(:active, [data-state='open']) {
+    background: var(--face-pressed);
+    color: var(--face-pressed-foreground);
+    box-shadow: var(--bevel-pressed), var(--default-ring, 0 0 transparent);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+}
+
+/* Where a second outline would lie over a neighbour, the default button is lavender instead. */
+[data-theme='platinum']
+  :is(
+    [data-slot='button-group'],
+    [data-slot='toggle-group'],
+    [data-slot='input-group'],
+    [data-slot='chat-input']
+  )
+  [data-variant='default']:is([data-slot='button'], [data-slot='chat-input-submit'], [data-slot$='-trigger']) {
+  --default-ring: 0 0 transparent;
+
+  background: var(--chosen);
+  color: var(--chosen-foreground);
+  box-shadow: var(--chosen-bevel);
+
+  &:not(:disabled):is(:hover, :active, [data-state='open']) {
+    background: var(--chosen-pressed);
+    color: var(--nf-graphite-25);
+  }
+}
+
+/* Ghost buttons are bare until the pointer finds them, then a bevelled face in a grey line. */
+[data-theme='platinum']
+  :is([data-slot='button'], [data-slot$='-trigger'])[data-variant='ghost'] {
+  border: 1px solid transparent;
+  border-radius: 3px;
+
+  &:not(:disabled):is(:hover, [data-state='open']) {
+    border-color: var(--edge-soft);
+    background: var(--face);
+    color: var(--face-foreground);
+    box-shadow: var(--bevel);
+  }
+
+  &:not(:disabled):active {
+    background: var(--face-pressed);
+    color: var(--face-pressed-foreground);
+    box-shadow: var(--bevel-pressed);
+  }
+}
+
+/* Mac OS 9 changes a button's state at once. */
+[data-theme='platinum']
+  :is(
+    [data-slot='button'],
+    [data-slot='toggle-group-item'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot='chat-input-submit'],
+    [data-slot$='-trigger'][data-variant]
+  ),
+[data-theme='platinum'] [data-slot='dropdown-menu-trigger']:not([data-variant]) {
+  transition: none;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--bevel), var(--focus-halo);
+  }
+
+  /* The default button's focus goes around its second outline. */
+  &[data-variant='default']:focus-visible {
+    box-shadow: var(--bevel), var(--default-ring, 0 0 transparent), 0 0 0 5px var(--ring);
+  }
+}
+
+/*
+ * Button proportions: heights and text come from the control scale; the chrome only adds the push
+ * button's minimum width and the room its cut corners need.
+ */
+[data-theme='platinum']
+  :is(
+    [data-slot='button'],
+    [data-slot='toggle-group-item'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot$='-trigger'][data-variant]
+  ) {
+  &:is([data-size='default'], [data-size='lg']) {
+    min-width: 4.5rem;
+    padding-inline: 1.125rem;
+  }
+
+  &[data-size='sm'] {
+    padding-inline: 0.875rem;
+  }
+
+  &[data-size='xs'] {
+    padding-inline: 0.625rem;
+  }
+
+  & svg:not([class*='size-']) {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+[data-theme='platinum'] [data-slot='input-group'] [data-slot='button'] {
+  min-width: 0;
+}
+
+/* Fields are square and white, in a black line with a shade along the top. */
+[data-theme='platinum']
+  :is(
+    [data-slot='input'],
+    [data-slot='number-field-input'],
+    [data-slot='textarea'],
+    [data-slot='numpad-readout'],
+    [data-slot='input-group'],
+    [data-slot='chat-input'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  ) {
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--field);
+  box-shadow: var(--field-shade);
+  transition: none;
+
+  &:is([aria-invalid='true'], :has([aria-invalid='true'])) {
+    border-color: var(--destructive);
+  }
+
+  &:is(:focus-visible, :has([data-slot='input-group-control']:focus-visible), [data-state='open']) {
+    outline: none;
+    box-shadow: var(--focus-halo);
+  }
+}
+
+[data-theme='platinum'] :is([data-slot='input'], [data-slot='number-field-input'], [data-slot='textarea']) {
+  padding: 3px 6px;
+}
+
+[data-theme='platinum'] [data-slot='input-group'] {
+  & [data-slot='input-group-control'] {
+    padding: 3px 6px;
+  }
+
+  & [data-slot='input-group-addon'] {
+    padding-block: 1px;
+    padding-inline: 6px;
+  }
+
+  /* An addon holding a button keeps it two pixels inside the field's edge. */
+  & [data-slot='input-group-addon']:has(> [data-slot='button']) {
+    margin-inline: 0;
+    padding-inline-end: 2px;
+  }
+
+  & [data-slot='input-group-addon'] svg:not([class*='size-']) {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+/*
+ * Pop-up menus are push buttons with a pair of arrows behind a line at the end. Combo boxes and date
+ * fields are text fields with a single arrow there. The line and the arrows are a mask, so they take
+ * the text's colour.
+ */
+[data-theme='platinum']
+  :is(
+    [data-slot='select-trigger'],
+    [data-slot='native-select'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  ) {
+  --cap-arrows: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 10'%3E%3Cpath d='M3.5 0 7 4H0zM3.5 10 0 6h7z'/%3E%3C/svg%3E");
+
+  align-items: stretch;
+  gap: 0.375rem;
+  overflow: hidden;
+  padding: 0 0 0 0.625rem;
+  transition: none;
+
+  & > :first-child {
+    align-self: center;
+  }
+
+  & > svg:last-child,
+  & + [data-slot='native-select-icon'] {
+    flex: none;
+    width: 1.375rem;
+    height: auto;
+    background: currentColor;
+    color: inherit;
+    mask:
+      linear-gradient(color-mix(in srgb, var(--nf-black) 45%, transparent)) left / 1px 100% no-repeat,
+      var(--cap-arrows) center / 7px 10px no-repeat;
+    opacity: 1;
+
+    & * {
+      display: none;
+    }
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+}
+
+[data-theme='platinum'] :is([data-slot='select-trigger'], [data-slot='native-select']) {
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--face);
+  color: var(--face-foreground);
+  box-shadow: var(--bevel);
+  font-weight: 700;
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--bevel), var(--focus-halo);
+  }
+}
+
+[data-theme='platinum'] :is([data-slot='combobox-trigger'], [data-slot='date-picker-trigger']) {
+  --cap-arrows: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 10'%3E%3Cpath d='M3.5 7 0 3h7z'/%3E%3C/svg%3E");
+
+  padding-inline-start: 0.5rem;
+}
+
+[data-theme='platinum'] [data-slot='native-select'] {
+  align-items: center;
+  padding-inline-end: 1.75rem;
+
+  & option {
+    background: var(--popover);
+    color: var(--popover-foreground);
+  }
+
+  & + [data-slot='native-select-icon'] {
+    --cap-arrows: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 10'%3E%3Cpath d='M3.5 0 7 4H0zM3.5 10 0 6h7z'/%3E%3C/svg%3E");
+
+    inset-inline-end: 1px;
+    height: calc(100% - 2px);
+  }
+}
+
+/*
+ * A field set with a legend is a group box: an etched line, a grey one beside a highlight, that the
+ * legend interrupts. Nested sets nest their boxes; a set without a legend stays an open column.
+ */
+[data-theme='platinum'] [data-slot='field-set']:has(> [data-slot='field-legend']) {
+  padding: 0.5rem 0.875rem 0.875rem;
+  border: 1px solid var(--edge-soft);
+  border-radius: 0;
+  box-shadow: var(--etch);
+}
+
+[data-theme='platinum'] [data-slot='field-set'] {
+  gap: 0.625rem;
+}
+
+[data-theme='platinum'] [data-slot='field-group'] {
+  gap: 0.875rem;
+
+  & > [data-slot='field-group'] {
+    gap: 0.625rem;
+  }
+}
+
+[data-theme='platinum'] [data-slot='checkbox-group'] {
+  gap: 0.5rem;
+}
+
+[data-theme='platinum'] [data-slot='field'][data-orientation='vertical'] {
+  gap: 0.3125rem;
+}
+
+[data-theme='platinum'] [data-slot='field-legend'] {
+  margin-bottom: 0.25rem;
+  padding-inline: 4px;
+  font-size: var(--control-text);
+  font-weight: 700;
+  line-height: var(--control-leading);
+}
+
+/* What a control does is told in Geneva, under its name in bold. */
+[data-theme='platinum'] :is([data-slot='field-label'], [data-slot='label'], [data-slot='card-title']) {
+  font-weight: 700;
+}
+
+[data-theme='platinum']
+  :is(
+    [data-slot='field-description'],
+    [data-slot='card-description'],
+    [data-slot='dialog-description'],
+    [data-slot='alert-dialog-description']
+  ) {
+  font-family: var(--caption-font);
+}
+
+/* A card is a paler panel in the group box's line; its buttons follow without a rule. */
+[data-theme='platinum'] [data-slot='card'] {
+  border-color: var(--edge-soft);
+  border-radius: 0;
+  box-shadow: var(--etch);
+}
+
+[data-theme='platinum'] [data-slot='card-footer'] {
+  padding-top: 0;
+  border-top: 0;
+}
+
+[data-theme='platinum'] :is([data-slot='field-separator-line'], [data-slot='separator']) {
+  background: var(--border);
+}
+
+[data-theme='platinum'] [data-slot='field-label']:has(> [data-slot='field']) {
+  border-color: var(--edge-soft);
+  border-radius: 0;
+
+  &:has([data-state='checked']) {
+    border-color: var(--ring);
+    background: var(--signal-soft);
+  }
+}
+
+/*
+ * Check boxes are bevelled squares whose black tick runs out over the corner, and radio buttons are
+ * grey beads that sink and take a black dot. The marks are masks, so they take the control's
+ * colour. A consumer's own indicator keeps its look.
+ */
+[data-theme='platinum'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--edge);
+  background: var(--face);
+  color: var(--face-foreground);
+  box-shadow: var(--bevel);
+  transition: none;
+
+  &:not(:disabled):active {
+    background: var(--face-pressed);
+    color: var(--face-pressed-foreground);
+    box-shadow: var(--bevel-pressed);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--bevel), var(--focus-halo);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+}
+
+[data-theme='platinum'] [data-slot='checkbox'] {
+  overflow: visible;
+  border-radius: 0;
+}
+
+[data-theme='platinum'] [data-slot='radio-group-item'][data-state='checked']:not(:active) {
+  background: color-mix(in srgb, var(--face) 70%, var(--nf-black));
+  box-shadow: var(--bevel-pressed);
+
+  &:focus-visible {
+    box-shadow: var(--bevel-pressed), var(--focus-halo);
+  }
+}
+
+[data-theme='platinum']
+  :is(
+    [data-slot='checkbox-check-mark'],
+    [data-slot='checkbox-mixed-mark'],
+    [data-slot='radio-group-dot']
+  ) {
+  background: currentColor;
+
+  & * {
+    display: none;
+  }
+}
+
+[data-theme='platinum'] [data-slot='checkbox-check-mark'] {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  translate: 1px -1px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.2' d='M2.5 6.5 5.5 10.5 13 1.5'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+[data-theme='platinum'] [data-slot='checkbox-mixed-mark'] {
+  width: 8px;
+  height: 2px;
+}
+
+[data-theme='platinum'] [data-slot='radio-group-dot'] {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Switches, which Mac OS 9 lacked: a trough that fills with lavender under a ridged face. */
+[data-theme='platinum'] [data-slot='switch'] {
+  width: 34px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--trough);
+  box-shadow: var(--bevel-pressed);
+  transition: none;
+
+  &[data-state='checked'] {
+    background: var(--chosen);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--bevel-pressed), var(--focus-halo);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+}
+
+[data-theme='platinum'] [data-slot='switch-thumb'] {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin: -1px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(90deg, var(--edge-soft) 0 1px, var(--bevel-light) 1px 2px) center /
+      6px 8px no-repeat,
+    var(--face);
+  box-shadow: var(--bevel);
+  transition: none;
+
+  &[data-state='checked'] {
+    translate: 16px 0;
+  }
+
+  &[data-state='checked']:dir(rtl) {
+    translate: -16px 0;
+  }
+}
+
+/*
+ * Tree views are the Finder's list: a white field whose rows fill with the selection
+ * colour from edge to edge, opened by small grey triangles.
+ */
+[data-theme='platinum'] [data-slot='tree-view'] {
+  gap: 0;
+  padding: 2px 0;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--foreground);
+}
+
+[data-theme='platinum'] [data-slot='tree-view-item'] {
+  height: calc(var(--control-leading) + 6px);
+  padding-inline: 6px;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-weight: 400;
+  box-shadow: none;
+
+  &:hover {
+    background: var(--signal-soft);
+    color: inherit;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  &[data-selected] {
+    --muted-foreground: var(--selection-foreground);
+    --faint-foreground: var(--selection-foreground);
+    --tree-line: var(--selection-foreground);
+
+    background: var(--selection);
+    color: var(--selection-foreground);
+
+    &:focus-visible {
+      outline: 1px solid var(--selection-foreground);
+      outline-offset: -3px;
+    }
+  }
+
+  &[data-disabled] {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+/* The solid triangle of lists, accordions and table rows: it points at a row, and down once open. */
+[data-theme='platinum']
+  :is(
+    [data-slot='tree-view-chevron'],
+    [data-slot='accordion-icon'],
+    [data-slot='collapsible-icon'],
+    [data-slot='data-table-toggle-icon']
+  ) {
+  width: 8px;
+  height: 9px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 9'%3E%3Cpath d='M0 0l8 4.5L0 9z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  color: inherit;
+  opacity: 0.7;
+  translate: none;
+  rotate: none;
+  transform: none;
+  transition: none;
+
+  & * {
+    display: none;
+  }
+
+  :is([data-expanded] > * > &, [data-state='open'] > &, [aria-expanded='true'] > &) {
+    rotate: 90deg;
+  }
+}
+
+/*
+ * The tree's lines are one pale pixel. `data-guide` says whether a column continues an ancestor's
+ * line, ends a row's own branch (`elbow`) or passes it on (`tee`).
+ */
+[data-theme='platinum'] :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline-start: calc(50% - 0.5px);
+    pointer-events: none;
+  }
+
+  &:is([data-guide='line'], [data-guide='tee'])::before {
+    content: '';
+    inset-block: 0 0;
+    width: 1px;
+    background: var(--tree-line, var(--border));
+  }
+
+  &:is([data-guide='tee'], [data-guide='elbow'])::after {
+    content: '';
+    inset-block: 0 calc(50% - 0.5px);
+    width: 2.125rem;
+    border-block-end: 1px solid var(--tree-line, var(--border));
+  }
+
+  &[data-guide='elbow']::after {
+    border-inline-start: 1px solid var(--tree-line, var(--border));
+  }
+
+  &:has(+ [data-branch])::after {
+    width: 0.75rem;
+  }
+
+  [data-expanded] > &[data-lines]::before {
+    content: '';
+    inset-block: calc(50% + 6px) 0;
+    width: 1px;
+    background: var(--tree-line, var(--border));
+  }
+}
+
+/* Accordions are the disclosure sections of a Get Info window, parted by fine lines. */
+[data-theme='platinum'] [data-slot='accordion-item'] {
+  border-color: var(--edge-soft);
+}
+
+[data-theme='platinum'] [data-slot='accordion-trigger'] {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 7px 6px;
+  border-radius: 3px;
+  font-size: var(--control-text);
+  font-weight: 700;
+  line-height: var(--control-leading);
+  transition: none;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-halo);
+  }
+}
+
+[data-theme='platinum'] [data-slot='accordion-icon'] {
+  order: -1;
+  flex: none;
+}
+
+[data-theme='platinum'] [data-slot='accordion-panel'] {
+  padding: 0 6px 12px 22px;
+}
+
+[data-theme='platinum'] [data-slot='collapsible-trigger']:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-halo);
+}
+
+/*
+ * Tabs have slanted sides, a face tilted away behind each label, and stand on the panel's top line.
+ * The chosen one has the panel's own colour and runs into it.
+ */
+[data-theme='platinum'] [data-slot='tabs']:not([data-variant='box'], [data-variant='border']) {
+  gap: 0;
+}
+
+[data-theme='platinum'] [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border']) {
+  position: relative;
+  z-index: 1;
+  align-items: flex-end;
+  gap: 5px;
+  height: auto;
+  margin-bottom: -1px;
+  padding: 0 12px;
+  border-radius: 0;
+  background: none;
+}
+
+[data-theme='platinum'] [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border'])
+  [data-slot='tabs-trigger'] {
+  position: relative;
+  flex: none;
+  isolation: isolate;
+  height: auto;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--foreground);
+  box-shadow: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid var(--edge);
+    border-radius: 5px 5px 0 0;
+    background: var(--tab);
+    box-shadow: inset 1px 1px 0 var(--bevel-light);
+    transform: perspective(40px) rotateX(18deg);
+    transform-origin: bottom;
+  }
+
+  &[data-state='active']::before {
+    border-bottom-color: var(--panel);
+    background: var(--panel);
+  }
+}
+
+[data-theme='platinum']
+  [data-slot='tabs-content']:not([data-variant='box'], [data-variant='border']) {
+  --tabs-panel-padding: 1rem;
+
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--panel);
+  box-shadow: var(--bevel);
+}
+
+/* In a tray the tabs are push buttons joined in a row, the chosen one lavender. */
+[data-theme='platinum'] [data-slot='tabs-list'][data-variant='box'] {
+  gap: 0;
+  height: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--face);
+}
+
+[data-theme='platinum'] [data-slot='tabs-list'][data-variant='box'] [data-slot='tabs-trigger'] {
+  height: auto;
+  padding: 4px 14px;
+  border: 0;
+  border-inline-start: 1px solid var(--edge);
+  border-radius: 0;
+  background: none;
+  color: var(--face-foreground);
+  box-shadow: var(--bevel);
+
+  &:first-child {
+    border-inline-start: 0;
+  }
+
+  &[data-state='active'] {
+    background: var(--chosen);
+    color: var(--chosen-foreground);
+    box-shadow: var(--chosen-bevel);
+  }
+}
+
+/* On a line the chosen tab is underlined in lavender. */
+[data-theme='platinum'] [data-slot='tabs-list'][data-variant='border'] {
+  border-bottom-color: var(--edge-soft);
+}
+
+[data-theme='platinum'] [data-slot='tabs-list'][data-variant='border'] [data-slot='tabs-trigger'] {
+  padding: 3px 12px 5px;
+  color: var(--foreground);
+
+  &[data-state='active'] {
+    border-bottom-color: var(--ring);
+  }
+}
+
+[data-theme='platinum'] [data-slot='tabs-list'] [data-slot='tabs-trigger'] {
+  font-weight: 700;
+  line-height: var(--control-leading);
+  transition: none;
+
+  &:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--ring);
+    outline-offset: -3px;
+  }
+
+  &:disabled {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+/*
+ * Progress bars: a sunken trough filling with a lavender tube. Without a value the whole bar is a
+ * barber's pole. A paused bar is amber and a failed one red.
+ */
+[data-theme='platinum'] [data-slot='progress'] {
+  --progress-tube: var(--chosen-tube);
+
+  box-sizing: border-box;
+  height: 14px;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--trough);
+  box-shadow: var(--bevel-pressed), var(--etch);
+
+  &[data-status='paused'] {
+    --progress-tube: linear-gradient(
+      180deg,
+      var(--nf-amber-500),
+      var(--nf-amber-50) 45%,
+      var(--nf-amber-300) 65%,
+      var(--nf-amber-500)
+    );
+  }
+
+  &[data-status='error'] {
+    --progress-tube: linear-gradient(
+      180deg,
+      var(--nf-red-600),
+      var(--nf-ember-300) 45%,
+      var(--nf-red-400) 65%,
+      var(--nf-red-600)
+    );
+  }
+}
+
+[data-theme='platinum'] [data-slot='progress-indicator'] {
+  width: var(--progress-value);
+  translate: none;
+  border-radius: 0;
+  background: var(--progress-tube);
+  transition: none;
+
+  &[data-state='indeterminate'] {
+    width: calc(100% + 28px);
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        color-mix(in srgb, var(--nf-graphite-950) 55%, transparent) 0 9.9px,
+        transparent 9.9px 19.8px
+      ),
+      var(--progress-tube);
+    animation: platinum-barber-pole 1s linear infinite;
+  }
+}
+
+/* The spinner is the busy pointer: a ball in black and white quarters, turning. */
+[data-theme='platinum'] [data-slot='spinner'] {
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--nf-black) 0 25%,
+    var(--nf-graphite-25) 0 50%,
+    var(--nf-black) 0 75%,
+    var(--nf-graphite-25) 0
+  );
+  box-shadow: 0 0 0 1px var(--nf-graphite-25);
+  animation: platinum-ball 1.2s linear infinite;
+
+  > svg {
+    display: none;
+  }
+}
+
+@keyframes platinum-ball {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='platinum'] :is([data-slot='progress-indicator'][data-state], [data-slot='spinner']) {
+    animation: none;
+  }
+}
+
+/* Badges, which Mac OS 9 lacked: small bevelled labels. */
+[data-theme='platinum'] [data-slot='badge'] {
+  padding: 1px 7px;
+  border-color: var(--edge);
+  border-radius: 3px;
+  font-weight: 700;
+  transition: none;
+
+  &[data-variant='default'] {
+    background: var(--chosen);
+    color: var(--chosen-foreground);
+    box-shadow: var(--chosen-bevel);
+  }
+
+  &[data-variant='secondary'] {
+    background: var(--face);
+    color: var(--face-foreground);
+    box-shadow: var(--bevel);
+  }
+
+  &[data-variant='destructive'] {
+    background: var(--destructive);
+    color: var(--destructive-foreground);
+  }
+
+  &[data-variant='success'] {
+    background: var(--success);
+    color: var(--success-foreground);
+  }
+
+  &[data-variant='outline'] {
+    background: var(--field);
+    color: var(--foreground);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-halo);
+  }
+
+  :is(a&):hover {
+    filter: brightness(1.05);
+  }
+}
+
+/* Help tags: a small pale yellow label in a black line, which only fades in. */
+[data-theme='platinum'] [data-slot='tooltip-content'] {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+
+  padding: 2px 6px;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--tooltip);
+  color: var(--tooltip-foreground);
+  font-size: var(--nf-text-micro);
+  line-height: var(--control-leading);
+  box-shadow: none;
+
+  /* Reka sets the arrow's display inline, so it is hidden rather than removed. */
+  [data-slot='tooltip-arrow'] {
+    visibility: hidden;
+  }
+}
+
+/* Toasts are small windows; vue-sonner's parts carry its own attributes. */
+[data-theme='platinum'] [data-sonner-toast] {
+  gap: 0.625rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--window-body);
+  color: var(--foreground);
+  font-size: var(--control-text);
+  line-height: var(--control-leading);
+  box-shadow: var(--bevel), var(--float-shadow);
+
+  &:has([data-close-button]) {
+    padding-right: 2.25rem;
+  }
+
+  & [data-title] {
+    font-weight: 700;
+  }
+
+  & [data-description] {
+    color: inherit;
+    line-height: var(--control-leading);
+  }
+
+  & :is([data-button], [data-cancel]) {
+    justify-content: center;
+    height: auto;
+    min-width: 4rem;
+    padding: 2px 12px;
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    background: var(--face);
+    color: var(--face-foreground);
+    font-size: var(--control-text);
+    font-weight: 400;
+    box-shadow: var(--bevel);
+
+    &:active {
+      background: var(--face-pressed);
+      color: var(--face-pressed-foreground);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-halo);
+    }
+  }
+
+  & [data-button] {
+    border-color: var(--edge);
+    background: var(--chosen);
+    color: var(--chosen-foreground);
+
+    &:active {
+      background: var(--chosen-pressed);
+    }
+  }
+}
+
+/*
+ * Date pickers: the calendar hangs from its field on a menu's panel, with small bevelled
+ * buttons to change month and the chosen day in lavender.
+ */
+[data-theme='platinum'] [data-slot='date-picker-icon'] {
+  display: none;
+}
+
+[data-theme='platinum'] [data-slot='date-picker-value'] {
+  align-self: center;
+}
+
+[data-theme='platinum'] [data-slot='date-picker-header'] {
+  & [data-slot='date-picker-heading'] {
+    font-size: var(--control-text);
+    font-weight: 700;
+  }
+
+  & [data-slot='button'] {
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    background: var(--face);
+    color: var(--face-foreground);
+    box-shadow: var(--bevel);
+
+    &:active {
+      background: var(--face-pressed);
+      color: var(--face-pressed-foreground);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--focus-halo);
+    }
+  }
+}
+
+[data-theme='platinum'] [data-slot='date-picker-weekday'] {
+  color: var(--muted-foreground);
+}
+
+[data-theme='platinum'] :is([data-slot='date-picker-day'], [data-slot='date-picker-period']) {
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: var(--control-text);
+
+  &:hover {
+    background: var(--signal-soft);
+    color: var(--foreground);
+  }
+
+  &[data-today] {
+    border-color: var(--ring);
+    background: none;
+    color: var(--foreground);
+  }
+
+  &[data-selected] {
+    border-color: var(--edge);
+    background: var(--chosen);
+    color: var(--chosen-foreground);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-halo);
+  }
+}
+
+/* Number fields carry the little arrows: two joined faces inside the end of the box. */
+[data-theme='platinum'] [data-slot='number-field-input'] {
+  padding-right: 1.5rem;
+  text-align: left;
+}
+
+[data-theme='platinum']
+  :is(
+    [data-slot='number-field-increment'],
+    [data-slot='number-field-decrement']
+  ) {
+  /* Above the field, which fades over the button before it when disabled. */
+  z-index: 1;
+  right: 2px;
+  left: auto;
+  width: 15px;
+  height: auto;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--face);
+  color: var(--face-foreground);
+  box-shadow: var(--bevel);
+  translate: none;
+
+  & svg {
+    display: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 7px;
+    height: 4px;
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  &:active {
+    background: var(--face-pressed);
+    color: var(--face-pressed-foreground);
+    box-shadow: var(--bevel-pressed);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+[data-theme='platinum'] [data-slot='number-field-increment'] {
+  top: 2px;
+  bottom: 50%;
+  border-bottom: 0;
+}
+
+[data-theme='platinum'] [data-slot='number-field-decrement'] {
+  top: 50%;
+  bottom: 2px;
+
+  &::after {
+    rotate: 180deg;
+  }
+}
+
+/*
+ * Sliders: a thin trough under a lavender pointer with a grip. The pointer is drawn in
+ * `--nf-black`, `--nf-lavender-400`, `-200` and `-750`.
+ */
+[data-theme='platinum'] [data-slot='slider-track'] {
+  box-sizing: border-box;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  background: var(--trough);
+  box-shadow: var(--bevel-pressed), var(--etch);
+
+  &[data-orientation='horizontal'] {
+    height: 6px;
+  }
+
+  &[data-orientation='vertical'] {
+    width: 6px;
+  }
+}
+
+[data-theme='platinum'] [data-slot='slider-range'] {
+  display: none;
+}
+
+[data-theme='platinum'] [data-slot='slider-thumb'] {
+  width: 17px;
+  height: 19px;
+  border: 0;
+  border-radius: 2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 19'%3E%3Cpath fill='%239999ff' stroke='%23000000' d='M2.5.5h12l2 2V11l-8 7.5L.5 11V2.5z'/%3E%3Cpath fill='none' stroke='%23ccccff' d='M1.5 11V3L3 1.5h11.5'/%3E%3Cpath stroke='%23333399' d='M6.5 5v6M8.5 5v6M10.5 5v6'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  box-shadow: none;
+  transition: none;
+
+  &:active {
+    filter: brightness(0.8);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  &[data-orientation='vertical'],
+  [data-orientation='vertical'] > & {
+    width: 19px;
+    height: 17px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 17'%3E%3Cpath fill='%239999ff' stroke='%23000000' d='M.5 2.5v12l2 2H11l7.5-8L11 .5H2.5z'/%3E%3Cpath fill='none' stroke='%23ccccff' d='M11 1.5H3L1.5 3v11.5'/%3E%3Cpath stroke='%23333399' d='M5 6.5h6M5 8.5h6M5 10.5h6'/%3E%3C/svg%3E");
+  }
+
+  /* The box indicator is a plain face across the trough. */
+  &[data-indicator='box'] {
+    width: 11px;
+    height: 21px;
+    border: 1px solid var(--edge);
+    background: var(--chosen);
+    box-shadow: var(--chosen-bevel);
+  }
+
+  &[data-indicator='box'][data-orientation='vertical'],
+  [data-orientation='vertical'] > &[data-indicator='box'] {
+    width: 21px;
+    height: 11px;
+  }
+}
+
+/* Menus are bevelled grey sheets, outlined in black, whose rows fill with lavender from edge to edge. */
+[data-theme='platinum']
+  :is(
+    [data-slot='select-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='combobox-content']
+  ) {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+  --tw-exit-translate-x: 0;
+  --tw-exit-translate-y: 0;
+
+  padding: 4px 0;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--popover);
+  box-shadow: var(--bevel), var(--float-shadow);
+  font-family: var(--font-family-sans);
+}
+
+[data-theme='platinum'] :is([data-slot='select-viewport'], [data-slot='combobox-viewport']) {
+  padding: 0;
+}
+
+[data-theme='platinum']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
+    [data-slot='context-menu-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='menubar-checkbox-item'],
+    [data-slot='context-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
+    [data-slot='menubar-radio-item'],
+    [data-slot='context-menu-radio-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger'],
+    [data-slot='context-menu-sub-trigger']
+  ) {
+  position: relative;
+  min-height: 1.375rem;
+  padding: 0.1875rem 1.375rem 0.1875rem 1.75rem;
+  border-radius: 0;
+}
+
+[data-theme='platinum']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
+    [data-slot='context-menu-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='menubar-checkbox-item'],
+    [data-slot='context-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'][data-appearance='row'],
+    [data-slot='menubar-radio-item'],
+    [data-slot='context-menu-radio-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger'],
+    [data-slot='context-menu-sub-trigger'],
+    [data-slot='select-item'],
+    [data-slot='combobox-item']
+  ) {
+  /* A highlighted row is white on lavender throughout, captions and shortcuts included. */
+  &[data-highlighted],
+  &[data-state='open'] {
+    --muted-foreground: var(--accent-foreground);
+    --faint-foreground: var(--accent-foreground);
+
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  &[data-disabled] {
+    --muted-foreground: var(--faint-foreground);
+
+    color: var(--faint-foreground);
+    opacity: 0.75;
+  }
+}
+
+/* Icons, ticks and bullets share the column before the labels. */
+[data-theme='platinum']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
+    [data-slot='context-menu-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger'],
+    [data-slot='context-menu-sub-trigger']
+  )
+  > svg:first-child {
+  position: absolute;
+  top: 50%;
+  left: 7px;
+  translate: 0 -50%;
+}
+
+[data-theme='platinum']
+  :is(
+    [data-slot='dropdown-menu-radio-indicator'],
+    [data-slot='menubar-radio-indicator'],
+    [data-slot='context-menu-radio-indicator'],
+    [data-slot='dropdown-menu-checkbox-indicator'],
+    [data-slot='menubar-checkbox-indicator'],
+    [data-slot='context-menu-checkbox-indicator']
+  ) {
+  left: 0;
+  width: 1.75rem;
+}
+
+[data-theme='platinum']
+  :is(
+    [data-slot='dropdown-menu-sub-arrow'],
+    [data-slot='menubar-sub-arrow'],
+    [data-slot='context-menu-sub-arrow']
+  ) {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 7px;
+  height: 8px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  translate: 0 -50%;
+
+  & * {
+    display: none;
+  }
+}
+
+[data-theme='platinum']
+  :is(
+    [data-slot='dropdown-menu-shortcut'],
+    [data-slot='menubar-shortcut'],
+    [data-slot='context-menu-shortcut']
+  ) {
+  padding-left: 2rem;
+  color: inherit;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+
+/* The consumer's own rows also start after the mark column. */
+[data-theme='platinum']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
+    [data-slot='context-menu-content']
+  ) > :not([data-slot]) {
+  padding-inline: 1.75rem 0.75rem;
+}
+
+[data-theme='platinum']
+  :is(
+    [data-slot='dropdown-menu-label'],
+    [data-slot='menubar-label'],
+    [data-slot='context-menu-label']
+  ) {
+  padding: 0.25rem 1rem 0.125rem 1.75rem;
+  color: var(--muted-foreground);
+  font-size: var(--nf-text-micro);
+  font-weight: 700;
+}
+
+/* The account heading keeps its picture at the panel's edge. */
+[data-theme='platinum'] [data-slot='dropdown-menu-label']:is([data-account], :has([data-slot='avatar'])) {
+  padding: 0.25rem 0.75rem;
+  color: var(--popover-foreground);
+  font-size: var(--control-text);
+  font-weight: 400;
+
+  & :first-child:is(span) {
+    font-weight: 700;
+  }
+}
+
+[data-theme='platinum']
+  :is(
+    [data-slot='dropdown-menu-separator'],
+    [data-slot='menubar-separator'],
+    [data-slot='context-menu-separator'],
+    [data-slot='select-separator']
+  ) {
+  margin: 5px 1px;
+  background: var(--border);
+}
+
+[data-theme='platinum'] [data-slot='dropdown-menu-radio-item'][data-appearance='segment'] {
+  border: 1px solid transparent;
+  border-radius: 3px;
+  box-shadow: none;
+  color: var(--foreground);
+
+  &[data-highlighted] {
+    border-color: var(--ring);
+    background: none;
+    color: var(--foreground);
+  }
+
+  &[data-state='checked'] {
+    border-color: var(--edge);
+    background: var(--chosen);
+    color: var(--chosen-foreground);
+  }
+}
+
+[data-theme='platinum'] :is([data-slot='select-item'], [data-slot='combobox-item']) {
+  min-height: 1.375rem;
+  padding-block: 0.1875rem;
+  border-radius: 0;
+}
+
+[data-theme='platinum'] [data-slot='select-label'] {
+  color: var(--muted-foreground);
+  font-size: var(--nf-text-micro);
+  font-weight: 700;
+}
+
+[data-theme='platinum'] [data-slot='combobox-search'] {
+  border-color: var(--border);
+
+  & svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+/*
+ * Dialogs are windows: a black outline and a bevel, with the title between ridges in its bar. Windows
+ * appear where they open, without zooming.
+ */
+[data-theme='platinum'] :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
+  --platinum-dialog-margin: 1.125rem;
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+
+  overflow: hidden;
+  padding: var(--platinum-dialog-margin);
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--window-body);
+  box-shadow: var(--bevel), var(--float-shadow);
+}
+
+[data-theme='platinum'] :is([data-slot='alert-dialog-header'], [data-slot='dialog-header']) {
+  text-align: start;
+}
+
+[data-theme='platinum'] :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: calc(1px - var(--platinum-dialog-margin)) calc(1px - var(--platinum-dialog-margin)) 0.5rem;
+  padding: 0.25rem 0.375rem;
+  border-bottom: 1px solid var(--edge-soft);
+  color: var(--foreground);
+  font-family: var(--font-family-sans);
+  font-size: var(--control-text);
+  font-weight: 700;
+  line-height: 1rem;
+  letter-spacing: normal;
+  text-align: center;
+  box-shadow: 0 1px 0 var(--bevel-light);
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1 0 1rem;
+    height: 12px;
+    background: var(--ridges);
+  }
+
+  /* The ridges start after the close button. */
+  [data-slot='dialog-content']:has(> [data-slot='dialog-close-button']) & {
+    padding-inline-start: 1.625rem;
+  }
+}
+
+[data-theme='platinum'] :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-inline: calc(-1 * var(--platinum-dialog-margin));
+  padding: var(--platinum-dialog-margin) var(--platinum-dialog-margin) 3px;
+
+  /* An etched line parts the buttons from the content, clear of the window's own bevel. */
+  border-top: 1px solid var(--edge-soft);
+  box-shadow: inset 0 1px 0 var(--bevel-light);
+}
+
+/*
+ * The close button is the small square at the left of the title bar. Its cross shows under the
+ * pointer and with the focus, and its target is wider than the square.
+ */
+[data-theme='platinum'] [data-slot='dialog-close-button'] {
+  top: 6px;
+  right: auto;
+  left: 7px;
+  display: grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: linear-gradient(135deg, var(--bevel-shade), var(--bevel-light));
+  color: var(--face-foreground);
+  opacity: 1;
+  transition: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
+
+  & svg {
+    width: 9px;
+    height: 9px;
+    opacity: 0;
+    stroke-width: 4;
+  }
+
+  &:is(:hover, :focus-visible) svg {
+    opacity: 1;
+  }
+
+  &:active {
+    background: var(--face-pressed);
+    color: var(--face-pressed-foreground);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-halo);
+  }
+}
+
+/* Popovers and the calendar's entry panels are small windows without a title. */
+[data-theme='platinum'] [data-slot='popover-content'],
+[data-theme='platinum'] [data-slot='date-picker-content'],
+[data-theme='platinum'] :has(> [data-slot='calendar-surface-body']) {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--popover);
+  box-shadow: var(--bevel), var(--float-shadow);
+}
+
+/* The large calendar has a window's title bar for its toolbar. */
+[data-theme='platinum'] [data-slot='calendar'] {
+  border: 1px solid var(--edge);
+  border-radius: 0;
+}
+
+[data-theme='platinum'] [data-slot='calendar-toolbar'] {
+  border-bottom: 1px solid var(--edge);
+  background: var(--window-body);
+
+  & h2 {
+    font-size: 1rem;
+    letter-spacing: normal;
+  }
+}
+
+[data-theme='platinum'] [data-slot='calendar-month-view'] > :first-child {
+  background: var(--face);
+
+  & > * {
+    color: var(--face-foreground);
+    font-weight: 400;
+  }
+}
+
+/* Dates and "more" links highlight in the accent, which needs white text. */
+[data-theme='platinum'] :is([data-slot='calendar-month-view'], [data-slot='calendar-time-grid']) {
+  & button:not([data-slot], [aria-current]):hover {
+    color: var(--accent-foreground);
+  }
+}
+
+[data-theme='platinum'] [data-slot='calendar-time-grid'] {
+  & button:not([data-slot], [aria-current]):hover > span + span {
+    color: var(--accent-foreground);
+  }
+}
+
+[data-theme='platinum'] [data-slot='calendar-event'] {
+  border-radius: 5px;
+
+  &:is([data-variant='bar'], [data-variant='timed']):not([data-calendar-draft]) {
+    color: var(--foreground);
+    box-shadow:
+      inset 0 0 0 1px var(--calendar-event-color),
+      inset 0 6px 6px -4px color-mix(in oklab, var(--nf-graphite-25) 45%, transparent);
+  }
+
+  &:is([data-variant='month'], [data-variant='agenda']):hover {
+    --muted-foreground: var(--accent-foreground);
+
+    color: var(--accent-foreground);
+  }
+}
+
+/*
+ * Scroll bars: a grey trough with a ridged lavender thumb and both arrows together at the end, as
+ * the Appearance control panel could set them. The arrows are drawn in `--nf-black` on the
+ * platinum face, which the buttons keep in either scheme.
+ */
+[data-theme='platinum']::-webkit-scrollbar,
+[data-theme='platinum'] ::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+[data-theme='platinum']::-webkit-scrollbar-track,
+[data-theme='platinum'] ::-webkit-scrollbar-track {
+  background: var(--trough);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    inset 2px 2px 0 color-mix(in srgb, var(--nf-black) 25%, transparent);
+}
+
+[data-theme='platinum']::-webkit-scrollbar-thumb,
+[data-theme='platinum'] ::-webkit-scrollbar-thumb {
+  min-height: 24px;
+  border: 1px solid var(--edge);
+  background:
+    repeating-linear-gradient(180deg, var(--nf-lavender-750) 0 1px, var(--nf-lavender-200) 1px 2px)
+      center / 7px 8px no-repeat,
+    var(--chosen);
+  box-shadow: var(--chosen-bevel);
+}
+
+[data-theme='platinum']::-webkit-scrollbar-thumb:horizontal,
+[data-theme='platinum'] ::-webkit-scrollbar-thumb:horizontal {
+  min-width: 24px;
+  background:
+    repeating-linear-gradient(90deg, var(--nf-lavender-750) 0 1px, var(--nf-lavender-200) 1px 2px)
+      center / 8px 7px no-repeat,
+    var(--chosen);
+}
+
+[data-theme='platinum']::-webkit-scrollbar-button,
+[data-theme='platinum'] ::-webkit-scrollbar-button {
+  display: none;
+}
+
+[data-theme='platinum']::-webkit-scrollbar-button:end,
+[data-theme='platinum'] ::-webkit-scrollbar-button:end {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--edge);
+  background: var(--nf-ash-150) center / 8px 8px no-repeat;
+  box-shadow: inset 1px 1px 0 var(--nf-graphite-25), inset -1px -1px 0 var(--nf-ash-300);
+}
+
+[data-theme='platinum']::-webkit-scrollbar-button:end:active,
+[data-theme='platinum'] ::-webkit-scrollbar-button:end:active {
+  background-color: var(--nf-ash-300);
+  box-shadow: none;
+}
+
+[data-theme='platinum']::-webkit-scrollbar-button:vertical:end:decrement,
+[data-theme='platinum'] ::-webkit-scrollbar-button:vertical:end:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23000000' d='M4 2 8 6H0z'/%3E%3C/svg%3E");
+}
+
+[data-theme='platinum']::-webkit-scrollbar-button:vertical:end:increment,
+[data-theme='platinum'] ::-webkit-scrollbar-button:vertical:end:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23000000' d='M4 6 0 2h8z'/%3E%3C/svg%3E");
+}
+
+[data-theme='platinum']::-webkit-scrollbar-button:horizontal:end:decrement,
+[data-theme='platinum'] ::-webkit-scrollbar-button:horizontal:end:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23000000' d='M2 4 6 0v8z'/%3E%3C/svg%3E");
+}
+
+[data-theme='platinum']::-webkit-scrollbar-button:horizontal:end:increment,
+[data-theme='platinum'] ::-webkit-scrollbar-button:horizontal:end:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23000000' d='M6 4 2 8V0z'/%3E%3C/svg%3E");
+}
+
+[data-theme='platinum']::-webkit-scrollbar-corner,
+[data-theme='platinum'] ::-webkit-scrollbar-corner {
+  background: var(--window-body);
+}
+
+/*
+ * Scroll areas and the message scroller show these bars too: the browser's bar comes back in place
+ * of the scroll area's drawn one, which reka hides, and of the message scroller's thin one.
+ */
+[data-theme='platinum'] :is([data-slot='scroll-area-viewport'], [data-reka-select-viewport]) {
+  scrollbar-width: auto;
+
+  &::-webkit-scrollbar {
+    display: block;
+  }
+}
+
+[data-theme='platinum']
+  :is(
+    [data-slot='scroll-area-scrollbar'],
+    [data-slot='scroll-area-corner'],
+    [data-slot='select-scroll-up-button'],
+    [data-slot='select-scroll-down-button']
+  ) {
+  display: none;
+}
+
+[data-theme='platinum'] [data-slot='message-scroller-viewport'] {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+/* Button groups are push buttons joined in a row, whose neighbours share an edge. */
+[data-theme='platinum'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
+  --button-group-overlap: 1px;
+}
+
+[data-theme='platinum'] [data-slot='button-group-text'] {
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  background: var(--window-body);
+  font-weight: 400;
+  box-shadow: none;
+}
+
+/* The chosen segment is lavender. */
+[data-theme='platinum']
+  [data-slot='toggle-group']
+  > [data-slot='toggle-group-item'][data-variant][data-state='on'] {
+  border-color: var(--edge);
+  background: var(--chosen);
+  color: var(--chosen-foreground);
+}
+
+/* Keys are the clear caps of the keyboards sold beside it. */
+[data-theme='platinum'] [data-slot='kbd'] {
+  height: 1.25rem;
+  min-width: 1.375rem;
+  padding: 0 5px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--face);
+  color: var(--face-foreground);
+  font-weight: 400;
+  box-shadow: var(--bevel);
+
+  :disabled & {
+    opacity: 0.5;
+  }
+
+  /* On the pale label of a help tag, a key is only its outline. */
+  [data-slot='tooltip-content'] & {
+    border-color: color-mix(in oklab, currentColor 55%, transparent);
+    background: none;
+    color: inherit;
+    box-shadow: none;
+  }
+}
+
+[data-theme='platinum'] [data-slot='input-group'] [data-slot='input-group-addon']:has(> kbd) {
+  margin-inline: 0;
+  padding-inline: 5px;
+}
+
+/* The menu bar: a grey strip whose open title is lavender, with the menu hanging from it. */
+[data-theme='platinum'] [data-slot='menubar'] {
+  gap: 0;
+  height: auto;
+  padding: 0 8px;
+  border: 0;
+  border-bottom: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--popover);
+}
+
+[data-theme='platinum'] [data-slot='menubar-trigger'] {
+  min-height: 1.375rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 0;
+  font-family: var(--font-family-sans);
+  font-weight: 400;
+
+  &:is([data-highlighted], [data-state='open']) {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  &[data-disabled] {
+    color: var(--faint-foreground);
+    opacity: 1;
+  }
+}
+
+[data-theme='platinum'] [data-slot='menubar-content'] {
+  margin-block: -8px;
+  margin-inline-start: 4px;
+}
+
+/* A stepper is a row of grey discs: lavender for the current step and the ones behind it. */
+[data-theme='platinum'] [data-slot='stepper-indicator'] {
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: var(--face);
+  color: var(--face-foreground);
+  font-weight: 400;
+  box-shadow: var(--bevel);
+  transition: none;
+}
+
+[data-theme='platinum']
+  [data-slot='stepper-item']:is([data-state='active'], [data-state='completed'])
+  [data-slot='stepper-indicator'] {
+  border-color: var(--edge);
+  background: var(--chosen);
+  color: var(--chosen-foreground);
+}
+
+[data-theme='platinum'] [data-slot='stepper-item'][data-state='active'] [data-slot='stepper-indicator'] {
+  font-weight: 700;
+}
+
+[data-theme='platinum'] [data-slot='stepper-trigger']:focus-visible {
+  box-shadow: none;
+
+  & [data-slot='stepper-indicator'] {
+    box-shadow: var(--focus-halo);
+  }
+}
+
+/*
+ * Sidebars are a pale list with plain grey captions and the chosen row in the selection colour from
+ * edge to edge.
+ */
+[data-theme='platinum'],
+[data-theme='platinum'] :is(.dark, .paper) {
+  --sidebar: var(--list);
+  --sidebar-accent: var(--signal-soft);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-active: var(--selection);
+  --sidebar-active-foreground: var(--selection-foreground);
+  --sidebar-border: var(--edge-soft);
+}
+
+[data-theme='platinum'] [data-sidebar='group'] {
+  padding-inline: 0;
+}
+
+[data-theme='platinum'] [data-sidebar='group-label'] {
+  padding-inline: 12px;
+  color: var(--muted-foreground);
+  font-weight: 700;
+}
+
+[data-theme='platinum'] [data-sidebar='content'] [data-sidebar='menu'] {
+  gap: 0;
+}
+
+[data-theme='platinum']
+  [data-sidebar='content']
+  :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  padding-inline: 12px;
+  border-radius: 0;
+  font-weight: 400;
+}
+
+[data-theme='platinum'] [data-sidebar='menu-button'][data-size='default'] {
+  height: auto;
+  min-height: var(--control-size-sm);
+  padding-block: 0;
+
+  & ~ :is([data-sidebar='menu-action'], [data-sidebar='menu-badge']) {
+    top: calc((var(--control-size-sm) - 1.25rem) / 2);
+  }
+}
+
+[data-theme='platinum'] [data-sidebar='footer'] {
+  border-top: 1px solid var(--edge-soft);
+  background: var(--window-body);
+}
+
+[data-theme='platinum'] [data-collapsible='icon'] [data-sidebar='content'] {
+  & [data-sidebar='menu'] {
+    align-items: center;
+  }
+
+  & [data-sidebar='menu-button'] {
+    padding-inline: 8px;
+  }
+}

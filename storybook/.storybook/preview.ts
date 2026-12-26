@@ -61,6 +61,7 @@ const origins: Record<string, string> = {
   nova: 'after shadcn-vue',
   'pocket-89': '4 tones',
   system: 'after system.css',
+  platinum: '1997',
   aqua: '2001',
   'windows-98': 'after 98.css',
   'windows-xp': 'after XP.css',

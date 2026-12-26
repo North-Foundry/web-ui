@@ -113,6 +113,8 @@ follows an empty line unless it opens the block.
   other primitive colour, and no other theme reads them.
   The Aqua theme adds the single `aqua-200`, the glow at the foot of the gel, and reuses ash, azure,
   aero, blue, ember, green and graphite steps; `ash` and `azure-500` are shared with Windows 8.1.
+  The Platinum theme adds `lavender`, the accent of Mac OS 9's controls, whose two middle steps are
+  with the theme samples, and reuses ash, graphite, green, red, ember and amber steps.
   The Nova theme uses its own `nova-*` families, Tailwind CSS's seven greys with its red, green and
   amber, kept at Tailwind's values even where another family has a step close by.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
@@ -218,6 +220,17 @@ follows an empty line unless it opens the block.
   like the Windows XP chrome; its pixel glyphs and stepped corners are masks in the text colour. Its
   menu and window shadows are primitives (`--nf-shadow-float-system`, `-dark`). It shares the XP
   control heights with 16-pixel text, set in the bundled Chicago and Geneva recreations.
+- `themes/platinum.css` follows Mac OS 8 and 9, in North Foundry's own drawing: grey windows with the
+  title between ridges, push buttons with cut corners, tabs with slanted sides, group boxes and
+  lavender thumbs, sliders and menus. The dark scheme, which Mac OS 9 never had, puts the same
+  bevels in charcoal. Its chrome tokens (`--face*`, `--edge*`, `--bevel*`, `--ridges`, `--chosen*`,
+  `--ink-*`, `--window-body`, `--panel`, `--tab`, `--field*`, `--focus-halo`, `--trough`, `--etch`,
+  `--list`, `--tooltip*`, `--caption-font`) exist only in that theme and are read only by
+  `themes/platinum-chrome.css`. The `default` button is grey like the others and wears a second
+  outline, three pixels wide, outside its box; in button groups, input groups and the chat input,
+  where that would lie over a neighbour, it is lavender. The destructive and success buttons are
+  told by their ink. It shares the XP control scale and is set in Tahoma, near the Mac's Charcoal,
+  with descriptions in Geneva; neither is bundled.
 - `themes/aqua.css` follows the Aqua of the first Mac OS X, in North Foundry's own drawing: capsules of
   gel, pinstripes on windows and menus, a blue cap on pop-up menus, a centred title bar with its red
   button at the left. The dark scheme, which Mac OS X never had, puts the same gel over graphite. Its

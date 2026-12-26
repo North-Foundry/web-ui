@@ -56,6 +56,11 @@ export const themes: readonly Theme[] = [
     load: () => import('@north-foundry/web-ui/themes/system.css'),
   },
   {
+    value: 'platinum',
+    name: 'Platinum',
+    load: () => import('@north-foundry/web-ui/themes/platinum.css'),
+  },
+  {
     value: 'aqua',
     name: 'Aqua',
     load: () => import('@north-foundry/web-ui/themes/aqua.css'),

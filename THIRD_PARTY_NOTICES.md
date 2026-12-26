@@ -20,12 +20,14 @@ North Foundry's own design, inspired by the look of games on Nintendo's Game Boy
 contains no third-party code, artwork, font or logo; its pixel face, NF Pocket, was drawn for North
 Foundry. The Aqua theme is North Foundry's own drawing in CSS, after the look of the first Mac OS X,
 and contains no third-party code, artwork, font or logo; it names Lucida Grande and Monaco only as
-fonts a system may already have.
+fonts a system may already have. The Platinum theme is North Foundry's own drawing in CSS too, after
+the look of Mac OS 8 and 9, and contains no third-party code, artwork, font or logo; it names Tahoma,
+Geneva and Monaco only as fonts a system may already have.
 
 Paths below are those of the repository: in the npm package, `src/styles/` is `dist/styles/`.
 
 Windows, Windows 98, Windows XP, Windows Vista, Windows 7, Windows 8.1 and Windows Phone are
-trademarks of Microsoft Corporation. Apple, Macintosh, Mac OS, Aqua, Chicago, Geneva and Monaco are
+trademarks of Microsoft Corporation, and so is Tahoma. Apple, Macintosh, Mac OS, Aqua, Chicago, Geneva and Monaco are
 trademarks of Apple Inc. MiniDisc is a trademark of Sony Group Corporation. Nintendo and Game Boy are trademarks of
 Nintendo. Knight Rider and KITT are trademarks of their respective owners. These themes are
 unofficial recreations and are not affiliated with or endorsed by Microsoft, Apple, Sony, Nintendo
