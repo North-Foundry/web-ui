@@ -1,10 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { startDrag } from '../../src/components/draggable/Draggable';
+import { nextTick } from 'vue';
+import { type DragOptions, startDrag } from '../../src/components/draggable/Draggable';
 import { registerDroppable } from '../../src/components/draggable/Droppable';
 
 interface FakeElement {
   attributes: Set<string>;
-  animations: { frames: Record<string, unknown>; onfinish?: () => void }[];
+  animations: {
+    frames: Record<string, unknown>;
+    timing: KeyframeAnimationOptions;
+    onfinish?: () => void;
+  }[];
   children: FakeElement[];
   removed: boolean;
   style: Record<string, string>;
@@ -15,6 +20,12 @@ let reducedMotion: boolean;
 let underPointer: FakeElement | null;
 let appended: FakeElement[];
 let page: EventTarget;
+
+/**
+ * An area of the viewport.
+ */
+const area = (left: number, top: number, width: number, height: number) =>
+  ({ left, top, width, height, right: left + width, bottom: top + height });
 
 /**
  * Creates the few element features a drag uses.
@@ -43,6 +54,7 @@ function createElement(): FakeElement {
       }
     },
     append: (child: FakeElement) => {
+      element.firstElementChild ??= child;
       element.children.push(child);
     },
     remove: () => {
@@ -51,10 +63,11 @@ function createElement(): FakeElement {
     querySelectorAll: () => [],
     closest: () => element,
     cloneNode: () => createElement(),
-    getBoundingClientRect: () => ({ left: 100, top: 50, width: 300, height: 40 }),
+    contains: () => false,
+    getBoundingClientRect: () => area(100, 50, 300, 40),
     setPointerCapture: vi.fn(),
-    animate: (frames: Record<string, unknown>) => {
-      const animation = { frames };
+    animate: (frames: Record<string, unknown>, timing: KeyframeAnimationOptions) => {
+      const animation = { frames, timing };
       element.animations.push(animation);
       return animation;
     },
@@ -82,13 +95,18 @@ const point = (type: string, clientX: number, clientY: number, buttons = 1) =>
 /**
  * Presses on a source that accepts only the destination named "folder".
  */
-function press(count = 1, event = createEvent('pointerdown', { clientX: 200, clientY: 60 })) {
+function press(
+  count = 1,
+  event = createEvent('pointerdown', { clientX: 200, clientY: 60 }),
+  softLanding: DragOptions['softLanding'] = false,
+) {
   const drop = vi.fn();
   const cancel = startDrag(event as unknown as PointerEvent, {
     source: createElement() as unknown as HTMLElement,
     count,
     accepts: (destination) => destination === 'folder',
     drop,
+    softLanding,
   });
   return { drop, cancel };
 }
@@ -106,7 +124,10 @@ beforeEach(() => {
   reducedMotion = false;
   underPointer = null;
   appended = [];
-  page = Object.assign(new EventTarget(), { matchMedia: () => ({ matches: reducedMotion }) });
+  page = Object.assign(new EventTarget(), {
+    matchMedia: () => ({ matches: reducedMotion }),
+    getComputedStyle: () => ({ opacity: '0.5' }),
+  });
   vi.stubGlobal('Element', class {});
   vi.stubGlobal('window', page);
   vi.stubGlobal('document', {
@@ -143,7 +164,7 @@ describe('dragging', () => {
     expect(replica.animations[0]!.frames).toEqual({ opacity: 0 });
   });
 
-  it('returns to the source, then fades out, when the destination refuses', () => {
+  it('returns to the source, turning solid on the way, when the destination refuses', () => {
     const { drop } = press();
     const target = hover('persona');
     point('pointermove', 150, 90);
@@ -152,10 +173,81 @@ describe('dragging', () => {
     const replica = appended[0]!;
     expect(drop).not.toHaveBeenCalled();
     expect(replica.animations.map(({ frames }) => frames)).toEqual([{ transform: ['translate(50px, 80px)', 'translate(100px, 50px)'] }]);
+    expect(replica.children[0]!.animations[0]!.frames).toMatchObject({ opacity: ['0.5', '1'] });
     replica.animations[0]!.onfinish!();
-    expect(replica.animations[1]!.frames).toEqual({ opacity: 0 });
-    expect(replica.removed).toBe(false);
-    replica.animations[1]!.onfinish!();
+    expect(replica.removed).toBe(true);
+  });
+
+  it('lands on the block that the drop brought, which stays hidden until then', async () => {
+    const { drop } = press(1, undefined, true);
+    const target = hover('folder');
+    const [resident, arrival] = [createElement(), createElement()];
+    let blocks = [resident];
+    target.querySelectorAll = () => blocks;
+    target.getBoundingClientRect = () => area(400, 0, 300, 500);
+    arrival.getBoundingClientRect = () => area(400, 200, 300, 40);
+    drop.mockImplementation(() => { blocks = [resident, arrival] });
+    point('pointermove', 150, 90);
+    point('pointerup', 150, 90);
+    await nextTick();
+
+    const replica = appended[0]!;
+    expect(replica.animations[0]!.frames).toEqual({ transform: ['translate(50px, 80px)', 'translate(400px, 200px)'] });
+    expect(replica.attributes.has('data-accepted')).toBe(false);
+    expect(arrival.animations[0]!.frames).toEqual({ opacity: [0, 0] });
+    expect(resident.animations).toHaveLength(0);
+    replica.animations[0]!.onfinish!();
+    expect(replica.removed).toBe(true);
+  });
+
+  it.each([
+    ['fade', { opacity: 0 }, { opacity: [0, 1] }],
+    [
+      'morph',
+      {
+        transform: ['translate(250px, 220px)', 'translate(250px, 220px) scale(0.5, 2)'],
+        opacity: [1, 0],
+      },
+      { transform: ['scale(2, 0.5)', 'none'], opacity: [0, 1] },
+    ],
+    ['none', undefined, undefined],
+  ] as const)('gives way to an arrival of another size with %s', async (effect, leaving, entering) => {
+    const { drop } = press(1, undefined, { effect, duration: 400 });
+    const target = hover('folder');
+    const arrival = createElement();
+    let blocks: FakeElement[] = [];
+    target.querySelectorAll = () => blocks;
+    target.getBoundingClientRect = () => area(0, 0, 800, 800);
+    arrival.getBoundingClientRect = () => area(325, 200, 150, 80);
+    drop.mockImplementation(() => { blocks = [arrival] });
+    point('pointermove', 150, 90);
+    point('pointerup', 150, 90);
+    await nextTick();
+
+    const replica = appended[0]!;
+    expect(arrival.animations.map(({ frames }) => frames)).toEqual([{ opacity: [0, 0] }]);
+    replica.animations[0]!.onfinish!();
+    expect(replica.animations[1]?.frames).toEqual(leaving);
+    expect(replica.animations[1]?.timing.duration).toBe(leaving && 400);
+    expect(arrival.animations[1]?.frames).toEqual(entering);
+    replica.animations[1]?.onfinish!();
+    expect(replica.removed).toBe(true);
+  });
+
+  it('lands into the place when no block arrives there', async () => {
+    press(1, undefined, true);
+    const target = hover('folder');
+    target.getBoundingClientRect = () => area(0, 0, 150, 40);
+    point('pointermove', 150, 90);
+    point('pointerup', 150, 90);
+    await nextTick();
+
+    const replica = appended[0]!;
+    expect(replica.animations[0]!.frames).toEqual({
+      transform: ['translate(50px, 80px)', 'translate(-75px, 0px) scale(0.5)'],
+      opacity: [1, 1, 0],
+    });
+    replica.animations[0]!.onfinish!();
     expect(replica.removed).toBe(true);
   });
 
@@ -224,11 +316,19 @@ describe('dragging', () => {
     expect(clicked).toHaveBeenCalledOnce();
   });
 
-  it('removes the replica at once with reduced motion', () => {
+  it('removes the replica at once with reduced motion', async () => {
     reducedMotion = true;
     press();
     point('pointermove', 150, 90);
     point('pointerup', 150, 90);
     expect(appended[0]).toMatchObject({ removed: true, animations: [] });
+
+    const { drop } = press(1, undefined, true);
+    hover('folder');
+    point('pointermove', 150, 90);
+    point('pointerup', 150, 90);
+    await nextTick();
+    expect(drop).toHaveBeenCalledOnce();
+    expect(appended[1]).toMatchObject({ removed: true, animations: [] });
   });
 });

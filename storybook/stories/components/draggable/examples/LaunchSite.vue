@@ -36,9 +36,12 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
+  type SoftLanding,
 } from '@north-foundry/web-ui';
 
 import Rocket from './Rocket.vue';
+
+const props = defineProps<{ softLanding?: SoftLanding }>();
 
 interface Payload {
   name: string;
@@ -200,6 +203,7 @@ function reset(): void {
                 :value="cargoOf(payload)"
                 :count="cargoOf(payload).length"
                 :accepts="accepts"
+                :soft-landing="props.softLanding"
                 :disabled="launching === pad.name"
                 class="rounded bg-card"
                 @drop="move"
@@ -273,6 +277,7 @@ function reset(): void {
               :value="cargoOf(payload)"
               :count="cargoOf(payload).length"
               :accepts="accepts"
+              :soft-landing="props.softLanding"
               class="rounded bg-card"
               @drop="move"
             >

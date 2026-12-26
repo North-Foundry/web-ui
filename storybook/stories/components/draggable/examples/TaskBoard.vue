@@ -30,7 +30,7 @@ import {
   ItemTitle,
 } from '@north-foundry/web-ui';
 
-const props = defineProps<{ disabled: boolean }>();
+const props = defineProps<{ disabled: boolean; softLanding: boolean }>();
 
 interface Column {
   name: string;
@@ -97,6 +97,7 @@ function move(column: Column, task: Task): void {
             :value="task"
             :accepts="accepts"
             :disabled="props.disabled"
+            :soft-landing="props.softLanding"
             class="rounded bg-background"
             @drop="move"
           >

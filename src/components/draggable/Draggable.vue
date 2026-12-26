@@ -1,7 +1,9 @@
 <script setup lang="ts" generic="Value, Destination">
 /**
  * A block to drag with the mouse onto a `Droppable`. A replica of it follows the pointer. Released
- * where it is not accepted, or with Escape, the replica travels back and fades out over the block.
+ * where it is not accepted, or with Escape, the replica travels back to the block.
+ * Released where it is accepted, it travels to the block that arrives there, or into the place when
+ * none does.
  *
  * Touch and pen are left to scrolling and swiping, and the keyboard cannot drag, so give every drop
  * a command of its own as well, such as an item in a menu.
@@ -12,7 +14,7 @@ import type { HTMLAttributes } from 'vue';
 import { onBeforeUnmount } from 'vue';
 
 import { cn } from '../../lib/utils';
-import { startDrag } from './Draggable';
+import { type SoftLanding, startDrag } from './Draggable';
 
 const props = withDefaults(
   defineProps<
@@ -23,11 +25,16 @@ const props = withDefaults(
       count?: number;
       /** Whether the value can land on a place. Without it, every place accepts it. */
       accepts?: (destination: Destination, value: Value) => boolean;
+      /**
+       * Whether an accepted replica travels to its new spot; if not, it fades out where released.
+       * An object also chooses how it gives way to a block of another size, and for how long.
+       */
+      softLanding?: boolean | SoftLanding;
       disabled?: boolean;
       class?: HTMLAttributes['class'];
     }
   >(),
-  { as: 'div', count: 1, accepts: undefined },
+  { as: 'div', count: 1, accepts: undefined, softLanding: true },
 );
 
 const emit = defineEmits<{
@@ -53,6 +60,7 @@ function press(event: PointerEvent): void {
     count: props.count,
     accepts: (destination) => props.accepts?.(destination as Destination, value) ?? true,
     drop: (destination) => emit('drop', destination as Destination, value),
+    softLanding: props.softLanding,
   });
 }
 
@@ -73,6 +81,7 @@ onBeforeUnmount(() => cancel?.());
     :ref="forwardRef"
     :as="props.as"
     :as-child="props.asChild"
+    data-draggable
     :class="cn(!props.disabled && 'select-none', props.class)"
     @pointerdown="press"
     @dragstart="preventNativeDrag"
