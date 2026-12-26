@@ -107,7 +107,7 @@ export const Playground: Story = {
 
 /**
  * A property sheet after the classic Display Properties dialog: five tabs over one panel, the way
- * the Windows XP and Vista themes draw them.
+ * the Windows XP and Vista themes draw them. The sheet is as wide as its tabs need, up to the screen.
  */
 export const PropertySheet: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
@@ -125,7 +125,7 @@ export const PropertySheet: Story = {
     },
     template: `
       <div class="flex min-h-dvh items-center justify-center p-4">
-        <Tabs default-value="Desktop" class="w-md min-w-0 gap-0">
+        <Tabs default-value="Desktop" class="w-fit max-w-full min-w-[min(28rem,100%)] gap-0">
           <TabsList>
             <TabsTrigger v-for="sheet in sheets" :key="sheet" :value="sheet">
               {{ sheet }}

@@ -795,6 +795,7 @@
 
 [data-theme='pocket-89']
   [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border']) {
+  flex-wrap: nowrap;
   position: relative;
   align-items: flex-end;
   gap: 2px;

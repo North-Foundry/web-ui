@@ -96,6 +96,12 @@ test('every framed theme draws the three kinds of tabs', () => {
   }
 });
 
+test('tabs that do not fit go on to another row, within the panel', async () => {
+  for (const variant of ['box', 'border', 'lift'] as const) {
+    assert.match(tag(await tabs(variant), 'tabs-list'), /\bflex-wrap\b.*\bmax-w-full\b/);
+  }
+});
+
 test('underlined tabs keep a wider gap than keys in a tray, and folder tabs none', async () => {
   /**
    * Reads the classes of the root of a kind of tabs.

@@ -34,7 +34,7 @@ export const tabsTriggerVariants = cva(
         box: `
           flex-1
 
-          h-[calc(100%-1px)]
+          h-[calc(var(--control-size)-7px)]
           px-2
           py-1
 

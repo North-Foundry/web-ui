@@ -1,11 +1,16 @@
 import { cva } from 'class-variance-authority';
 
 /**
- * Returns the row's classes for a kind of tabs: a muted tray that hugs its tabs at the control
- * height, a line across the container, or a bare row that overlaps the panel's top edge.
+ * Returns the row's classes for a kind of tabs: a muted tray that hugs its tabs, at the control
+ * height when they fit in a row, a line across the container, or a bare row that overlaps the panel's top edge. Tabs that do
+ * not fit go on to another row, so none sticks out past the panel or is hidden.
  */
 export const tabsListVariants = cva(
   `
+    flex-wrap
+
+    max-w-full
+
     text-muted-foreground
   `,
   {
@@ -14,11 +19,11 @@ export const tabsListVariants = cva(
         box: `
           inline-flex
           items-center
-          justify-center
+          justify-start
 
-          h-control
           w-fit
           p-0.75
+          pb-1
 
           rounded-lg
 

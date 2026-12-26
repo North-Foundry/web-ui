@@ -782,6 +782,7 @@
  * row only scrolls sideways, and keeps a little room around its headers for the focus ring.
  */
 [data-theme='windows-phone'] [data-slot='tabs-list']:not([data-variant]) {
+  flex-wrap: nowrap;
   justify-content: flex-start;
   gap: 1.25rem;
   max-width: calc(100% + 0.5rem);
