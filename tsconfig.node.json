@@ -1,9 +1,10 @@
 {
-  "extends": "./tsconfig.json",
+  "extends": "@north-foundry/typescript-config/node24.json",
   "compilerOptions": {
-    "lib": ["ES2023"],
-    "types": ["node"],
+    "noUncheckedIndexedAccess": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "allowImportingTsExtensions": true
   },
-  "include": ["vite.config.ts", "scripts"]
+  "include": ["vite.config.ts", "vitest.config.ts", "scripts"]
 }

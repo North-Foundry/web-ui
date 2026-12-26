@@ -1,0 +1,10 @@
+{
+  "extends": "@north-foundry/typescript-config/vue.json",
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src"]
+}

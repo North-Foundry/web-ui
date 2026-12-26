@@ -1,5 +1,16 @@
 # Code style
 
+## Linting
+
+The package, Storybook, the tests and the scripts follow the shared North Foundry rules:
+`@north-foundry/eslint-config` and `@north-foundry/typescript-config`. Run `yarn lint`, with `--fix` to
+correct formatting: no semicolons, single quotes, no trailing commas and `else` on its own line.
+
+- Change a shared rule in its own repository rather than in `eslint.config.ts`.
+- Disable a rule only on the line that needs it, with the reason after `--`.
+- ESLint reads `.vue` files without their generic types, so `--fix` may remove a type assertion that
+  is needed. Run `yarn check-types` after it.
+
 ## Conditional branches
 
 Always wrap the body of every `if`, `else if` and `else` branch in braces,
@@ -8,11 +19,13 @@ Keep `else if` chains, with braces around each branch's executed statements.
 
 ```ts
 if (!context) {
-  throw new Error('Canvas 2D is not available');
-} else if (ready) {
-  render();
-} else {
-  return;
+  throw new Error('Canvas 2D is not available')
+}
+else if (ready) {
+  render()
+}
+else {
+  return
 }
 ```
 
@@ -29,8 +42,8 @@ types, lives in a `.ts` file with the same name next to it.
 src/components/button/
   Button.vue   the component
   Button.ts    buttonVariants and ButtonVariants
-  index.ts     export { default as Button } from './Button.vue';
-               export { type ButtonVariants, buttonVariants } from './Button';
+  index.ts     export { default as Button } from './Button.vue'
+               export { type ButtonVariants, buttonVariants } from './Button'
 ```
 
 ## Class lists

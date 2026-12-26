@@ -75,6 +75,7 @@ yarn install       # install every dependency
 yarn storybook     # Storybook on http://localhost:6006
 yarn test          # run the component tests
 yarn check-types   # type check the package and Storybook
+yarn lint          # check the code style; add --fix to correct the formatting
 yarn build         # build the npm package into dist/
 yarn check-package # lint the packed package with publint
 ```

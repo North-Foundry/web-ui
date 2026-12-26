@@ -1,15 +1,7 @@
 {
+  "extends": "@north-foundry/typescript-config/vue.json",
   "compilerOptions": {
-    "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["node", "vite/client"],
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "strict": true,
-    "skipLibCheck": true,
-    "noEmit": true,
-    "isolatedModules": true,
-    "verbatimModuleSyntax": true
+    "types": ["node", "vite/client"]
   },
-  "include": [".storybook/*.ts", "stories", "tests"]
+  "include": [".storybook/*.ts", "stories", "tests", "../src/vue-files.d.ts"]
 }

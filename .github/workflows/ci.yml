@@ -23,6 +23,7 @@ jobs:
       - run: corepack enable
       - run: yarn install --immutable
       - run: yarn check-types
+      - run: yarn lint
       - name: Test
         run: yarn test
       - run: yarn build

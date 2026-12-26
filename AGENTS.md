@@ -7,7 +7,7 @@ source of conventions; read applicable documents before editing:
   including code, documentation and project communication, with its stated
   exceptions.
 - `.agents/docs/commits.md` — commit message format and workflow.
-- `.agents/docs/code-style.md` — braces for conditional branches, component
+- `.agents/docs/code-style.md` — shared lint rules, braces for conditional branches, component
   file layout with barrel-only `index.ts`, grouped multi-line Tailwind class
   lists, canonical Tailwind classes over arbitrary values, `rounded` for the
   theme's corner, and a brief comment on every function and method.
