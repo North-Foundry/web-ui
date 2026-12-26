@@ -20,8 +20,16 @@
     z-index: 0;
   }
 
-  &:is(:hover, :active, [data-state='open'], [data-state='on'], [aria-invalid='true']):not(:disabled) {
+  &:is(:hover, :active, [data-state='open'], [data-state='on'], [aria-invalid='true']):not(
+      :disabled,
+      [data-slot='button-group-text']
+    ) {
     z-index: 2;
+  }
+
+  /* Text is not a control: it stays below its neighbours, even disabled, so they keep every edge. */
+  &[data-slot='button-group-text'] {
+    z-index: -1;
   }
 
   &:is(:focus-visible, :has(:focus-visible)) {

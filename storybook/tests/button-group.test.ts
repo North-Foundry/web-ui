@@ -83,3 +83,12 @@ test('every framed theme styles the text of a group', () => {
     assert.match(readFileSync(themes + file, 'utf8'), /data-slot='button-group-text'/, file);
   }
 });
+
+test('text stays below the controls it joins, so their frames keep every edge', () => {
+  const css = readFileSync(`${root}src/styles/button-group.css`, 'utf8');
+  assert.match(css, /&\[data-slot='button-group-text'\] \{\s*z-index: -1;/);
+
+  const raised = /&:is\(:hover[^{]*\{\s*z-index: 2;/.exec(css);
+  assert.ok(raised, 'the control under the pointer comes forward');
+  assert.match(raised[0], /:not\([^{]*\[data-slot='button-group-text'\]/);
+});
