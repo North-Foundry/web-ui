@@ -13,6 +13,7 @@ import {
   cursorOf,
   editabilityExtensions,
   editableAttributes,
+  followSideScroll,
 } from '../../src/components/code-editor/CodeEditor';
 
 type CodeEditorModule = typeof import('../../src/components/code-editor/index.ts');
@@ -128,6 +129,19 @@ test('the cursor is counted from line 1, column 1', () => {
     line: 2,
     column: 5,
   });
+});
+
+test('the text is cut by as much as it has scrolled behind the line numbers', () => {
+  const properties = new Map<string, string>();
+  const style = {
+    setProperty: (name: string, value: string) => properties.set(name, value),
+  } as unknown as CSSStyleDeclaration;
+
+  followSideScroll({ scrollLeft: 42.5, style });
+  assert.equal(properties.get('--code-editor-scrolled'), '42.5px');
+
+  followSideScroll({ scrollLeft: -8, style });
+  assert.equal(properties.get('--code-editor-scrolled'), '0px');
 });
 
 test('the main entry leaves the editor out, since its CodeMirror packages are optional', () => {

@@ -47,6 +47,11 @@ export const codeEditorTheme = EditorView.theme({
     padding: '0.5rem 0 !important',
     minHeight: 'var(--code-editor-min-height)',
     caretColor: 'inherit',
+    /*
+     * The line numbers stay in place while the text scrolls behind them. A ground of their own would
+     * not match fields that are see-through or patterned, so the text is cut where they end.
+     */
+    clipPath: 'inset(0 0 0 var(--code-editor-scrolled, 0px))',
   },
   '.cm-line': { padding: '0 0.75rem 0 0.625rem' },
   '.cm-gutters': {

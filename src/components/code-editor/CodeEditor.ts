@@ -80,6 +80,14 @@ export const codeEditorStatusClasses = `
 `;
 
 /**
+ * Tells the theme how far the text has moved sideways, so it can cut what is behind the line numbers.
+ */
+export function followSideScroll(scroller: Pick<HTMLElement, 'scrollLeft' | 'style'>): void {
+  /* Safari reports a negative offset while the text bounces past its start. */
+  scroller.style.setProperty('--code-editor-scrolled', `${Math.max(0, scroller.scrollLeft)}px`);
+}
+
+/**
  * What every editor does whatever its language: undo, brackets, the current line and the usual keys.
  */
 export const baseExtensions: Extension = [
@@ -89,6 +97,7 @@ export const baseExtensions: Extension = [
   highlightActiveLine(),
   codeEditorHighlighting,
   codeEditorTheme,
+  EditorView.domEventObservers({ scroll: (_, view) => followSideScroll(view.scrollDOM) }),
   keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap]),
 ];
 
