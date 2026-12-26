@@ -3,5 +3,6 @@
  * `data-theme="system"` on `<html>`.
  */
 @import '../fonts/system/system.css';
+@import '../fonts/aqua/fira-mono.css';
 @import '../themes/system.css';
 @import '../themes/system-chrome.css';

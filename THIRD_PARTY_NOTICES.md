@@ -19,16 +19,16 @@ artwork or logo; it bundles the Barlow Semi Condensed fonts, credited below. The
 North Foundry's own design, inspired by the look of games on Nintendo's Game Boy handhelds, and
 contains no third-party code, artwork, font or logo; its pixel face, NF Pocket, was drawn for North
 Foundry. The Aqua theme is North Foundry's own drawing in CSS, after the look of the first Mac OS X,
-and contains no third-party code, artwork, font or logo; it names Lucida Grande and Monaco only as
-fonts a system may already have. The Platinum theme is North Foundry's own drawing in CSS too, after
-the look of Mac OS 8 and 9, and contains no third-party code, artwork, font or logo; it names Tahoma,
+and contains no third-party code, artwork or logo. The Platinum theme is North Foundry's own drawing
+in CSS too, after the look of Mac OS 8 and 9, and contains no third-party code, artwork or logo. They
+bundle the Gudea, Istok Web and Fira Mono fonts, credited below, and name Charcoal, Lucida Grande,
 Geneva and Monaco only as fonts a system may already have.
 
 Paths below are those of the repository: in the npm package, `src/styles/` is `dist/styles/`.
 
 Windows, Windows 98, Windows XP, Windows Vista, Windows 7, Windows 8.1 and Windows Phone are
-trademarks of Microsoft Corporation, and so is Tahoma. Apple, Macintosh, Mac OS, Aqua, Chicago, Geneva and Monaco are
-trademarks of Apple Inc. MiniDisc is a trademark of Sony Group Corporation. Nintendo and Game Boy are trademarks of
+trademarks of Microsoft Corporation, and so is Tahoma. Apple, Macintosh, Mac OS, Aqua, Chicago, Charcoal,
+Geneva and Monaco are trademarks of Apple Inc. MiniDisc is a trademark of Sony Group Corporation. Nintendo and Game Boy are trademarks of
 Nintendo. Knight Rider and KITT are trademarks of their respective owners. These themes are
 unofficial recreations and are not affiliated with or endorsed by Microsoft, Apple, Sony, Nintendo
 or the makers of Knight Rider.
@@ -328,6 +328,27 @@ SOFTWARE.
 - Used in: the Nova theme's text and code. The Latin and Latin Extended subsets, upright and italic,
   are bundled in `src/styles/fonts/nova/`, renamed and otherwise unmodified.
 - Licence: SIL Open Font License 1.1, in `src/styles/fonts/nova/LICENSE`.
+
+## Gudea
+
+- Author: Agustina Mingote.
+- Project: [Gudea](https://fonts.google.com/specimen/Gudea), in the subsets that
+  [Fontsource](https://fontsource.org) 6.0.0 distributes.
+- Used in: the Platinum theme's text. The regular and bold weights, Latin and Latin Extended, are
+  bundled in `src/styles/fonts/platinum/`, renamed and otherwise unmodified.
+- Licence: SIL Open Font License 1.1, in `src/styles/fonts/platinum/LICENSE`.
+
+## Istok Web and Fira Mono
+
+- Authors: Andrey V. Panov (Istok Web); The Mozilla Corporation and Telefonica S.A. (Fira Mono).
+- Projects: [Istok Web](https://fonts.google.com/specimen/Istok+Web) and
+  [Fira](https://github.com/mozilla/Fira), in the subsets that [Fontsource](https://fontsource.org)
+  6.0.0 distributes.
+- Used in: the Aqua theme's text and the Platinum theme's small print, where a system lacks Lucida
+  Grande or Geneva, and the code of the System, Platinum and Aqua themes, where it lacks Monaco. The
+  regular and bold weights, Latin and Latin Extended, are bundled in `src/styles/fonts/aqua/`,
+  renamed and otherwise unmodified.
+- Licence: SIL Open Font License 1.1, in `src/styles/fonts/aqua/LICENSE`.
 
 ## Barlow Semi Condensed
 

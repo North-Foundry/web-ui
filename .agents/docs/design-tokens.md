@@ -229,8 +229,9 @@ follows an empty line unless it opens the block.
   `themes/platinum-chrome.css`. The `default` button is grey like the others and wears a second
   outline, three pixels wide, outside its box; in button groups, input groups and the chat input,
   where that would lie over a neighbour, it is lavender. The destructive and success buttons are
-  told by their ink. It shares the XP control scale and is set in Tahoma, near the Mac's Charcoal,
-  with descriptions in Geneva; neither is bundled.
+  told by their ink. It shares the XP control scale and is set in Gudea, bundled in
+  `styles/fonts/platinum/` in place of the Mac's Charcoal, with descriptions in Geneva or, where a
+  system lacks it, in Aqua's Istok Web.
 - `themes/aqua.css` follows the Aqua of the first Mac OS X, in North Foundry's own drawing: capsules of
   gel, pinstripes on windows and menus, a blue cap on pop-up menus, a centred title bar with its red
   button at the left. The dark scheme, which Mac OS X never had, puts the same gel over graphite. Its
@@ -239,8 +240,9 @@ follows an empty line unless it opens the block.
   theme and are read only by `themes/aqua-chrome.css`. Text on coloured gel is `--gel-ink`, dark in
   both schemes: the foot of the gel is too bright for white. Here the `default` button variant is
   blue wherever it is, and pulses in a dialog's footer for five seconds, never with reduced motion.
-  It shares the XP control scale and asks for Lucida Grande and Monaco, which are not free to share,
-  so other systems show the nearest face they have.
+  It shares the XP control scale and asks for Lucida Grande and Monaco, which are not free to share.
+  Where a system lacks them, Istok Web and Fira Mono stand in, bundled in `styles/fonts/aqua/`; the
+  System and Platinum themes take the same Fira Mono for code.
 - `themes/windows-phone.css` follows Windows Phone 8's Metro, after the phone's own theme
   resources rather than a CSS project: white on black in the dark scheme, the light theme in the
   paper one, one cobalt accent, no radius, shadow or gradient. Its greys are the phone's white and

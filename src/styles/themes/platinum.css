@@ -26,11 +26,11 @@
   --nf-lavender-750: #333399;
 
   /*
-   * Type: system faces, not bundled. Tahoma, in its bold for controls, stands near the Mac's own
-   * Charcoal and is on both Windows and the Mac; small print is in Geneva.
+   * Type: the bundled Gudea, in its bold for controls, in place of the Mac's own Charcoal, which is
+   * not free to share. Small print is in Geneva or, where it is missing, the bundled Istok Web.
    */
-  --nf-font-tahoma: Tahoma, 'DejaVu Sans Condensed', Verdana, sans-serif;
-  --nf-font-geneva-outline: Geneva, Tahoma, Verdana, sans-serif;
+  --nf-font-charcoal: Charcoal, Gudea, Tahoma, Verdana, sans-serif;
+  --nf-font-geneva-outline: Geneva, 'Istok Web', Verdana, sans-serif;
 
   /* Menus and windows cast a hard shadow, a pixel or two to the lower right. */
   --nf-shadow-float-platinum: 2px 2px 0 rgb(0 0 0 / 0.45);
@@ -51,7 +51,7 @@
   --control-text-touch: var(--nf-text-caption);
   --control-leading-touch: var(--nf-leading-xp);
 
-  --font-family-sans: var(--nf-font-tahoma);
+  --font-family-sans: var(--nf-font-charcoal);
   --font-family-mono: var(--nf-font-monaco);
   --font-family-serif: var(--nf-font-palatino);
   --font-family-hand: var(--nf-font-geneva-outline);

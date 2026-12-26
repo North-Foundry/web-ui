@@ -24,9 +24,9 @@
   /* Aqua: the light that gathers at the foot of the gel. */
   --nf-aqua-200: #a8ecff;
 
-  /* Type: the system's own faces, not bundled, with common ones as fallbacks. */
+  /* Type: the Mac's own faces. Where Lucida Grande is missing, the bundled Istok Web stands in. */
   --nf-font-lucida-grande:
-    'Lucida Grande', 'Lucida Sans Unicode', 'Lucida Sans', Verdana, sans-serif;
+    'Lucida Grande', 'Istok Web', 'Lucida Sans Unicode', Verdana, sans-serif;
   --nf-font-marker-felt: 'Marker Felt', 'Comic Sans MS', cursive;
 }
 
