@@ -64,6 +64,7 @@ function createElement(): FakeElement {
     closest: () => element,
     cloneNode: () => createElement(),
     contains: () => false,
+    getAnimations: () => [],
     getBoundingClientRect: () => area(100, 50, 300, 40),
     setPointerCapture: vi.fn(),
     animate: (frames: Record<string, unknown>, timing: KeyframeAnimationOptions) => {
@@ -99,16 +100,19 @@ function press(
   count = 1,
   event = createEvent('pointerdown', { clientX: 200, clientY: 60 }),
   softLanding: DragOptions['softLanding'] = false,
+  softLeaving: DragOptions['softLeaving'] = false,
 ) {
   const drop = vi.fn();
+  const source = createElement();
   const cancel = startDrag(event as unknown as PointerEvent, {
-    source: createElement() as unknown as HTMLElement,
+    source: source as unknown as HTMLElement,
     count,
     accepts: (destination) => destination === 'folder',
     drop,
     softLanding,
+    softLeaving,
   });
-  return { drop, cancel };
+  return { drop, cancel, source };
 }
 
 /**
@@ -251,6 +255,58 @@ describe('dragging', () => {
     expect(replica.removed).toBe(true);
   });
 
+  /**
+   * Drops a source with a neighbour below it, which the drop moves up into its place.
+   */
+  async function dropAway(softLeaving: DragOptions['softLeaving'], stays = false) {
+    const { drop, source } = press(1, undefined, false, softLeaving);
+    const neighbour = createElement();
+    neighbour.getBoundingClientRect = () => area(100, 98, 300, 40);
+    source.parentElement = { children: [source, neighbour] };
+    drop.mockImplementation(() => {
+      if (!stays) {
+        source.isConnected = false;
+        neighbour.getBoundingClientRect = () => area(100, 50, 300, 40);
+      }
+    });
+    hover('folder');
+    point('pointermove', 150, 90);
+    point('pointerup', 150, 90);
+    await nextTick();
+    return { ghost: appended[1], neighbour };
+  }
+
+  it('fades the block from its old place, then closes the gap', async () => {
+    const { ghost, neighbour } = await dropAway(true);
+    expect(ghost!.style.transform).toBe('translate(100px, 50px)');
+    expect(ghost!.animations[0]).toMatchObject({ frames: { opacity: 0 }, timing: { duration: 300 } });
+    expect(neighbour.animations[0]).toMatchObject({
+      frames: { transform: ['translate(0px, 48px)', 'none'] },
+      timing: { delay: 300, fill: 'backwards' },
+    });
+    ghost!.animations[0]!.onfinish!();
+    expect(ghost!.removed).toBe(true);
+  });
+
+  it('lets the block leave with an effect of Motion, for as long as asked', async () => {
+    const { ghost, neighbour } = await dropAway({ effect: 'dither-end', duration: 20 });
+    const copy = ghost!.children[0]!;
+    expect(copy.attributes.has('data-motion')).toBe(true);
+    expect(copy.style.transitionDuration).toBe('20ms');
+    expect(neighbour.animations[0]!.timing.delay).toBe(20);
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    expect(ghost!.removed).toBe(true);
+  });
+
+  it('leaves the old place alone when told to, or when the block is still there', async () => {
+    for (const [leaving, stays] of [[false, false], [{ effect: 'none' }, false], [true, true]] as const) {
+      appended = [];
+      const { ghost, neighbour } = await dropAway(leaving, stays);
+      expect(ghost).toBeUndefined();
+      expect(neighbour.animations).toHaveLength(0);
+    }
+  });
+
   it('cancels with Escape or when its source goes away, ignoring the later release', () => {
     for (const stop of [() => page.dispatchEvent(createEvent('keydown', { key: 'Escape' })), null]) {
       const { drop, cancel } = press();
@@ -323,7 +379,7 @@ describe('dragging', () => {
     point('pointerup', 150, 90);
     expect(appended[0]).toMatchObject({ removed: true, animations: [] });
 
-    const { drop } = press(1, undefined, true);
+    const { drop } = press(1, undefined, true, true);
     hover('folder');
     point('pointermove', 150, 90);
     point('pointerup', 150, 90);

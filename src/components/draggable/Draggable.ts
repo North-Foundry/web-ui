@@ -1,11 +1,17 @@
 import { nextTick } from 'vue';
 
+import { type MotionEffect, motionClasses } from '../motion/Motion';
 import { type DropTarget, findDropTarget, markDropTarget } from './Droppable';
 
 /**
  * Classes of the layer that follows the pointer.
  */
 const replicaClasses = 'fixed top-0 left-0 z-50 pointer-events-none';
+
+/**
+ * Classes of the layer that shows a block for a while after it has left its place, below the replica.
+ */
+const ghostClasses = 'fixed top-0 left-0 z-40 pointer-events-none';
 
 /**
  * Classes added to the copy of the dragged block. Over a place that accepts it the copy, though not
@@ -75,6 +81,17 @@ const DRAGGABLE = '[data-draggable]';
 const TRAVEL_DURATION = 260;
 const EFFECT_DURATION = 160;
 
+/**
+ * Milliseconds a block takes to leave its place: the effects drawn in steps need longer to be seen.
+ */
+const LEAVE_DURATION = 300;
+const STEPPED_LEAVE_DURATION = 1000;
+
+/**
+ * Names the movement of the blocks that close a gap, so a later drop finds it.
+ */
+const GLIDE = 'draggable-glide';
+
 const travelTiming = { duration: TRAVEL_DURATION, easing: 'ease-out', fill: 'forwards' } as const;
 
 /**
@@ -90,6 +107,23 @@ export interface SoftLanding {
 
   /**
    * Milliseconds the effect takes, after the replica has arrived.
+   */
+  duration?: number;
+}
+
+/**
+ * How a block leaves the place it was dragged from, once a drop has taken it away.
+ */
+export interface SoftLeaving {
+  /**
+   * `fade` lets it fade where it was, the effects of `Motion` move or dissolve it, and `none`
+   * removes it at once.
+   */
+  effect?: 'fade' | 'none' | MotionEffect;
+
+  /**
+   * Milliseconds the effect takes: 300 unless told otherwise, or 1000 for `dither`, `tube` and
+   * `turn`. The blocks around it close the gap afterwards.
    */
   duration?: number;
 }
@@ -120,6 +154,11 @@ export interface DragOptions {
    * where it was released, and how it gives way to the block.
    */
   softLanding: boolean | SoftLanding;
+
+  /**
+   * Whether the block leaves the place it came from with an effect, and which one.
+   */
+  softLeaving: boolean | SoftLeaving;
 }
 
 /**
@@ -283,6 +322,114 @@ async function land(
 }
 
 /**
+ * Makes an inert layer the size of a block, holding a copy of it.
+ */
+function createLayer(
+  block: HTMLElement,
+  { width, height }: DOMRect,
+  slot: string,
+  classes: string,
+): { layer: HTMLElement; copy: HTMLElement } {
+  const copy = block.cloneNode(true) as HTMLElement;
+  for (const element of [copy, ...copy.querySelectorAll('[id]')]) {
+    element.removeAttribute('id');
+  }
+  copy.style.contentVisibility = 'visible';
+
+  const layer = document.createElement('div');
+  layer.setAttribute('data-slot', slot);
+  layer.setAttribute('aria-hidden', 'true');
+  layer.inert = true;
+  layer.className = classes;
+  layer.style.width = `${width}px`;
+  layer.style.height = `${height}px`;
+  layer.append(copy);
+  return { layer, copy };
+}
+
+/**
+ * Shows a block that has just gone once more where it was, and lets it leave with an effect.
+ */
+function leave(
+  block: HTMLElement,
+  bounds: DOMRect,
+  effect: 'fade' | MotionEffect,
+  duration: number,
+): void {
+  const { layer, copy } = createLayer(block, bounds, 'draggable-ghost', ghostClasses);
+  layer.style.transform = transformAt(bounds.left, bounds.top);
+  copy.style.height = '100%';
+  document.body.append(layer);
+  if (effect === 'fade') {
+    fadeOut(layer, duration);
+    return;
+  }
+
+  copy.setAttribute('data-motion', effect);
+  copy.classList.add(...motionClasses.leaveActive.trim().split(/\s+/));
+  copy.style.transitionDuration = `${duration}ms`;
+  // Measuring settles the start, without which there would be nothing to move from.
+  copy.getBoundingClientRect();
+  copy.classList.add(...motionClasses.away.trim().split(/\s+/));
+  setTimeout(() => layer.remove(), duration);
+}
+
+/**
+ * Notes where the dragged blocks and their neighbours are before a drop. Returns what to do once the
+ * page shows its result: the blocks that have gone leave with an effect, then their neighbours glide
+ * into the gap. When several things are dragged, any block of the page may be one of them.
+ */
+function prepareLeaving(
+  { source, count }: DragOptions,
+  { effect = 'fade', duration }: SoftLeaving,
+): () => void {
+  if (effect === 'none') {
+    return () => {};
+  }
+  const time = duration
+    ?? (/^(dither|tube|turn)/.test(effect) ? STEPPED_LEAVE_DURATION : LEAVE_DURATION);
+  const measure = (block: Element) => [block as HTMLElement, block.getBoundingClientRect()] as const;
+  const dragged = new Set<Element>(count > 1 ? document.querySelectorAll(DRAGGABLE) : []).add(source);
+  const blocks = [...dragged].map(measure);
+  const neighbours = [...(source.parentElement?.children ?? [])].map(measure);
+
+  return () => {
+    for (const [block, bounds] of blocks) {
+      if (!block.isConnected) {
+        leave(block, bounds, effect, time);
+      }
+    }
+    if (source.isConnected) {
+      return;
+    }
+    for (const [block, from] of neighbours) {
+      if (block.isConnected) {
+        // One still on its way from an earlier drop starts from where it had arrived.
+        for (const animation of block.getAnimations()) {
+          if (animation.id === GLIDE) {
+            animation.cancel();
+          }
+        }
+        const to = block.getBoundingClientRect();
+        const [x, y] = [from.left - to.left, from.top - to.top];
+        if (Math.abs(x) >= 1 || Math.abs(y) >= 1) {
+          block.animate(
+            { transform: [`translate(${x}px, ${y}px)`, 'none'] },
+            {
+              id: GLIDE,
+              delay: time,
+              duration: TRAVEL_DURATION,
+              easing: 'ease-out',
+              fill: 'backwards',
+            },
+          );
+        }
+      }
+    }
+  };
+}
+
+/**
  * Builds the picture that follows the pointer: an inert copy of the source, with the count next to
  * the pointer when there are several.
  */
@@ -291,21 +438,13 @@ function createReplica(
   { source, count }: DragOptions,
   bounds: DOMRect,
 ): HTMLElement {
-  const copy = source.cloneNode(true) as HTMLElement;
-  for (const element of [copy, ...copy.querySelectorAll('[id]')]) {
-    element.removeAttribute('id');
-  }
+  const { layer: replica, copy } = createLayer(
+    source,
+    bounds,
+    'draggable-replica',
+    replicaClasses,
+  );
   copy.classList.add(...copyClasses.trim().split(/\s+/));
-  copy.style.contentVisibility = 'visible';
-
-  const replica = document.createElement('div');
-  replica.setAttribute('data-slot', 'draggable-replica');
-  replica.setAttribute('aria-hidden', 'true');
-  replica.inert = true;
-  replica.className = replicaClasses;
-  replica.style.width = `${bounds.width}px`;
-  replica.style.height = `${bounds.height}px`;
-  replica.append(copy);
 
   if (count > 1) {
     const badge = document.createElement('span');
@@ -365,8 +504,8 @@ function startsDrag(event: PointerEvent): boolean {
 /**
  * Follows a mouse press on an element until it is released, turning it into a drag once the pointer
  * moves. Released on a destination that accepts it, it drops there and the replica lands softly or
- * fades out; anywhere else, or with Escape, the replica travels back to its source. With reduced
- * motion the replica disappears at once. Returns a function that cancels the press or the drag, or
+ * fades out, while the source leaves its place softly; anywhere else, or with Escape, the replica
+ * travels back to its source. With reduced motion everything is in its place at once. Returns a function that cancels the press or the drag, or
  * nothing when the press is not one to follow.
  */
 export function startDrag(event: PointerEvent, options: DragOptions): (() => void) | undefined {
@@ -375,7 +514,7 @@ export function startDrag(event: PointerEvent, options: DragOptions): (() => voi
   }
   claimed.add(event);
 
-  const { source, accepts, drop, softLanding } = options;
+  const { source, accepts, drop, softLanding, softLeaving } = options;
   const listeners = new AbortController();
   const capture = { capture: true, signal: listeners.signal };
   const root = document.documentElement;
@@ -454,20 +593,29 @@ export function startDrag(event: PointerEvent, options: DragOptions): (() => voi
    */
   function dropOn({ element, value }: DropTarget): void {
     const released = release();
-    released?.toggleAttribute('data-accepted', true);
-    if (!released || !softLanding) {
-      if (released) {
-        fadeOut(released);
-      }
+    // With reduced motion.
+    if (!released) {
       drop(value);
       return;
     }
 
+    released.toggleAttribute('data-accepted', true);
+    const finishLeaving = softLeaving
+      ? prepareLeaving(options, softLeaving === true ? {} : softLeaving)
+      : null;
     const before = new Set(element.querySelectorAll(DRAGGABLE));
     try {
       drop(value);
     } finally {
-      void land(released, source, bounds, element, before, softLanding === true ? {} : softLanding);
+      if (finishLeaving) {
+        void nextTick(finishLeaving);
+      }
+      if (softLanding) {
+        const landing = softLanding === true ? {} : softLanding;
+        void land(released, source, bounds, element, before, landing);
+      } else {
+        fadeOut(released);
+      }
     }
   }
 

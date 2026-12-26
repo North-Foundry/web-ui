@@ -28,9 +28,16 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
+  type SoftLeaving,
 } from '@north-foundry/web-ui';
 
-const props = defineProps<{ disabled: boolean; softLanding: boolean }>();
+const props = defineProps<{
+  disabled: boolean;
+  softLanding: boolean;
+  leaving: Required<SoftLeaving>['effect'];
+  /** Milliseconds a task takes to leave; without it, those of the effect. */
+  leavingDuration?: number;
+}>();
 
 interface Column {
   name: string;
@@ -98,6 +105,7 @@ function move(column: Column, task: Task): void {
             :accepts="accepts"
             :disabled="props.disabled"
             :soft-landing="props.softLanding"
+            :soft-leaving="{ effect: props.leaving, duration: props.leavingDuration }"
             class="rounded bg-background"
             @drop="move"
           >

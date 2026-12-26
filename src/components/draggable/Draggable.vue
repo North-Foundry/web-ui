@@ -3,7 +3,7 @@
  * A block to drag with the mouse onto a `Droppable`. A replica of it follows the pointer. Released
  * where it is not accepted, or with Escape, the replica travels back to the block.
  * Released where it is accepted, it travels to the block that arrives there, or into the place when
- * none does.
+ * none does. The block leaves its old place with an effect, and those around it close the gap.
  *
  * Touch and pen are left to scrolling and swiping, and the keyboard cannot drag, so give every drop
  * a command of its own as well, such as an item in a menu.
@@ -14,7 +14,7 @@ import type { HTMLAttributes } from 'vue';
 import { onBeforeUnmount } from 'vue';
 
 import { cn } from '../../lib/utils';
-import { type SoftLanding, startDrag } from './Draggable';
+import { type SoftLanding, type SoftLeaving, startDrag } from './Draggable';
 
 const props = withDefaults(
   defineProps<
@@ -30,11 +30,16 @@ const props = withDefaults(
        * An object also chooses how it gives way to a block of another size, and for how long.
        */
       softLanding?: boolean | SoftLanding;
+      /**
+       * Whether the block fades from its old place once a drop has taken it away; if not, it goes at
+       * once. An object chooses another effect, such as those of `Motion`, and for how long.
+       */
+      softLeaving?: boolean | SoftLeaving;
       disabled?: boolean;
       class?: HTMLAttributes['class'];
     }
   >(),
-  { as: 'div', count: 1, accepts: undefined, softLanding: true },
+  { as: 'div', count: 1, accepts: undefined, softLanding: true, softLeaving: true },
 );
 
 const emit = defineEmits<{
@@ -61,6 +66,7 @@ function press(event: PointerEvent): void {
     accepts: (destination) => props.accepts?.(destination as Destination, value) ?? true,
     drop: (destination) => emit('drop', destination as Destination, value),
     softLanding: props.softLanding,
+    softLeaving: props.softLeaving,
   });
 }
 

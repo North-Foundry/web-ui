@@ -14,10 +14,24 @@ import TaskBoard from './examples/TaskBoard.vue';
 const meta = {
   title: 'Components/Draggable',
   component: TaskBoard,
-  args: { disabled: false, softLanding: true },
+  args: { disabled: false, softLanding: true, leaving: 'fade' },
   argTypes: {
     disabled: { control: 'boolean' },
     softLanding: { control: 'boolean' },
+    leaving: {
+      control: 'select',
+      options: [
+        'fade',
+        'dither-start',
+        'dither-end',
+        'far',
+        'near',
+        'tube-far',
+        'tube-near',
+        'none',
+      ],
+    },
+    leavingDuration: { control: { type: 'range', min: 100, max: 3000, step: 100 } },
   },
 } satisfies Meta<typeof TaskBoard>;
 
@@ -45,6 +59,7 @@ export const LaunchDay: StoryObj<Required<SoftLanding>> = {
 
 /**
  * A task board: tasks to drag between columns, one of which has a limit and sends back what exceeds
- * it. Each task's menu does the same without a mouse.
+ * it. Each task's menu does the same without a mouse. `leaving` picks how a task goes from its old
+ * place, before the ones below it close the gap, and `leavingDuration` how long it takes.
  */
 export const Simple: Story = {};
