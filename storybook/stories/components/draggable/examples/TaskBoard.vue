@@ -28,6 +28,8 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
+  ScrollArea,
+  ScrollBar,
   type SoftLeaving,
 } from '@north-foundry/web-ui';
 
@@ -85,66 +87,71 @@ function move(column: Column, task: Task): void {
 </script>
 
 <template>
-  <div class="grid w-220 max-w-[94vw] grid-cols-3 gap-3">
-    <Droppable v-for="column in columns" :key="column.name" :value="column" as-child>
-      <Card size="sm" class="min-h-104">
-        <CardHeader>
-          <CardTitle as="h2">{{ column.name }}</CardTitle>
-          <CardAction>
-            <Badge variant="secondary" class="tabular-nums">
-              {{ tasksIn(column).length }}<template v-if="column.limit"> / {{ column.limit }}</template>
-            </Badge>
-          </CardAction>
-        </CardHeader>
+  <!-- Columns never get too narrow to read: past that, the board scrolls. Its padding leaves room
+    for the ring of a column under the pointer. -->
+  <ScrollArea class="w-222 max-w-[94vw]">
+    <div class="grid grid-cols-[repeat(3,minmax(16rem,1fr))] gap-3 p-1 pb-4">
+      <Droppable v-for="column in columns" :key="column.name" :value="column" as-child>
+        <Card size="sm" class="min-h-104">
+          <CardHeader>
+            <CardTitle as="h2">{{ column.name }}</CardTitle>
+            <CardAction>
+              <Badge variant="secondary" class="tabular-nums">
+                {{ tasksIn(column).length }}<template v-if="column.limit"> / {{ column.limit }}</template>
+              </Badge>
+            </CardAction>
+          </CardHeader>
 
-        <CardContent class="flex flex-col gap-2">
-          <Draggable
-            v-for="task in tasksIn(column)"
-            :key="task.title"
-            :value="task"
-            :accepts="accepts"
-            :disabled="props.disabled"
-            :soft-landing="props.softLanding"
-            :soft-leaving="{ effect: props.leaving, duration: props.leavingDuration }"
-            class="rounded bg-background"
-            @drop="move"
-          >
-            <Item variant="outline" size="sm">
-              <ItemMedia class="h-auto max-sm:hidden"><Avatar :name="task.assignee" labelled /></ItemMedia>
-              <ItemContent>
-                <ItemTitle>{{ task.title }}</ItemTitle>
-                <ItemDescription>{{ task.area }}</ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                <DropdownMenu>
-                  <DropdownMenuTrigger as-child>
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      :aria-label="`Move ${task.title}`"
-                      :disabled="props.disabled"
-                      @pointerdown.stop
-                    >
-                      <Ellipsis />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuLabel>Move to</DropdownMenuLabel>
-                    <DropdownMenuItem
-                      v-for="other in columns"
-                      :key="other.name"
-                      :disabled="!accepts(other, task)"
-                      @select="move(other, task)"
-                    >
-                      {{ other.name }}
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </ItemActions>
-            </Item>
-          </Draggable>
-        </CardContent>
-      </Card>
-    </Droppable>
-  </div>
+          <CardContent class="flex flex-col gap-2">
+            <Draggable
+              v-for="task in tasksIn(column)"
+              :key="task.title"
+              :value="task"
+              :accepts="accepts"
+              :disabled="props.disabled"
+              :soft-landing="props.softLanding"
+              :soft-leaving="{ effect: props.leaving, duration: props.leavingDuration }"
+              class="rounded bg-background"
+              @drop="move"
+            >
+              <Item variant="outline" size="sm">
+                <ItemMedia class="h-auto max-sm:hidden"><Avatar :name="task.assignee" labelled /></ItemMedia>
+                <ItemContent>
+                  <ItemTitle>{{ task.title }}</ItemTitle>
+                  <ItemDescription>{{ task.area }}</ItemDescription>
+                </ItemContent>
+                <ItemActions>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger as-child>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        :aria-label="`Move ${task.title}`"
+                        :disabled="props.disabled"
+                        @pointerdown.stop
+                      >
+                        <Ellipsis />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuLabel>Move to</DropdownMenuLabel>
+                      <DropdownMenuItem
+                        v-for="other in columns"
+                        :key="other.name"
+                        :disabled="!accepts(other, task)"
+                        @select="move(other, task)"
+                      >
+                        {{ other.name }}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </ItemActions>
+              </Item>
+            </Draggable>
+          </CardContent>
+        </Card>
+      </Droppable>
+    </div>
+    <ScrollBar orientation="horizontal" />
+  </ScrollArea>
 </template>
