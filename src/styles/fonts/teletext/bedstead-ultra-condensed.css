@@ -1,0 +1,11 @@
+/*
+ * Bedstead at half its width, for the Teletext theme's titles. At twice the size it gives the
+ * double-height characters of a teletext page. One drawing serves every weight.
+ */
+@font-face {
+  font-family: 'Bedstead Ultra Condensed';
+  src: url('./bedstead-ultra-condensed-700.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

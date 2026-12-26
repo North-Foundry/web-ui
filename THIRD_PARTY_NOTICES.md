@@ -28,6 +28,8 @@ artwork or logo; it bundles the Sora and Courier Prime fonts, credited below. Th
 Divisumma theme is North Foundry's own drawing after photographs of the Olivetti Divisumma 18
 calculator and contains no third-party artwork or logo; it bundles the National Park and Red Hat Mono fonts,
 credited below.
+The Teletext theme is North Foundry's own drawing, after the teletext pages of several broadcasters,
+and contains no third-party code, artwork or logo; it bundles the Bedstead fonts, credited below.
 
 Paths below are those of the repository: in the npm package, `src/styles/` is `dist/styles/`.
 
@@ -377,6 +379,16 @@ SOFTWARE.
   regular and bold weights, Latin and Latin Extended, are bundled in `src/styles/fonts/aqua/`,
   renamed and otherwise unmodified.
 - Licence: SIL Open Font License 1.1, in `src/styles/fonts/aqua/LICENSE`.
+
+## Bedstead
+
+- Authors: Ben Harris, Simon Tatham, Marnanel Thurman and Neil Williamson.
+- Project: [Bedstead](https://bjh21.me.uk/bedstead/) 3.261, after the characters of Mullard's SAA5050
+  teletext character generators.
+- Used in: the Teletext theme, the semi-condensed cut for text, the regular one for code and the
+  ultra-condensed one for double-height titles. Latin subsets are bundled in
+  `src/styles/fonts/teletext/`, converted to WOFF2.
+- Licence: public domain, by the CC0 1.0 dedication in `src/styles/fonts/teletext/LICENSE`.
 
 ## Barlow Semi Condensed
 

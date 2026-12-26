@@ -1,0 +1,16 @@
+/* Bedstead, the teletext character set, for the Teletext theme's code. */
+@font-face {
+  font-family: 'Bedstead';
+  src: url('./bedstead-400.woff2') format('woff2');
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bedstead';
+  src: url('./bedstead-700.woff2') format('woff2');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}

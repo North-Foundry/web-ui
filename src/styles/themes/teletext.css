@@ -1,0 +1,231 @@
+/*
+ * Teletext theme — the pages of text that televisions received beside the picture from 1974: forty
+ * columns of blocky characters, eight colours at full strength, pictures made of small rectangles,
+ * and four coloured keys on the remote control.
+ *
+ * Active on any element with `data-theme="teletext"`, usually `<html>`. It defines the same semantic
+ * contract as `north-foundry.css`, in the same two colour schemes, both as broadcast:
+ *
+ * - dark, white, cyan and yellow characters on a black screen, on the themed element and on any
+ *   `.dark` element inside it;
+ * - paper, the white panels with black text and blue page numbers of the later pages, on any
+ *   `.paper` element inside it or on the themed element itself.
+ *
+ * Each scheme only sets the `--tt-*` tokens; the whole contract, and `teletext-chrome.css`, are
+ * written in them. The colours are the eight of a page and, where one of those is too light to read
+ * on white, the half-strength ones that the later Level 2.5 added.
+ *
+ * Every shape is North Foundry's own drawing; nothing is copied from a broadcaster's pages.
+ */
+
+/*
+ * The primitives that only this theme reads. Those it shares with others are in `primitives.css`,
+ * and the yellow that its sample in a theme menu shows is in `theme-samples.css`.
+ */
+[data-theme='teletext'] {
+  /* The colours of a page, with black, white, Luna 700 for blue and the yellow of the sample. */
+  --nf-teletext-red: #ff0000;
+  --nf-teletext-green: #00ff00;
+  --nf-teletext-magenta: #ff00ff;
+  --nf-teletext-cyan: #00ffff;
+
+  /* Level 2.5: half strength, for characters on white, and two greys. */
+  --nf-teletext-half-red: #770000;
+  --nf-teletext-half-green: #007700;
+  --nf-teletext-half-yellow: #777700;
+  --nf-teletext-half-blue: #000077;
+  --nf-teletext-half-magenta: #770077;
+  --nf-teletext-half-cyan: #007777;
+  --nf-teletext-grey: #777777;
+  --nf-teletext-pale: #eeeeee;
+
+  /* Type: Bedstead, the character set of the decoders, in the widths the theme needs. */
+  --nf-font-teletext: 'Bedstead Semi Condensed', Menlo, Consolas, monospace;
+  --nf-font-teletext-mono: Bedstead, Menlo, Consolas, monospace;
+  --nf-font-teletext-double: 'Bedstead Ultra Condensed', Menlo, Consolas, monospace;
+}
+
+/* Shared by both schemes. */
+[data-theme='teletext'] {
+  --radius: 0rem;
+
+  /* Control scale: the default heights and text, since the characters are wide but plain. */
+  --control-size-xs: var(--nf-control-xs);
+  --control-size-sm: var(--nf-control-sm);
+  --control-size: var(--nf-control-md);
+  --control-size-lg: var(--nf-control-lg);
+  --control-text: var(--nf-text-control);
+  --control-leading: var(--nf-leading-control);
+  --control-text-touch: var(--nf-text-control-touch);
+  --control-leading-touch: var(--nf-leading-control-touch);
+
+  --font-family-sans: var(--nf-font-teletext);
+  --font-family-mono: var(--nf-font-teletext-mono);
+  --font-family-serif: var(--nf-font-teletext);
+  --font-family-hand: var(--nf-font-teletext);
+
+  /* The face of titles, whose lines are two rows high. */
+  --tt-double: var(--nf-font-teletext-double);
+
+  /* The coloured keys of the remote control, in their order. */
+  --tt-key-1: var(--nf-teletext-red);
+  --tt-key-2: var(--nf-teletext-green);
+  --tt-key-3: var(--nf-teletext-yellow);
+  --tt-key-4: var(--nf-teletext-cyan);
+  --tt-key-ink: var(--nf-black);
+}
+
+/* The contract, in the colours of whichever scheme is set where it applies. */
+[data-theme='teletext'],
+[data-theme='teletext'] .dark,
+[data-theme='teletext'] .paper {
+  /* Surfaces and text. */
+  --background: var(--tt-ground);
+  --foreground: var(--tt-ink);
+
+  --card: var(--tt-ground);
+  --card-foreground: var(--tt-ink);
+
+  --popover: var(--tt-ground);
+  --popover-foreground: var(--tt-ink);
+
+  --muted: var(--tt-shade);
+  --muted-foreground: var(--tt-quiet);
+
+  --faint-foreground: var(--tt-faint);
+
+  /* Actions. */
+  --primary: var(--tt-lead);
+  --primary-foreground: var(--tt-lead-ink);
+
+  --secondary: var(--tt-block);
+  --secondary-foreground: var(--tt-block-ink);
+
+  --accent: var(--tt-glow);
+  --accent-foreground: var(--tt-glow-ink);
+
+  --success: var(--tt-good);
+  --success-foreground: var(--tt-ground);
+
+  --warning: var(--tt-warn);
+
+  --destructive: var(--tt-bad);
+  --destructive-foreground: var(--tt-ground);
+
+  /* Lines and focus. */
+  --border: var(--tt-line);
+  --input: var(--tt-edge);
+  --ring: var(--tt-ink);
+
+  --rule: var(--tt-line);
+  --rule-strong: var(--tt-edge);
+
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--tt-quiet);
+  --syntax-operator: var(--tt-bad);
+  --syntax-keyword: var(--tt-loud);
+  --syntax-string: var(--tt-good);
+  --syntax-number: var(--tt-lead);
+
+  /* Editorial. */
+  --signal: var(--tt-lead);
+  --signal-soft: var(--tt-shade);
+
+  --link: var(--tt-lead);
+  --link-decoration: var(--tt-lead);
+
+  --selection: var(--tt-ink);
+  --selection-foreground: var(--tt-ground);
+
+  --annotation: var(--tt-loud);
+  --float-shadow: var(--nf-shadow-float-none);
+
+  --scrim: color-mix(in oklab, var(--nf-black) 75%, transparent);
+
+  /* Tones of the ink and of the signal. */
+  --tone-ink-1: var(--tt-shade);
+  --tone-ink-2: var(--tt-line);
+  --tone-ink-3: var(--tt-faint);
+  --tone-ink-4: var(--tt-quiet);
+  --tone-ink-5: var(--tt-ink);
+
+  --tone-signal-1: var(--tt-shade);
+  --tone-signal-2: var(--tt-line);
+  --tone-signal-3: var(--tt-faint);
+  --tone-signal-4: var(--tt-quiet);
+  --tone-signal-5: var(--tt-lead);
+}
+
+/* Dark scheme: the black screen. */
+[data-theme='teletext'],
+[data-theme='teletext'].dark,
+[data-theme='teletext'] .dark {
+  color-scheme: dark;
+
+  /* The page: its ground and a shaded area, then the main, quiet, faint and loud characters. */
+  --tt-ground: var(--nf-black);
+  --tt-shade: var(--nf-teletext-half-blue);
+  --tt-ink: var(--nf-white);
+  --tt-quiet: var(--nf-teletext-cyan);
+  --tt-faint: var(--nf-teletext-grey);
+  --tt-loud: var(--nf-teletext-magenta);
+
+  /* Filled blocks with their characters: the main one, a second one, and a row in use. */
+  --tt-lead: var(--nf-teletext-yellow);
+  --tt-lead-ink: var(--nf-black);
+  --tt-block: var(--nf-luna-700);
+  --tt-block-ink: var(--nf-white);
+  --tt-glow: var(--nf-luna-700);
+  --tt-glow-ink: var(--nf-white);
+
+  /* The band of a title. */
+  --tt-band: var(--nf-teletext-cyan);
+  --tt-band-ink: var(--nf-black);
+
+  /* Fields, and the lines around what can be used and around what only holds something. */
+  --tt-field: var(--nf-luna-700);
+  --tt-field-ink: var(--nf-white);
+  --tt-field-off: var(--nf-teletext-pale);
+  --tt-edge: var(--nf-teletext-cyan);
+  --tt-line: var(--nf-luna-700);
+
+  /* States, as characters on the ground, and what cannot be used. */
+  --tt-good: var(--nf-teletext-green);
+  --tt-warn: var(--nf-teletext-yellow);
+  --tt-bad: var(--nf-teletext-red);
+  --tt-off: var(--nf-teletext-grey);
+}
+
+/* Paper scheme: the white panel. */
+[data-theme='teletext'].paper,
+[data-theme='teletext'] .paper {
+  color-scheme: light;
+
+  --tt-ground: var(--nf-white);
+  --tt-shade: var(--nf-teletext-pale);
+  --tt-ink: var(--nf-black);
+  --tt-quiet: var(--nf-teletext-half-cyan);
+  --tt-faint: var(--nf-teletext-half-cyan);
+  --tt-loud: var(--nf-teletext-half-magenta);
+
+  --tt-lead: var(--nf-luna-700);
+  --tt-lead-ink: var(--nf-white);
+  --tt-block: var(--nf-teletext-cyan);
+  --tt-block-ink: var(--nf-black);
+  --tt-glow: var(--nf-teletext-yellow);
+  --tt-glow-ink: var(--nf-black);
+
+  --tt-band: var(--nf-luna-700);
+  --tt-band-ink: var(--nf-white);
+
+  --tt-field: var(--nf-white);
+  --tt-field-ink: var(--nf-black);
+  --tt-field-off: var(--nf-teletext-grey);
+  --tt-edge: var(--nf-luna-700);
+  --tt-line: var(--nf-luna-700);
+
+  --tt-good: var(--nf-teletext-half-green);
+  --tt-warn: var(--nf-teletext-half-yellow);
+  --tt-bad: var(--nf-teletext-half-red);
+  --tt-off: var(--nf-teletext-grey);
+}

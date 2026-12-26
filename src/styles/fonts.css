@@ -44,6 +44,10 @@
  * and what it prints in Red Hat Mono by the Red Hat Project Authors (both SIL Open Font License 1.1, see
  * `fonts/divisumma/LICENSE`), in the Latin subsets.
  *
+ * The Teletext theme is set in Bedstead by Ben Harris and others, drawn after the character generator
+ * of teletext decoders (public domain, see `fonts/teletext/LICENSE`): the semi-condensed cut for text,
+ * the regular one for code and the ultra-condensed one for double-height titles.
+ *
  * Each family has its own stylesheet beside its files, so a theme imported on its own brings only
  * the faces it uses. A browser downloads a face only when a page uses it.
  */
@@ -67,3 +71,6 @@
 @import './fonts/minidisc/nf-segment.css';
 @import './fonts/kitt/barlow-semi-condensed.css';
 @import './fonts/pocket-89/nf-pocket.css';
+@import './fonts/teletext/bedstead.css';
+@import './fonts/teletext/bedstead-semi-condensed.css';
+@import './fonts/teletext/bedstead-ultra-condensed.css';

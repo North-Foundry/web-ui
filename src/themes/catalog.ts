@@ -78,6 +78,11 @@ export const themes: readonly Theme[] = [
     load: () => import('@north-foundry/web-ui/themes/divisumma.css'),
   },
   {
+    value: 'teletext',
+    name: 'Teletext',
+    load: () => import('@north-foundry/web-ui/themes/teletext.css'),
+  },
+  {
     value: 'kitt',
     name: 'KITT',
     scheme: 'dark',

@@ -42,6 +42,9 @@
   --nf-receipt-200: #e9e6df;
   --nf-umber-900: #1f1a14;
 
+  /* Teletext's yellow, one of the eight colours a page could show. */
+  --nf-teletext-yellow: #ffff00;
+
   /* Pocket 89's screens: Pea, the yellow-green one, whole, and a tone of each of the others. */
   --nf-pea-200: #c6d665;
   --nf-pea-500: #93ad1c;
@@ -136,6 +139,11 @@
 [data-theme-sample='minidisc'] {
   --sample-ground: var(--nf-graphite-200);
   --sample-ink: var(--nf-cobalt-550);
+}
+
+[data-theme-sample='teletext'] {
+  --sample-ground: light-dark(var(--nf-white), var(--nf-black));
+  --sample-ink: light-dark(var(--nf-luna-700), var(--nf-teletext-yellow));
 }
 
 [data-theme-sample='kitt'] {

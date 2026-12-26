@@ -123,6 +123,9 @@ follows an empty line unless it opens the block.
   The Divisumma theme adds `maize` and `mustard`, its yellow by day and the ochre of its number pad,
   `gum`, the beige rubber of the plain keys, `receipt` and `umber`, its paper and its print, `coral`
   and `silver`, and reuses blue, green, red, ochre, orange, violet and amber steps.
+  The Teletext theme adds the `teletext-*` singles: the colours of a page, at full strength and at the
+  half strength of Level 2.5, and two greys. They are named by colour, without steps, because the
+  medium fixes them; its blue is `luna-700` and its yellow is with the theme samples.
   The Nova theme uses its own `nova-*` families, Tailwind CSS's seven greys with its red, green and
   amber, kept at Tailwind's values even where another family has a step close by.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
@@ -290,6 +293,16 @@ follows an empty line unless it opens the block.
   primitive. It shares the XP control heights with caption-size text, labels in Helvetica, the
   display in the Windows XP theme's bundled Perfect DOS VGA 437 and digits in NF Segment, a
   seven-segment face drawn for North Foundry and bundled in `styles/fonts/minidisc/`.
+- `themes/teletext.css` follows the teletext pages that televisions received from 1974, in North
+  Foundry's own drawing after pages of several broadcasters. Both schemes are as broadcast: the black
+  screen, and the white panels with blue page numbers, where half-strength colours replace those too
+  light to read. Each scheme sets the `--tt-*` tokens, and the contract and
+  `themes/teletext-chrome.css` are written in them; a part with a ground of its own, such as a blue
+  menu, sets them again. Filled buttons are plain blocks, titles of dialogs, cards and the calendar are
+  in double height, progress and sliders are rows of cells, accordions end in dots, tabs with
+  `variant="border"` take the four colours of the remote control's keys and toasts are newsflashes.
+  An invalid field has an exclamation mark as well as red. Nothing slides or fades. It is set in
+  Bedstead, bundled in three widths in `styles/fonts/teletext/`.
 - `themes/kitt.css` follows the dashboard of a 1982 television car: moulded black plastic, smoked
   glass, backlit keys and lamps in red, amber and green. The dark scheme is the cabin at night, the
   paper one the same cabin in daylight, with charcoal plastic, brighter print and less bloom; the

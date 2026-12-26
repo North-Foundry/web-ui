@@ -1,0 +1,16 @@
+/* Bedstead a step narrower, for the Teletext theme's text. */
+@font-face {
+  font-family: 'Bedstead Semi Condensed';
+  src: url('./bedstead-semi-condensed-400.woff2') format('woff2');
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bedstead Semi Condensed';
+  src: url('./bedstead-semi-condensed-700.woff2') format('woff2');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}

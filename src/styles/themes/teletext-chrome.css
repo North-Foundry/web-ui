@@ -1,0 +1,2040 @@
+/*
+ * Teletext theme chrome: the shapes that colour tokens cannot carry — plain blocks of colour for
+ * buttons, titles twice as high on a band, bars made of small rectangles, rows that end in dots,
+ * tabs in the colours of the remote control's keys and toasts that break in like a newsflash.
+ *
+ * Applies only inside `[data-theme='teletext']` and finds components by their `data-slot` (and, for
+ * buttons, `data-variant`). Everything is drawn in the `--tt-*` tokens of `teletext.css`, so it
+ * follows the scheme it is placed in; a part with a ground of its own sets them again for what it
+ * holds. The rules are deliberately outside any cascade layer: they must win over the components'
+ * Tailwind utilities, which live in the `utilities` layer.
+ *
+ * A page has no curves, shadows or shades, so neither has this theme, and an edge is two pixels.
+ * Nothing slides or fades: a page is replaced at once.
+ *
+ * All of it is North Foundry's own drawing.
+ */
+
+/* Glyphs, used as masks so they take a colour. */
+[data-theme='teletext'] {
+  --tt-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 3'%3E%3Cpath d='M0 0h5L2.5 3z'/%3E%3C/svg%3E");
+  --tt-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 3'%3E%3Cpath d='M0 3h5L2.5 0z'/%3E%3C/svg%3E");
+  --tt-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 5'%3E%3Cpath d='M0 0v5l3-2.5z'/%3E%3C/svg%3E");
+  --tt-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 5' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h1v1h-1zM4 1h2v1h-2zM0 2h2v1h-2zM3 2h2v1h-2zM0 3h4v1h-4zM1 4h2v1h-2z'/%3E%3C/svg%3E");
+  --tt-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM4 0h1v1h-1zM0 1h2v1h-2zM3 1h2v1h-2zM1 2h3v1h-3zM0 3h2v1h-2zM3 3h2v1h-2zM0 4h1v1h-1zM4 4h1v1h-1z'/%3E%3C/svg%3E");
+  --tt-cell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h3v3h-3zM5 0h3v3h-3zM0 4.5h3v3h-3zM5 4.5h3v3h-3zM0 9h3v3h-3zM5 9h3v3h-3z'/%3E%3C/svg%3E");
+}
+
+/* Icons keep their drawing, but lose the round ends. */
+[data-theme='teletext'] svg.lucide {
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+/* Text that no component sizes is sixteen pixels: the characters are wide for their size. */
+[data-theme='teletext'] body {
+  font-size: 1rem;
+}
+
+/*
+ * Buttons are blocks of colour with a label on them: yellow or blue for the main one, a frame for the
+ * outline. Under the pointer a block turns to the colour of the characters.
+ */
+[data-theme='teletext']
+  :is(
+    [data-slot='button'],
+    [data-slot='toggle-group-item'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot='chat-input-submit'],
+    [data-slot='dropdown-menu-trigger'],
+    [data-slot='popover-trigger'],
+    [data-slot='dialog-trigger'],
+    [data-slot='alert-dialog-trigger']
+  ) {
+  --tt-face: var(--tt-ground);
+  --tt-label: var(--tt-ink);
+  --tt-frame: var(--tt-edge);
+
+  border: 2px solid var(--tt-frame);
+  border-radius: 0;
+  background: var(--tt-face);
+  color: var(--tt-label);
+  font-weight: 400;
+  box-shadow: none;
+  transition: none;
+
+  &:is([data-variant='default'], [data-slot='chat-input-submit']) {
+    --tt-face: var(--tt-lead);
+    --tt-label: var(--tt-lead-ink);
+    --tt-frame: var(--tt-lead);
+  }
+
+  &[data-variant='secondary'] {
+    --tt-face: var(--tt-block);
+    --tt-label: var(--tt-block-ink);
+    --tt-frame: var(--tt-block);
+  }
+
+  /* Green and red are the keys of the remote control, with the same black characters in both schemes. */
+  &[data-variant='success'] {
+    --tt-face: var(--tt-key-2);
+    --tt-label: var(--tt-key-ink);
+    --tt-frame: var(--tt-key-2);
+  }
+
+  &[data-variant='destructive'] {
+    --tt-face: var(--tt-key-1);
+    --tt-label: var(--tt-key-ink);
+    --tt-frame: var(--tt-key-1);
+  }
+
+  &:is([data-variant='ghost'], [data-variant='link']) {
+    --tt-face: transparent;
+    --tt-label: inherit;
+    --tt-frame: transparent;
+  }
+
+  &:not(:disabled):is(:hover, [data-state='open']) {
+    --tt-face: var(--tt-ink);
+    --tt-label: var(--tt-ground);
+    --tt-frame: var(--tt-ink);
+    --muted-foreground: currentColor;
+  }
+
+  &[data-variant='ghost']:not(:disabled):is(:hover, [data-state='open']) {
+    --tt-face: var(--tt-glow);
+    --tt-label: var(--tt-glow-ink);
+    --tt-frame: var(--tt-glow);
+  }
+
+  &:not(:disabled):active {
+    --tt-face: var(--tt-quiet);
+    --tt-label: var(--tt-ground);
+    --tt-frame: var(--tt-quiet);
+  }
+
+  &[data-variant='link'],
+  &[data-variant='link']:not(:disabled):is(:hover, :active, [data-state='open']) {
+    --tt-face: transparent;
+    --tt-label: var(--tt-lead);
+    --tt-frame: transparent;
+
+    text-decoration: underline 2px;
+    text-underline-offset: 4px;
+  }
+
+  &[data-variant='link']:not(:disabled):is(:hover, :active) {
+    --tt-label: var(--tt-ink);
+  }
+
+  &[aria-invalid='true']:not(:disabled) {
+    --tt-frame: var(--tt-bad);
+  }
+
+  /* What cannot be pressed keeps a dotted frame around a grey label. */
+  &:disabled {
+    --tt-face: transparent;
+    --tt-label: var(--tt-off);
+    --tt-frame: var(--tt-off);
+
+    border-style: dotted;
+    opacity: 1;
+  }
+
+  &:is([data-variant='ghost'], [data-variant='link']):disabled {
+    --tt-frame: transparent;
+
+    text-decoration: line-through 2px;
+  }
+}
+
+/* Keyboard focus is a solid frame in the colour of the characters, a gap away. */
+[data-theme='teletext']
+  :is(
+    [data-slot='button'],
+    [data-slot='toggle-group-item'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='message-scroller-button'],
+    [data-slot='chat-input-submit'],
+    [data-slot='dropdown-menu-trigger'],
+    [data-slot='select-trigger'],
+    [data-slot='native-select'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger'],
+    [data-slot='popover-trigger'],
+    [data-slot='dialog-trigger'],
+    [data-slot='alert-dialog-trigger'],
+    [data-slot='input'],
+    [data-slot='number-field-input'],
+    [data-slot='textarea'],
+    [data-slot='checkbox'],
+    [data-slot='radio-group-item'],
+    [data-slot='switch'],
+    [data-slot='slider-thumb'],
+    [data-slot='badge'],
+    [data-slot='date-picker-heading'],
+    [data-slot='date-picker-day'],
+    [data-slot='date-picker-period'],
+    [data-slot='date-picker-today'],
+    [data-slot='breadcrumb-link'],
+    [data-slot='collapsible-trigger']
+  ):focus-visible,
+[data-theme='teletext']
+  :is([data-slot='input-group'], [data-slot='chat-input']):has(
+    :is(input, textarea, [contenteditable]):focus-visible
+  ),
+[data-theme='teletext']
+  [data-sonner-toast] :is([data-button], [data-cancel], [data-close-button]):focus-visible {
+  outline: 2px solid var(--tt-ink);
+  outline-offset: 2px;
+  --tw-ring-shadow: 0 0 transparent;
+}
+
+/* Fields: a blue strip on the black screen, a blue frame on the white panel, and a block for a caret. */
+[data-theme='teletext']
+  :is(
+    [data-slot='input'],
+    [data-slot='number-field-input'],
+    [data-slot='textarea'],
+    [data-slot='numpad-readout'],
+    [data-slot='input-group'],
+    [data-slot='chat-input'],
+    [data-slot='combobox-search'],
+    [data-slot='select-trigger'],
+    [data-slot='native-select'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']
+  ) {
+  border: 2px solid var(--tt-line);
+  border-bottom-color: var(--tt-edge);
+  border-radius: 0;
+  background: var(--tt-field);
+  color: var(--tt-field-ink);
+  font-weight: 400;
+  caret-color: currentColor;
+  caret-shape: block;
+  box-shadow: none;
+  transition: none;
+
+  &:is([data-state='open'], [data-slot]:hover:not(:disabled, :focus-visible, :focus-within)) {
+    border-color: var(--tt-edge);
+  }
+
+  &:disabled,
+  &:has(:is(input, textarea):disabled) {
+    --muted-foreground: var(--tt-off);
+
+    border: 2px dotted var(--tt-off);
+    background: transparent;
+    color: var(--tt-off);
+    opacity: 1;
+  }
+}
+
+/*
+ * What a field's group holds leaves the strip to the group. Its buttons take the colours that show on
+ * the strip in both schemes: a cyan block, and yellow under the pointer.
+ */
+[data-theme='teletext'] :is([data-slot='input-group'], [data-slot='chat-input']) {
+  --tt-block: var(--nf-teletext-cyan);
+  --tt-block-ink: var(--nf-black);
+  --tt-glow: var(--nf-teletext-yellow);
+  --tt-glow-ink: var(--nf-black);
+  --tt-off: var(--tt-field-off);
+
+  & :is(input, textarea, [contenteditable]) {
+    border: 0;
+    background: none;
+    color: inherit;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+}
+
+/* Code has more colours than read on blue, so its field is the ground of the page in a cyan frame. */
+[data-theme='teletext'] [data-slot='input-group']:has([data-slot='code-editor']) {
+  --tt-field: var(--tt-ground);
+  --tt-field-ink: var(--tt-ink);
+  --tt-line: var(--tt-edge);
+}
+
+/* An invalid field has a red frame and an exclamation mark at its end, black on a red block. */
+[data-theme='teletext']
+  :is([data-slot='input'],
+    [data-slot='number-field-input'],
+    [data-slot='textarea'],
+    [data-slot='input-group'],
+    [data-slot='chat-input'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger'],
+    [data-slot='select-trigger'],
+    [data-slot='native-select'],
+    [data-slot='numpad-readout']):is(
+    [aria-invalid='true'],
+    :has([aria-invalid='true'])
+  ):not(:disabled) {
+  --tt-mark-end: 0px;
+  --tt-mark-top: 50%;
+
+  padding-inline-end: 28px;
+  border-color: var(--tt-key-1);
+  background:
+    linear-gradient(var(--tt-key-ink) 0 0) right calc(var(--tt-mark-end) + 8px) top
+      calc(var(--tt-mark-top) - 3px) / 4px 9px no-repeat,
+    linear-gradient(var(--tt-key-ink) 0 0) right calc(var(--tt-mark-end) + 8px) top
+      calc(var(--tt-mark-top) + 6px) / 4px 3px no-repeat,
+    linear-gradient(var(--tt-key-1) 0 0) right var(--tt-mark-end) top 0 / 20px 100% no-repeat,
+    var(--tt-field);
+
+  &:is([data-slot='textarea'], [data-slot='chat-input']) {
+    --tt-mark-top: 12px;
+  }
+
+  &[data-slot='number-field-input'] {
+    --tt-mark-end: 28px;
+
+    padding-inline-end: 52px;
+  }
+}
+
+/* The message under it says so too. Screen readers already announce it as an alert. */
+[data-theme='teletext'] [data-slot='field-error']:not(:has(ul))::before {
+  content: '! ' / '';
+}
+
+/* Drop-downs: a solid triangle at the end of a field. */
+[data-theme='teletext']
+  :is([data-slot='select-trigger'],
+    [data-slot='native-select'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger']) {
+  padding: 0 8px 0 10px;
+  line-height: var(--control-leading);
+
+  & > svg:last-child,
+  & + [data-slot='native-select-icon'] {
+    width: 10px;
+    height: 6px;
+    background: currentColor;
+    color: inherit;
+    opacity: 1;
+    mask: var(--tt-down) center / 100% 100% no-repeat;
+
+    & * {
+      display: none;
+    }
+  }
+
+  &[data-placeholder]:not(:disabled) {
+    color: var(--muted-foreground);
+  }
+}
+
+[data-theme='teletext'] [data-slot='native-select'] {
+  padding-inline-end: 28px;
+
+  & + [data-slot='native-select-icon'] {
+    inset-inline-end: 10px;
+  }
+
+  &[aria-invalid='true']:not(:disabled) {
+    padding-inline-end: 46px;
+
+    & + [data-slot='native-select-icon'] {
+      inset-inline-end: 28px;
+    }
+  }
+}
+
+/* Check boxes are filled with the main colour and a tick; radio buttons are cut at the corners. */
+[data-theme='teletext'] :is([data-slot='checkbox'], [data-slot='radio-group-item']) {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--tt-edge);
+  border-radius: 0;
+  background: var(--tt-ground);
+  color: var(--tt-lead);
+  box-shadow: none;
+  transition: none;
+
+  &:not(:disabled):hover {
+    border-color: var(--tt-ink);
+  }
+
+  &[aria-invalid='true']:not(:disabled) {
+    border-color: var(--tt-bad);
+  }
+
+  &:disabled {
+    border: 2px dotted var(--tt-off);
+    color: var(--tt-off);
+    opacity: 1;
+  }
+}
+
+[data-theme='teletext']
+  [data-slot='checkbox']:is([data-state='checked'], [data-state='indeterminate']):not(:disabled) {
+  background: var(--tt-lead);
+  color: var(--tt-lead-ink);
+}
+
+[data-theme='teletext'] [data-slot='radio-group-item'] {
+  border-radius: 50%;
+}
+
+/* A consumer's own indicator, passed through the slot, keeps its look. */
+[data-theme='teletext']
+  :is([data-slot='checkbox-check-mark'],
+    [data-slot='checkbox-mixed-mark'],
+    [data-slot='radio-group-dot'],
+    [data-slot='dropdown-menu-radio-dot'],
+    [data-slot='menubar-radio-dot'],
+    [data-slot='context-menu-radio-dot'],
+    [data-slot='dropdown-menu-check'],
+    [data-slot='menubar-check'],
+    [data-slot='context-menu-check'])
+  * {
+  display: none;
+}
+
+[data-theme='teletext']
+  :is([data-slot='checkbox-check-mark'],
+    [data-slot='dropdown-menu-check'],
+    [data-slot='menubar-check'],
+    [data-slot='context-menu-check']) {
+  width: 12px;
+  height: 10px;
+  background: currentColor;
+  mask: var(--tt-tick) center / 100% 100% no-repeat;
+}
+
+[data-theme='teletext'] [data-slot='checkbox-mixed-mark'] {
+  width: 10px;
+  height: 4px;
+  background: currentColor;
+}
+
+[data-theme='teletext']
+  :is([data-slot='radio-group-dot'],
+    [data-slot='dropdown-menu-radio-dot'],
+    [data-slot='menubar-radio-dot'],
+    [data-slot='context-menu-radio-dot']) {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Switches: a block that sits at one end of its frame, and lights the frame green once on. */
+[data-theme='teletext'] [data-slot='switch'] {
+  width: 44px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid var(--tt-edge);
+  border-radius: 0;
+  background: var(--tt-ground);
+  box-shadow: none;
+  transition: none;
+
+  &[data-state='checked'] {
+    border-color: var(--tt-good);
+    background: var(--tt-good);
+  }
+
+  &[aria-invalid='true']:not(:disabled) {
+    border-color: var(--tt-bad);
+  }
+
+  &:disabled {
+    border: 2px dotted var(--tt-off);
+    background: transparent;
+    opacity: 1;
+  }
+}
+
+[data-theme='teletext'] [data-slot='switch-thumb'] {
+  width: 16px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--tt-edge);
+  box-shadow: none;
+  transition: none;
+
+  &[data-state='unchecked'] {
+    translate: 2px 0;
+  }
+
+  &[data-state='checked'] {
+    background: var(--tt-ground);
+    translate: 22px 0;
+  }
+
+  &[data-state='unchecked']:dir(rtl) {
+    translate: -2px 0;
+  }
+
+  &[data-state='checked']:dir(rtl) {
+    translate: -22px 0;
+  }
+
+  :disabled > & {
+    background: var(--tt-off);
+  }
+}
+
+/*
+ * Bars are rows of small rectangles, the separated graphics of a page: lit up to the value and in
+ * the colour of a shaded area after it. A paused bar is thinned out, a failed one red.
+ */
+[data-theme='teletext'] [data-slot='progress'] {
+  --tt-cells: repeating-linear-gradient(90deg, var(--nf-black) 0 8px, transparent 0 10px);
+
+  box-sizing: border-box;
+  height: 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--tt-shade);
+  box-shadow: none;
+  mask: var(--tt-cells);
+}
+
+[data-theme='teletext'] [data-slot='progress-indicator'] {
+  position: relative;
+  width: var(--progress-value);
+  border-radius: 0;
+  background: var(--tt-good);
+  translate: none;
+  transition: none;
+
+  [data-status='paused'] > &:not([data-state='indeterminate']) {
+    background: repeating-linear-gradient(var(--tt-warn) 0 2px, transparent 0 4px);
+  }
+
+  [data-status='error'] > &:not([data-state='indeterminate']) {
+    background: var(--tt-key-1);
+  }
+
+  &[data-state='indeterminate'] {
+    left: 0;
+    width: 25%;
+    animation: teletext-progress 1.6s steps(12, jump-none) infinite alternate;
+  }
+}
+
+@keyframes teletext-progress {
+  to {
+    left: 75%;
+  }
+}
+
+/* Spinners are one graphic character, whose three rows of rectangles light up in turn. */
+[data-theme='teletext'] [data-slot='spinner'] {
+  background:
+    linear-gradient(currentColor 0 0) 0 0 / 100% calc(100% / 3) no-repeat,
+    color-mix(in oklab, currentColor 30%, transparent);
+  mask: var(--tt-cell) center / auto 100% no-repeat;
+  animation: teletext-spin 0.9s steps(3, jump-none) infinite;
+
+  & > svg {
+    display: none;
+  }
+}
+
+@keyframes teletext-spin {
+  to {
+    background-position-y: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='teletext']
+    :is([data-slot='spinner'], [data-slot='progress-indicator'][data-state='indeterminate']) {
+    animation: none;
+  }
+}
+
+/* Sliders are the same bar, with a block between the two parts. */
+[data-theme='teletext'] [data-slot='slider'] {
+  &[data-orientation='horizontal'] {
+    min-height: 26px;
+  }
+
+  &[data-orientation='vertical'] {
+    min-width: 26px;
+  }
+
+  &[data-disabled] {
+    opacity: 1;
+  }
+}
+
+[data-theme='teletext'] [data-slot='slider-track'] {
+  border: 0;
+  border-radius: 0;
+  background: var(--tt-shade);
+  box-shadow: none;
+  mask: repeating-linear-gradient(var(--tt-way), var(--nf-black) 0 8px, transparent 0 10px);
+
+  &[data-orientation='horizontal'] {
+    --tt-way: 90deg;
+
+    height: 14px;
+  }
+
+  &[data-orientation='vertical'] {
+    --tt-way: 0deg;
+
+    width: 14px;
+  }
+}
+
+[data-theme='teletext'] [data-slot='slider-range'] {
+  background: var(--tt-lead);
+
+  [data-disabled] & {
+    background: var(--tt-off);
+  }
+}
+
+[data-theme='teletext'] [data-slot='slider-thumb'] {
+  width: 12px;
+  height: 26px;
+  border: 2px solid var(--tt-ground);
+  border-radius: 0;
+  background: var(--tt-ink);
+  box-shadow: none;
+  transition: none;
+
+  &:is(:hover, :active) {
+    background: var(--tt-quiet);
+  }
+
+  &[data-disabled] {
+    background: var(--tt-off);
+  }
+
+  &[data-orientation='vertical'],
+  [data-orientation='vertical'] > & {
+    width: 26px;
+    height: 12px;
+  }
+}
+
+/* Number fields: two triangles stacked at the end of the strip. */
+[data-theme='teletext'] [data-slot='number-field-input'] {
+  padding-inline: 10px 34px;
+  text-align: start;
+}
+
+[data-theme='teletext'] :is([data-slot='number-field-increment'], [data-slot='number-field-decrement']) {
+  right: 2px;
+  left: auto;
+  width: 26px;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--tt-field-ink);
+  translate: none;
+  transition: none;
+
+  & svg {
+    width: 10px;
+    height: 6px;
+    background: currentColor;
+
+    & * {
+      display: none;
+    }
+  }
+
+  &:not(:disabled):hover {
+    background: var(--nf-teletext-yellow);
+    color: var(--nf-black);
+  }
+
+  &:not(:disabled):active {
+    background: var(--tt-ink);
+    color: var(--tt-ground);
+  }
+
+  &:disabled {
+    color: var(--tt-field-off);
+    opacity: 1;
+  }
+}
+
+/* A disabled field has no strip, so its buttons show on the ground. */
+[data-theme='teletext'] [data-slot='number-field-content']:has(> input:disabled) {
+  --tt-field-off: var(--tt-off);
+}
+
+[data-theme='teletext'] [data-slot='number-field-increment'] {
+  top: 2px;
+  bottom: 50%;
+
+  & svg {
+    mask: var(--tt-up) center / 100% 100% no-repeat;
+  }
+}
+
+[data-theme='teletext'] [data-slot='number-field-decrement'] {
+  top: 50%;
+  bottom: 2px;
+
+  & svg {
+    mask: var(--tt-down) center / 100% 100% no-repeat;
+  }
+}
+
+/* Badges: small blocks in the colours of the buttons. */
+[data-theme='teletext'] [data-slot='badge'] {
+  padding: 0 6px;
+  border: 2px solid var(--tt-edge);
+  border-radius: 0;
+  background: none;
+  color: var(--tt-ink);
+  font-weight: 400;
+  box-shadow: none;
+  transition: none;
+
+  &[data-variant='default'] {
+    border-color: var(--tt-lead);
+    background: var(--tt-lead);
+    color: var(--tt-lead-ink);
+  }
+
+  &[data-variant='secondary'] {
+    border-color: var(--tt-block);
+    background: var(--tt-block);
+    color: var(--tt-block-ink);
+  }
+
+  &[data-variant='success'] {
+    border-color: var(--tt-key-2);
+    background: var(--tt-key-2);
+    color: var(--tt-key-ink);
+  }
+
+  &:is([data-variant='destructive'], [aria-invalid='true']) {
+    border-color: var(--tt-key-1);
+    background: var(--tt-key-1);
+    color: var(--tt-key-ink);
+  }
+
+  :is(a&):hover {
+    text-decoration: underline 2px;
+    text-underline-offset: 2px;
+  }
+}
+
+/* Avatars are plain squares. */
+[data-theme='teletext'] [data-slot='avatar'] {
+  border: 0;
+  border-radius: 0;
+  background: var(--tt-block);
+
+  & * {
+    border-radius: 0;
+  }
+
+  & > :not(img) {
+    background: var(--tt-block);
+    color: var(--tt-block-ink);
+    font-weight: 400;
+  }
+}
+
+/* Tooltips are a block in the colour of the characters. They have no arrow, and appear at once. */
+[data-theme='teletext'] [data-slot='tooltip-content'] {
+  margin: 4px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 0;
+  background: var(--tt-ink);
+  color: var(--tt-ground);
+  font-size: var(--control-text);
+  line-height: var(--control-leading);
+  box-shadow: none;
+  animation: none;
+
+  /* Reka sets the arrow's display inline, so it is hidden rather than removed. */
+  [data-slot='tooltip-arrow'] {
+    visibility: hidden;
+  }
+}
+
+/*
+ * Accordions are an index: the heading, a row of dots, and the mark that opens it where the number of
+ * a page would be.
+ */
+[data-theme='teletext'] [data-slot='accordion-item'] {
+  border: 0;
+}
+
+[data-theme='teletext'] [data-slot='accordion-trigger'] {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 0;
+  color: var(--tt-ink);
+  font-size: var(--control-text);
+  font-weight: 400;
+  line-height: var(--control-leading);
+  transition: none;
+
+  &::after {
+    content: '';
+    order: 1;
+    flex: 1;
+    min-width: 16px;
+    height: 2px;
+    margin-block-start: 6px;
+    background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 0 8px);
+  }
+
+  &:is(:hover, [data-state='open']) {
+    text-decoration: none;
+  }
+
+  &[data-state='open'] {
+    color: var(--tt-lead);
+  }
+
+  &:not(:disabled):hover {
+    background: var(--tt-glow);
+    color: var(--tt-glow-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--tt-ink);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    color: var(--tt-off);
+    text-decoration: line-through 2px;
+    opacity: 1;
+  }
+}
+
+/* The box fits the mark both ways round, so the dots keep their length. */
+[data-theme='teletext'] [data-slot='accordion-icon'] {
+  order: 2;
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  mask: var(--tt-next) center / 6px 10px no-repeat;
+  color: inherit;
+  translate: none;
+  rotate: none;
+  transition: none;
+
+  & * {
+    display: none;
+  }
+
+  [data-state='open'] > & {
+    mask: var(--tt-down) center / 10px 6px no-repeat;
+  }
+}
+
+[data-theme='teletext'] [data-slot='accordion-panel'] {
+  padding: 4px 8px 12px 24px;
+}
+
+/*
+ * Tabs: blocks that stand on the frame of their panel, the chosen one in the frame's own colour. A
+ * row too long for its panel goes on to a second one.
+ */
+[data-theme='teletext'] [data-slot='tabs']:not([data-variant='box'], [data-variant='border']) {
+  gap: 0;
+}
+
+[data-theme='teletext'] [data-slot='tabs-list'] {
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+[data-theme='teletext']
+  [data-slot='tabs-list']:not([data-variant='box'], [data-variant='border']) {
+  gap: 2px;
+}
+
+[data-theme='teletext'] [data-slot='tabs-list'] [data-slot='tabs-trigger'] {
+  height: auto;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--tt-block);
+  color: var(--tt-block-ink);
+  font-weight: 400;
+  line-height: var(--control-leading);
+  box-shadow: none;
+  transition: none;
+
+  &:not(:disabled):hover {
+    background: var(--tt-ink);
+    color: var(--tt-ground);
+  }
+
+  &[data-state='active']:not(:disabled) {
+    background: var(--tt-lead);
+    color: var(--tt-lead-ink);
+  }
+
+  &:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--tt-ink);
+    outline-offset: 2px;
+    --tw-ring-shadow: 0 0 transparent;
+  }
+
+  &:disabled {
+    background: none;
+    color: var(--tt-off);
+    text-decoration: line-through 2px;
+    opacity: 1;
+  }
+}
+
+[data-theme='teletext'] [data-slot='tabs-content']:not([data-variant='box'], [data-variant='border']) {
+  --tabs-panel-padding: 0.75rem;
+
+  border: 2px solid var(--tt-lead);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* In a tray the tabs lie in a frame. */
+[data-theme='teletext'] [data-slot='tabs-list'][data-variant='box'] {
+  gap: 0;
+  padding: 2px;
+  border: 2px solid var(--tt-line);
+
+  & [data-slot='tabs-trigger']:not([data-state='active'], :hover, :disabled) {
+    background: none;
+    color: var(--tt-ink);
+  }
+}
+
+/*
+ * On a line the tabs are the four coloured keys of the remote control: each has its colour under it,
+ * and the chosen one is filled with it.
+ */
+[data-theme='teletext'] [data-slot='tabs-list'][data-variant='border'] [data-slot='tabs-trigger'] {
+  --tt-key: var(--tt-key-4);
+
+  padding: 4px 12px 2px;
+  border-bottom: 6px solid var(--tt-key);
+  background: none;
+  color: var(--tt-ink);
+
+  &:nth-of-type(4n + 1) {
+    --tt-key: var(--tt-key-1);
+  }
+
+  &:nth-of-type(4n + 2) {
+    --tt-key: var(--tt-key-2);
+  }
+
+  &:nth-of-type(4n + 3) {
+    --tt-key: var(--tt-key-3);
+  }
+
+  &:not(:disabled):is(:hover, [data-state='active']) {
+    background: var(--tt-key);
+    color: var(--tt-key-ink);
+  }
+
+  &:disabled {
+    border-bottom-color: var(--tt-off);
+    color: var(--tt-off);
+  }
+}
+
+/*
+ * Menus and lists are a blue panel, on the black screen and on the white one, so what they hold takes
+ * the colours that read on blue. The row in use is yellow.
+ */
+[data-theme='teletext']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='select-content'],
+    [data-slot='combobox-content']
+  ) {
+  --tt-ground: var(--nf-luna-700);
+  --tt-ink: var(--nf-white);
+  --tt-quiet: var(--nf-teletext-cyan);
+  --tt-lead: var(--nf-teletext-yellow);
+  --tt-lead-ink: var(--nf-black);
+  --tt-glow: var(--nf-teletext-yellow);
+  --tt-glow-ink: var(--nf-black);
+  --tt-field: var(--nf-black);
+  --tt-field-ink: var(--nf-white);
+  --tt-edge: var(--nf-teletext-cyan);
+  --tt-line: var(--nf-teletext-cyan);
+  --tt-off: var(--nf-teletext-pale);
+  --tt-bad: var(--nf-teletext-yellow);
+
+  --background: var(--tt-ground);
+  --foreground: var(--tt-ink);
+  --popover: var(--tt-ground);
+  --popover-foreground: var(--tt-ink);
+  --muted-foreground: var(--tt-quiet);
+  --primary: var(--tt-lead);
+  --destructive: var(--tt-bad);
+  --border: var(--tt-line);
+
+  border: 2px solid var(--tt-ground);
+  border-radius: 0;
+  background: var(--tt-ground);
+  color: var(--tt-ink);
+  font-family: var(--font-family-sans);
+  box-shadow: 0 0 0 2px var(--tt-ink);
+  animation: none;
+}
+
+[data-theme='teletext']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='menubar-item'],
+    [data-slot='context-menu-item'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='menubar-checkbox-item'],
+    [data-slot='context-menu-checkbox-item'],
+    [data-slot='menubar-radio-item'],
+    [data-slot='context-menu-radio-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='menubar-sub-trigger'],
+    [data-slot='context-menu-sub-trigger'],
+    [data-slot='select-item'],
+    [data-slot='combobox-item']
+  ),
+[data-theme='teletext'] [data-slot='dropdown-menu-radio-item'][data-appearance='row'] {
+  position: relative;
+  min-height: 26px;
+  border-radius: 0;
+  background: none;
+  color: var(--tt-ink);
+  font-size: var(--control-text);
+  font-weight: 400;
+  line-height: var(--control-leading);
+
+  &:is([data-highlighted], [data-state='open']) {
+    --muted-foreground: currentColor;
+    --tt-quiet: currentColor;
+
+    background: var(--tt-glow);
+    color: var(--tt-glow-ink);
+
+    & svg {
+      color: inherit;
+    }
+  }
+
+  &[data-variant='destructive'][data-highlighted] {
+    background: var(--tt-key-1);
+    color: var(--tt-key-ink);
+  }
+
+  &[data-disabled] {
+    color: var(--tt-off);
+    text-decoration: line-through 2px;
+    opacity: 1;
+  }
+}
+
+[data-theme='teletext']
+  :is([data-slot='dropdown-menu-sub-arrow'],
+    [data-slot='menubar-sub-arrow'],
+    [data-slot='context-menu-sub-arrow']) {
+  width: 6px;
+  height: 10px;
+  background: currentColor;
+  mask: var(--tt-next) center / 100% 100% no-repeat;
+
+  & * {
+    display: none;
+  }
+}
+
+/* Shortcuts and headings are cyan. */
+[data-theme='teletext']
+  :is([data-slot='dropdown-menu-shortcut'],
+    [data-slot='menubar-shortcut'],
+    [data-slot='context-menu-shortcut']) {
+  padding-inline-start: 24px;
+  white-space: nowrap;
+  color: var(--tt-quiet);
+  letter-spacing: normal;
+}
+
+[data-theme='teletext']
+  :is([data-slot='dropdown-menu-label'],
+    [data-slot='menubar-label'],
+    [data-slot='context-menu-label'],
+    [data-slot='select-label']) {
+  color: var(--tt-quiet);
+  font-weight: 400;
+}
+
+/* Separators are the row of dots that leads to a page's number, in menus and everywhere else. */
+[data-theme='teletext']
+  :is(
+    [data-slot='dropdown-menu-separator'],
+    [data-slot='menubar-separator'],
+    [data-slot='context-menu-separator'],
+    [data-slot='select-separator'],
+    [data-slot='separator'],
+    [data-slot='field-separator-line']
+  ) {
+  background: repeating-linear-gradient(90deg, var(--tt-quiet) 0 2px, transparent 0 8px);
+
+  &[data-orientation='vertical'] {
+    width: 2px;
+    background: repeating-linear-gradient(var(--tt-quiet) 0 2px, transparent 0 8px);
+  }
+
+  &:not([data-orientation='vertical']) {
+    height: 2px;
+  }
+}
+
+/* Segments are a row of small keys, filled when chosen. */
+[data-theme='teletext'] [data-slot='dropdown-menu-radio-item'][data-appearance='segment'] {
+  border-radius: 0;
+  background: none;
+  color: var(--tt-ink);
+  box-shadow: none;
+
+  &[data-highlighted] {
+    outline: 2px solid var(--tt-ink);
+    outline-offset: -2px;
+  }
+
+  &[data-state='checked'] {
+    background: var(--tt-lead);
+    color: var(--tt-lead-ink);
+  }
+}
+
+/* The current choice of a list has the check box's tick. */
+[data-theme='teletext'] [data-slot='select-item'] > span.absolute svg {
+  width: 12px;
+  height: 10px;
+  background: currentColor;
+  mask: var(--tt-tick) center / 100% 100% no-repeat;
+
+  & * {
+    display: none;
+  }
+}
+
+[data-theme='teletext'] [data-slot='combobox-search'] {
+  margin: 4px;
+  padding-inline: 8px;
+}
+
+/* A long list scrolls with the scroll bar instead of scroll arrows. */
+[data-theme='teletext']
+  :is([data-slot='select-scroll-up-button'], [data-slot='select-scroll-down-button']) {
+  display: none;
+}
+
+[data-theme='teletext'] [data-reka-select-viewport] {
+  scrollbar-width: auto;
+
+  &::-webkit-scrollbar {
+    display: block;
+  }
+}
+
+/* The menu bar is a row of titles, blue like its menus while one is open. */
+[data-theme='teletext'] [data-slot='menubar'] {
+  gap: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--tt-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+[data-theme='teletext'] [data-slot='menubar-trigger'] {
+  padding: 4px 12px;
+  border-radius: 0;
+  color: var(--tt-ink);
+  font-weight: 400;
+
+  &:is(:hover, [data-highlighted]) {
+    background: var(--tt-glow);
+    color: var(--tt-glow-ink);
+  }
+
+  &[data-state='open'] {
+    background: var(--nf-luna-700);
+    color: var(--nf-white);
+  }
+
+  &[data-disabled] {
+    background: none;
+    color: var(--tt-off);
+    text-decoration: line-through 2px;
+    opacity: 1;
+  }
+}
+
+/* Popovers and the calendar's entry panels are pages of their own, in a frame. */
+[data-theme='teletext'] :is([data-slot='popover-content'], [data-slot='date-picker-content']),
+[data-theme='teletext'] :has(> [data-slot='calendar-surface-body']) {
+  border: 2px solid var(--tt-edge);
+  border-radius: 0;
+  background: var(--tt-ground);
+  color: var(--tt-ink);
+  font-family: var(--font-family-sans);
+  box-shadow: none;
+  animation: none;
+}
+
+/*
+ * Windows are a page in a frame, under a band with the title in double height. Dialogs with an
+ * urgent question have a yellow band in a red frame.
+ */
+[data-theme='teletext'] :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tt-rim: var(--tt-band);
+  --tt-pad: 1.5rem;
+
+  border: 2px solid var(--tt-rim);
+  border-radius: 0;
+  background: var(--tt-ground);
+  color: var(--tt-ink);
+  box-shadow: none;
+  animation: none;
+}
+
+[data-theme='teletext'] :is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay']) {
+  background: var(--scrim);
+  animation: none;
+}
+
+[data-theme='teletext'] [data-slot='alert-dialog-content'] {
+  --tt-rim: var(--tt-key-1);
+  --tt-band: var(--nf-teletext-yellow);
+  --tt-band-ink: var(--nf-black);
+
+  border-width: 6px;
+}
+
+[data-theme='teletext'] :is([data-slot='dialog-header'], [data-slot='alert-dialog-header']) {
+  text-align: start;
+}
+
+[data-theme='teletext'] :is([data-slot='dialog-title'], [data-slot='alert-dialog-title']) {
+  margin: calc(-1 * var(--tt-pad)) calc(-1 * var(--tt-pad)) 0.25rem;
+  padding: 4px 56px 4px var(--tt-pad);
+  background: var(--tt-band);
+  color: var(--tt-band-ink);
+  font-family: var(--tt-double);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+  letter-spacing: 0;
+}
+
+[data-theme='teletext'] [data-slot='alert-dialog-title'] {
+  padding-inline-end: var(--tt-pad);
+}
+
+[data-theme='teletext'] :is([data-slot='dialog-footer'], [data-slot='alert-dialog-footer']) {
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+[data-theme='teletext'] [data-slot='dialog-close-button'] {
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  background: none;
+  color: var(--tt-band-ink);
+  opacity: 1;
+  transition: none;
+
+  & svg {
+    width: 15px;
+    height: 15px;
+    background: currentColor;
+    mask: var(--tt-cross) center / 100% 100% no-repeat;
+
+    & * {
+      display: none;
+    }
+  }
+
+  &:hover {
+    background: var(--tt-key-1);
+    color: var(--tt-key-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+    box-shadow: none;
+  }
+}
+
+/*
+ * Toasts break in like a newsflash: a block of colour over whatever is on. vue-sonner's parts carry
+ * its own attributes rather than `data-slot`.
+ */
+[data-theme='teletext'] [data-sonner-toast] {
+  --tt-flash: var(--nf-luna-700);
+  --tt-flash-ink: var(--nf-white);
+
+  gap: 0.75rem;
+  padding: 12px 16px;
+  border: 2px solid var(--tt-flash-ink);
+  border-radius: 0;
+  background: var(--tt-flash);
+  color: var(--tt-flash-ink);
+  font-size: var(--control-text);
+  line-height: var(--control-leading);
+  box-shadow: 0 0 0 2px var(--tt-flash);
+
+  &:has([data-close-button]) {
+    padding-right: 40px;
+  }
+
+  &[data-type='success'] {
+    --tt-flash: var(--tt-key-2);
+    --tt-flash-ink: var(--tt-key-ink);
+  }
+
+  &[data-type='warning'] {
+    --tt-flash: var(--tt-key-3);
+    --tt-flash-ink: var(--tt-key-ink);
+  }
+
+  &[data-type='error'] {
+    --tt-flash: var(--tt-key-1);
+    --tt-flash-ink: var(--tt-key-ink);
+  }
+
+  & :is([data-title], [data-description], [data-icon]) {
+    color: inherit;
+    font-weight: 400;
+    line-height: var(--control-leading);
+  }
+
+  & [data-title] {
+    font-weight: 700;
+  }
+
+  & [data-icon] {
+    --primary: currentColor;
+    --destructive: currentColor;
+    --success: currentColor;
+    --warning: currentColor;
+
+    margin-top: 0;
+  }
+
+  & :is([data-button], [data-cancel]) {
+    height: auto;
+    margin-block: -2px;
+    padding: 2px 8px;
+    border: 2px solid var(--tt-flash-ink);
+    border-radius: 0;
+    background: var(--tt-flash-ink);
+    color: var(--tt-flash);
+    font-size: var(--control-text);
+    font-weight: 400;
+
+    &:is([data-cancel], :hover) {
+      background: var(--tt-flash);
+      color: var(--tt-flash-ink);
+    }
+  }
+
+  & [data-close-button] {
+    top: 10px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+
+    &:hover {
+      background: var(--tt-flash-ink);
+      color: var(--tt-flash);
+    }
+
+    & svg {
+      width: 10px;
+      height: 10px;
+      background: currentColor;
+      mask: var(--tt-cross) center / 100% 100% no-repeat;
+
+      & * {
+        display: none;
+      }
+    }
+  }
+}
+
+/* Alerts are a frame in the colour of their kind; one about an error is a red block. */
+[data-theme='teletext'] [data-slot='alert'] {
+  border-width: 2px;
+  background: var(--tt-ground);
+
+  &[data-variant='warning'] {
+    border-style: dashed;
+  }
+
+  &[data-variant='destructive'] {
+    border-color: var(--tt-key-1);
+    background: var(--tt-key-1);
+    color: var(--tt-key-ink);
+
+    & > [data-slot='alert-description'] {
+      color: inherit;
+    }
+  }
+}
+
+/* Cards and sets of fields are framed, with a card's title in double height. */
+[data-theme='teletext']
+  :is([data-slot='card'], [data-slot='field-set']:has(> [data-slot='field-legend'])) {
+  border: 2px solid var(--tt-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+[data-theme='teletext'] [data-slot='card-title'] {
+  color: var(--tt-lead);
+  font-family: var(--tt-double);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 2rem;
+  letter-spacing: 0;
+}
+
+[data-theme='teletext'] [data-slot='card-footer'] {
+  border-top: 2px solid var(--tt-line);
+}
+
+[data-theme='teletext'] [data-slot='field-set']:has(> [data-slot='field-legend']) {
+  padding: 8px 14px 14px;
+}
+
+[data-theme='teletext'] [data-slot='field-legend'] {
+  margin-bottom: 4px;
+  padding-inline: 6px;
+  color: var(--tt-loud);
+  font-size: var(--control-text);
+  font-weight: 400;
+  line-height: var(--control-leading);
+}
+
+/* A choice card lights its frame once its control is on. */
+[data-theme='teletext'] [data-slot='field-label']:has(> [data-slot='field']) {
+  border: 2px solid var(--tt-line);
+  border-radius: 0;
+  background: none;
+
+  &:has([data-state='checked']) {
+    border-color: var(--tt-lead);
+    box-shadow: inset 6px 0 0 var(--tt-lead);
+  }
+}
+
+/* The muted ground is the shaded one here, so a framed item keeps to a line. */
+[data-theme='teletext'] [data-slot='item'] {
+  border-width: 2px;
+  border-radius: 0;
+}
+
+/* Tree views: the triangle turns down on an open branch, and the chosen row is filled. */
+[data-theme='teletext'] [data-slot='tree-view'] {
+  gap: 0;
+}
+
+[data-theme='teletext'] [data-slot='tree-view-item'] {
+  height: 26px;
+  border-radius: 0;
+  background: none;
+  color: var(--tt-ink);
+  font-weight: 400;
+  line-height: var(--control-leading);
+  box-shadow: none;
+  transition: none;
+
+  &:hover {
+    --muted-foreground: currentColor;
+
+    background: var(--tt-glow);
+    color: var(--tt-glow-ink);
+  }
+
+  &[data-selected] {
+    --muted-foreground: currentColor;
+
+    background: var(--tt-lead);
+    color: var(--tt-lead-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+
+  &[data-disabled] {
+    background: none;
+    color: var(--tt-off);
+    text-decoration: line-through 2px;
+    opacity: 1;
+  }
+}
+
+[data-theme='teletext'] [data-slot='tree-view-chevron'] {
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  mask: var(--tt-next) center / 6px 10px no-repeat;
+  rotate: none;
+  transition: none;
+
+  & * {
+    display: none;
+  }
+
+  [data-expanded] > * > & {
+    mask: var(--tt-down) center / 10px 6px no-repeat;
+  }
+}
+
+/* The tree's lines are two pixels thick, as every edge of the theme. */
+[data-theme='teletext'] :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline-start: calc(50% - 1px);
+    pointer-events: none;
+  }
+
+  &:is([data-guide='line'], [data-guide='tee'])::before {
+    content: '';
+    inset-block: 0 0;
+    width: 2px;
+    background: var(--muted-foreground);
+  }
+
+  &:is([data-guide='tee'], [data-guide='elbow'])::after {
+    content: '';
+    inset-block: 0 calc(50% - 1px);
+    width: 2.125rem;
+    border-block-end: 2px solid var(--muted-foreground);
+  }
+
+  &[data-guide='elbow']::after {
+    border-inline-start: 2px solid var(--muted-foreground);
+  }
+
+  &:has(+ [data-branch])::after {
+    width: 0.875rem;
+  }
+
+  [data-expanded] > &[data-lines]::before {
+    content: '';
+    inset-block: calc(50% + 9px) 0;
+    width: 2px;
+    background: var(--muted-foreground);
+  }
+}
+
+/* Date pickers: the month's name on the band of a title, the chosen day filled, today in a frame. */
+[data-theme='teletext'] [data-slot='date-picker-icon'] {
+  display: none;
+}
+
+[data-theme='teletext'] [data-slot='date-picker-content'] {
+  width: min-content;
+  min-width: 0;
+  padding: 0;
+  font-size: var(--control-text);
+}
+
+/* Seven columns of one width, whatever the month, so the arrows stay in place under the pointer. */
+[data-theme='teletext'] [data-slot='date-picker-calendar'] {
+  box-sizing: border-box;
+  width: 284px;
+  padding: 0 6px 8px;
+}
+
+[data-theme='teletext'] [data-slot='date-picker-header'] {
+  gap: 0;
+  width: calc(100% + 12px);
+  margin-inline: -6px;
+  background: var(--tt-band);
+  color: var(--tt-band-ink);
+
+  & [data-slot='button'] {
+    flex: none;
+    width: 28px;
+  }
+
+  & :focus-visible {
+    outline-color: currentColor;
+    outline-offset: -4px;
+  }
+}
+
+[data-theme='teletext'] [data-slot='date-picker-heading'] {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-inline: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--control-text);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:not(:disabled):hover {
+    background: none;
+    color: inherit;
+    text-decoration: underline 2px;
+    text-underline-offset: 4px;
+  }
+
+  &:disabled {
+    opacity: 1;
+  }
+}
+
+[data-theme='teletext'] [data-slot='date-picker-grid'] {
+  width: 100%;
+  table-layout: fixed;
+}
+
+[data-theme='teletext'] [data-slot='date-picker-weekday'] {
+  width: auto;
+  color: var(--tt-quiet);
+  font-weight: 400;
+}
+
+[data-theme='teletext'] [data-slot='date-picker-cell'] {
+  padding: 1px;
+}
+
+[data-theme='teletext'] :is([data-slot='date-picker-day'], [data-slot='date-picker-period']) {
+  width: 100%;
+  height: 26px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--tt-ink);
+  font-size: var(--control-text);
+  font-weight: 400;
+  transition: none;
+
+  &:hover {
+    background: var(--tt-glow);
+    color: var(--tt-glow-ink);
+  }
+
+  &[data-outside-view] {
+    color: var(--tt-faint);
+  }
+
+  &[data-today] {
+    border-color: var(--tt-lead);
+  }
+
+  &[data-selected] {
+    border-color: var(--tt-lead);
+    background: var(--tt-lead);
+    color: var(--tt-lead-ink);
+  }
+
+  &:is([data-disabled], [data-unavailable]) {
+    background: none;
+    color: var(--tt-off);
+    text-decoration: line-through 2px;
+    opacity: 1;
+  }
+}
+
+[data-theme='teletext'] [data-slot='date-picker-period'] {
+  width: auto;
+  height: auto;
+}
+
+[data-theme='teletext'] [data-slot='date-picker-footer'] {
+  border-top: 2px solid var(--tt-line);
+}
+
+[data-theme='teletext'] [data-slot='date-picker-today'] {
+  color: var(--tt-lead);
+  font-size: var(--control-text);
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: var(--tt-ink);
+  }
+}
+
+/* The large calendar: its title in double height, and entries as plain blocks. */
+[data-theme='teletext'] [data-slot='calendar'] {
+  border: 2px solid var(--tt-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-theme='teletext'] [data-slot='calendar-toolbar'] {
+  border-bottom: 2px solid var(--tt-line);
+
+  & h2 {
+    color: var(--tt-lead);
+    font-family: var(--tt-double);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 2rem;
+    letter-spacing: 0;
+  }
+}
+
+[data-theme='teletext'] :is([data-slot='calendar-month-view'], [data-slot='calendar-time-grid']) {
+  & button:not([data-slot]),
+  & button:not([data-slot]) > span {
+    border-radius: 0;
+  }
+}
+
+[data-theme='teletext'] [data-slot='calendar-event'] {
+  border-radius: 0;
+  font-weight: 400;
+}
+
+/*
+ * Scroll bars: a plain track with a block in it. Chrome ignores a scroll bar part's state behind
+ * `:is()`, so these rules spell each selector out.
+ */
+[data-theme='teletext']::-webkit-scrollbar,
+[data-theme='teletext'] ::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+[data-theme='teletext']::-webkit-scrollbar-track,
+[data-theme='teletext'] ::-webkit-scrollbar-track {
+  background: var(--tt-shade);
+}
+
+[data-theme='teletext']::-webkit-scrollbar-corner,
+[data-theme='teletext'] ::-webkit-scrollbar-corner {
+  background: var(--tt-shade);
+}
+
+[data-theme='teletext']::-webkit-scrollbar-thumb,
+[data-theme='teletext'] ::-webkit-scrollbar-thumb {
+  border: 2px solid var(--tt-shade);
+  background: var(--tt-edge);
+}
+
+[data-theme='teletext']::-webkit-scrollbar-thumb:hover,
+[data-theme='teletext'] ::-webkit-scrollbar-thumb:hover {
+  background: var(--tt-ink);
+}
+
+[data-theme='teletext']::-webkit-scrollbar-button,
+[data-theme='teletext'] ::-webkit-scrollbar-button {
+  display: none;
+}
+
+/*
+ * Scroll areas and the message scroller scroll with these bars too: the browser's bar comes back in
+ * place of the scroll area's drawn one, which reka hides, and of the message scroller's thin one.
+ */
+[data-theme='teletext'] [data-slot='scroll-area-viewport'] {
+  scrollbar-width: auto;
+
+  &::-webkit-scrollbar {
+    display: block;
+  }
+}
+
+[data-theme='teletext'] :is([data-slot='scroll-area-scrollbar'], [data-slot='scroll-area-corner']) {
+  display: none;
+}
+
+[data-theme='teletext'] [data-slot='message-scroller-viewport'] {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+/* Button groups: neighbours share one edge, and the chosen one is filled. */
+[data-theme='teletext'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
+  --button-group-overlap: 2px;
+  --joined-focus: none;
+}
+
+/* The focus of a joined number field is the frame of every field, around the whole group. */
+[data-theme='teletext']
+  [data-slot='number-field'][data-variant='joined']
+  > [data-slot='button-group']:has(> [data-slot='input']:focus-visible) {
+  outline: 2px solid var(--tt-ink);
+  outline-offset: 2px;
+}
+
+/* Two blocks of the same colour are parted by a line of the ground. */
+[data-theme='teletext']
+  [data-slot='button-group'][data-orientation='horizontal']
+  > :is(
+    [data-variant='default'],
+    [data-variant='secondary'],
+    [data-variant='success'],
+    [data-variant='destructive']
+  ):not(:first-child, :disabled) {
+  border-inline-start-color: var(--tt-ground);
+}
+
+[data-theme='teletext'] [data-slot='button-group-text'] {
+  border: 2px solid var(--tt-edge);
+  border-radius: 0;
+  background: none;
+  color: var(--tt-quiet);
+  font-weight: 400;
+  box-shadow: none;
+}
+
+[data-theme='teletext']
+  [data-slot='toggle-group']
+  > [data-slot='toggle-group-item'][data-variant][data-state='on'] {
+  --muted-foreground: currentColor;
+  --tt-face: var(--tt-lead);
+  --tt-label: var(--tt-lead-ink);
+  --tt-frame: var(--tt-lead);
+
+  &:disabled {
+    --tt-face: var(--tt-off);
+    --tt-label: var(--tt-ground);
+    --tt-frame: var(--tt-off);
+  }
+}
+
+/* Keys are a frame around their name. */
+[data-theme='teletext'] [data-slot='kbd'] {
+  height: 20px;
+  min-width: 20px;
+  padding: 0 4px;
+  border: 2px solid currentColor;
+  border-radius: 0;
+  background: none;
+  color: var(--tt-quiet);
+  font-family: var(--font-family-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  box-shadow: none;
+
+  :is(
+      :disabled,
+      [data-highlighted],
+      [data-slot='button'],
+      [data-slot='tooltip-content'],
+      [data-slot='input-group']
+    )
+    & {
+    color: inherit;
+  }
+}
+
+/* Tables: cyan headings over a line, with every other row shaded where they are striped. */
+[data-theme='teletext'] [data-slot='table-head'] {
+  color: var(--tt-quiet);
+  font-weight: 400;
+}
+
+[data-theme='teletext'] [data-slot='table-header'] [data-slot='table-row'] {
+  border-bottom: 2px solid var(--tt-line);
+}
+
+[data-theme='teletext'] [data-slot='table-row'] {
+  transition: none;
+}
+
+[data-theme='teletext'] [data-slot='table-body'] > [data-slot='table-row'] {
+  border-bottom: 2px solid var(--tt-shade);
+
+  &:not([data-state='selected']):hover {
+    --muted-foreground: currentColor;
+
+    background: var(--tt-glow);
+    color: var(--tt-glow-ink);
+  }
+
+  &[data-state='selected'] {
+    background: var(--tt-shade);
+
+    & > :first-child {
+      box-shadow: inset 6px 0 0 var(--tt-lead);
+    }
+  }
+}
+
+[data-theme='teletext']
+  [data-striped]
+  > [data-slot='table-body']
+  > [data-slot='table-row']:nth-child(even):not(:hover) {
+  background: var(--tt-shade);
+}
+
+[data-theme='teletext'] [data-slot='table-footer'] {
+  border-top: 2px solid var(--tt-line);
+  background: none;
+}
+
+[data-theme='teletext'] [data-slot='data-table-toggle-icon'] {
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  mask: var(--tt-next) center / 6px 10px no-repeat;
+
+  & * {
+    display: none;
+  }
+
+  [aria-expanded='true'] > & {
+    mask: var(--tt-down) center / 10px 6px no-repeat;
+  }
+}
+
+/* A stepper's marks are square, and the way still to go is dotted. */
+[data-theme='teletext'] [data-slot='stepper-indicator'] {
+  border-radius: 0;
+}
+
+[data-theme='teletext'] [data-slot='stepper-separator']:not([data-state='completed']) {
+  background: repeating-linear-gradient(90deg, var(--tt-quiet) 0 2px, transparent 0 8px);
+
+  &[data-orientation='vertical'] {
+    background: repeating-linear-gradient(var(--tt-quiet) 0 2px, transparent 0 8px);
+  }
+}
+
+[data-theme='teletext'] [data-slot='stepper-trigger']:focus-visible {
+  box-shadow: none;
+}
+
+[data-theme='teletext']
+  [data-slot='stepper-item'][data-state]
+  [data-slot='stepper-trigger']:focus-visible
+  [data-slot='stepper-indicator'] {
+  outline: 2px solid var(--tt-ink);
+  outline-offset: 2px;
+}
+
+/* Sidebars are the index of the service: magenta headings and the current page filled. */
+[data-theme='teletext'],
+[data-theme='teletext'] :is(.dark, .paper) {
+  --sidebar: var(--tt-ground);
+  --sidebar-foreground: var(--tt-ink);
+  --sidebar-accent: var(--tt-glow);
+  --sidebar-accent-foreground: var(--tt-glow-ink);
+  --sidebar-active: var(--tt-lead);
+  --sidebar-active-foreground: var(--tt-lead-ink);
+  --sidebar-border: var(--tt-line);
+}
+
+[data-theme='teletext'] [data-slot='sidebar-container']:is([data-side='left'], [data-side='right']) {
+  border-width: 0;
+
+  [data-variant='sidebar'] > &[data-side='left'] {
+    border-right-width: 2px;
+  }
+
+  [data-variant='sidebar'] > &[data-side='right'] {
+    border-left-width: 2px;
+  }
+}
+
+[data-theme='teletext'] [data-sidebar='group-label'] {
+  border-radius: 0;
+  color: var(--tt-loud);
+  font-size: var(--control-text);
+  font-weight: 400;
+}
+
+[data-theme='teletext'] [data-sidebar='menu'] {
+  --control-size: var(--control-size-sm);
+}
+
+[data-theme='teletext'] :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  border-radius: 0;
+  font-weight: 400;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+
+  /* A row in use has one colour for its text and its count. */
+  &:is(:hover, [data-active]) {
+    --muted-foreground: currentColor;
+  }
+}
+
+[data-theme='teletext'] [data-sidebar='menu-sub'] {
+  border-inline-start: 2px solid var(--tt-line);
+}
+
+[data-theme='teletext'] [data-sidebar='sidebar'] [data-sidebar='separator'] {
+  display: none;
+}
+
+[data-theme='teletext'] [data-sidebar='footer'] {
+  border-top: 2px solid var(--tt-line);
+}
+
+/* A skeleton is a block of separated graphics, and still. */
+[data-theme='teletext'] [data-slot='skeleton'] {
+  border-radius: 0;
+  background: var(--tt-shade);
+  mask: conic-gradient(from 90deg at 2px 2px, var(--nf-black) 25%, transparent 0) 0 0 / 10px 8px;
+  animation: none;
+}
