@@ -9,8 +9,8 @@ import type { Theme } from './theme';
 export const themes: readonly Theme[] = [
   { value: 'north-foundry', name: 'North Foundry' },
   {
-    value: 'nova',
-    name: 'Nova',
+    value: 'new-york',
+    name: 'New York',
     accents: [
       { value: 'neutral', name: 'Neutral' },
       { value: 'stone', name: 'Stone' },
@@ -20,7 +20,7 @@ export const themes: readonly Theme[] = [
       { value: 'mist', name: 'Mist' },
       { value: 'taupe', name: 'Taupe' },
     ],
-    load: () => import('@north-foundry/web-ui/themes/nova.css'),
+    load: () => import('@north-foundry/web-ui/themes/new-york.css'),
   },
   {
     value: 'system',

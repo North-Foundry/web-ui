@@ -1,0 +1,320 @@
+/*
+ * New York theme chrome: what the components' own utilities leave out. They come from shadcn's New
+ * York style already, so this file only gives back its larger corners, its shadows, its round badges
+ * and the few parts that the library draws in its own way.
+ *
+ * Colours, measurements and shapes follow the New York style of shadcn/ui by shadcn and of
+ * shadcn-vue, its Vue port by unovue (both MIT, https://ui.shadcn.com, https://www.shadcn-vue.com).
+ * See `THIRD_PARTY_NOTICES.md`.
+ *
+ * Applies only inside `[data-theme='new-york']` and finds components by their `data-slot` (and, for
+ * buttons and badges, `data-variant`). It reads the chrome tokens of `new-york.css`, so it follows the
+ * scheme it is placed in, and never the accent. The rules are deliberately outside any cascade layer:
+ * they must win over the components' Tailwind utilities.
+ */
+
+/* Success and destructive are filled, with white on them; on the dark scheme the fill is deeper. */
+[data-theme='new-york']
+  :is(
+    [data-slot='button'],
+    [data-slot='badge'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  ) {
+  &[data-variant='destructive'] {
+    background-color: var(--danger-face);
+    color: var(--nf-white);
+  }
+
+  &[data-variant='success'] {
+    background-color: var(--success-face);
+    color: var(--nf-white);
+  }
+
+  &:not(span, div)[data-variant='destructive']:hover {
+    background-color: var(--danger-face-hover);
+  }
+
+  &:not(span, div)[data-variant='success']:hover {
+    background-color: var(--success-face-hover);
+  }
+}
+
+[data-theme='new-york'] [data-slot='button']:is([data-size='xs'], [data-size='icon-xs']) {
+  border-radius: var(--nf-radius-new-york-md);
+}
+
+/* Badges are pills. */
+[data-theme='new-york'] [data-slot='badge'] {
+  border-radius: 9999px;
+}
+
+/* Small parts set inside a field, a menu or a heading take the corner that sits in theirs. */
+[data-theme='new-york']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'],
+    [data-slot='context-menu-item'],
+    [data-slot='context-menu-sub-trigger'],
+    [data-slot='context-menu-checkbox-item'],
+    [data-slot='context-menu-radio-item'],
+    [data-slot='menubar-trigger'],
+    [data-slot='menubar-item'],
+    [data-slot='menubar-sub-trigger'],
+    [data-slot='menubar-checkbox-item'],
+    [data-slot='menubar-radio-item'],
+    [data-slot='select-item'],
+    [data-slot='combobox-item'],
+    [data-slot='input-group'] [data-slot='button']:is([data-size='xs'], [data-size='icon-xs']),
+    [data-slot='number-field-increment'],
+    [data-slot='number-field-decrement'],
+    [data-slot='data-table-sort'],
+    [data-slot='breadcrumb-link'],
+    [data-slot='toaster'] [data-close-button]
+  ) {
+  border-radius: var(--nf-radius-new-york-sm);
+}
+
+/* The switch is a little smaller, and its thumb fills it. */
+[data-theme='new-york'] [data-slot='switch'] {
+  width: 2rem;
+  height: 1.15rem;
+  border-width: 1px;
+}
+
+[data-theme='new-york'] [data-slot='switch-thumb'] {
+  box-shadow: none;
+
+  &[data-state='unchecked'] {
+    background-color: var(--switch-thumb-off);
+  }
+
+  &[data-state='checked'] {
+    translate: calc(100% - 2px) 0;
+  }
+
+  &[data-state='checked']:dir(rtl) {
+    translate: calc(2px - 100%) 0;
+  }
+}
+
+/* Sliders: a white knob on a quiet rail, on either ground. */
+[data-theme='new-york'] [data-slot='slider-track'] {
+  background-color: var(--muted);
+}
+
+[data-theme='new-york'] [data-slot='slider-thumb'] {
+  background-color: var(--nf-white);
+}
+
+/* Tabs: the tray holds its tabs three pixels in, so its corner is a step larger than theirs. */
+[data-theme='new-york'] [data-slot='tabs-list']:not([data-variant='border'], [data-variant='lift']) {
+  border-radius: var(--nf-radius-new-york-lg);
+
+  & [data-slot='tabs-trigger']:not([data-state='active'], :hover) {
+    color: color-mix(in oklab, var(--foreground) 65%, transparent);
+  }
+}
+
+[data-theme='new-york'] [data-slot='tabs-list'][data-variant='lift'] [data-slot='tabs-trigger'] {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+[data-theme='new-york'] [data-slot='tabs-content'][data-variant='lift'] {
+  border-radius: var(--nf-radius-new-york-lg);
+}
+
+[data-theme='new-york']
+  [data-slot='tabs-list'][data-variant='border']
+  [data-slot='tabs-trigger'][data-state='active'] {
+  border-bottom-color: var(--foreground);
+}
+
+/* A pressed toggle rests on the accent. */
+[data-theme='new-york'] [data-slot='toggle-group-item'][data-variant][data-state='on'] {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* Text in a group is a muted block beside its controls. */
+[data-theme='new-york'] [data-slot='button-group-text'] {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
+/* Accordions: roomy rows, underlined under the pointer. */
+[data-theme='new-york'] [data-slot='accordion-trigger'] {
+  padding-block: 1rem;
+  border-radius: var(--nf-radius-new-york-md);
+}
+
+/* Menus cast the medium shadow, and those they open the large one. */
+[data-theme='new-york']
+  :is(
+    [data-slot='context-menu-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='menubar-content']
+  ) {
+  border-color: var(--border);
+  box-shadow: var(--nf-shadow-new-york-md);
+}
+
+[data-theme='new-york']
+  :is(
+    [data-slot='context-menu-sub-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='menubar-sub-content']
+  ) {
+  border-color: var(--border);
+  box-shadow: var(--nf-shadow-new-york-lg);
+}
+
+/* Cards are roomy, with the largest corner and a faint shadow. */
+[data-theme='new-york'] [data-slot='card'] {
+  --card-space: 1.5rem;
+
+  gap: 1.5rem;
+  border-radius: var(--nf-radius-new-york-xl);
+  box-shadow: var(--nf-shadow-new-york-sm);
+
+  &[data-size='sm'] {
+    --card-space: 1rem;
+
+    gap: 1rem;
+  }
+
+  &[data-size='lg'] {
+    --card-space: 2rem;
+  }
+}
+
+[data-theme='new-york'] [data-slot='card-title'] {
+  font-weight: var(--nf-weight-semibold);
+}
+
+[data-theme='new-york'] [data-slot='alert'] {
+  border-radius: var(--nf-radius-new-york-lg);
+}
+
+/* Dialogs stand over a half-dark page. */
+[data-theme='new-york'] :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+  border-radius: var(--nf-radius-new-york-lg);
+  box-shadow: var(--nf-shadow-new-york-lg);
+}
+
+[data-theme='new-york'] [data-slot='dialog-close-button'] {
+  border-radius: var(--nf-radius-new-york-xs);
+}
+
+[data-theme='new-york'] [data-slot='menubar'] {
+  border-color: var(--border);
+  box-shadow: var(--nf-shadow-new-york-sm);
+}
+
+/* Keys are flat. */
+[data-theme='new-york'] [data-slot='kbd'] {
+  border: 0;
+  border-radius: var(--nf-radius-new-york-sm);
+}
+
+/* Tables: a line under every row, a taller heading and quiet hover and selection. */
+[data-theme='new-york'] [data-slot='table-header'] > tr:last-child > * {
+  border-block-end-color: var(--border);
+}
+
+[data-theme='new-york']
+  :is([data-slot='table-head'], [data-slot='table-cell'], [data-slot='table-row-header']) {
+  padding-inline: 0.5rem;
+}
+
+[data-theme='new-york'] [data-slot='table-head'] {
+  height: 2.5rem;
+}
+
+[data-theme='new-york'] [data-slot='table-body'] > tr:not(:last-child) > * {
+  border-block-end: 1px solid var(--border);
+}
+
+[data-theme='new-york'] [data-slot='table-footer'] {
+  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+
+  & > tr:first-child > * {
+    border-block-start-color: var(--border);
+  }
+}
+
+/* Lines of every kind are the border's grey. */
+[data-theme='new-york'] :is([data-slot='separator'], [data-slot='field-separator-line']) {
+  background-color: var(--border);
+}
+
+/* The sidebar is half a step away from the page, so its current row shows, and focus is its own ring. */
+[data-theme='new-york'],
+[data-theme='new-york'].dark,
+[data-theme='new-york'] .dark {
+  --sidebar: var(--new-york-900);
+}
+
+[data-theme='new-york'].paper,
+[data-theme='new-york'] .paper {
+  --sidebar: var(--new-york-50);
+}
+
+[data-theme='new-york']
+  [data-sidebar='sidebar']
+  :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--sidebar-ring);
+}
+
+/*
+ * Trees: a thin line drops from an open branch and turns in to each of its children. The pieces
+ * bridge the gaps between rows and columns, and stop just short of the chevron or the content.
+ */
+[data-theme='new-york'] :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+  --tree-line: var(--rule-strong);
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline-start: calc(50% - 0.5px);
+    pointer-events: none;
+  }
+}
+
+/* An ancestor's line runs through the row, as does the row's own while siblings follow. */
+[data-theme='new-york'] [data-slot='tree-view-guide']:is([data-guide='line'], [data-guide='tee'])::before {
+  content: '';
+  inset-block: 0 -1px;
+  width: 1px;
+  background: var(--tree-line);
+}
+
+/* The turn towards the row: past the empty toggle column on a leaf, up to the chevron on a branch. */
+[data-theme='new-york'] [data-slot='tree-view-guide']:is([data-guide='tee'], [data-guide='elbow'])::after {
+  content: '';
+  inset-block: 0 50%;
+  width: 2.125rem;
+  border-block-end: 1px solid var(--tree-line);
+}
+
+[data-theme='new-york'] [data-slot='tree-view-guide'][data-guide='elbow']::after {
+  border-inline-start: 1px solid var(--tree-line);
+  border-end-start-radius: var(--radius);
+}
+
+[data-theme='new-york'] [data-slot='tree-view-guide']:has(+ [data-branch])::after {
+  width: 0.875rem;
+}
+
+/* An open branch starts the line under its chevron. */
+[data-theme='new-york'] [data-expanded] > [data-slot='tree-view-toggle'][data-lines]::before {
+  content: '';
+  inset-block: calc(50% + 0.5rem) -1px;
+  width: 1px;
+  background: var(--tree-line);
+}

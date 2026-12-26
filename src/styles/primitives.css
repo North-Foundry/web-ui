@@ -282,8 +282,5 @@
   /* 98 menus and windows cast no shadow: their bevel alone lifts them. */
   --nf-shadow-float-none: 0 0 0 transparent;
 
-  /* Aero glass, after 7.css: what lies behind it, slightly blurred. */
-  --nf-backdrop-glass: blur(4px);
-
   --nf-ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

@@ -36,6 +36,9 @@
  */
 [data-theme='windows-vista'],
 [data-theme='windows-7'] {
+  /* Aero glass, after 7.css: what lies behind it, slightly blurred. */
+  --nf-backdrop-glass: blur(4px);
+
   /* Graphite: a neutral between the shared steps. */
   --nf-graphite-150: #ccd3db;
 

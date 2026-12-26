@@ -59,17 +59,17 @@
   --nf-pewter-500: #a0a58c;
   --nf-lagoon-500: #3dbba5;
 
-  /* Nova's greys: the default accent's ground and ink, and the middle step of each accent. */
-  --nf-nova-neutral-950: #0a0a0a;
-  --nf-nova-neutral-900: #171717;
-  --nf-nova-neutral-500: #737373;
-  --nf-nova-neutral-200: #e5e5e5;
-  --nf-nova-stone-500: #79716b;
-  --nf-nova-zinc-500: #71717b;
-  --nf-nova-mauve-500: #79697b;
-  --nf-nova-olive-500: #7c7c67;
-  --nf-nova-mist-500: #67787c;
-  --nf-nova-taupe-500: #7c6d67;
+  /* New York's greys: the default accent's ground and ink, and the middle step of each accent. */
+  --nf-new-york-neutral-950: #0a0a0a;
+  --nf-new-york-neutral-900: #171717;
+  --nf-new-york-neutral-500: #737373;
+  --nf-new-york-neutral-200: #e5e5e5;
+  --nf-new-york-stone-500: #79716b;
+  --nf-new-york-zinc-500: #71717b;
+  --nf-new-york-mauve-500: #79697b;
+  --nf-new-york-olive-500: #7c7c67;
+  --nf-new-york-mist-500: #67787c;
+  --nf-new-york-taupe-500: #7c6d67;
 }
 
 [data-theme-sample='north-foundry'] {
@@ -77,9 +77,9 @@
   --sample-ink: light-dark(var(--nf-blue-750), var(--nf-blue-350));
 }
 
-[data-theme-sample='nova'] {
-  --sample-ground: light-dark(var(--nf-white), var(--nf-nova-neutral-950));
-  --sample-ink: light-dark(var(--nf-nova-neutral-900), var(--nf-nova-neutral-200));
+[data-theme-sample='new-york'] {
+  --sample-ground: light-dark(var(--nf-white), var(--nf-new-york-neutral-950));
+  --sample-ink: light-dark(var(--nf-new-york-neutral-900), var(--nf-new-york-neutral-200));
 }
 
 [data-theme-sample='windows-98'] {
@@ -162,32 +162,32 @@
   --sample-ink: var(--nf-scarlet-500);
 }
 
-[data-theme-sample='nova'][data-accent-sample='neutral'] {
-  --sample-accent: var(--nf-nova-neutral-500);
+[data-theme-sample='new-york'][data-accent-sample='neutral'] {
+  --sample-accent: var(--nf-new-york-neutral-500);
 }
 
-[data-theme-sample='nova'][data-accent-sample='stone'] {
-  --sample-accent: var(--nf-nova-stone-500);
+[data-theme-sample='new-york'][data-accent-sample='stone'] {
+  --sample-accent: var(--nf-new-york-stone-500);
 }
 
-[data-theme-sample='nova'][data-accent-sample='zinc'] {
-  --sample-accent: var(--nf-nova-zinc-500);
+[data-theme-sample='new-york'][data-accent-sample='zinc'] {
+  --sample-accent: var(--nf-new-york-zinc-500);
 }
 
-[data-theme-sample='nova'][data-accent-sample='mauve'] {
-  --sample-accent: var(--nf-nova-mauve-500);
+[data-theme-sample='new-york'][data-accent-sample='mauve'] {
+  --sample-accent: var(--nf-new-york-mauve-500);
 }
 
-[data-theme-sample='nova'][data-accent-sample='olive'] {
-  --sample-accent: var(--nf-nova-olive-500);
+[data-theme-sample='new-york'][data-accent-sample='olive'] {
+  --sample-accent: var(--nf-new-york-olive-500);
 }
 
-[data-theme-sample='nova'][data-accent-sample='mist'] {
-  --sample-accent: var(--nf-nova-mist-500);
+[data-theme-sample='new-york'][data-accent-sample='mist'] {
+  --sample-accent: var(--nf-new-york-mist-500);
 }
 
-[data-theme-sample='nova'][data-accent-sample='taupe'] {
-  --sample-accent: var(--nf-nova-taupe-500);
+[data-theme-sample='new-york'][data-accent-sample='taupe'] {
+  --sample-accent: var(--nf-new-york-taupe-500);
 }
 
 [data-theme-sample='pocket-89'][data-accent-sample='green'] {

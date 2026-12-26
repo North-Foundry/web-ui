@@ -100,8 +100,8 @@ test('the focus of a joined number field goes around the whole group in every th
   const themes = `${root}src/styles/themes/`;
   const chromes = readdirSync(themes).filter((file) => /(?<!north-foundry)-chrome\.css$/.test(file));
   for (const file of chromes) {
-    // Windows 7 is drawn by the Vista chrome, and Nova keeps the look of the default theme's input.
-    if (file === 'windows-7-chrome.css' || file === 'nova-chrome.css') {
+    // Windows 7 is drawn by the Vista chrome, and New York keeps the look of the default theme's input.
+    if (file === 'windows-7-chrome.css' || file === 'new-york-chrome.css') {
       continue;
     }
     assert.match(readFileSync(themes + file, 'utf8'), /--joined-focus:/, file);

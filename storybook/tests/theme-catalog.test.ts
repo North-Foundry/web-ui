@@ -80,8 +80,8 @@ test('the catalog lists every theme, the default first and the only one without 
 
 test('an unknown theme or accent gives the default', () => {
   assert.equal(themeFor('carbon').value, 'north-foundry');
-  assert.equal(accentFor(themeFor('nova'), 'carbon')?.value, 'neutral');
-  assert.equal(accentFor(themeFor('nova'), 'mist')?.value, 'mist');
+  assert.equal(accentFor(themeFor('new-york'), 'carbon')?.value, 'neutral');
+  assert.equal(accentFor(themeFor('new-york'), 'mist')?.value, 'mist');
   assert.equal(accentFor(themeFor('kitt'), 'mist'), undefined);
 });
 

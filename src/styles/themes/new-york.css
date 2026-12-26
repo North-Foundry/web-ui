@@ -1,0 +1,453 @@
+/*
+ * New York theme — shadcn/ui's best known style: quiet greys, near-black or near-white actions,
+ * eight-pixel corners, roomy controls and faint shadows. Colour is kept for errors.
+ *
+ * Colours, measurements and shapes follow the New York style of shadcn/ui by shadcn and of
+ * shadcn-vue, its Vue port by unovue (both MIT, https://ui.shadcn.com, https://www.shadcn-vue.com),
+ * and the grey families of Tailwind CSS by Tailwind Labs (MIT). See `THIRD_PARTY_NOTICES.md`.
+ *
+ * Active under `[data-theme='new-york']`, usually on `<html>`. Its accents are shadcn's base
+ * colours: they share every shape and differ only in the tint of their greys. `data-accent`, on the
+ * same element, picks one:
+ *
+ * - `neutral`, the default: pure grey;
+ * - `stone`: a warm, sandy grey;
+ * - `zinc`: a cool, faintly blue grey;
+ * - `mauve`: a purple grey;
+ * - `olive`: a green-yellow grey;
+ * - `mist`: a pale blue-green grey;
+ * - `taupe`: a brown grey.
+ *
+ * Neutral is the theme's own block, so it also applies without the attribute or with an accent the
+ * theme does not have. An accent sets one ramp, `--new-york-50` to `--new-york-950`; both schemes write the
+ * contract of `north-foundry.css` in it.
+ *
+ * Every selector carries the theme's attribute, and the blocks match `.dark` and `.paper` elements
+ * too, so each one outranks its North Foundry counterpart and the scheme classes nest as they do
+ * there. Its tokens only refer to primitives.
+ */
+
+/*
+ * The primitives that only this theme reads. Those it shares with others are in `primitives.css`.
+ * The steps its sample in a theme menu shows are in `theme-samples.css`.
+ */
+[data-theme='new-york'] {
+  /*
+   * Tailwind CSS's grey families, which shadcn-vue offers as base colours, one per accent. They are
+   * whole ramps, kept to Tailwind's values even where another family has a step close by. Neutral:
+   * pure grey.
+   */
+  --nf-new-york-neutral-800: #262626;
+  --nf-new-york-neutral-700: #404040;
+  --nf-new-york-neutral-600: #525252;
+  --nf-new-york-neutral-400: #a1a1a1;
+  --nf-new-york-neutral-300: #d4d4d4;
+  --nf-new-york-neutral-100: #f5f5f5;
+  --nf-new-york-neutral-50: #fafafa;
+
+  /* Stone: a warm, sandy grey. */
+  --nf-new-york-stone-950: #0c0a09;
+  --nf-new-york-stone-900: #1c1917;
+  --nf-new-york-stone-800: #292524;
+  --nf-new-york-stone-700: #44403b;
+  --nf-new-york-stone-600: #57534d;
+  --nf-new-york-stone-400: #a6a09b;
+  --nf-new-york-stone-300: #d6d3d1;
+  --nf-new-york-stone-200: #e7e5e4;
+  --nf-new-york-stone-100: #f5f5f4;
+  --nf-new-york-stone-50: #fafaf9;
+
+  /* Zinc: a cool, faintly blue grey. */
+  --nf-new-york-zinc-950: #09090b;
+  --nf-new-york-zinc-900: #18181b;
+  --nf-new-york-zinc-800: #27272a;
+  --nf-new-york-zinc-700: #3f3f46;
+  --nf-new-york-zinc-600: #52525c;
+  --nf-new-york-zinc-400: #9f9fa9;
+  --nf-new-york-zinc-300: #d4d4d8;
+  --nf-new-york-zinc-200: #e4e4e7;
+  --nf-new-york-zinc-100: #f4f4f5;
+  --nf-new-york-zinc-50: #fafafa;
+
+  /* Mauve: a purple grey. */
+  --nf-new-york-mauve-950: #0c090c;
+  --nf-new-york-mauve-900: #1d161e;
+  --nf-new-york-mauve-800: #2a212c;
+  --nf-new-york-mauve-700: #463947;
+  --nf-new-york-mauve-600: #594c5b;
+  --nf-new-york-mauve-400: #a89ea9;
+  --nf-new-york-mauve-300: #d7d0d7;
+  --nf-new-york-mauve-200: #e7e4e7;
+  --nf-new-york-mauve-100: #f3f1f3;
+  --nf-new-york-mauve-50: #fafafa;
+
+  /* Olive: a green-yellow grey. */
+  --nf-new-york-olive-950: #0c0c09;
+  --nf-new-york-olive-900: #1d1d16;
+  --nf-new-york-olive-800: #2b2b22;
+  --nf-new-york-olive-700: #474739;
+  --nf-new-york-olive-600: #5b5b4b;
+  --nf-new-york-olive-400: #abab9c;
+  --nf-new-york-olive-300: #d8d8d0;
+  --nf-new-york-olive-200: #e8e8e3;
+  --nf-new-york-olive-100: #f4f4f0;
+  --nf-new-york-olive-50: #fbfbf9;
+
+  /* Mist: a pale blue-green grey. */
+  --nf-new-york-mist-950: #090b0c;
+  --nf-new-york-mist-900: #161b1d;
+  --nf-new-york-mist-800: #22292b;
+  --nf-new-york-mist-700: #394447;
+  --nf-new-york-mist-600: #4b585b;
+  --nf-new-york-mist-400: #9ca8ab;
+  --nf-new-york-mist-300: #d0d6d8;
+  --nf-new-york-mist-200: #e3e7e8;
+  --nf-new-york-mist-100: #f1f3f3;
+  --nf-new-york-mist-50: #f9fbfb;
+
+  /* Taupe: a brown grey. */
+  --nf-new-york-taupe-950: #0c0a09;
+  --nf-new-york-taupe-900: #1d1816;
+  --nf-new-york-taupe-800: #2b2422;
+  --nf-new-york-taupe-700: #473c39;
+  --nf-new-york-taupe-600: #5b4f4b;
+  --nf-new-york-taupe-400: #aba09c;
+  --nf-new-york-taupe-300: #d8d2d0;
+  --nf-new-york-taupe-200: #e8e4e3;
+  --nf-new-york-taupe-100: #f3f1f1;
+  --nf-new-york-taupe-50: #fbfaf9;
+
+  /* Red: errors, 600 on paper and 400 on the dark scheme. */
+  --nf-new-york-red-600: #e7000b;
+  --nf-new-york-red-400: #ff6467;
+
+  /* Green and Amber: success and warnings, 700 on paper and 400 on the dark scheme. */
+  --nf-new-york-green-700: #008236;
+  --nf-new-york-green-400: #05df72;
+  --nf-new-york-amber-700: #bb4d00;
+  --nf-new-york-amber-400: #ffb900;
+
+  /* Type: Geist and Geist Mono by Vercel, bundled. */
+  --nf-font-geist: Geist, ui-sans-serif, system-ui, sans-serif;
+  --nf-font-geist-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+
+  /* Radii, after shadcn/ui: eight pixels for controls and menus, and the steps around it. */
+  --nf-radius-new-york-xs: 0.125rem;
+  --nf-radius-new-york-sm: 0.375rem;
+  --nf-radius-new-york-md: 0.5rem;
+  --nf-radius-new-york-lg: 0.625rem;
+  --nf-radius-new-york-xl: 0.875rem;
+
+  /* Shadows: Tailwind's small one for cards, medium for menus and large for dialogs. */
+  --nf-shadow-new-york-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --nf-shadow-new-york-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --nf-shadow-new-york-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* Shared by every scheme; the ramp is the default accent's, neutral. */
+[data-theme='new-york'] {
+  --new-york-50: var(--nf-new-york-neutral-50);
+  --new-york-100: var(--nf-new-york-neutral-100);
+  --new-york-200: var(--nf-new-york-neutral-200);
+  --new-york-300: var(--nf-new-york-neutral-300);
+  --new-york-400: var(--nf-new-york-neutral-400);
+  --new-york-500: var(--nf-new-york-neutral-500);
+  --new-york-600: var(--nf-new-york-neutral-600);
+  --new-york-700: var(--nf-new-york-neutral-700);
+  --new-york-800: var(--nf-new-york-neutral-800);
+  --new-york-900: var(--nf-new-york-neutral-900);
+  --new-york-950: var(--nf-new-york-neutral-950);
+
+  --radius: var(--nf-radius-new-york-md);
+
+  /* Control scale: the default one, which is shadcn's 24, 32, 36 and 40 pixels. */
+  --control-size-xs: var(--nf-control-xs);
+  --control-size-sm: var(--nf-control-sm);
+  --control-size: var(--nf-control-md);
+  --control-size-lg: var(--nf-control-lg);
+  --control-text: var(--nf-text-control);
+  --control-leading: var(--nf-leading-control);
+  --control-text-touch: var(--nf-text-control-touch);
+  --control-leading-touch: var(--nf-leading-control-touch);
+
+  --font-family-sans: var(--nf-font-geist);
+  --font-family-mono: var(--nf-font-geist-mono);
+  --font-family-serif: var(--nf-font-serif);
+  --font-family-hand: var(--nf-font-hand);
+
+  /* Code: a dark well on either ground, with North Foundry's cool syntax colours. */
+  --code-background: var(--new-york-950);
+  --code-foreground: var(--new-york-100);
+  --code-border: var(--new-york-800);
+  --code-comment: var(--new-york-400);
+  --code-keyword: var(--nf-blue-400);
+  --code-string: var(--nf-cyan-300);
+  --code-constant: var(--nf-blue-300);
+  --code-function: var(--new-york-50);
+  --code-parameter: var(--new-york-200);
+  --code-punctuation: var(--new-york-300);
+}
+
+/* The other accents. */
+[data-theme='new-york'][data-accent='stone'] {
+  --new-york-50: var(--nf-new-york-stone-50);
+  --new-york-100: var(--nf-new-york-stone-100);
+  --new-york-200: var(--nf-new-york-stone-200);
+  --new-york-300: var(--nf-new-york-stone-300);
+  --new-york-400: var(--nf-new-york-stone-400);
+  --new-york-500: var(--nf-new-york-stone-500);
+  --new-york-600: var(--nf-new-york-stone-600);
+  --new-york-700: var(--nf-new-york-stone-700);
+  --new-york-800: var(--nf-new-york-stone-800);
+  --new-york-900: var(--nf-new-york-stone-900);
+  --new-york-950: var(--nf-new-york-stone-950);
+}
+
+[data-theme='new-york'][data-accent='zinc'] {
+  --new-york-50: var(--nf-new-york-zinc-50);
+  --new-york-100: var(--nf-new-york-zinc-100);
+  --new-york-200: var(--nf-new-york-zinc-200);
+  --new-york-300: var(--nf-new-york-zinc-300);
+  --new-york-400: var(--nf-new-york-zinc-400);
+  --new-york-500: var(--nf-new-york-zinc-500);
+  --new-york-600: var(--nf-new-york-zinc-600);
+  --new-york-700: var(--nf-new-york-zinc-700);
+  --new-york-800: var(--nf-new-york-zinc-800);
+  --new-york-900: var(--nf-new-york-zinc-900);
+  --new-york-950: var(--nf-new-york-zinc-950);
+}
+
+[data-theme='new-york'][data-accent='mauve'] {
+  --new-york-50: var(--nf-new-york-mauve-50);
+  --new-york-100: var(--nf-new-york-mauve-100);
+  --new-york-200: var(--nf-new-york-mauve-200);
+  --new-york-300: var(--nf-new-york-mauve-300);
+  --new-york-400: var(--nf-new-york-mauve-400);
+  --new-york-500: var(--nf-new-york-mauve-500);
+  --new-york-600: var(--nf-new-york-mauve-600);
+  --new-york-700: var(--nf-new-york-mauve-700);
+  --new-york-800: var(--nf-new-york-mauve-800);
+  --new-york-900: var(--nf-new-york-mauve-900);
+  --new-york-950: var(--nf-new-york-mauve-950);
+}
+
+[data-theme='new-york'][data-accent='olive'] {
+  --new-york-50: var(--nf-new-york-olive-50);
+  --new-york-100: var(--nf-new-york-olive-100);
+  --new-york-200: var(--nf-new-york-olive-200);
+  --new-york-300: var(--nf-new-york-olive-300);
+  --new-york-400: var(--nf-new-york-olive-400);
+  --new-york-500: var(--nf-new-york-olive-500);
+  --new-york-600: var(--nf-new-york-olive-600);
+  --new-york-700: var(--nf-new-york-olive-700);
+  --new-york-800: var(--nf-new-york-olive-800);
+  --new-york-900: var(--nf-new-york-olive-900);
+  --new-york-950: var(--nf-new-york-olive-950);
+}
+
+[data-theme='new-york'][data-accent='mist'] {
+  --new-york-50: var(--nf-new-york-mist-50);
+  --new-york-100: var(--nf-new-york-mist-100);
+  --new-york-200: var(--nf-new-york-mist-200);
+  --new-york-300: var(--nf-new-york-mist-300);
+  --new-york-400: var(--nf-new-york-mist-400);
+  --new-york-500: var(--nf-new-york-mist-500);
+  --new-york-600: var(--nf-new-york-mist-600);
+  --new-york-700: var(--nf-new-york-mist-700);
+  --new-york-800: var(--nf-new-york-mist-800);
+  --new-york-900: var(--nf-new-york-mist-900);
+  --new-york-950: var(--nf-new-york-mist-950);
+}
+
+[data-theme='new-york'][data-accent='taupe'] {
+  --new-york-50: var(--nf-new-york-taupe-50);
+  --new-york-100: var(--nf-new-york-taupe-100);
+  --new-york-200: var(--nf-new-york-taupe-200);
+  --new-york-300: var(--nf-new-york-taupe-300);
+  --new-york-400: var(--nf-new-york-taupe-400);
+  --new-york-500: var(--nf-new-york-taupe-500);
+  --new-york-600: var(--nf-new-york-taupe-600);
+  --new-york-700: var(--nf-new-york-taupe-700);
+  --new-york-800: var(--nf-new-york-taupe-800);
+  --new-york-900: var(--nf-new-york-taupe-900);
+  --new-york-950: var(--nf-new-york-taupe-950);
+}
+
+/* Dark scheme. */
+[data-theme='new-york'],
+[data-theme='new-york'].dark,
+[data-theme='new-york'] .dark {
+  color-scheme: dark;
+
+  /* Surfaces and text. */
+  --background: var(--new-york-950);
+  --foreground: var(--new-york-50);
+
+  --card: var(--new-york-900);
+  --card-foreground: var(--new-york-50);
+
+  --popover: var(--new-york-900);
+  --popover-foreground: var(--new-york-50);
+
+  --muted: var(--new-york-800);
+  --muted-foreground: var(--new-york-400);
+
+  --faint-foreground: var(--new-york-400);
+
+  /* Actions. */
+  --primary: var(--new-york-200);
+  --primary-foreground: var(--new-york-900);
+
+  --secondary: var(--new-york-800);
+  --secondary-foreground: var(--new-york-50);
+
+  --accent: var(--new-york-800);
+  --accent-foreground: var(--new-york-50);
+
+  --success: var(--nf-new-york-green-400);
+  --success-foreground: var(--new-york-950);
+
+  --warning: var(--nf-new-york-amber-400);
+
+  --destructive: var(--nf-new-york-red-400);
+  --destructive-foreground: var(--new-york-950);
+
+  /* Lines and focus. */
+  --border: color-mix(in oklab, var(--nf-white) 10%, transparent);
+  --input: color-mix(in oklab, var(--nf-white) 15%, transparent);
+  --ring: var(--new-york-500);
+
+  --rule: color-mix(in oklab, var(--nf-white) 10%, transparent);
+  --rule-strong: var(--new-york-600);
+
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-aero-350);
+  --syntax-operator: var(--nf-red-400);
+  --syntax-keyword: var(--nf-violet-400);
+  --syntax-string: var(--nf-green-450);
+  --syntax-number: var(--nf-amber-400);
+
+  /* Editorial: New York has no accent hue, so the signal is its strongest grey. */
+  --signal: var(--new-york-50);
+  --signal-soft: var(--new-york-800);
+
+  --link: var(--new-york-50);
+  --link-decoration: var(--new-york-500);
+
+  --selection: var(--new-york-200);
+  --selection-foreground: var(--new-york-900);
+
+  --annotation: var(--new-york-400);
+  --float-shadow: var(--nf-shadow-new-york-md);
+
+  --scrim: color-mix(in oklab, var(--nf-black) 50%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--new-york-700);
+  --tone-ink-2: var(--new-york-600);
+  --tone-ink-3: var(--new-york-500);
+  --tone-ink-4: var(--new-york-300);
+  --tone-ink-5: var(--new-york-50);
+
+  --tone-signal-1: var(--new-york-800);
+  --tone-signal-2: var(--new-york-600);
+  --tone-signal-3: var(--new-york-400);
+  --tone-signal-4: var(--new-york-300);
+  --tone-signal-5: var(--new-york-100);
+
+  /* Chrome, read only by `new-york-chrome.css`. */
+  --danger-face: color-mix(in oklab, var(--destructive) 60%, transparent);
+  --danger-face-hover: color-mix(in oklab, var(--destructive) 50%, transparent);
+  --success-face: var(--nf-new-york-green-700);
+  --success-face-hover: color-mix(in oklab, var(--nf-new-york-green-700) 90%, transparent);
+  --switch-thumb-off: var(--foreground);
+}
+
+/* Paper scheme. */
+[data-theme='new-york'].paper,
+[data-theme='new-york'] .paper {
+  color-scheme: light;
+
+  /* Surfaces and text. */
+  --background: var(--nf-white);
+  --foreground: var(--new-york-950);
+
+  --card: var(--nf-white);
+  --card-foreground: var(--new-york-950);
+
+  --popover: var(--nf-white);
+  --popover-foreground: var(--new-york-950);
+
+  --muted: var(--new-york-100);
+  --muted-foreground: var(--new-york-500);
+
+  --faint-foreground: var(--new-york-500);
+
+  /* Actions. */
+  --primary: var(--new-york-900);
+  --primary-foreground: var(--new-york-50);
+
+  --secondary: var(--new-york-100);
+  --secondary-foreground: var(--new-york-900);
+
+  --accent: var(--new-york-100);
+  --accent-foreground: var(--new-york-900);
+
+  --success: var(--nf-new-york-green-700);
+  --success-foreground: var(--nf-white);
+
+  --warning: var(--nf-new-york-amber-700);
+
+  --destructive: var(--nf-new-york-red-600);
+  --destructive-foreground: var(--nf-white);
+
+  /* Lines and focus. */
+  --border: var(--new-york-200);
+  --input: var(--new-york-200);
+  --ring: var(--new-york-400);
+
+  --rule: var(--new-york-200);
+  --rule-strong: var(--new-york-300);
+
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-blue-750);
+  --syntax-operator: var(--nf-red-600);
+  --syntax-keyword: var(--nf-violet-700);
+  --syntax-string: var(--nf-green-650);
+  --syntax-number: var(--nf-ochre-750);
+
+  /* Editorial: New York has no accent hue, so the signal is its strongest grey. */
+  --signal: var(--new-york-950);
+  --signal-soft: var(--new-york-100);
+
+  --link: var(--new-york-950);
+  --link-decoration: var(--new-york-400);
+
+  --selection: var(--new-york-900);
+  --selection-foreground: var(--new-york-50);
+
+  --annotation: var(--new-york-500);
+  --float-shadow: var(--nf-shadow-new-york-md);
+
+  --scrim: color-mix(in oklab, var(--nf-black) 50%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--new-york-200);
+  --tone-ink-2: var(--new-york-300);
+  --tone-ink-3: var(--new-york-500);
+  --tone-ink-4: var(--new-york-800);
+  --tone-ink-5: var(--new-york-950);
+
+  --tone-signal-1: var(--new-york-200);
+  --tone-signal-2: var(--new-york-400);
+  --tone-signal-3: var(--new-york-500);
+  --tone-signal-4: var(--new-york-700);
+  --tone-signal-5: var(--new-york-900);
+
+  /* Chrome, read only by `new-york-chrome.css`. */
+  --danger-face: var(--destructive);
+  --danger-face-hover: color-mix(in oklab, var(--destructive) 90%, transparent);
+  --success-face: var(--success);
+  --success-face-hover: color-mix(in oklab, var(--success) 90%, transparent);
+  --switch-thumb-off: var(--background);
+}

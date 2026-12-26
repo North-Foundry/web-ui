@@ -28,8 +28,8 @@
  * system lacks it, Selawik stands in: Microsoft's open face with the same metrics (SIL Open Font
  * License 1.1, see `fonts/windows-vista/LICENSE`).
  *
- * The Nova theme is set in Geist and Geist Mono by Vercel (SIL Open Font License 1.1, see
- * `fonts/nova/LICENSE`), in the Latin subsets.
+ * The New York theme is set in Geist and Geist Mono by Vercel (SIL Open Font License 1.1, see
+ * `fonts/new-york/LICENSE`), in the Latin subsets.
  *
  * The Platinum theme's labels are in Gudea by Agustina Mingote, in place of the Mac's Charcoal. Where
  * a system lacks Lucida Grande or Geneva, the Aqua and Platinum themes take Istok Web by Andrey V.
@@ -59,8 +59,8 @@
 @import './fonts/north-foundry/ibm-plex-mono.css';
 @import './fonts/north-foundry/newsreader.css';
 @import './fonts/north-foundry/architects-daughter.css';
-@import './fonts/nova/geist.css';
-@import './fonts/nova/geist-mono.css';
+@import './fonts/new-york/geist.css';
+@import './fonts/new-york/geist-mono.css';
 @import './fonts/windows-xp/ms-sans-serif.css';
 @import './fonts/windows-xp/perfect-dos-vga-437.css';
 @import './fonts/windows-vista/selawik.css';

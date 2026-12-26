@@ -78,11 +78,11 @@ schemes. Each one but the default has a `load` that brings its stylesheet when i
 ```ts
 import { accentFor, themeFor } from '@north-foundry/web-ui/themes';
 
-const theme = themeFor('nova');
+const theme = themeFor('new-york');
 await theme.load?.();
 document.documentElement.dataset.theme = theme.value;
 document.documentElement.dataset.accent = accentFor(theme, 'stone')?.value ?? '';
 ```
 
-An element with `data-theme-sample="nova"` has that theme's colours in `--sample-ground` and
+An element with `data-theme-sample="new-york"` has that theme's colours in `--sample-ground` and
 `--sample-ink`, before its stylesheet is loaded; `data-accent-sample` adds `--sample-accent`.

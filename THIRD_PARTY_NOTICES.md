@@ -7,7 +7,7 @@ licence requires; the fonts the System theme bundles are under Creative Commons 
 credited in its section. The Windows Phone theme is North Foundry's own recreation, drawn after
 Windows Phone 8's published theme resources, and contains no third-party code or artwork; it names
 Segoe WP and Segoe UI only as fonts a system may already have and bundles Selawik, credited below. The
-Nova theme follows shadcn-vue's style and bundles Geist and Geist Mono, credited below too. The
+New York theme follows shadcn-vue's style and bundles Geist and Geist Mono, credited below too. The
 MiniDisc theme is North
 Foundry's own design, after the industrial design of portable MiniDisc recorders; its seven-segment
 face, NF Segment, was drawn for North Foundry. Its display is set in Perfect DOS VGA 437 by Zeh
@@ -271,8 +271,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   ([shadcn-ui](https://github.com/shadcn-ui/ui), MIT, Copyright (c) 2023 shadcn).
 - Project: [shadcn-vue](https://github.com/unovue/shadcn-vue),
   [shadcn-vue.com](https://www.shadcn-vue.com).
-- Used in: `src/styles/themes/nova.css` and `src/styles/themes/nova-chrome.css`, whose colour roles,
-  measurements and shapes follow its Nova style.
+- Used in: `src/styles/themes/new-york.css` and `src/styles/themes/new-york-chrome.css`, whose
+  colour roles, measurements and shapes follow its New York style.
 
 ```text
 MIT License
@@ -302,7 +302,8 @@ SOFTWARE.
 
 - Author: Tailwind Labs ([tailwindlabs](https://github.com/tailwindlabs)).
 - Project: [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) 4.
-- Used in: the Nova families in `src/styles/primitives.css`, which are its neutral, stone, zinc,
+- Used in: the New York families in `src/styles/themes/new-york.css` and `src/styles/theme-samples.css`,
+  which are its neutral, stone, zinc,
   mauve, olive, mist and taupe colours and two steps each of its red, green and amber, written as hexadecimal values.
 
 ```text
@@ -335,9 +336,9 @@ SOFTWARE.
   ([vercel](https://github.com/vercel)).
 - Project: [Geist](https://github.com/vercel/geist-font), in the variable subsets that
   [Fontsource](https://fontsource.org) 5.3.1 distributes.
-- Used in: the Nova theme's text and code. The Latin and Latin Extended subsets, upright and italic,
-  are bundled in `src/styles/fonts/nova/`, renamed and otherwise unmodified.
-- Licence: SIL Open Font License 1.1, in `src/styles/fonts/nova/LICENSE`.
+- Used in: the New York theme's text and code. The Latin and Latin Extended subsets, upright and italic,
+  are bundled in `src/styles/fonts/new-york/`, renamed and otherwise unmodified.
+- Licence: SIL Open Font License 1.1, in `src/styles/fonts/new-york/LICENSE`.
 
 ## Gudea
 

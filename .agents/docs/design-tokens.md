@@ -74,8 +74,8 @@ follows an empty line unless it opens the block.
 
 - `primitives.css` holds what the base or more than one theme reads. A primitive that a single theme
   reads is declared at the top of that theme's file, under the theme's own selector, so an
-  application loads it with the theme: Nova's greys and radii are in `themes/nova.css`. If its sample
-  reads it too, it is in `theme-samples.css`. Windows 7 and Vista count as one theme. When a second
+  application loads it with the theme: New York's greys and radii are in `themes/new-york.css`. If its
+  sample reads it too, it is in `theme-samples.css`. Windows 7 and Vista count as one theme. When a second
   theme starts to read a primitive, move it to `primitives.css`. The `theme-primitives` test in
   `storybook` checks all this, and that no primitive is unused or declared twice.
 - Colour families: `graphite` (neutrals), `navy` (low-chroma blue tints), `blue` (the accent),
@@ -128,8 +128,8 @@ follows an empty line unless it opens the block.
   medium fixes them; its blue is `luna-700` and its yellow is with the theme samples.
   The Ident theme adds the `ident-*` singles: the faded colours of the film, what lies in the dark of
   the screen, the sheet, inks and lines of the poster, and the red and blue guns of the tube.
-  The Nova theme uses its own `nova-*` families, Tailwind CSS's seven greys with its red, green and
-  amber, kept at Tailwind's values even where another family has a step close by.
+  The New York theme uses its own `new-york-*` families, Tailwind CSS's seven greys with its red,
+  green and amber, kept at Tailwind's values even where another family has a step close by.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
   lightness at equal steps. The accent families (blue, cyan, red) run lighter than graphite at the
   same step, so choose them by contrast, not by number. Use intermediate steps such as `550`
@@ -172,13 +172,12 @@ follows an empty line unless it opens the block.
   sidebar and the tree's lines.
   Each of its selectors starts with `:root:not([data-theme])`. It is unlayered like every chrome, so
   it leaves alone what a caller sets with a class, such as a dialog's width.
-- `themes/nova.css` follows the Nova style of shadcn-vue, in the seven accents that are its base
-  colours: `neutral` (the default), `stone`, `zinc`, `mauve`, `olive`, `mist` and `taupe`. Each accent
-  sets only one ramp, `--nova-50` to `--nova-950`, and both schemes write the whole contract in it.
-  Its chrome tokens (`--hairline`, `--outline-*`, `--ghost-hover`, `--success-*`,
-  `--danger-*`, `--field`, `--field-disabled`, `--tab-*`, `--switch-*`) are read only by
-  `themes/nova-chrome.css`, which keeps to what differs from the components' own utilities. It has a
-  ten-pixel radius, Nova's 24 to 36 pixel controls, and sets text in Geist and Geist Mono.
+- `themes/new-york.css` follows the New York style of shadcn/ui, in the seven accents that are its
+  base colours: `neutral` (the default), `stone`, `zinc`, `mauve`, `olive`, `mist` and `taupe`. Each accent
+  sets only one ramp, `--new-york-50` to `--new-york-950`, and both schemes write the whole
+  contract in it. Its chrome tokens (`--danger-face*`, `--success-face*`, `--switch-thumb-off`) are
+  read only by `themes/new-york-chrome.css`, which is short, because the components' own utilities
+  come from the same style. It has an eight-pixel radius, the default 24 to 40 pixel controls, and sets text in Geist and Geist Mono.
 - `themes/windows-xp.css` follows XP.css. Its chrome tokens (`--control-face*`, `--control-edge`,
   `--control-foreground`, `--control-*-glow`, `--badge-*`, `--calendar-*`, `--check-*`, `--field-*`,
   `--go-*`, `--window-*`, `--menu-*`, `--dropdown-*`, `--scrollbar-*`, `--trackbar-*`,
