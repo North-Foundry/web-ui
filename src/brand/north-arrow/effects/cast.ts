@@ -1,5 +1,5 @@
-import { castShading } from './shading';
-import type { EffectDefinition } from './types';
+import { castShading } from './shading'
+import type { EffectDefinition } from './types'
 
 /**
  * Casting — the mark is cast: metal fills it from the bottom, then it is read as an extruded,
@@ -10,14 +10,14 @@ export const cast: EffectDefinition = {
   create(surface, mask) {
     const shade = castShading(
       mask,
-      Math.max(2, Math.round(Math.min(mask.width, mask.height) * 0.035)),
-    );
+      Math.max(2, Math.round(Math.min(mask.width, mask.height) * 0.035))
+    )
     return {
       frame(t) {
-        surface.clear();
-        shade(surface, t);
-        surface.flush();
-      },
-    };
-  },
-};
+        surface.clear()
+        shade(surface, t)
+        surface.flush()
+      }
+    }
+  }
+}

@@ -6,4 +6,4 @@
 export const collapsibleContentClasses = `
   motion-safe:data-[state=closed]:animate-collapsible-close
   motion-safe:data-[state=open]:animate-collapsible-open
-`;
+`

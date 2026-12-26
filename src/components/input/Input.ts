@@ -46,4 +46,4 @@ export const inputClasses = `
   dark:bg-input/30
   dark:hover:bg-input/50
   dark:aria-invalid:ring-destructive/40
-`;
+`

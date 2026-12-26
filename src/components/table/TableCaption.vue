@@ -3,14 +3,14 @@
  * The table's name, read before its content. It must come first in the table; give it `sr-only`
  * when a heading nearby already shows the same words.
  */
-import { type HTMLAttributes, useId } from 'vue';
+import { type HTMLAttributes, useId } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { tableCaptionClasses } from './TableCaption';
+import { cn } from '../../lib/utils'
+import { tableCaptionClasses } from './TableCaption'
 
-const props = defineProps<{ class?: HTMLAttributes['class']; id?: string }>();
+const props = defineProps<{ class?: HTMLAttributes['class'], id?: string }>()
 
-const fallbackId = useId();
+const fallbackId = useId()
 </script>
 
 <template>

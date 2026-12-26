@@ -5,7 +5,7 @@
  * Override it with a class such as `rounded-full` for counters. The destructive variant uses
  * the theme's foreground token to preserve contrast on both colour schemes.
  */
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the badge's variant classes; also styles other elements as badges.
@@ -96,13 +96,13 @@ export const badgeVariants = cva(
 
           [a&]:hover:bg-accent
           [a&]:hover:text-accent-foreground
-        `,
-      },
+        `
+      }
     },
     defaultVariants: {
-      variant: 'default',
-    },
-  },
-);
+      variant: 'default'
+    }
+  }
+)
 
-export type BadgeVariants = VariantProps<typeof badgeVariants>;
+export type BadgeVariants = VariantProps<typeof badgeVariants>

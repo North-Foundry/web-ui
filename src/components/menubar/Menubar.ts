@@ -14,4 +14,4 @@ export const menubarClasses = `
   border-rule
 
   bg-background
-`;
+`

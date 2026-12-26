@@ -5,10 +5,10 @@
  * @packageDocumentation
  */
 
-export { default as Combobox } from './Combobox.vue';
+export { default as Combobox } from './Combobox.vue'
 export {
   type ComboboxAccessor,
   type ComboboxOption,
   type ComboboxSearch,
-  type ComboboxSearchStatus,
-} from './Combobox';
+  type ComboboxSearchStatus
+} from './Combobox'

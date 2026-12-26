@@ -8,53 +8,53 @@
  * It is a dialog in another place, so it carries the dialog's slots and every theme draws it as one
  * of its windows; `data-side` tells the two apart.
  */
-import { X } from '@lucide/vue';
-import { reactiveOmit } from '@vueuse/core';
-import type { DialogContentEmits, DialogContentProps } from 'reka-ui';
+import { X } from '@lucide/vue'
+import { reactiveOmit } from '@vueuse/core'
+import type { DialogContentEmits, DialogContentProps } from 'reka-ui'
 import {
   DialogClose,
   DialogContent,
   DialogOverlay,
   DialogPortal,
   injectDialogRootContext,
-  useForwardPropsEmits,
-} from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+  useForwardPropsEmits
+} from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { useExposedLayer } from '../../lib/layer';
-import { useScheme } from '../../lib/scheme';
-import { cn } from '../../lib/utils';
-import { alertDialogOverlayClasses } from '../alert-dialog/AlertDialogContent';
-import { dialogCloseButtonClasses } from '../dialog/DialogContent';
-import { type SheetContentVariants, sheetContentVariants } from './SheetContent';
+import { useExposedLayer } from '../../lib/layer'
+import { useScheme } from '../../lib/scheme'
+import { cn } from '../../lib/utils'
+import { alertDialogOverlayClasses } from '../alert-dialog/AlertDialogContent'
+import { dialogCloseButtonClasses } from '../dialog/DialogContent'
+import { type SheetContentVariants, sheetContentVariants } from './SheetContent'
 
 defineOptions({
-  inheritAttrs: false,
-});
+  inheritAttrs: false
+})
 
 const props = withDefaults(
   defineProps<
     DialogContentProps & {
-      class?: HTMLAttributes['class'];
-      showCloseButton?: boolean;
-      closeLabel?: string;
+      class?: HTMLAttributes['class'],
+      showCloseButton?: boolean,
+      closeLabel?: string,
       /**
        * The side of the screen it stands against: `right` or `left`.
        */
-      side?: SheetContentVariants['side'];
+      side?: SheetContentVariants['side'],
       /**
        * How wide the sheet can get: `sm`, `default` or `lg`.
        */
-      size?: SheetContentVariants['size'];
+      size?: SheetContentVariants['size']
     }
   >(),
   {
     showCloseButton: true,
     closeLabel: 'Close',
-    side: 'right',
-  },
-);
-const emits = defineEmits<DialogContentEmits>();
+    side: 'right'
+  }
+)
+const emits = defineEmits<DialogContentEmits>()
 
 const delegatedProps = reactiveOmit(
   props,
@@ -62,20 +62,27 @@ const delegatedProps = reactiveOmit(
   'showCloseButton',
   'closeLabel',
   'side',
-  'size',
-);
+  'size'
+)
 
-const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
 
-const rootContext = injectDialogRootContext();
-const scheme = useScheme(rootContext.triggerElement, rootContext.open);
-const layer = useExposedLayer();
+const rootContext = injectDialogRootContext()
+const scheme = useScheme(rootContext.triggerElement, rootContext.open)
+useExposedLayer('layer')
 </script>
 
 <template>
   <DialogPortal>
-    <div ref="layer" :class="scheme" class="contents">
-      <DialogOverlay data-slot="dialog-overlay" :class="alertDialogOverlayClasses" />
+    <div
+      ref="layer"
+      :class="scheme"
+      class="contents"
+    >
+      <DialogOverlay
+        data-slot="dialog-overlay"
+        :class="alertDialogOverlayClasses"
+      />
       <DialogContent
         data-slot="dialog-content"
         :data-side="side"

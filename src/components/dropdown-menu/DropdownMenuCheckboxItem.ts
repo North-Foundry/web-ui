@@ -28,7 +28,7 @@ export const dropdownMenuCheckboxItemClasses = `
   [&_svg]:pointer-events-none
   [&_svg]:shrink-0
   [&_svg:not([class*='size-'])]:size-4
-`;
+`
 
 /**
  * Classes of the gutter cell that holds the check of an option that is on.
@@ -42,4 +42,4 @@ export const dropdownMenuCheckboxIndicatorClasses = `
   justify-center
 
   pointer-events-none
-`;
+`

@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the classes of the scrolling time grid. It defines the grid's local variables:
@@ -27,19 +27,19 @@ export const calendarTimeGridVariants = cva(
     variants: {
       single: {
         true: '[--calendar-column-end:10%]',
-        false: '',
-      },
-    },
-  },
-);
+        false: ''
+      }
+    }
+  }
+)
 
-export type CalendarTimeGridVariants = VariantProps<typeof calendarTimeGridVariants>;
+export type CalendarTimeGridVariants = VariantProps<typeof calendarTimeGridVariants>
 
 /**
  * Classes shared by the heading, all-day and hour rows: the hour gutter, then one column per day.
  */
 export const calendarTimeGridColumnsClasses =
-  'grid grid-cols-[var(--calendar-gutter)_repeat(var(--calendar-timeline-days),minmax(0,1fr))]';
+  'grid grid-cols-[var(--calendar-gutter)_repeat(var(--calendar-timeline-days),minmax(0,1fr))]'
 
 /**
  * Classes of the sticky block with the day headings and the all-day row.
@@ -53,7 +53,7 @@ export const calendarTimeGridHeadClasses = `
   border-rule
 
   bg-card
-`;
+`
 
 /**
  * Classes of the gutter cell above the hours, which shows the time zone.
@@ -73,7 +73,7 @@ export const calendarTimeGridZoneClasses = `
   text-muted-foreground
 
   @max-2xl/calendar:px-1
-`;
+`
 
 /**
  * Returns the classes of a day heading; with several days it is a button to open the day.
@@ -98,11 +98,11 @@ export const calendarTimeGridHeadingVariants = cva(
     variants: {
       single: {
         true: 'items-start px-3',
-        false: '',
-      },
-    },
-  },
-);
+        false: ''
+      }
+    }
+  }
+)
 
 /**
  * Returns the classes of a heading's weekday name.
@@ -120,10 +120,10 @@ export const calendarTimeGridWeekdayVariants = cva(
   `,
   {
     variants: {
-      today: { true: 'text-signal', false: '' },
-    },
-  },
-);
+      today: { true: 'text-signal', false: '' }
+    }
+  }
+)
 
 /**
  * Returns the classes of a heading's day number.
@@ -161,11 +161,11 @@ export const calendarTimeGridDateVariants = cva(
 
           group-hover/day:bg-signal
         `,
-        false: '',
-      },
-    },
-  },
-);
+        false: ''
+      }
+    }
+  }
+)
 
 /**
  * Classes of the all-day row.
@@ -175,7 +175,7 @@ export const calendarTimeGridAllDayClasses = `
 
   border-t
   border-rule
-`;
+`
 
 /**
  * Classes of the all-day row's gutter: its label and the collapse toggle.
@@ -198,7 +198,7 @@ export const calendarTimeGridAllDayGutterClasses = `
 
   @max-2xl/calendar:px-1
   @max-2xl/calendar:text-[10px]
-`;
+`
 
 /**
  * Classes of the button that expands or collapses the all-day row.
@@ -214,7 +214,7 @@ export const calendarTimeGridToggleClasses = `
 
   hover:bg-accent
   hover:text-foreground
-`;
+`
 
 /**
  * Classes of the all-day entries' grid.
@@ -230,7 +230,7 @@ export const calendarTimeGridAllDayEventsClasses = `
   max-h-50
   pt-1
   pb-0.5
-`;
+`
 
 /**
  * Classes of an all-day cell, the target for selecting days.
@@ -240,7 +240,7 @@ export const calendarTimeGridAllDayCellClasses = `
 
   border-s
   border-rule
-`;
+`
 
 /**
  * Classes of a collapsed all-day column's "+n more" control.
@@ -261,7 +261,7 @@ export const calendarTimeGridMoreClasses = `
 
   hover:bg-accent
   hover:text-foreground
-`;
+`
 
 /**
  * Classes of the hour labels' column.
@@ -272,7 +272,7 @@ export const calendarTimeGridHoursClasses =
   grid-rows-[repeat(var(--calendar-timeline-hours),var(--calendar-hour))]
 
   bg-card
-`;
+`
 
 /**
  * Classes of an hour label, centred on its hour line.
@@ -288,7 +288,7 @@ export const calendarTimeGridHourClasses = `
   text-[11px]/none
   text-muted-foreground
   tabular-nums
-`;
+`
 
 /**
  * Returns the classes of a day column.
@@ -302,10 +302,10 @@ export const calendarTimeGridColumnVariants = cva(
   `,
   {
     variants: {
-      today: { true: 'bg-signal/7', false: '' },
-    },
-  },
-);
+      today: { true: 'bg-signal/7', false: '' }
+    }
+  }
+)
 
 /**
  * Classes of the slot lines behind a column's entries.
@@ -313,7 +313,7 @@ export const calendarTimeGridColumnVariants = cva(
 export const calendarTimeGridRulesClasses = `
   grid
   grid-rows-[repeat(var(--calendar-timeline-slots),calc(var(--calendar-hour)*var(--calendar-timeline-slot-ratio)))]
-`;
+`
 
 /**
  * Returns the classes of one slot line: dashed within an hour, solid on the hour.
@@ -326,10 +326,10 @@ export const calendarTimeGridRuleVariants = cva(
   `,
   {
     variants: {
-      hour: { true: 'border-solid border-rule', false: '' },
-    },
-  },
-);
+      hour: { true: 'border-solid border-rule', false: '' }
+    }
+  }
+)
 
 /**
  * Classes of a block outside business hours.
@@ -340,7 +340,7 @@ export const calendarTimeGridClosedClasses = `
   inset-x-0
 
   bg-muted/60
-`;
+`
 
 /**
  * Classes of the current-time line in today's column.
@@ -362,4 +362,4 @@ export const calendarTimeGridNowClasses = `
   before:size-2.5
   before:rounded-full
   before:bg-destructive
-`;
+`

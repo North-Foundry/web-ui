@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { CalendarEventDetails, dateKey, type CalendarEntry } from '@north-foundry/web-ui/calendar';
+import { CalendarEventDetails, dateKey, type CalendarEntry } from '@north-foundry/web-ui/calendar'
 
-const today = dateKey(new Date());
+const today = dateKey(new Date())
 
 const event: CalendarEntry = {
   id: 'harbor-walk',
@@ -13,8 +13,8 @@ const event: CalendarEntry = {
   location: 'Old Harbor, pier entrance',
   status: 'CONFIRMED',
   categories: ['Outdoors', 'Art'],
-  metadata: [{ label: 'Bring', value: 'Sketchbook and pencils' }],
-};
+  metadata: [{ label: 'Bring', value: 'Sketchbook and pencils' }]
+}
 </script>
 
 <template>

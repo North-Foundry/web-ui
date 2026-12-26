@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the dialog's own classes on top of the surface it shares with the alert dialog: its width
@@ -19,7 +19,7 @@ export const dialogContentVariants = cva(
         sm: 'sm:max-w-lg',
         default: 'sm:max-w-[min(100%-2rem,40rem)]',
         lg: 'sm:max-w-[min(100%-2rem,50rem)]',
-        xl: 'sm:max-w-[min(100%-2rem,71.25rem)]',
+        xl: 'sm:max-w-[min(100%-2rem,71.25rem)]'
       },
       fullHeight: {
         true: `
@@ -28,17 +28,17 @@ export const dialogContentVariants = cva(
 
           h-[calc(100dvh-clamp(2rem,8vw,6rem))]
         `,
-        false: 'has-data-[slot=dialog-body]:max-h-[min(100dvh-2rem,40rem)]',
-      },
+        false: 'has-data-[slot=dialog-body]:max-h-[min(100dvh-2rem,40rem)]'
+      }
     },
     defaultVariants: {
       size: 'default',
-      fullHeight: false,
-    },
-  },
-);
+      fullHeight: false
+    }
+  }
+)
 
-export type DialogContentVariants = VariantProps<typeof dialogContentVariants>;
+export type DialogContentVariants = VariantProps<typeof dialogContentVariants>
 
 /**
  * Classes of the dialog's close button, the X in the panel's top right corner. Windows XP and Vista
@@ -62,4 +62,4 @@ export const dialogCloseButtonClasses = `
 
   [&_svg]:size-4
   [&_svg]:shrink-0
-`;
+`

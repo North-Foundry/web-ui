@@ -9,4 +9,4 @@ export const sidebarGroupClasses = `
   w-full
   min-w-0
   p-2
-`;
+`

@@ -15,4 +15,4 @@ export const alertActionClasses = `
   -my-1.5
 
   text-card-foreground
-`;
+`

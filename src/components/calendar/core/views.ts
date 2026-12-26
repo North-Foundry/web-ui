@@ -1,6 +1,6 @@
-import CalendarAgendaView from '../CalendarAgendaView.vue';
-import CalendarMonthView from '../CalendarMonthView.vue';
-import CalendarTimeGrid from '../CalendarTimeGrid.vue';
+import CalendarAgendaView from '../CalendarAgendaView.vue'
+import CalendarMonthView from '../CalendarMonthView.vue'
+import CalendarTimeGrid from '../CalendarTimeGrid.vue'
 import {
   addDays,
   formatPeriod,
@@ -8,30 +8,30 @@ import {
   movePeriod,
   rangeDays,
   startOfWeek,
-  viewRange,
-} from './dates';
-import type { BuiltInCalendarView, CalendarView, CalendarViewDefinition } from './model';
+  viewRange
+} from './dates'
+import type { BuiltInCalendarView, CalendarView, CalendarViewDefinition } from './model'
 
 interface ViewOptions {
-  id?: CalendarView;
-  label?: string;
+  id?: CalendarView,
+  label?: string,
   /** A single-key keyboard shortcut; pass `false` to remove the default one. */
-  shortcut?: string | false;
-  hiddenDays?: readonly number[];
+  shortcut?: string | false,
+  hiddenDays?: readonly number[]
 }
 
 /**
  * Resolves a view's shortcut from its options and default.
  */
 function shortcutOf(options: ViewOptions, fallback?: string): string | undefined {
-  return options.shortcut === false ? undefined : (options.shortcut ?? fallback);
+  return options.shortcut === false ? undefined : (options.shortcut ?? fallback)
 }
 
 /**
  * Returns its argument with the view definition type, for custom views.
  */
 export function defineCalendarView(definition: CalendarViewDefinition): CalendarViewDefinition {
-  return definition;
+  return definition
 }
 
 /**
@@ -46,8 +46,8 @@ export function monthView(options: ViewOptions = {}): CalendarViewDefinition {
     component: CalendarMonthView,
     range: (date, { weekStartsOn }) => viewRange(date, 'month', weekStartsOn),
     move: (date, direction) => movePeriod(date, 'month', direction),
-    title: (date, _range, { locale }) => formatPeriod(date, 'month', locale),
-  };
+    title: (date, _range, { locale }) => formatPeriod(date, 'month', locale)
+  }
 }
 
 /**
@@ -55,10 +55,10 @@ export function monthView(options: ViewOptions = {}): CalendarViewDefinition {
  * start on the current date and step by their own length.
  */
 export function timeGridView(
-  options: ViewOptions & { days: number; align?: 'week' | 'date' },
+  options: ViewOptions & { days: number, align?: 'week' | 'date' }
 ): CalendarViewDefinition {
-  const days = Math.max(1, Math.floor(options.days));
-  const align = options.align ?? (days === 7 ? 'week' : 'date');
+  const days = Math.max(1, Math.floor(options.days))
+  const align = options.align ?? (days === 7 ? 'week' : 'date')
   return {
     id: options.id ?? `${days}-days`,
     label:
@@ -70,20 +70,20 @@ export function timeGridView(
     hiddenDays: options.hiddenDays,
     component: CalendarTimeGrid,
     range: (date, { weekStartsOn }) => {
-      const start = align === 'week' ? startOfWeek(date, weekStartsOn) : date;
-      return { start, end: addDays(start, days) };
+      const start = align === 'week' ? startOfWeek(date, weekStartsOn) : date
+      return { start, end: addDays(start, days) }
     },
     move: (date, direction) => addDays(date, direction * days),
     title: (date, range, { locale, hiddenDays }) => {
-      const visible = rangeDays(range, hiddenDays);
-      const first = visible[0];
-      const last = visible[visible.length - 1];
+      const visible = rangeDays(range, hiddenDays)
+      const first = visible[0]
+      const last = visible[visible.length - 1]
       if (days === 1 || !first || !last) {
-        return formatPeriod(date, 'day', locale);
+        return formatPeriod(date, 'day', locale)
       }
-      return formatRange({ start: first, end: addDays(last, 1) }, locale);
-    },
-  };
+      return formatRange({ start: first, end: addDays(last, 1) }, locale)
+    }
+  }
 }
 
 /**
@@ -95,8 +95,8 @@ export function weekView(options: ViewOptions = {}): CalendarViewDefinition {
     id: options.id ?? 'week',
     shortcut: options.shortcut ?? 'w',
     days: 7,
-    align: 'week',
-  });
+    align: 'week'
+  })
 }
 
 /**
@@ -107,8 +107,8 @@ export function workWeekView(options: ViewOptions = {}): CalendarViewDefinition 
     ...options,
     id: options.id ?? 'work-week',
     shortcut: options.shortcut ?? 'x',
-    hiddenDays: [0, 6],
-  });
+    hiddenDays: [0, 6]
+  })
 }
 
 /**
@@ -119,15 +119,15 @@ export function dayView(options: ViewOptions = {}): CalendarViewDefinition {
     ...options,
     id: options.id ?? 'day',
     shortcut: options.shortcut ?? 'd',
-    days: 1,
-  });
+    days: 1
+  })
 }
 
 /**
  * A list of entries grouped by date: the current month, or a number of days from the current date.
  */
 export function agendaView(options: ViewOptions & { days?: number } = {}): CalendarViewDefinition {
-  const days = options.days === undefined ? undefined : Math.max(1, Math.floor(options.days));
+  const days = options.days === undefined ? undefined : Math.max(1, Math.floor(options.days))
   return {
     id: options.id ?? 'agenda',
     label: options.label,
@@ -141,29 +141,29 @@ export function agendaView(options: ViewOptions & { days?: number } = {}): Calen
     move: (date, direction) =>
       days === undefined ? movePeriod(date, 'agenda', direction) : addDays(date, direction * days),
     title: (date, range, { locale }) =>
-      days === undefined ? formatPeriod(date, 'agenda', locale) : formatRange(range, locale),
-  };
+      days === undefined ? formatPeriod(date, 'agenda', locale) : formatRange(range, locale)
+  }
 }
 
 const builtInViews: Record<BuiltInCalendarView, () => CalendarViewDefinition> = {
   month: monthView,
   week: weekView,
   day: dayView,
-  agenda: agendaView,
-};
+  agenda: agendaView
+}
 
 export const DEFAULT_CALENDAR_VIEWS: readonly BuiltInCalendarView[] = [
   'month',
   'week',
   'day',
-  'agenda',
-];
+  'agenda'
+]
 
 /**
  * Turns a mix of built-in view ids and view definitions into definitions.
  */
 export function resolveCalendarViews(
-  views: readonly (CalendarViewDefinition | BuiltInCalendarView)[],
+  views: readonly (CalendarViewDefinition | BuiltInCalendarView)[]
 ): CalendarViewDefinition[] {
-  return views.map((view) => (typeof view === 'string' ? builtInViews[view]() : view));
+  return views.map((view) => (typeof view === 'string' ? builtInViews[view]() : view))
 }

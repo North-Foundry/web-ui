@@ -1,4 +1,4 @@
-import { cva } from 'class-variance-authority';
+import { cva } from 'class-variance-authority'
 
 /**
  * Classes of a cell, which grows with its text. Figures sit at the end, in digits of equal width.
@@ -19,11 +19,11 @@ export const tableCellVariants = cva(
     variants: {
       numeric: {
         true: 'text-end tabular-nums',
-        false: 'text-start',
-      },
+        false: 'text-start'
+      }
     },
     defaultVariants: {
-      numeric: false,
-    },
-  },
-);
+      numeric: false
+    }
+  }
+)

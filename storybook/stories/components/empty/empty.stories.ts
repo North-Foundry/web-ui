@@ -1,8 +1,8 @@
 /**
  * Stories for the shadcn-vue empty state on the North Foundry theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { Mail, MailOpen, Plus, RotateCw, SearchX, Send } from '@lucide/vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { Mail, MailOpen, Plus, RotateCw, SearchX, Send } from '@lucide/vue'
 
 import {
   Button,
@@ -14,28 +14,28 @@ import {
   EmptyTitle,
   Spinner,
   type EmptyMediaVariants,
-  type EmptyVariants,
-} from '@north-foundry/web-ui';
+  type EmptyVariants
+} from '@north-foundry/web-ui'
 
-type Variant = NonNullable<EmptyVariants['variant']>;
-type Size = NonNullable<EmptyVariants['size']>;
-type Media = NonNullable<EmptyMediaVariants['variant']>;
+type Variant = NonNullable<EmptyVariants['variant']>
+type Size = NonNullable<EmptyVariants['size']>
+type Media = NonNullable<EmptyMediaVariants['variant']>
 
 interface EmptyStoryArgs {
-  variant: Variant;
-  size: Size;
-  media: Media;
-  title: string;
-  description: string;
-  action: boolean;
+  variant: Variant,
+  size: Size,
+  media: Media,
+  title: string,
+  description: string,
+  action: boolean
 }
 
-const variants: Variant[] = ['default', 'outline'];
-const sizes: Size[] = ['default', 'sm'];
-const media: Media[] = ['default', 'icon', 'destructive'];
+const variants: Variant[] = ['default', 'outline']
+const sizes: Size[] = ['default', 'sm']
+const media: Media[] = ['default', 'icon', 'destructive']
 
-const parts = { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, Spinner };
-const icons = { Mail, MailOpen, Plus, RotateCw, SearchX, Send };
+const parts = { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, Spinner }
+const icons = { Mail, MailOpen, Plus, RotateCw, SearchX, Send }
 
 /**
  * A single empty state with every story control, on the scheme picked in the Backgrounds toolbar.
@@ -48,7 +48,7 @@ const meta = {
     media: 'icon',
     title: 'No outbound servers',
     description: 'Add a server to forward the mail you receive.',
-    action: true,
+    action: true
   },
   argTypes: {
     variant: { control: 'select', options: variants },
@@ -56,7 +56,7 @@ const meta = {
     media: { control: 'select', options: media },
     title: { control: 'text' },
     description: { control: 'text' },
-    action: { control: 'boolean' },
+    action: { control: 'boolean' }
   },
   /**
    * Shows the empty state at the width of a page's column.
@@ -67,7 +67,7 @@ const meta = {
      * Exposes the story args to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div class="w-160 max-w-full p-6">
@@ -82,16 +82,16 @@ const meta = {
           </EmptyContent>
         </Empty>
       </div>
-    `,
-  }),
-} satisfies Meta<EmptyStoryArgs>;
+    `
+  })
+} satisfies Meta<EmptyStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** The outlined empty state, with variant, size, media, text and action controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /**
  * The four things an empty state says, and both sizes where they belong, on both schemes.
@@ -107,7 +107,7 @@ export const Overview: Story = {
      * Exposes the schemes to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid md:grid-cols-2">
@@ -179,6 +179,6 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

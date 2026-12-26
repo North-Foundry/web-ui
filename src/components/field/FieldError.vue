@@ -3,23 +3,23 @@
  * A field's validation error, announced as an alert. It shows its slot, or the messages in
  * `errors`, as one line or a list, and renders nothing when there is neither.
  */
-import { type HTMLAttributes, computed, useSlots } from 'vue';
+import { type HTMLAttributes, computed, useSlots } from 'vue'
 
-import { cn } from '../../lib/utils';
+import { cn } from '../../lib/utils'
 import {
   type FieldErrorItem,
   fieldErrorClasses,
   fieldErrorListClasses,
-  fieldErrorMessages,
-} from './FieldError';
+  fieldErrorMessages
+} from './FieldError'
 
 const props = defineProps<{
-  errors?: readonly FieldErrorItem[];
-  class?: HTMLAttributes['class'];
-}>();
+  errors?: readonly FieldErrorItem[],
+  class?: HTMLAttributes['class']
+}>()
 
-const slots = useSlots();
-const messages = computed(() => fieldErrorMessages(props.errors));
+const slots = useSlots()
+const messages = computed(() => fieldErrorMessages(props.errors))
 </script>
 
 <template>
@@ -31,8 +31,16 @@ const messages = computed(() => fieldErrorMessages(props.errors));
   >
     <slot v-if="slots.default" />
     <template v-else-if="messages.length === 1">{{ messages[0] }}</template>
-    <ul v-else :class="fieldErrorListClasses">
-      <li v-for="message in messages" :key="message">{{ message }}</li>
+    <ul
+      v-else
+      :class="fieldErrorListClasses"
+    >
+      <li
+        v-for="message in messages"
+        :key="message"
+      >
+        {{ message }}
+      </li>
     </ul>
   </div>
 </template>

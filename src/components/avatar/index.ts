@@ -4,5 +4,5 @@
  *
  * @packageDocumentation
  */
-export { default as Avatar } from './Avatar.vue';
-export { type AvatarVariants, avatarVariants, initialsOf } from './Avatar';
+export { default as Avatar } from './Avatar.vue'
+export { type AvatarVariants, avatarVariants, initialsOf } from './Avatar'

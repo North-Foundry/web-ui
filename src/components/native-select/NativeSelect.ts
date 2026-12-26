@@ -6,7 +6,7 @@ export const nativeSelectWrapperClasses = `
 
   w-fit
   min-w-0
-`;
+`
 
 /**
  * Classes of the select itself, matched to the select trigger's border, surface, radius and focus.
@@ -49,7 +49,7 @@ export const nativeSelectClasses = `
   dark:bg-input/30
   dark:hover:bg-input/50
   dark:aria-invalid:ring-destructive/40
-`;
+`
 
 /**
  * Classes of the arrow over the select's end, which lets every click through to the select.
@@ -68,4 +68,4 @@ export const nativeSelectIconClasses = `
   opacity-50
 
   peer-disabled:opacity-25
-`;
+`

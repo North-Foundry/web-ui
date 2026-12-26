@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Button } from '@north-foundry/web-ui/button';
-import { CalendarRoot, addDays, dateKey, type CalendarEntry } from '@north-foundry/web-ui/calendar';
+import { Button } from '@north-foundry/web-ui/button'
+import { CalendarRoot, addDays, dateKey, type CalendarEntry } from '@north-foundry/web-ui/calendar'
 
-const today = dateKey(new Date());
+const today = dateKey(new Date())
 const events: CalendarEntry[] = [
   {
     id: 'studio-workshop',
@@ -10,9 +10,9 @@ const events: CalendarEntry[] = [
     title: 'Field notes workshop',
     start: today,
     end: addDays(today, 1),
-    description: 'Bring your notebook to the studio session.',
-  },
-];
+    description: 'Bring your notebook to the studio session.'
+  }
+]
 </script>
 
 <template>
@@ -20,7 +20,13 @@ const events: CalendarEntry[] = [
     <template #event-details="{ event, close }">
       <div class="mt-4 space-y-4">
         <p>{{ event.description }}</p>
-        <Button type="button" variant="outline" @click="close">Close details</Button>
+        <Button
+          type="button"
+          variant="outline"
+          @click="close"
+        >
+          Close details
+        </Button>
       </div>
     </template>
   </CalendarRoot>

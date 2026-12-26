@@ -7,7 +7,7 @@
  * both colour schemes.
  */
 
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the button's classes for a variant and a size; also used to style links as buttons.
@@ -113,7 +113,7 @@ export const buttonVariants = cva(
           underline-offset-4
 
           hover:underline
-        `,
+        `
       },
       size: {
         default: `
@@ -162,14 +162,14 @@ export const buttonVariants = cva(
           [&_svg:not([class*='size-'])]:size-3.5
         `,
         'icon-sm': 'size-control-sm',
-        'icon-lg': 'size-control-lg',
-      },
+        'icon-lg': 'size-control-lg'
+      }
     },
     defaultVariants: {
       variant: 'default',
-      size: 'default',
-    },
-  },
-);
+      size: 'default'
+    }
+  }
+)
 
-export type ButtonVariants = VariantProps<typeof buttonVariants>;
+export type ButtonVariants = VariantProps<typeof buttonVariants>

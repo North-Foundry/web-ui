@@ -30,7 +30,7 @@ export const tooltipContentClasses = `
   data-[side=left]:slide-in-from-right-2
   data-[side=right]:slide-in-from-left-2
   data-[side=top]:slide-in-from-bottom-2
-`;
+`
 
 /**
  * The arrow: a small square of the label's colour, turned 45 degrees and half hidden under it.
@@ -47,4 +47,4 @@ export const tooltipArrowClasses = `
 
   translate-y-[calc(-50%-2px)]
   rotate-45
-`;
+`

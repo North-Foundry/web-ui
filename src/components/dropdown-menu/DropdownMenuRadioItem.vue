@@ -4,29 +4,29 @@
  * slot and an `aria-label` on the item. Segments stay menu items, so arrow keys reach them; a
  * toggle group inside a menu would be out of keyboard reach, as the menu traps Tab.
  */
-import { Circle } from '@lucide/vue';
-import { reactiveOmit } from '@vueuse/core';
-import type { DropdownMenuRadioItemEmits, DropdownMenuRadioItemProps } from 'reka-ui';
-import { DropdownMenuItemIndicator, DropdownMenuRadioItem, useForwardPropsEmits } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { Circle } from '@lucide/vue'
+import { reactiveOmit } from '@vueuse/core'
+import type { DropdownMenuRadioItemEmits, DropdownMenuRadioItemProps } from 'reka-ui'
+import { DropdownMenuItemIndicator, DropdownMenuRadioItem, useForwardPropsEmits } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
+import { cn } from '../../lib/utils'
 import {
   type DropdownMenuRadioItemVariants,
-  dropdownMenuRadioItemVariants,
-} from './DropdownMenuRadioItem';
+  dropdownMenuRadioItemVariants
+} from './DropdownMenuRadioItem'
 
 const props = defineProps<
   DropdownMenuRadioItemProps & {
-    class?: HTMLAttributes['class'];
-    appearance?: DropdownMenuRadioItemVariants['appearance'];
+    class?: HTMLAttributes['class'],
+    appearance?: DropdownMenuRadioItemVariants['appearance']
   }
->();
-const emits = defineEmits<DropdownMenuRadioItemEmits>();
+>()
+const emits = defineEmits<DropdownMenuRadioItemEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'appearance');
+const delegatedProps = reactiveOmit(props, 'class', 'appearance')
 
-const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
@@ -42,7 +42,10 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
       class="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center"
     >
       <DropdownMenuItemIndicator>
-        <Circle data-slot="dropdown-menu-radio-dot" class="size-2 fill-current" />
+        <Circle
+          data-slot="dropdown-menu-radio-dot"
+          class="size-2 fill-current"
+        />
       </DropdownMenuItemIndicator>
     </span>
     <slot />

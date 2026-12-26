@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the classes of one action in the menu; the destructive variant colours an
@@ -43,13 +43,13 @@ export const dropdownMenuItemVariants = cva(
 
           data-highlighted:bg-destructive/10
           data-highlighted:text-destructive
-        `,
-      },
+        `
+      }
     },
     defaultVariants: {
-      variant: 'default',
-    },
-  },
-);
+      variant: 'default'
+    }
+  }
+)
 
-export type DropdownMenuItemVariants = VariantProps<typeof dropdownMenuItemVariants>;
+export type DropdownMenuItemVariants = VariantProps<typeof dropdownMenuItemVariants>

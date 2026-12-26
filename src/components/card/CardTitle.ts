@@ -11,4 +11,4 @@ export const cardTitleClasses = `
 
   group-data-[size=sm]/card:text-control
   group-data-[size=lg]/card:text-xl
-`;
+`

@@ -3,37 +3,37 @@
  * The filter in the heading of its column: an icon that opens the control. It shows while the
  * headings are pointed at or the column is filtered.
  */
-import { Funnel } from '@lucide/vue';
-import { computed } from 'vue';
+import { Funnel } from '@lucide/vue'
+import { computed } from 'vue'
 
-import { Button } from '../button';
-import { useDataTableFilters } from './composables/useDataTableFilters';
-import { dataTableFilterActiveClasses, dataTableFilterIconClasses } from './DataTable';
-import DataTableFilter from './DataTableFilter.vue';
-import DataTableFilterPanel from './DataTableFilterPanel.vue';
+import { Button } from '../button'
+import { useDataTableFilters } from './composables/useDataTableFilters'
+import { dataTableFilterActiveClasses, dataTableFilterIconClasses } from './DataTable'
+import DataTableFilter from './DataTableFilter.vue'
+import DataTableFilterPanel from './DataTableFilterPanel.vue'
 
 const props = defineProps<{
   /**
    * The `id` of the column, which has a `filter`.
    */
-  column: string;
-}>();
+  column: string
+}>()
 
 const { headings, values, locale, translate, presenter, setFilter, keepOptions, describe } =
-  useDataTableFilters();
+  useDataTableFilters()
 
-const heading = computed(() => headings.value.find(({ column }) => column.id === props.column));
-const value = computed(() => values.value[props.column]);
+const heading = computed(() => headings.value.find(({ column }) => column.id === props.column))
+const value = computed(() => values.value[props.column])
 
-const summary = computed(() => describe(props.column));
+const summary = computed(() => describe(props.column))
 
 /**
  * The button's name, with what the filter lets through.
  */
 const name = computed(() => {
-  const own = translate('dataTable.filterColumn', { column: heading.value?.header ?? '' });
-  return summary.value ? `${own}: ${summary.value}` : own;
-});
+  const own = translate('dataTable.filterColumn', { column: heading.value?.header ?? '' })
+  return summary.value ? `${own}: ${summary.value}` : own
+})
 </script>
 
 <template>

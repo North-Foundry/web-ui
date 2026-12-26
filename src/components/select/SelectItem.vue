@@ -2,20 +2,20 @@
 /**
  * One option in the list, with a check mark when it is the selected one.
  */
-import { Check } from '@lucide/vue';
-import { reactiveOmit } from '@vueuse/core';
-import type { SelectItemProps } from 'reka-ui';
-import { SelectItem, SelectItemIndicator, SelectItemText, useForwardProps } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { Check } from '@lucide/vue'
+import { reactiveOmit } from '@vueuse/core'
+import type { SelectItemProps } from 'reka-ui'
+import { SelectItem, SelectItemIndicator, SelectItemText, useForwardProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { selectItemClasses } from './SelectItem';
+import { cn } from '../../lib/utils'
+import { selectItemClasses } from './SelectItem'
 
-const props = defineProps<SelectItemProps & { class?: HTMLAttributes['class'] }>();
+const props = defineProps<SelectItemProps & { class?: HTMLAttributes['class'] }>()
 
-const delegatedProps = reactiveOmit(props, 'class');
+const delegatedProps = reactiveOmit(props, 'class')
 
-const forwardedProps = useForwardProps(delegatedProps);
+const forwardedProps = useForwardProps(delegatedProps)
 </script>
 
 <template>

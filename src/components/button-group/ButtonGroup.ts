@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the group's classes for an orientation: its controls touch, share the edge between them
@@ -36,13 +36,13 @@ export const buttonGroupVariants = cva(
           *:not-first:rounded-t-none
           *:not-first:border-t-0
           *:not-last:rounded-b-none
-        `,
-      },
+        `
+      }
     },
     defaultVariants: {
-      orientation: 'horizontal',
-    },
-  },
-);
+      orientation: 'horizontal'
+    }
+  }
+)
 
-export type ButtonGroupVariants = VariantProps<typeof buttonGroupVariants>;
+export type ButtonGroupVariants = VariantProps<typeof buttonGroupVariants>

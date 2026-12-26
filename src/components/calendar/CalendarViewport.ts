@@ -8,7 +8,7 @@ export const calendarViewportClasses = `
   flex-col
 
   min-h-85
-`;
+`
 
 /**
  * Classes of the active view's wrapper, dimmed while the overlay covers it.
@@ -19,7 +19,7 @@ export const calendarViewportViewsClasses = `
   flex-col
 
   inert:opacity-50
-`;
+`
 
 /**
  * Classes of the layer that covers the views, such as a loading state.
@@ -31,4 +31,4 @@ export const calendarViewportOverlayClasses = `
   place-items-center
 
   p-4
-`;
+`

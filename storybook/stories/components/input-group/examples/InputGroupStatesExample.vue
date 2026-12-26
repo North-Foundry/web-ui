@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { CircleAlert, Copy, Search } from '@lucide/vue';
-import { useId } from 'vue';
+import { CircleAlert, Copy, Search } from '@lucide/vue'
+import { useId } from 'vue'
 
 import {
   InputGroup,
@@ -8,17 +8,17 @@ import {
   InputGroupButton,
   InputGroupInput,
   InputGroupText,
-  Label,
-} from '@north-foundry/web-ui';
+  Label
+} from '@north-foundry/web-ui'
 
-const id = useId();
-const key = 'nf_7Q2x9K';
+const id = useId()
+const key = 'nf_7Q2x9K'
 
 /**
  * Copies the read-only key, which is the action a read-only field usually offers.
  */
 async function copyKey(): Promise<void> {
-  await navigator.clipboard?.writeText(key);
+  await navigator.clipboard?.writeText(key)
 }
 </script>
 
@@ -27,10 +27,20 @@ async function copyKey(): Promise<void> {
     <div class="grid gap-2">
       <Label :for="`${id}-disabled`">Disabled</Label>
       <InputGroup>
-        <InputGroupInput :id="`${id}-disabled`" default-value="Archived project" disabled />
+        <InputGroupInput
+          :id="`${id}-disabled`"
+          default-value="Archived project"
+          disabled
+        />
         <InputGroupAddon><Search /></InputGroupAddon>
         <InputGroupAddon align="inline-end">
-          <InputGroupButton size="icon-xs" aria-label="Copy name" disabled><Copy /></InputGroupButton>
+          <InputGroupButton
+            size="icon-xs"
+            aria-label="Copy name"
+            disabled
+          >
+            <Copy />
+          </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
     </div>
@@ -45,9 +55,19 @@ async function copyKey(): Promise<void> {
           aria-invalid="true"
           :aria-describedby="`${id}-invalid-error`"
         />
-        <InputGroupAddon align="inline-end" class="text-destructive"><CircleAlert /></InputGroupAddon>
+        <InputGroupAddon
+          align="inline-end"
+          class="text-destructive"
+        >
+          <CircleAlert />
+        </InputGroupAddon>
       </InputGroup>
-      <p :id="`${id}-invalid-error`" class="text-sm text-destructive">Enter a complete email address.</p>
+      <p
+        :id="`${id}-invalid-error`"
+        class="text-sm text-destructive"
+      >
+        Enter a complete email address.
+      </p>
     </div>
 
     <div class="grid gap-2">
@@ -61,10 +81,19 @@ async function copyKey(): Promise<void> {
         />
         <InputGroupAddon><InputGroupText>Key</InputGroupText></InputGroupAddon>
         <InputGroupAddon align="inline-end">
-          <InputGroupButton size="icon-xs" aria-label="Copy key" @click="copyKey"><Copy /></InputGroupButton>
+          <InputGroupButton
+            size="icon-xs"
+            aria-label="Copy key"
+            @click="copyKey"
+          >
+            <Copy />
+          </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
-      <p :id="`${id}-readonly-help`" class="text-sm text-muted-foreground">
+      <p
+        :id="`${id}-readonly-help`"
+        class="text-sm text-muted-foreground"
+      >
         Focusable and selectable, but not editable.
       </p>
     </div>

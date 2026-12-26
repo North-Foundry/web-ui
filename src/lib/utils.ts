@@ -1,5 +1,5 @@
-import { type ClassValue, clsx } from 'clsx';
-import { extendTailwindMerge } from 'tailwind-merge';
+import { type ClassValue, clsx } from 'clsx'
+import { extendTailwindMerge } from 'tailwind-merge'
 
 /**
  * tailwind-merge taught the theme's own scales. Without them it reads `text-control` or
@@ -17,13 +17,13 @@ const twMerge = extendTailwindMerge({
         'headline',
         'display',
         'control',
-        'control-touch',
+        'control-touch'
       ],
       'font-weight': ['book'],
-      spacing: ['control', 'control-xs', 'control-sm', 'control-lg'],
-    },
-  },
-});
+      spacing: ['control', 'control-xs', 'control-sm', 'control-lg']
+    }
+  }
+})
 
 /**
  * Joins class names, letting later Tailwind utilities win over conflicting earlier ones.
@@ -31,5 +31,5 @@ const twMerge = extendTailwindMerge({
  * shadcn-vue components import this helper as `cn`.
  */
 export function cn(...inputs: ClassValue[]): string {
-  return twMerge(clsx(inputs));
+  return twMerge(clsx(inputs))
 }

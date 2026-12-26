@@ -1,23 +1,23 @@
-import { formatValue } from './format';
-import { type DataTableColumn, isEmptyValue, readColumn } from './model';
+import { formatValue } from './format'
+import { type DataTableColumn, isEmptyValue, readColumn } from './model'
 
 /**
  * How long to wait after the last key before filtering, in milliseconds.
  */
-export const TYPING_PAUSE = 300;
+export const TYPING_PAUSE = 300
 
 /**
  * How a column is filtered: by a piece of text, by some of its values, or by a range of numbers or
  * of days.
  */
-export type DataTableFilterType = 'text' | 'options' | 'number' | 'date';
+export type DataTableFilterType = 'text' | 'options' | 'number' | 'date'
 
 /**
  * A range, both ends included. An end left out, or `null`, is open. Days are written `2026-12-31`.
  */
 export interface FilterRange<TValue extends number | string = number | string> {
-  from?: TValue | null;
-  to?: TValue | null;
+  from?: TValue | null,
+  to?: TValue | null
 }
 
 /**
@@ -26,7 +26,7 @@ export interface FilterRange<TValue extends number | string = number | string> {
  * them. The value is a text for `text`, a list for `options`, a `FilterRange` for `number` and
  * `date`, and anything for a filter drawn by a presenter. An empty one does not filter.
  */
-export type FilterState = Readonly<Record<string, unknown>>;
+export type FilterState = Readonly<Record<string, unknown>>
 
 /**
  * A value to choose in an `options` filter, with its words when they are not the value itself.
@@ -34,9 +34,9 @@ export type FilterState = Readonly<Record<string, unknown>>;
 export type DataTableFilterOption =
   | string
   | {
-      value: string | number | boolean;
-      label: string | (() => string);
-    };
+    value: string | number | boolean,
+    label: string | (() => string)
+  }
 
 /**
  * A column's filter, for more than its type says.
@@ -45,29 +45,31 @@ export interface DataTableFilter<T> {
   /**
    * The control to draw. Left out, the `filter-<id>` presenter draws one.
    */
-  type?: DataTableFilterType;
+  type?: DataTableFilterType,
   /**
    * The values to choose from, or a function that fetches them each time the filter opens.
    */
   options?:
     | readonly DataTableFilterOption[]
-    | (() => readonly DataTableFilterOption[] | Promise<readonly DataTableFilterOption[]>);
+    | (() => readonly DataTableFilterOption[] | Promise<readonly DataTableFilterOption[]>),
   /**
    * Whether an item passes, only when the table does the filtering. It is not asked about an empty
    * filter.
    */
-  match?: (item: T, value: any) => boolean;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- its type depends on the column
+  match?: (item: T, value: any) => boolean,
   /**
    * Writes the value on the filter's button, for one that the table cannot put into words.
    */
-  format?: (value: any) => string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- its type depends on the column
+  format?: (value: any) => string
 }
 
 /**
  * The filter of a column with its type spelled out; `undefined` for a column that has none.
  */
 export function readFilter<T>(column: DataTableColumn<T>): DataTableFilter<T> | undefined {
-  return typeof column.filter === 'string' ? { type: column.filter } : column.filter;
+  return typeof column.filter === 'string' ? { type: column.filter } : column.filter
 }
 
 /**
@@ -76,27 +78,29 @@ export function readFilter<T>(column: DataTableColumn<T>): DataTableFilter<T> | 
  */
 export function isEmptyFilter(value: unknown): boolean {
   if (typeof value === 'string') {
-    return value.trim() === '';
-  } else if (Array.isArray(value)) {
-    return value.length === 0;
-  } else if (typeof value === 'object' && value !== null && !(value instanceof Date)) {
-    return Object.values(value).every(isEmptyValue);
+    return value.trim() === ''
   }
-  return isEmptyValue(value);
+  else if (Array.isArray(value)) {
+    return value.length === 0
+  }
+  else if (typeof value === 'object' && value !== null && !(value instanceof Date)) {
+    return Object.values(value).every(isEmptyValue)
+  }
+  return isEmptyValue(value)
 }
 
 /**
  * The filters that do something, without the empty ones.
  */
 export function readFilters(filters: FilterState): FilterState {
-  return Object.fromEntries(Object.entries(filters).filter(([, value]) => !isEmptyFilter(value)));
+  return Object.fromEntries(Object.entries(filters).filter(([, value]) => !isEmptyFilter(value)))
 }
 
 /**
  * Text without case or accents, so `elan` finds `Élan`.
  */
 function fold(text: unknown): string {
-  return String(text).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  return String(text).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 }
 
 /**
@@ -105,11 +109,11 @@ function fold(text: unknown): string {
  */
 function readDay(value: unknown): string {
   if (!(value instanceof Date)) {
-    return String(value).slice(0, 10);
+    return String(value).slice(0, 10)
   }
-  const [year, month, day] = [value.getFullYear(), value.getMonth() + 1, value.getDate()];
+  const [year, month, day] = [value.getFullYear(), value.getMonth() + 1, value.getDate()]
   return [String(year).padStart(4, '0'), ...[month, day].map((part) => String(part).padStart(2, '0'))]
-    .join('-');
+    .join('-')
 }
 
 /**
@@ -117,9 +121,9 @@ function readDay(value: unknown): string {
  */
 function isWithin<TValue extends number | string>(
   value: TValue,
-  { from, to }: FilterRange<TValue>,
+  { from, to }: FilterRange<TValue>
 ): boolean {
-  return (isEmptyValue(from) || value >= from!) && (isEmptyValue(to) || value <= to!);
+  return (isEmptyValue(from) || value >= from!) && (isEmptyValue(to) || value <= to!)
 }
 
 /**
@@ -127,19 +131,20 @@ function isWithin<TValue extends number | string>(
  */
 function passes(value: unknown, type: DataTableFilterType | undefined, filter: unknown): boolean {
   if (!type) {
-    return true;
-  } else if (isEmptyValue(value)) {
-    return false;
+    return true
+  }
+  else if (isEmptyValue(value)) {
+    return false
   }
   switch (type) {
     case 'text':
-      return fold(value).includes(fold(filter));
+      return fold(value).includes(fold(filter))
     case 'options':
-      return (filter as readonly unknown[]).includes(value);
+      return (filter as readonly unknown[]).includes(value)
     case 'number':
-      return isWithin(Number(value), filter as FilterRange<number>);
+      return isWithin(Number(value), filter as FilterRange<number>)
     case 'date':
-      return isWithin(readDay(value), filter as FilterRange<string>);
+      return isWithin(readDay(value), filter as FilterRange<string>)
   }
 }
 
@@ -149,21 +154,21 @@ function passes(value: unknown, type: DataTableFilterType | undefined, filter: u
 export function filterItems<T>(
   items: readonly T[],
   filters: FilterState,
-  columns: readonly DataTableColumn<T>[],
+  columns: readonly DataTableColumn<T>[]
 ): readonly T[] {
-  const active = readFilters(filters);
+  const active = readFilters(filters)
   const steps = columns.flatMap((column) => {
-    const filter = readFilter(column);
-    return filter && column.id in active ? [{ column, filter, value: active[column.id] }] : [];
-  });
+    const filter = readFilter(column)
+    return filter && column.id in active ? [{ column, filter, value: active[column.id] }] : []
+  })
   if (steps.length === 0) {
-    return items;
+    return items
   }
   return items.filter((item) =>
     steps.every(({ column, filter, value }) =>
-      filter.match ? filter.match(item, value) : passes(readColumn(item, column), filter.type, value),
-    ),
-  );
+      filter.match ? filter.match(item, value) : passes(readColumn(item, column), filter.type, value)
+    )
+  )
 }
 
 /**
@@ -173,35 +178,35 @@ export function searchItems<T>(
   items: readonly T[],
   search: string,
   columns: readonly DataTableColumn<T>[],
-  locale = 'en',
+  locale = 'en'
 ): readonly T[] {
-  const words = fold(search).split(/\s+/).filter(Boolean);
+  const words = fold(search).split(/\s+/).filter(Boolean)
   if (words.length === 0) {
-    return items;
+    return items
   }
-  const searched = columns.filter((column) => column.searchable !== false);
+  const searched = columns.filter((column) => column.searchable !== false)
   return items.filter((item) => {
     const text = searched
       .map((column) => readColumn(item, column))
       .filter((value) => !isEmptyValue(value))
       .map((value) => fold(formatValue(value, locale)))
-      .join('\n');
-    return words.every((word) => text.includes(word));
-  });
+      .join('\n')
+    return words.every((word) => text.includes(word))
+  })
 }
 
 /**
  * An option with its words in the current language.
  */
 export function readOption(option: DataTableFilterOption): {
-  value: string | number | boolean;
-  label: string;
+  value: string | number | boolean,
+  label: string
 } {
   if (typeof option === 'string') {
-    return { value: option, label: option };
+    return { value: option, label: option }
   }
-  const { value, label } = option;
-  return { value, label: typeof label === 'function' ? label() : label };
+  const { value, label } = option
+  return { value, label: typeof label === 'function' ? label() : label }
 }
 
 /**
@@ -209,10 +214,10 @@ export function readOption(option: DataTableFilterOption): {
  */
 function describeEnd(value: number | string, locale: string): string {
   if (typeof value === 'number') {
-    return new Intl.NumberFormat(locale).format(value);
+    return new Intl.NumberFormat(locale).format(value)
   }
-  const [year, month, day] = value.split('-').map(Number);
-  return formatValue(new Date(year!, month! - 1, day), locale);
+  const [year, month, day] = value.split('-').map(Number)
+  return formatValue(new Date(year!, month! - 1, day), locale)
 }
 
 /**
@@ -223,27 +228,30 @@ export function describeFilter<T>(
   column: DataTableColumn<T>,
   value: unknown,
   locale: string,
-  options?: readonly DataTableFilterOption[],
+  options?: readonly DataTableFilterOption[]
 ): string {
-  const filter = readFilter(column);
+  const filter = readFilter(column)
   if (filter?.format) {
-    return filter.format(value);
-  } else if (filter?.type === 'options') {
-    const listed = options ?? (Array.isArray(filter.options) ? filter.options : []);
-    const known = new Map(listed.map(readOption).map((option) => [option.value, option.label]));
-    const labels = (value as (string | number | boolean)[]).map(
-      (chosen) => known.get(chosen) ?? String(chosen),
-    );
-    return labels.length > 2 ? `${labels[0]} +${labels.length - 1}` : labels.join(', ');
-  } else if (filter?.type === 'number' || filter?.type === 'date') {
-    const { from, to } = value as FilterRange;
-    const [start, end] = [from, to].map((edge) =>
-      isEmptyValue(edge) ? '' : describeEnd(edge!, locale),
-    );
-    if (start && end) {
-      return start === end ? start : `${start} – ${end}`;
-    }
-    return start ? `≥ ${start}` : `≤ ${end}`;
+    return filter.format(value)
   }
-  return typeof value === 'object' ? JSON.stringify(value) : String(value);
+  else if (filter?.type === 'options') {
+    const listed = options ?? (Array.isArray(filter.options) ? filter.options : [])
+    const known = new Map(listed.map(readOption).map((option) => [option.value, option.label]))
+    const labels = (value as (string | number | boolean)[]).map(
+      (chosen) => known.get(chosen) ?? String(chosen)
+    )
+    return labels.length > 2 ? `${labels[0]} +${labels.length - 1}` : labels.join(', ')
+  }
+  else if (filter?.type === 'number' || filter?.type === 'date') {
+    const { from, to } = value as FilterRange
+    const [start, end] = [from, to].map((edge) =>
+      isEmptyValue(edge) ? '' : describeEnd(edge!, locale)
+    )
+    if (start && end) {
+      return start === end ? start : `${start} – ${end}`
+    }
+    return start ? `≥ ${start}` : `≤ ${end}`
+  }
+  // eslint-disable-next-line @typescript-eslint/no-base-to-string -- objects are taken by `JSON.stringify`
+  return typeof value === 'object' ? JSON.stringify(value) : String(value)
 }

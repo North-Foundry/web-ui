@@ -8,4 +8,4 @@ export const dropdownMenuShortcutClasses = `
   text-xs
   tracking-widest
   text-muted-foreground
-`;
+`

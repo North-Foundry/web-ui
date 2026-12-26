@@ -7,4 +7,4 @@ export const alertTitleClasses = `
   font-medium
 
   group-has-[>svg]/alert:col-start-2
-`;
+`

@@ -13,4 +13,4 @@ export const sidebarGroupActionClasses = `
   md:after:hidden
 
   group-data-[collapsible=icon]:hidden
-`;
+`

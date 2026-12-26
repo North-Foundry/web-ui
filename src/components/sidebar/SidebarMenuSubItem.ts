@@ -1,4 +1,4 @@
 /**
  * Classes of a nested row.
  */
-export const sidebarMenuSubItemClasses = 'group/menu-sub-item relative';
+export const sidebarMenuSubItemClasses = 'group/menu-sub-item relative'

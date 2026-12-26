@@ -3,20 +3,20 @@
  * Text joined to the controls of a button group, such as a prefix or a unit. With `as-child` it
  * can be the label of a field in the group.
  */
-import type { PrimitiveProps } from 'reka-ui';
-import { Primitive } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import type { PrimitiveProps } from 'reka-ui'
+import { Primitive } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { buttonGroupTextClasses } from './ButtonGroupText';
+import { cn } from '../../lib/utils'
+import { buttonGroupTextClasses } from './ButtonGroupText'
 
 interface Props extends PrimitiveProps {
-  class?: HTMLAttributes['class'];
+  class?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  as: 'div',
-});
+  as: 'div'
+})
 </script>
 
 <template>

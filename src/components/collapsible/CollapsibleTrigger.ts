@@ -24,7 +24,7 @@ export const collapsibleTriggerClasses = `
   disabled:opacity-50
 
   data-[state=open]:[&>[data-slot=collapsible-icon]]:rotate-90
-`;
+`
 
 /** Classes of the chevron. */
 export const collapsibleIconClasses = `
@@ -38,4 +38,4 @@ export const collapsibleIconClasses = `
   motion-safe:duration-200
 
   pointer-events-none
-`;
+`

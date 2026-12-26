@@ -5,16 +5,16 @@
  * @packageDocumentation
  */
 
-export { default as DataTable } from './DataTable.vue';
-export { default as DataTableBulkButton } from './DataTableBulkButton.vue';
+export { default as DataTable } from './DataTable.vue'
+export { default as DataTableBulkButton } from './DataTableBulkButton.vue'
 export {
   type DataTableBulkAction,
   type DataTableBulkBarScope,
   type DataTableBulkContext,
   type DataTableBulkScope,
-  defineBulkAction,
-} from './core/bulk';
-export { type DataTableMessageCode, type DataTableMessages } from './core/messages';
+  defineBulkAction
+} from './core/bulk'
+export { type DataTableMessageCode, type DataTableMessages } from './core/messages'
 export {
   type DataTableFilter,
   type DataTableFilterOption,
@@ -23,8 +23,8 @@ export {
   type FilterRange,
   type FilterState,
   readFilters,
-  searchItems,
-} from './core/filter';
+  searchItems
+} from './core/filter'
 export {
   type DataTableAccessor,
   type DataTableAnswer,
@@ -48,8 +48,8 @@ export {
   type PageState,
   type SortDirection,
   type SortRule,
-  type SortState,
-} from './core/model';
-export { type CompactColumns, splitColumns } from './core/compact';
-export { resizePage } from './core/page';
-export { completeSort, nextSort, readSort, sortItems } from './core/sort';
+  type SortState
+} from './core/model'
+export { type CompactColumns, splitColumns } from './core/compact'
+export { resizePage } from './core/page'
+export { completeSort, nextSort, readSort, sortItems } from './core/sort'

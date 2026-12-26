@@ -1,53 +1,53 @@
-import type { BuiltInCalendarView } from './model';
+import type { BuiltInCalendarView } from './model'
 
-export const DEFAULT_CALENDAR_LOCALE = 'en-US';
+export const DEFAULT_CALENDAR_LOCALE = 'en-US'
 
 export interface CalendarMessages {
   /** View menu labels by view id; custom views may add their own. */
-  views: Record<BuiltInCalendarView, string> & Record<string, string>;
+  views: Record<BuiltInCalendarView, string> & Record<string, string>,
   /** Label of a time grid view with several days; `{count}` is replaced by the number. */
-  days: string;
-  today: string;
-  previous: string;
-  next: string;
-  view: string;
+  days: string,
+  today: string,
+  previous: string,
+  next: string,
+  view: string,
   /** Shown when the all-day row is collapsed; `{count}` is replaced by the hidden entries. */
-  showMore: string;
-  showLess: string;
-  moreOptions: string;
-  actions: string;
-  allDay: string;
-  time: string;
-  more: string;
-  close: string;
-  empty: string;
-  location: string;
-  status: string;
-  statuses: Record<string, string>;
-  categories: string;
-  timeZone: string;
-  website: string;
-  newEvent: string;
-  untitled: string;
-  edit: string;
-  delete: string;
-  save: string;
-  cancel: string;
-  title: string;
-  description: string;
-  starts: string;
-  ends: string;
-  invalidRange: string;
+  showMore: string,
+  showLess: string,
+  moreOptions: string,
+  actions: string,
+  allDay: string,
+  time: string,
+  more: string,
+  close: string,
+  empty: string,
+  location: string,
+  status: string,
+  statuses: Record<string, string>,
+  categories: string,
+  timeZone: string,
+  website: string,
+  newEvent: string,
+  untitled: string,
+  edit: string,
+  delete: string,
+  save: string,
+  cancel: string,
+  title: string,
+  description: string,
+  starts: string,
+  ends: string,
+  invalidRange: string,
   /** Describes the keyboard controls of an editable entry. */
-  editHint: string;
+  editHint: string,
   /** Announced after a change; `{title}` and `{when}` are replaced. */
-  changed: string;
+  changed: string
 }
 
 export type CalendarMessageOverrides = Partial<Omit<CalendarMessages, 'views' | 'statuses'>> & {
-  views?: Record<string, string>;
-  statuses?: CalendarMessages['statuses'];
-};
+  views?: Record<string, string>,
+  statuses?: CalendarMessages['statuses']
+}
 
 const english: CalendarMessages = {
   views: { month: 'Month', week: 'Week', day: 'Day', agenda: 'Agenda', 'work-week': 'Work week' },
@@ -70,7 +70,7 @@ const english: CalendarMessages = {
   statuses: {
     CONFIRMED: 'Confirmed',
     TENTATIVE: 'Tentative',
-    CANCELLED: 'Cancelled',
+    CANCELLED: 'Cancelled'
   },
   categories: 'Categories',
   timeZone: 'Source time zone',
@@ -87,8 +87,8 @@ const english: CalendarMessages = {
   ends: 'Ends',
   invalidRange: 'The end must be after the start.',
   editHint: 'Alt and arrow keys move the event; add Shift to change its end.',
-  changed: '{title}: {when}',
-};
+  changed: '{title}: {when}'
+}
 
 // Built-in Italian localization of the product copy, selected by an `it` locale.
 const italian: CalendarMessages = {
@@ -97,7 +97,7 @@ const italian: CalendarMessages = {
     week: 'Settimana',
     day: 'Giorno',
     agenda: 'Agenda',
-    'work-week': 'Settimana lavorativa',
+    'work-week': 'Settimana lavorativa'
   },
   days: '{count} giorni',
   today: 'Oggi',
@@ -118,7 +118,7 @@ const italian: CalendarMessages = {
   statuses: {
     CONFIRMED: 'Confermato',
     TENTATIVE: 'Provvisorio',
-    CANCELLED: 'Annullato',
+    CANCELLED: 'Annullato'
   },
   categories: 'Categorie',
   timeZone: 'Fuso orario della sorgente',
@@ -135,24 +135,24 @@ const italian: CalendarMessages = {
   ends: 'Fine',
   invalidRange: 'La fine deve essere successiva all’inizio.',
   editHint: 'Alt e le frecce spostano l’evento; aggiungi Maiusc per cambiarne la fine.',
-  changed: '{title}: {when}',
-};
+  changed: '{title}: {when}'
+}
 
 /**
  * Resolves the built-in messages and any custom strings provided by the host app.
  */
 export function calendarMessages(
   locale = DEFAULT_CALENDAR_LOCALE,
-  overrides?: CalendarMessageOverrides,
+  overrides?: CalendarMessageOverrides
 ): CalendarMessages {
-  const defaults = /^it(?:-|$)/i.test(locale) ? italian : english;
+  const defaults = /^it(?:-|$)/i.test(locale) ? italian : english
   if (!overrides) {
-    return defaults;
+    return defaults
   }
   return {
     ...defaults,
     ...overrides,
     views: { ...defaults.views, ...overrides.views },
-    statuses: { ...defaults.statuses, ...overrides.statuses },
-  };
+    statuses: { ...defaults.statuses, ...overrides.statuses }
+  }
 }

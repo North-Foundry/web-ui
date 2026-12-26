@@ -3,7 +3,7 @@
  */
 export function formatValue(value: unknown, locale: string): string {
   if (value instanceof Date) {
-    return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(value);
+    return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(value)
   }
-  return String(value);
+  return String(value)
 }

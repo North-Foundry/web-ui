@@ -9,7 +9,10 @@
       </p>
     </header>
 
-    <section class="type-guide__section" aria-labelledby="instrument-heading">
+    <section
+      class="type-guide__section"
+      aria-labelledby="instrument-heading"
+    >
       <div class="type-guide__details">
         <p class="type-guide__eyebrow">01 / Interface</p>
         <h2 id="instrument-heading">Instrument Sans</h2>
@@ -18,11 +21,14 @@
       </div>
       <div class="type-guide__sample type-guide__sample--sans">
         <p class="type-guide__large">Built to be useful.</p>
-        <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789 &amp;?!</p>
+        <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp;?!</p>
       </div>
     </section>
 
-    <section class="type-guide__section" aria-labelledby="plex-heading">
+    <section
+      class="type-guide__section"
+      aria-labelledby="plex-heading"
+    >
       <div class="type-guide__details">
         <p class="type-guide__eyebrow">02 / Code &amp; data</p>
         <h2 id="plex-heading">IBM Plex Mono</h2>
@@ -31,11 +37,14 @@
       </div>
       <div class="type-guide__sample type-guide__sample--mono">
         <p class="type-guide__large">const direction = north;</p>
-        <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789 {}[] =&gt;</p>
+        <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 {}[] =&gt;</p>
       </div>
     </section>
 
-    <section class="type-guide__section" aria-labelledby="newsreader-heading">
+    <section
+      class="type-guide__section"
+      aria-labelledby="newsreader-heading"
+    >
       <div class="type-guide__details">
         <p class="type-guide__eyebrow">03 / Website display</p>
         <h2 id="newsreader-heading">Newsreader</h2>
@@ -44,11 +53,14 @@
       </div>
       <div class="type-guide__sample type-guide__sample--serif">
         <p class="type-guide__large">A little more <em>character.</em></p>
-        <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789 &amp;?!</p>
+        <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp;?!</p>
       </div>
     </section>
 
-    <section class="type-guide__section" aria-labelledby="architects-heading">
+    <section
+      class="type-guide__section"
+      aria-labelledby="architects-heading"
+    >
       <div class="type-guide__details">
         <p class="type-guide__eyebrow">04 / Annotations</p>
         <h2 id="architects-heading">Architects Daughter</h2>
@@ -57,7 +69,7 @@
       </div>
       <div class="type-guide__sample type-guide__sample--hand">
         <p class="type-guide__large">A note in the margin.</p>
-        <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789 &amp;?!</p>
+        <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp;?!</p>
       </div>
     </section>
     <footer class="type-guide__footer">Font specimens / Bundled with the package</footer>

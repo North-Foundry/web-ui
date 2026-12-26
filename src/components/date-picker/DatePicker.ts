@@ -9,7 +9,7 @@ export const datePickerTriggerClasses = `
 
   text-left
   font-normal
-`;
+`
 
 /**
  * Classes of the month calendar's parts, after shadcn-vue's calendar: a header with the month
@@ -163,5 +163,5 @@ export const datePickerCalendarClasses = {
     hover:text-foreground
     focus-visible:ring-3
     focus-visible:ring-ring/50
-  `,
-};
+  `
+}

@@ -4,17 +4,17 @@
  * Each theme draws the line its own way, from a dotted rule to an engraved groove, so the overview
  * is the page to compare them.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { Bold, Italic, Underline } from '@lucide/vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { Bold, Italic, Underline } from '@lucide/vue'
 
-import { Button, Separator } from '@north-foundry/web-ui';
+import { Button, Separator } from '@north-foundry/web-ui'
 
 interface SeparatorStoryArgs {
-  orientation: 'horizontal' | 'vertical';
-  decorative: boolean;
+  orientation: 'horizontal' | 'vertical',
+  decorative: boolean
 }
 
-const components = { Bold, Button, Italic, Separator, Underline };
+const components = { Bold, Button, Italic, Separator, Underline }
 
 /** A heading over a row of links: one line across, two between the links. */
 const links = `
@@ -30,7 +30,7 @@ const links = `
       <span>Source</span>
     </div>
   </div>
-`;
+`
 
 /** Settings one above the other, with a line between each and the next. */
 const list = `
@@ -43,7 +43,7 @@ const list = `
       </div>
     </template>
   </dl>
-`;
+`
 
 /** A toolbar whose vertical line, taking the row's height, sets two groups of buttons apart. */
 const toolbar = `
@@ -54,14 +54,14 @@ const toolbar = `
     <Separator orientation="vertical" class="mx-1" :decorative="false" />
     <Button variant="outline">Clear</Button>
   </div>
-`;
+`
 
 /** The rows of the settings list. */
 const settings = [
   ['Display', '1024 by 768'],
   ['Colours', '16 bit'],
-  ['Sound', 'On'],
-];
+  ['Sound', 'On']
+]
 
 /**
  * One separator, whose direction and role are set from the controls.
@@ -79,7 +79,7 @@ const meta = {
      * Exposes the controls' values to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div
@@ -90,16 +90,16 @@ const meta = {
         <Separator v-bind="args" />
         <span>After</span>
       </div>
-    `,
-  }),
-} satisfies Meta<SeparatorStoryArgs>;
+    `
+  })
+} satisfies Meta<SeparatorStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One line between two words. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** Lines under a heading, between links, in a list and in a toolbar, on both schemes. */
 export const Overview: Story = {
@@ -113,7 +113,7 @@ export const Overview: Story = {
      * Exposes the list's rows and the schemes to the template.
      */
     setup() {
-      return { settings, schemes: ['dark', 'paper'] };
+      return { settings, schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">
@@ -129,6 +129,6 @@ export const Overview: Story = {
           ${toolbar}
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

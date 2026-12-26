@@ -6,7 +6,7 @@ export const sidebarRowOffsetClasses = `
   peer-data-[size=default]/menu-button:top-[calc((var(--control-size)-1.25rem)/2)]
   peer-data-[size=lg]/menu-button:top-3.5
   peer-data-[size=sm]/menu-button:top-[calc((var(--control-size-sm)-1.25rem)/2)]
-`;
+`
 
 /**
  * Classes of a row's count.
@@ -35,4 +35,4 @@ export const sidebarMenuBadgeClasses = `
   group-data-[collapsible=icon]:hidden
   peer-hover/menu-button:text-sidebar-accent-foreground
   peer-data-active/menu-button:text-sidebar-active-foreground
-`;
+`

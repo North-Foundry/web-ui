@@ -2,8 +2,8 @@
  * Stories for the table: invoices under a head with their total in the foot, rows to choose, striped
  * rows, and a table with no data.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { computed, ref } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { computed, ref } from 'vue'
 
 import {
   Badge,
@@ -17,8 +17,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  TableRowHeader,
-} from '@north-foundry/web-ui';
+  TableRowHeader
+} from '@north-foundry/web-ui'
 
 const components = {
   Badge,
@@ -32,56 +32,56 @@ const components = {
   TableHead,
   TableHeader,
   TableRow,
-  TableRowHeader,
-};
+  TableRowHeader
+}
 
 /** The invoices, with amounts in euros. */
 const invoices = [
   { id: 'NF-1042', customer: 'Alder & Finch', status: 'Paid', due: '4 Dec 2026', amount: 1280 },
   { id: 'NF-1043', customer: 'Moss Street Press', status: 'Due', due: '18 Dec 2026', amount: 342.5 },
   { id: 'NF-1044', customer: 'Harbour Works', status: 'Late', due: '1 Dec 2026', amount: 2115 },
-  { id: 'NF-1045', customer: 'Quill Studio', status: 'Paid', due: '9 Dec 2026', amount: 96.4 },
-];
+  { id: 'NF-1045', customer: 'Quill Studio', status: 'Paid', due: '9 Dec 2026', amount: 96.4 }
+]
 
 /** The badge that goes with each status, beside its words. */
-const variants = { Paid: 'secondary', Due: 'outline', Late: 'destructive' };
+const variants = { Paid: 'secondary', Due: 'outline', Late: 'destructive' }
 
-const total = invoices.reduce((sum, invoice) => sum + invoice.amount, 0);
+const total = invoices.reduce((sum, invoice) => sum + invoice.amount, 0)
 
-const euros = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+const euros = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' })
 
 /**
  * Exposes the invoices, the chosen ones and the amount format to a story's template.
  */
 function setup() {
-  const selected = ref<string[]>(['NF-1043']);
+  const selected = ref<string[]>(['NF-1043'])
   const all = computed(() => {
     if (selected.value.length === invoices.length) {
-      return true;
+      return true
     }
-    return selected.value.length ? 'indeterminate' : false;
-  });
+    return selected.value.length ? 'indeterminate' : false
+  })
 
   /**
    * Chooses every invoice, or none.
    */
   function toggleAll(checked: boolean | 'indeterminate') {
-    selected.value = checked ? invoices.map((invoice) => invoice.id) : [];
+    selected.value = checked ? invoices.map((invoice) => invoice.id) : []
   }
 
   /**
    * Adds an invoice to the chosen ones, or takes it out.
    */
   function toggle(id: string, checked: boolean | 'indeterminate') {
-    const others = selected.value.filter((other) => other !== id);
-    selected.value = checked ? [...others, id] : others;
+    const others = selected.value.filter((other) => other !== id)
+    selected.value = checked ? [...others, id] : others
   }
 
   /**
    * Writes an amount in euros, always with cents so the figures line up.
    */
   function money(value: number): string {
-    return euros.format(value);
+    return euros.format(value)
   }
 
   return {
@@ -93,8 +93,8 @@ function setup() {
     all,
     toggleAll,
     toggle,
-    money,
-  };
+    money
+  }
 }
 
 /** The invoices as a table with a head, a body and a foot. */
@@ -126,7 +126,7 @@ const table = `
       </TableRow>
     </TableFooter>
   </Table>
-`;
+`
 
 /** Invoices to choose, one by one or all together. */
 const selection = `
@@ -161,7 +161,7 @@ const selection = `
       </TableRow>
     </TableBody>
   </Table>
-`;
+`
 
 /** The table before the first invoice. */
 const empty = `
@@ -178,7 +178,7 @@ const empty = `
       <TableEmpty :colspan="3">No invoices yet.</TableEmpty>
     </TableBody>
   </Table>
-`;
+`
 
 /** Customers, named by a heading on the page in place of a caption, so the last row ends the table. */
 const uncaptioned = `
@@ -198,41 +198,41 @@ const uncaptioned = `
       </TableRow>
     </TableBody>
   </Table>
-`;
+`
 
 /**
  * The same table with its rows striped.
  */
 function striped(template: string): string {
-  return template.replace('<Table>', '<Table striped>');
+  return template.replace('<Table>', '<Table striped>')
 }
 
 const meta = {
   title: 'Components/Table',
-  parameters: { controls: { disable: true } },
-} satisfies Meta;
+  parameters: { controls: { disable: true } }
+} satisfies Meta
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** The head, the body and the foot together. */
 export const Playground: Story = {
   render: () => ({
     components,
     setup,
-    template: `<div class="w-160 max-w-full">${table}</div>`,
-  }),
-};
+    template: `<div class="w-160 max-w-full">${table}</div>`
+  })
+}
 
 /** Rows to choose: the head's checkbox takes them all, and shows when only some are. */
 export const Selection: Story = {
   render: () => ({
     components,
     setup,
-    template: `<div class="w-160 max-w-full">${selection}</div>`,
-  }),
-};
+    template: `<div class="w-160 max-w-full">${selection}</div>`
+  })
+}
 
 /**
  * Every other row tinted, in place of the lines between them. Chosen rows keep their own colour.
@@ -246,27 +246,27 @@ export const Striped: Story = {
         ${striped(table)}
         ${striped(selection)}
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** No caption or foot: the last row, tinted, is where the table ends. */
 export const WithoutCaption: Story = {
   render: () => ({
     components,
     setup,
-    template: `<div class="w-160 max-w-full">${uncaptioned}</div>`,
-  }),
-};
+    template: `<div class="w-160 max-w-full">${uncaptioned}</div>`
+  })
+}
 
 /** No data: a message across every column. */
 export const Empty: Story = {
   render: () => ({
     components,
     setup,
-    template: `<div class="w-160 max-w-full">${empty}</div>`,
-  }),
-};
+    template: `<div class="w-160 max-w-full">${empty}</div>`
+  })
+}
 
 /** Every example on both schemes. */
 export const Overview: Story = {
@@ -291,6 +291,6 @@ export const Overview: Story = {
           ${empty}
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

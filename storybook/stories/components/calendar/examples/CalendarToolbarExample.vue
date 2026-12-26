@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref } from 'vue'
 import {
   CalendarToolbar,
   dateKey,
@@ -7,30 +7,30 @@ import {
   movePeriod,
   type BuiltInCalendarView,
   type CalendarDate,
-  type CalendarView,
-} from '@north-foundry/web-ui/calendar';
+  type CalendarView
+} from '@north-foundry/web-ui/calendar'
 
-const date = ref<CalendarDate>(dateKey(new Date()));
-const views: BuiltInCalendarView[] = ['month', 'week', 'day', 'agenda'];
-const view = ref<BuiltInCalendarView>('month');
-const period = computed(() => formatPeriod(date.value, view.value, 'en-US'));
-const announcement = ref('');
+const date = ref<CalendarDate>(dateKey(new Date()))
+const views: BuiltInCalendarView[] = ['month', 'week', 'day', 'agenda']
+const view = ref<BuiltInCalendarView>('month')
+const period = computed(() => formatPeriod(date.value, view.value, 'en-US'))
+const announcement = ref('')
 
 /**
  * Moves the current date by one period in the selected view.
  */
 function move(direction: -1 | 1): void {
-  date.value = movePeriod(date.value, view.value, direction);
-  announcement.value = `Showing ${period.value}`;
+  date.value = movePeriod(date.value, view.value, direction)
+  announcement.value = `Showing ${period.value}`
 }
 
 /**
  * Accepts the views this example can format.
  */
 function selectView(next: CalendarView): void {
-  const match = views.find((option) => option === next);
+  const match = views.find((option) => option === next)
   if (match) {
-    view.value = match;
+    view.value = match
   }
 }
 
@@ -38,8 +38,8 @@ function selectView(next: CalendarView): void {
  * Returns the toolbar to the current date.
  */
 function goToToday(): void {
-  date.value = dateKey(new Date());
-  announcement.value = 'Showing today';
+  date.value = dateKey(new Date())
+  announcement.value = 'Showing today'
 }
 </script>
 
@@ -53,7 +53,10 @@ function goToToday(): void {
       @today="goToToday"
       @update:view="selectView"
     />
-    <p class="text-sm text-muted-foreground" aria-live="polite">
+    <p
+      class="text-sm text-muted-foreground"
+      aria-live="polite"
+    >
       {{ announcement || `Current view: ${view}` }}
     </p>
   </section>

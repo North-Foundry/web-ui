@@ -12,4 +12,4 @@ export const cardHeaderClasses = `
   px-(--card-space)
 
   has-data-[slot=card-action]:grid-cols-[minmax(0,1fr)_auto]
-`;
+`

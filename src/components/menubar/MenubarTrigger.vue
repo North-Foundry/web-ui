@@ -2,19 +2,19 @@
 /**
  * A menu's title in the bar, which opens it.
  */
-import { reactiveOmit } from '@vueuse/core';
-import type { MenubarTriggerProps } from 'reka-ui';
-import { MenubarTrigger, useForwardProps } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { reactiveOmit } from '@vueuse/core'
+import type { MenubarTriggerProps } from 'reka-ui'
+import { MenubarTrigger, useForwardProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { menubarTriggerClasses } from './MenubarTrigger';
+import { cn } from '../../lib/utils'
+import { menubarTriggerClasses } from './MenubarTrigger'
 
-const props = defineProps<MenubarTriggerProps & { class?: HTMLAttributes['class'] }>();
+const props = defineProps<MenubarTriggerProps & { class?: HTMLAttributes['class'] }>()
 
-const delegatedProps = reactiveOmit(props, 'class');
+const delegatedProps = reactiveOmit(props, 'class')
 
-const forwarded = useForwardProps(delegatedProps);
+const forwarded = useForwardProps(delegatedProps)
 </script>
 
 <template>

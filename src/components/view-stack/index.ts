@@ -4,6 +4,6 @@
  *
  * @packageDocumentation
  */
-export { type ViewStackAnimation } from './ViewStack';
-export { default as ViewStack } from './ViewStack.vue';
-export { default as ViewStackItem } from './ViewStackItem.vue';
+export { type ViewStackAnimation } from './ViewStack'
+export { default as ViewStack } from './ViewStack.vue'
+export { default as ViewStackItem } from './ViewStackItem.vue'

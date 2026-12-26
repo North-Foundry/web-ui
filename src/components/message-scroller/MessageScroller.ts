@@ -11,4 +11,4 @@ export const messageScrollerClasses = `
   min-h-0
 
   overflow-hidden
-`;
+`

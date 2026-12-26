@@ -3,12 +3,12 @@
  * The mark between two steps, hidden from assistive technology. Defaults to a chevron; pass
  * content in the slot to replace it.
  */
-import { ChevronRight } from '@lucide/vue';
-import type { HTMLAttributes } from 'vue';
+import { ChevronRight } from '@lucide/vue'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
+import { cn } from '../../lib/utils'
 
-const props = defineProps<{ class?: HTMLAttributes['class'] }>();
+const props = defineProps<{ class?: HTMLAttributes['class'] }>()
 </script>
 
 <template>

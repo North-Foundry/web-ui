@@ -18,78 +18,78 @@
  * reach, so the number is repeated over the keys and holds the focus, and closing the dialog
  * without OK puts the first number back.
  */
-import { useId } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
-import { computed, onScopeDispose, ref, useTemplateRef, watch } from 'vue';
+import { useId } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
+import { computed, onScopeDispose, ref, useTemplateRef, watch } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { Button } from '../button';
-import { Dialog } from '../dialog';
-import { inputClasses } from '../input/Input';
-import { Numpad } from '../numpad';
-import { Popover } from '../popover';
-import { useAnnouncement } from './composables/useAnnouncement';
-import { useNumberEdit } from './composables/useNumberEdit';
-import { useNumberRules } from './composables/useNumberRules';
-import { useNumpadInput } from './composables/useNumpadInput';
-import { useNumpadKeys } from './composables/useNumpadKeys';
-import { useNumpadPanel } from './composables/useNumpadPanel';
-import { atEnd } from './core/text';
-import { injectNumberFieldSettings } from './NumberField';
+import { cn } from '../../lib/utils'
+import { Button } from '../button'
+import { Dialog } from '../dialog'
+import { inputClasses } from '../input/Input'
+import { Numpad } from '../numpad'
+import { Popover } from '../popover'
+import { useAnnouncement } from './composables/useAnnouncement'
+import { useNumberEdit } from './composables/useNumberEdit'
+import { useNumberRules } from './composables/useNumberRules'
+import { useNumpadInput } from './composables/useNumpadInput'
+import { useNumpadKeys } from './composables/useNumpadKeys'
+import { useNumpadPanel } from './composables/useNumpadPanel'
+import { atEnd } from './core/text'
+import { injectNumberFieldSettings } from './NumberField'
 import {
   type NumberFieldNumpadError,
   type NumberFieldNumpadLabels,
   numberFieldNumpadClasses,
   numberFieldNumpadDialogClasses,
-  numberFieldNumpadLabels,
-} from './NumberFieldNumpad';
-import NumberFieldNumpadDialog from './NumberFieldNumpadDialog.vue';
-import NumberFieldNumpadMessage from './NumberFieldNumpadMessage.vue';
-import NumberFieldNumpadPanel from './NumberFieldNumpadPanel.vue';
+  numberFieldNumpadLabels
+} from './NumberFieldNumpad'
+import NumberFieldNumpadDialog from './NumberFieldNumpadDialog.vue'
+import NumberFieldNumpadMessage from './NumberFieldNumpadMessage.vue'
+import NumberFieldNumpadPanel from './NumberFieldNumpadPanel.vue'
 
-defineOptions({ inheritAttrs: false });
+defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<{
-    class?: HTMLAttributes['class'];
-    labels?: Partial<NumberFieldNumpadLabels>;
+    class?: HTMLAttributes['class'],
+    labels?: Partial<NumberFieldNumpadLabels>,
     /** Opens in a modal dialog instead of beside the field. */
-    modal?: boolean;
+    modal?: boolean,
     /** What opens the numpad: a press on the field, or only its button and Alt+Down. */
-    openOn?: 'press' | 'button';
+    openOn?: 'press' | 'button',
     /** Whether the first digit takes the place of the number already there. */
-    replaceOnType?: boolean;
+    replaceOnType?: boolean,
     /** Lets the popover scroll where the page is too low for it, instead of passing its edge. */
-    scrollable?: boolean;
+    scrollable?: boolean
   }>(),
-  { openOn: 'press', replaceOnType: true },
-);
+  { openOn: 'press', replaceOnType: true }
+)
 
-const open = defineModel<boolean>('open', { default: false });
+const open = defineModel<boolean>('open', { default: false })
 
 const emit = defineEmits<{
   /** Tells why OK did not take the number, and with nothing that this no longer holds. */
-  error: [error: NumberFieldNumpadError | undefined];
-}>();
+  error: [error: NumberFieldNumpadError | undefined]
+}>()
 
 defineSlots<{
   /** A place in the panel to say why OK did not take the number, there for as long as it holds. */
-  error?: (error: NumberFieldNumpadError) => unknown;
-}>();
+  error?: (error: NumberFieldNumpadError) => unknown
+}>()
 
-const { numpad } = injectNumberFieldSettings();
+const { numpad } = injectNumberFieldSettings()
 
-const id = useId(undefined, 'numpad');
-const pad = useTemplateRef<InstanceType<typeof Numpad>>('pad');
-const content = useTemplateRef<HTMLElement>('content');
-const readout = useTemplateRef<HTMLInputElement>('readout');
+const id = useId(undefined, 'numpad')
+const pad = useTemplateRef<InstanceType<typeof Numpad>>('pad')
+const content = useTemplateRef<HTMLElement>('content')
+const readout = useTemplateRef<HTMLInputElement>('readout')
 
-const label = computed(() => ({ ...numberFieldNumpadLabels, ...props.labels }));
+const label = computed(() => ({ ...numberFieldNumpadLabels, ...props.labels }))
 
-const { announce, announcement } = useAnnouncement();
-const edit = useNumberEdit(() => props.replaceOnType);
-const rules = useNumberRules(edit, label);
-const { idleKeys, keyFor, press } = useNumpadKeys(edit, rules, label, announce);
+const { announce, announcement } = useAnnouncement()
+const edit = useNumberEdit(() => props.replaceOnType)
+const rules = useNumberRules(edit, label)
+const { idleKeys, keyFor, press } = useNumpadKeys(edit, rules, label, announce)
 const panel = useNumpadPanel({
   announce,
   edit,
@@ -99,8 +99,8 @@ const panel = useNumpadPanel({
   open,
   panel: content,
   readout,
-  rules,
-});
+  rules
+})
 useNumpadInput({
   announce,
   edit,
@@ -108,40 +108,40 @@ useNumpadInput({
   open,
   opensOnPress: () => props.openOn === 'press',
   panel,
-  rules,
-});
+  rules
+})
 
-const { fresh, input, notation, text } = edit;
-const { fractionLimit, isSigned } = rules;
-const { cancel, confirm, error, fieldName } = panel;
+const { fresh, input, notation, text } = edit
+const { fractionLimit, isSigned } = rules
+const { cancel, confirm, error, fieldName } = panel
 
 const box = computed(
-  () => input.value?.closest<HTMLElement>('[data-slot="number-field-content"]') ?? input.value,
-);
+  () => input.value?.closest<HTMLElement>('[data-slot="number-field-content"]') ?? input.value
+)
 
 /** Whether an error takes room in the panel, also while it comes and goes. */
-const hasErrorRoom = ref(false);
+const hasErrorRoom = ref(false)
 
 const actionClasses = computed(() =>
-  cn(numberFieldNumpadClasses.action, props.modal && numberFieldNumpadDialogClasses.action),
-);
+  cn(numberFieldNumpadClasses.action, props.modal && numberFieldNumpadDialogClasses.action)
+)
 
 numpad.value = {
   id,
   invalid: computed(() => error.value !== undefined),
   open,
   replacesKeyboard: computed(() => props.openOn === 'press' || open.value),
-  toggle: panel.toggle,
-};
+  toggle: panel.toggle
+}
 onScopeDispose(() => {
-  numpad.value = undefined;
-});
+  numpad.value = undefined
+})
 
 /**
  * Moves the focus to the keys.
  */
 function focusKeys(): void {
-  void pad.value?.focus();
+  void pad.value?.focus()
 }
 
 /**
@@ -150,44 +150,54 @@ function focusKeys(): void {
  */
 function onPanelKeydown(event: KeyboardEvent): void {
   if (event.altKey || event.ctrlKey || event.metaKey) {
-    return;
+    return
   }
-  const isOnReadout = event.target === readout.value;
-  const key = keyFor(event.key);
+  const isOnReadout = event.target === readout.value
+  const key = keyFor(event.key)
   if (isOnReadout && event.key === 'Enter') {
-    event.preventDefault();
-    confirm();
-  } else if (isOnReadout && event.key.startsWith('Arrow')) {
-    event.preventDefault();
-    focusKeys();
-  } else if (key) {
-    event.preventDefault();
-    void press(key);
+    event.preventDefault()
+    confirm()
+  }
+  else if (isOnReadout && event.key.startsWith('Arrow')) {
+    event.preventDefault()
+    focusKeys()
+  }
+  else if (key) {
+    event.preventDefault()
+    void press(key)
   }
 }
 
-watch(error, (reason) => emit('error', reason));
+watch(error, (reason) => emit('error', reason))
 
 /* The number over the keys shows what the next digit does: replaces it, or goes at its end. */
 watch(
   [readout, text, fresh],
   () => {
-    const element = readout.value;
+    const element = readout.value
     if (element && fresh.value) {
-      element.setSelectionRange(0, element.value.length);
-    } else if (element) {
-      const { start, end } = atEnd(element.value, notation.value);
-      element.setSelectionRange(start, end);
+      element.setSelectionRange(0, element.value.length)
+    }
+    else if (element) {
+      const { start, end } = atEnd(element.value, notation.value)
+      element.setSelectionRange(start, end)
     }
   },
-  { flush: 'post' },
-);
+  { flush: 'post' }
+)
 </script>
 
 <template>
   <!-- `aria-live` is spelled out because it keeps a modal numpad from hiding the messages. -->
-  <span role="status" aria-live="polite" class="sr-only">{{ announcement }}</span>
-  <component :is="modal ? Dialog : Popover" v-model:open="open">
+  <span
+    role="status"
+    aria-live="polite"
+    class="sr-only"
+  >{{ announcement }}</span>
+  <component
+    :is="modal ? Dialog : Popover"
+    v-model:open="open"
+  >
     <component
       :is="modal ? NumberFieldNumpadDialog : NumberFieldNumpadPanel"
       :id="id"
@@ -212,7 +222,11 @@ watch(
       @close-auto-focus="panel.onCloseAutoFocus"
       @keydown="onPanelKeydown"
     >
-      <div ref="content" class="contents" @mousedown.prevent>
+      <div
+        ref="content"
+        class="contents"
+        @mousedown.prevent
+      >
         <div :class="modal ? 'flex flex-col' : 'contents'">
           <input
             v-if="modal"
@@ -225,7 +239,7 @@ watch(
             :aria-invalid="error ? true : undefined"
             :aria-describedby="error && $slots.error ? `${id}-error` : undefined"
             :class="cn(inputClasses, numberFieldNumpadDialogClasses.readout)"
-          />
+          >
           <NumberFieldNumpadMessage
             v-if="$slots.error"
             :id="`${id}-error`"
@@ -234,7 +248,10 @@ watch(
             :placement="modal ? 'under' : 'over'"
           >
             <template #default="reason">
-              <slot name="error" v-bind="reason" />
+              <slot
+                name="error"
+                v-bind="reason"
+              />
             </template>
           </NumberFieldNumpadMessage>
         </div>
@@ -265,7 +282,13 @@ watch(
           >
             {{ label.cancel }}
           </Button>
-          <Button type="button" size="icon" data-key="ok" :class="actionClasses" @click="confirm">
+          <Button
+            type="button"
+            size="icon"
+            data-key="ok"
+            :class="actionClasses"
+            @click="confirm"
+          >
             {{ label.ok }}
           </Button>
         </div>

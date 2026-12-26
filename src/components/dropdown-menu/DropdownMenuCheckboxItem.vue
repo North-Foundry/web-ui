@@ -3,24 +3,24 @@
  * An option in the menu that turns on and off, such as showing a toolbar. Bind it with
  * `v-model`; prevent its `select` event to keep the menu open while the user flips several.
  */
-import { Check } from '@lucide/vue';
-import { reactiveOmit } from '@vueuse/core';
-import type { DropdownMenuCheckboxItemEmits, DropdownMenuCheckboxItemProps } from 'reka-ui';
-import { DropdownMenuCheckboxItem, DropdownMenuItemIndicator, useForwardPropsEmits } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { Check } from '@lucide/vue'
+import { reactiveOmit } from '@vueuse/core'
+import type { DropdownMenuCheckboxItemEmits, DropdownMenuCheckboxItemProps } from 'reka-ui'
+import { DropdownMenuCheckboxItem, DropdownMenuItemIndicator, useForwardPropsEmits } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
+import { cn } from '../../lib/utils'
 import {
   dropdownMenuCheckboxIndicatorClasses,
-  dropdownMenuCheckboxItemClasses,
-} from './DropdownMenuCheckboxItem';
+  dropdownMenuCheckboxItemClasses
+} from './DropdownMenuCheckboxItem'
 
-const props = defineProps<DropdownMenuCheckboxItemProps & { class?: HTMLAttributes['class'] }>();
-const emits = defineEmits<DropdownMenuCheckboxItemEmits>();
+const props = defineProps<DropdownMenuCheckboxItemProps & { class?: HTMLAttributes['class'] }>()
+const emits = defineEmits<DropdownMenuCheckboxItemEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class');
+const delegatedProps = reactiveOmit(props, 'class')
 
-const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
@@ -34,7 +34,10 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
       :class="dropdownMenuCheckboxIndicatorClasses"
     >
       <DropdownMenuItemIndicator>
-        <Check data-slot="dropdown-menu-check" class="size-4" />
+        <Check
+          data-slot="dropdown-menu-check"
+          class="size-4"
+        />
       </DropdownMenuItemIndicator>
     </span>
     <slot />

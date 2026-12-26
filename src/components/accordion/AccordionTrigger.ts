@@ -28,7 +28,7 @@ export const accordionTriggerClasses = `
   disabled:opacity-50
 
   data-[state=open]:[&>svg]:rotate-180
-`;
+`
 
 /** Classes of the chevron, level with the heading's first line. */
 export const accordionIconClasses = `
@@ -43,4 +43,4 @@ export const accordionIconClasses = `
 
   pointer-events-none
   translate-y-0.5
-`;
+`

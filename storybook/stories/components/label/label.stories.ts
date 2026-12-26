@@ -1,14 +1,14 @@
 /**
  * Stories for the accessible label on the North Foundry theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-import { Input, Label } from '@north-foundry/web-ui';
+import { Input, Label } from '@north-foundry/web-ui'
 
 interface LabelStoryArgs {
-  text: string;
-  as: 'label' | 'span';
-  asChild: boolean;
+  text: string,
+  as: 'label' | 'span',
+  asChild: boolean
 }
 
 /**
@@ -20,12 +20,12 @@ const meta = {
   args: {
     text: 'Project title',
     as: 'label',
-    asChild: false,
+    asChild: false
   },
   argTypes: {
     text: { control: 'text' },
     as: { control: 'inline-radio', options: ['label', 'span'] },
-    asChild: { control: 'boolean' },
+    asChild: { control: 'boolean' }
   },
   /**
    * Frames the label beside an enabled input to demonstrate its native association.
@@ -36,7 +36,7 @@ const meta = {
      * Exposes the story controls to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div class="grid min-h-48 place-items-center p-8">
@@ -57,16 +57,16 @@ const meta = {
           />
         </div>
       </div>
-    `,
-  }),
-} satisfies Meta<LabelStoryArgs>;
+    `
+  })
+} satisfies Meta<LabelStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** The default label with element and as-child controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** Native label association, alternate rendering and as-child composition on both schemes. */
 export const Overview: Story = {
@@ -80,7 +80,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -120,6 +120,6 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

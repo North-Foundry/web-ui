@@ -1,79 +1,79 @@
 <script setup lang="ts">
-import { computed, ref, useId, watch, type HTMLAttributes } from 'vue';
-import { cn } from '../../lib/utils';
+import { computed, ref, useId, watch, type HTMLAttributes } from 'vue'
+import { cn } from '../../lib/utils'
 import {
   calendarEventEditorActionsClasses,
   calendarEventEditorClasses,
   calendarEventEditorErrorClasses,
   calendarEventEditorFieldClasses,
   calendarEventEditorRowClasses,
-  calendarEventEditorWhenClasses,
-} from './CalendarEventEditor';
-import { Button } from '../button';
-import { Input } from '../input';
-import { Label } from '../label';
-import { Textarea } from '../textarea';
-import { injectCalendar } from './composables/context';
-import { boundaryInputValue, hasValidRange, withBoundaryInput } from './core/edit';
-import { eventDateLabel } from './core/format';
+  calendarEventEditorWhenClasses
+} from './CalendarEventEditor'
+import { Button } from '../button'
+import { Input } from '../input'
+import { Label } from '../label'
+import { Textarea } from '../textarea'
+import { injectCalendar } from './composables/context'
+import { boundaryInputValue, hasValidRange, withBoundaryInput } from './core/edit'
+import { eventDateLabel } from './core/format'
 import {
   calendarMessages,
   DEFAULT_CALENDAR_LOCALE,
-  type CalendarMessageOverrides,
-} from './core/messages';
-import type { CalendarEventDraft } from './core/model';
+  type CalendarMessageOverrides
+} from './core/messages'
+import type { CalendarEventDraft } from './core/model'
 
 /**
  * A basic form for an entry's title, time, location and description. Replace it through the
  * `event-editor` slot of `CalendarRoot`, or render it in your own surface.
  */
 const props = defineProps<{
-  draft: CalendarEventDraft;
+  draft: CalendarEventDraft,
   /** Starts with only the title and the time, as a quick create form; "More options" expands it. */
-  quick?: boolean;
-  locale?: string;
-  messages?: CalendarMessageOverrides;
-  class?: HTMLAttributes['class'];
-}>();
+  quick?: boolean,
+  locale?: string,
+  messages?: CalendarMessageOverrides,
+  class?: HTMLAttributes['class']
+}>()
 const emit = defineEmits<{
-  submit: [draft: CalendarEventDraft];
-  cancel: [];
-}>();
+  submit: [draft: CalendarEventDraft],
+  cancel: []
+}>()
 
-const calendar = injectCalendar();
+const calendar = injectCalendar()
 const labels = computed(() =>
   props.messages || !calendar
     ? calendarMessages(props.locale ?? DEFAULT_CALENDAR_LOCALE, props.messages)
-    : calendar.labels.value,
-);
-const id = useId();
-const value = ref<CalendarEventDraft>({ ...props.draft });
-const inputType = computed(() => (value.value.kind === 'all-day' ? 'date' : 'datetime-local'));
-const valid = computed(() => hasValidRange(value.value));
-const expanded = ref(!props.quick);
+    : calendar.labels.value
+)
+const id = useId()
+const value = ref<CalendarEventDraft>({ ...props.draft })
+const inputType = computed(() => (value.value.kind === 'all-day' ? 'date' : 'datetime-local'))
+const valid = computed(() => hasValidRange(value.value))
+const expanded = ref(!props.quick)
 const when = computed(() =>
-  eventDateLabel({ ...value.value, id: '' }, props.locale ?? calendar?.locale.value ?? 'en-US'),
-);
+  eventDateLabel({ ...value.value, id: '' }, props.locale ?? calendar?.locale.value ?? 'en-US')
+)
 
 watch(
   () => props.draft,
   (draft) => {
-    value.value = { ...draft };
-  },
-);
+    value.value = { ...draft }
+  }
+)
 
 /**
  * Applies a native date or datetime value to one boundary of the entry.
  */
 function setBoundary(edge: 'start' | 'end', input: string | number): void {
-  value.value = withBoundaryInput(value.value, edge, String(input));
+  value.value = withBoundaryInput(value.value, edge, String(input))
 }
 
 /**
  * Updates a text field of the entry.
  */
 function setText(field: 'title' | 'location' | 'description', input: string | number): void {
-  value.value = { ...value.value, [field]: String(input) };
+  value.value = { ...value.value, [field]: String(input) }
 }
 
 /**
@@ -81,7 +81,7 @@ function setText(field: 'title' | 'location' | 'description', input: string | nu
  */
 function submit(): void {
   if (valid.value) {
-    emit('submit', { ...value.value, title: value.value.title.trim() });
+    emit('submit', { ...value.value, title: value.value.title.trim() })
   }
 }
 </script>
@@ -94,7 +94,10 @@ function submit(): void {
     @submit.prevent="submit"
   >
     <div :class="calendarEventEditorFieldClasses">
-      <Label :for="`${id}-title`" :class="{ 'sr-only': !expanded }">{{ labels.title }}</Label>
+      <Label
+        :for="`${id}-title`"
+        :class="{ 'sr-only': !expanded }"
+      >{{ labels.title }}</Label>
       <Input
         :id="`${id}-title`"
         :model-value="value.title"
@@ -103,7 +106,12 @@ function submit(): void {
         @update:model-value="setText('title', $event)"
       />
     </div>
-    <p v-if="!expanded" :class="calendarEventEditorWhenClasses">{{ when }}</p>
+    <p
+      v-if="!expanded"
+      :class="calendarEventEditorWhenClasses"
+    >
+      {{ when }}
+    </p>
     <template v-else>
       <div :class="calendarEventEditorRowClasses">
         <div :class="calendarEventEditorFieldClasses">
@@ -127,7 +135,11 @@ function submit(): void {
           />
         </div>
       </div>
-      <p v-if="!valid" :id="`${id}-error`" :class="calendarEventEditorErrorClasses">
+      <p
+        v-if="!valid"
+        :id="`${id}-error`"
+        :class="calendarEventEditorErrorClasses"
+      >
         {{ labels.invalidRange }}
       </p>
       <div :class="calendarEventEditorFieldClasses">
@@ -158,10 +170,20 @@ function submit(): void {
       >
         {{ labels.moreOptions }}
       </Button>
-      <Button v-else type="button" variant="ghost" @click="emit('cancel')">
+      <Button
+        v-else
+        type="button"
+        variant="ghost"
+        @click="emit('cancel')"
+      >
         {{ labels.cancel }}
       </Button>
-      <Button type="submit" :disabled="!valid">{{ labels.save }}</Button>
+      <Button
+        type="submit"
+        :disabled="!valid"
+      >
+        {{ labels.save }}
+      </Button>
     </div>
   </form>
 </template>

@@ -1,4 +1,4 @@
-import { cva } from 'class-variance-authority';
+import { cva } from 'class-variance-authority'
 
 /**
  * Classes of a column's heading. A numeric column's heading sits at the end, over its figures.
@@ -23,11 +23,11 @@ export const tableHeadVariants = cva(
     variants: {
       numeric: {
         true: 'text-end tabular-nums',
-        false: 'text-start',
-      },
+        false: 'text-start'
+      }
     },
     defaultVariants: {
-      numeric: false,
-    },
-  },
-);
+      numeric: false
+    }
+  }
+)

@@ -1,10 +1,10 @@
-import { useMutationObserver } from '@vueuse/core';
-import { type ComputedRef, type MaybeRefOrGetter, computed, ref, toValue } from 'vue';
+import { useMutationObserver } from '@vueuse/core'
+import { type ComputedRef, type MaybeRefOrGetter, computed, ref, toValue } from 'vue'
 
 /**
  * A colour scheme class of the theme; see `styles/themes/north-foundry.css`.
  */
-export type Scheme = 'dark' | 'paper';
+export type Scheme = 'dark' | 'paper'
 
 /**
  * Returns the scheme class of the nearest `.dark` or `.paper` ancestor of `element`, or
@@ -17,9 +17,9 @@ export type Scheme = 'dark' | 'paper';
  */
 export function useScheme(
   element: MaybeRefOrGetter<HTMLElement | null | undefined>,
-  open: MaybeRefOrGetter<boolean>,
+  open: MaybeRefOrGetter<boolean>
 ): ComputedRef<Scheme | undefined> {
-  const classChanges = ref(0);
+  const classChanges = ref(0)
 
   /*
    * Only a browser has a document to watch: content rendered open on the server, such as a menu
@@ -28,22 +28,22 @@ export function useScheme(
   useMutationObserver(
     () => (toValue(open) && typeof document !== 'undefined' ? document.documentElement : undefined),
     () => {
-      classChanges.value++;
+      classChanges.value++
     },
-    { attributes: true, attributeFilter: ['class'], subtree: true },
-  );
+    { attributes: true, attributeFilter: ['class'], subtree: true }
+  )
 
   return computed(() => {
     /**
      * Read only to re-run on open and on class changes; the class stays the same while the
      * content closes, so its exit animation keeps the scheme.
      */
-    void toValue(open);
-    void classChanges.value;
-    const host = toValue(element)?.closest('.dark, .paper');
+    void toValue(open)
+    void classChanges.value
+    const host = toValue(element)?.closest('.dark, .paper')
     if (!host) {
-      return undefined;
+      return undefined
     }
-    return host.classList.contains('paper') ? 'paper' : 'dark';
-  });
+    return host.classList.contains('paper') ? 'paper' : 'dark'
+  })
 }

@@ -12,4 +12,4 @@ export const sidebarContentClasses = `
   scrollbar-none
 
   group-data-[collapsible=icon]:overflow-hidden
-`;
+`

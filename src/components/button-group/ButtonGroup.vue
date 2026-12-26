@@ -3,19 +3,19 @@
  * Joins related buttons, and the fields that go with them, into one control. Name it with
  * `aria-label` or `aria-labelledby`.
  */
-import type { HTMLAttributes } from 'vue';
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { type ButtonGroupVariants, buttonGroupVariants } from './ButtonGroup';
+import { cn } from '../../lib/utils'
+import { type ButtonGroupVariants, buttonGroupVariants } from './ButtonGroup'
 
 interface Props {
-  orientation?: ButtonGroupVariants['orientation'];
-  class?: HTMLAttributes['class'];
+  orientation?: ButtonGroupVariants['orientation'],
+  class?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  orientation: 'horizontal',
-});
+  orientation: 'horizontal'
+})
 </script>
 
 <template>

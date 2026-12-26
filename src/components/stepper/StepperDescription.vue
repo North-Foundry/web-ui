@@ -2,20 +2,20 @@
 /**
  * A line that says more about a step, below its title.
  */
-import { reactiveOmit } from '@vueuse/core';
-import type { StepperDescriptionProps } from 'reka-ui';
-import { StepperDescription } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { reactiveOmit } from '@vueuse/core'
+import type { StepperDescriptionProps } from 'reka-ui'
+import { StepperDescription } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { stepperDescriptionClasses } from './StepperDescription';
+import { cn } from '../../lib/utils'
+import { stepperDescriptionClasses } from './StepperDescription'
 
 const props = withDefaults(
   defineProps<StepperDescriptionProps & { class?: HTMLAttributes['class'] }>(),
-  { as: 'span' },
-);
+  { as: 'span' }
+)
 
-const delegatedProps = reactiveOmit(props, 'class');
+const delegatedProps = reactiveOmit(props, 'class')
 </script>
 
 <template>

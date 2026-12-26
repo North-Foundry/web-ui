@@ -5,7 +5,7 @@
  * left out gives its room to the text. The icon is as tall as a line, which centres it on the first
  * one whatever the theme's text size.
  */
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the alert's variant classes.
@@ -69,13 +69,13 @@ export const alertVariants = cva(
           bg-card
 
           text-destructive
-        `,
-      },
+        `
+      }
     },
     defaultVariants: {
-      variant: 'default',
-    },
-  },
-);
+      variant: 'default'
+    }
+  }
+)
 
-export type AlertVariants = VariantProps<typeof alertVariants>;
+export type AlertVariants = VariantProps<typeof alertVariants>

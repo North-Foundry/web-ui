@@ -1,8 +1,8 @@
 /**
  * Stories for the shadcn-vue alert on the North Foundry theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { CircleCheck, CircleX, Info, RotateCw, TriangleAlert, X } from '@lucide/vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { CircleCheck, CircleX, Info, RotateCw, TriangleAlert, X } from '@lucide/vue'
 
 import {
   Alert,
@@ -10,20 +10,20 @@ import {
   AlertDescription,
   AlertTitle,
   type AlertVariants,
-  Button,
-} from '@north-foundry/web-ui';
+  Button
+} from '@north-foundry/web-ui'
 
-type Variant = NonNullable<AlertVariants['variant']>;
+type Variant = NonNullable<AlertVariants['variant']>
 
 interface AlertStoryArgs {
-  variant: Variant;
-  title: string;
-  description: string;
-  icon: boolean;
-  action: boolean;
+  variant: Variant,
+  title: string,
+  description: string,
+  icon: boolean,
+  action: boolean
 }
 
-const variants: Variant[] = ['default', 'warning', 'success', 'destructive'];
+const variants: Variant[] = ['default', 'warning', 'success', 'destructive']
 
 /**
  * A single alert with every story control, on the scheme picked in the Backgrounds toolbar.
@@ -35,27 +35,27 @@ const meta = {
     title: 'Mail is kept for 30 days',
     description: 'Older messages are deleted every night. Change it in the settings.',
     icon: true,
-    action: false,
+    action: false
   },
   argTypes: {
     variant: { control: 'select', options: variants },
     title: { control: 'text' },
     description: { control: 'text' },
     icon: { control: 'boolean' },
-    action: { control: 'boolean' },
+    action: { control: 'boolean' }
   },
   /**
    * Shows the alert at a comfortable reading width.
    */
   render: (args) => ({
     components: {
-      Alert, AlertAction, AlertDescription, AlertTitle, Button, CircleCheck, CircleX, Info, TriangleAlert,
+      Alert, AlertAction, AlertDescription, AlertTitle, Button, CircleCheck, CircleX, Info, TriangleAlert
     },
     /**
      * Exposes the story args to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div class="w-120 max-w-full p-6">
@@ -73,16 +73,16 @@ const meta = {
           </AlertAction>
         </Alert>
       </div>
-    `,
-  }),
-} satisfies Meta<AlertStoryArgs>;
+    `
+  })
+} satisfies Meta<AlertStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** The default alert, with variant, text, icon and action controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /**
  * Every variant with and without a title, an icon and an action, on both schemes.
@@ -104,13 +104,13 @@ export const Overview: Story = {
       Info,
       RotateCw,
       TriangleAlert,
-      X,
+      X
     },
     /**
      * Exposes the schemes to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid md:grid-cols-2">
@@ -180,6 +180,6 @@ export const Overview: Story = {
           </Alert>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

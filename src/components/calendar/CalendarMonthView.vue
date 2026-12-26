@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, ref, type HTMLAttributes } from 'vue';
-import { cn } from '../../lib/utils';
-import CalendarEvent from './CalendarEvent.vue';
+import { computed, ref, type HTMLAttributes } from 'vue'
+import { cn } from '../../lib/utils'
+import CalendarEvent from './CalendarEvent.vue'
 import {
   calendarMonthCellHeadClasses,
   calendarMonthCellVariants,
@@ -9,77 +9,77 @@ import {
   calendarMonthOverflowClasses,
   calendarMonthRowVariants,
   calendarMonthViewClasses,
-  calendarMonthWeekdayClasses,
-} from './CalendarMonthView';
-import { useCalendarLocale } from './composables/context';
-import { civilDate, dateKey, monthGrid } from './core/dates';
-import { formatDate, formatDay } from './core/format';
-import { monthSegments, orderEvents, projectSegments } from './core/layout';
-import type { CalendarMessageOverrides } from './core/messages';
-import type { CalendarDate, CalendarEvent as Event, CalendarEventSelection } from './core/model';
-import { CalendarSlotOutlet } from './composables/slots';
-import { useCalendarPointer } from './composables/useCalendarPointer';
+  calendarMonthWeekdayClasses
+} from './CalendarMonthView'
+import { useCalendarLocale } from './composables/context'
+import { civilDate, dateKey, monthGrid } from './core/dates'
+import { formatDate, formatDay } from './core/format'
+import { monthSegments, orderEvents, projectSegments } from './core/layout'
+import type { CalendarMessageOverrides } from './core/messages'
+import type { CalendarDate, CalendarEvent as Event, CalendarEventSelection } from './core/model'
+import { CalendarSlotOutlet } from './composables/slots'
+import { useCalendarPointer } from './composables/useCalendarPointer'
 
 /**
  * Every prop defaults to the enclosing `CalendarRoot`; pass them to use the view on its own.
  */
 const props = defineProps<{
-  date?: CalendarDate;
-  today?: CalendarDate;
-  weekStartsOn?: number;
-  events?: readonly Event[];
-  locale?: string;
-  messages?: CalendarMessageOverrides;
+  date?: CalendarDate,
+  today?: CalendarDate,
+  weekStartsOn?: number,
+  events?: readonly Event[],
+  locale?: string,
+  messages?: CalendarMessageOverrides,
   /** Entry rows per week before the "+n more" control. */
-  maxLanes?: number;
+  maxLanes?: number,
   /** Weekdays to leave out; Sunday is 0. */
-  hiddenDays?: readonly number[];
-  class?: HTMLAttributes['class'];
-}>();
+  hiddenDays?: readonly number[],
+  class?: HTMLAttributes['class']
+}>()
 const emit = defineEmits<{
-  select: [selection: CalendarEventSelection];
-  day: [day: CalendarDate];
-  overflow: [day: CalendarDate, events: Event[], trigger: HTMLElement];
-}>();
+  select: [selection: CalendarEventSelection],
+  day: [day: CalendarDate],
+  overflow: [day: CalendarDate, events: Event[], trigger: HTMLElement]
+}>()
 
-const { calendar, locale, labels } = useCalendarLocale(props);
-const container = ref<HTMLElement>();
-const { onPointerDown, onClickCapture } = useCalendarPointer(calendar, container);
+const { calendar, locale, labels } = useCalendarLocale(props)
+const container = ref<HTMLElement>()
+const { onPointerDown, onClickCapture } = useCalendarPointer(calendar, container)
 
-const date = computed(() => props.date ?? calendar?.date.value ?? dateKey(new Date()));
-const today = computed(() => props.today ?? calendar?.today.value ?? dateKey(new Date()));
-const weekStartsOn = computed(() => props.weekStartsOn ?? calendar?.weekStartsOn.value ?? 1);
-const events = computed(() => props.events ?? calendar?.events.value ?? []);
-const maxLanes = computed(() => Math.max(1, props.maxLanes ?? calendar?.maxMonthLanes.value ?? 3));
-const hiddenDays = computed(() => props.hiddenDays ?? calendar?.hiddenDays.value ?? []);
+const date = computed(() => props.date ?? calendar?.date.value ?? dateKey(new Date()))
+const today = computed(() => props.today ?? calendar?.today.value ?? dateKey(new Date()))
+const weekStartsOn = computed(() => props.weekStartsOn ?? calendar?.weekStartsOn.value ?? 1)
+const events = computed(() => props.events ?? calendar?.events.value ?? [])
+const maxLanes = computed(() => Math.max(1, props.maxLanes ?? calendar?.maxMonthLanes.value ?? 3))
+const hiddenDays = computed(() => props.hiddenDays ?? calendar?.hiddenDays.value ?? [])
 
 const rows = computed(() =>
   monthGrid(date.value, weekStartsOn.value).map((week) => {
-    const days = week.filter((day) => !hiddenDays.value.includes(civilDate(day).getUTCDay()));
+    const days = week.filter((day) => !hiddenDays.value.includes(civilDate(day).getUTCDay()))
     const segments = projectSegments(
       monthSegments(events.value, week, maxLanes.value),
       week,
-      days,
-    );
+      days
+    )
     const overflow = days.map((day, column) => {
       const entries = segments.filter(
-        ({ start, span }) => start <= column && column < start + span,
-      );
-      const hidden = entries.filter(({ lane }) => lane >= maxLanes.value).length;
+        ({ start, span }) => start <= column && column < start + span
+      )
+      const hidden = entries.filter(({ lane }) => lane >= maxLanes.value).length
       return {
         day,
         hidden,
-        events: hidden ? entries.map(({ event }) => event).sort(orderEvents) : [],
-      };
-    });
+        events: hidden ? entries.map(({ event }) => event).sort(orderEvents) : []
+      }
+    })
     return {
       key: week[0],
       days,
       segments: segments.filter(({ lane }) => lane < maxLanes.value),
-      overflow,
-    };
-  }),
-);
+      overflow
+    }
+  })
+)
 
 /**
  * Shows the day number, with the short month name on the first of a month.
@@ -89,27 +89,27 @@ function dateLabel(day: CalendarDate): string {
     return formatDate(civilDate(day), locale.value, {
       timeZone: 'UTC',
       month: 'short',
-      day: 'numeric',
-    });
+      day: 'numeric'
+    })
   }
-  return String(Number(day.slice(-2)));
+  return String(Number(day.slice(-2)))
 }
 
 /**
  * Reports a selected date to the host and the enclosing calendar.
  */
 function selectDay(day: CalendarDate, event: MouseEvent): void {
-  emit('day', day);
-  calendar?.clickDay(day, event.currentTarget as HTMLElement);
+  emit('day', day)
+  calendar?.clickDay(day, event.currentTarget as HTMLElement)
 }
 
 /**
  * Reports the complete entry list of a date whose rows do not all fit.
  */
 function showOverflow(day: CalendarDate, entries: Event[], event: MouseEvent): void {
-  const trigger = event.currentTarget as HTMLElement;
-  emit('overflow', day, entries, trigger);
-  calendar?.showOverflow(day, entries, trigger);
+  const trigger = event.currentTarget as HTMLElement
+  emit('overflow', day, entries, trigger)
+  calendar?.showOverflow(day, entries, trigger)
 }
 </script>
 
@@ -127,7 +127,11 @@ function showOverflow(day: CalendarDate, entries: Event[], event: MouseEvent): v
     @click.capture="onClickCapture"
   >
     <div :class="cn(calendarMonthRowVariants({ row: 'weekdays' }))">
-      <span v-for="day in rows[0]?.days" :key="day" :class="calendarMonthWeekdayClasses">
+      <span
+        v-for="day in rows[0]?.days"
+        :key="day"
+        :class="calendarMonthWeekdayClasses"
+      >
         <span class="@max-xs/calendar:hidden">{{
           formatDate(civilDate(day), locale, {
             timeZone: 'UTC',
@@ -190,9 +194,9 @@ function showOverflow(day: CalendarDate, entries: Event[], event: MouseEvent): v
         :locale="locale"
         :variant="
           segment.event.kind === 'all-day' ||
-          segment.span > 1 ||
-          segment.continuesBefore ||
-          segment.continuesAfter
+            segment.span > 1 ||
+            segment.continuesBefore ||
+            segment.continuesAfter
             ? 'bar'
             : 'month'
         "

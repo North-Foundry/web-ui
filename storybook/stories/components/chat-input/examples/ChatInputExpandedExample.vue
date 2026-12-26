@@ -1,21 +1,28 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref } from 'vue'
 
-import { Plus } from '@lucide/vue';
+import { Plus } from '@lucide/vue'
 
-import { ChatInput, Icon, InputGroupButton } from '@north-foundry/web-ui';
+import { ChatInput, Icon, InputGroupButton } from '@north-foundry/web-ui'
 
-const draft = ref('');
-const prompt = ref('');
+const draft = ref('')
+const prompt = ref('')
 </script>
 
 <template>
   <div class="flex flex-col gap-8">
     <section class="flex flex-col gap-3">
       <p class="label">default-expanded</p>
-      <ChatInput v-model="draft" default-expanded @submit="draft = ''">
+      <ChatInput
+        v-model="draft"
+        default-expanded
+        @submit="draft = ''"
+      >
         <template #leading>
-          <InputGroupButton size="icon-sm" aria-label="Add attachment">
+          <InputGroupButton
+            size="icon-sm"
+            aria-label="Add attachment"
+          >
             <Icon :icon="Plus" />
           </InputGroupButton>
         </template>
@@ -26,9 +33,18 @@ const prompt = ref('');
     </section>
     <section class="flex flex-col gap-3">
       <p class="label">layout="expanded" :min-rows="3"</p>
-      <ChatInput v-model="prompt" layout="expanded" :min-rows="3" placeholder="How can I help today?" @submit="prompt = ''">
+      <ChatInput
+        v-model="prompt"
+        layout="expanded"
+        :min-rows="3"
+        placeholder="How can I help today?"
+        @submit="prompt = ''"
+      >
         <template #leading>
-          <InputGroupButton size="icon-sm" aria-label="Add attachment">
+          <InputGroupButton
+            size="icon-sm"
+            aria-label="Add attachment"
+          >
             <Icon :icon="Plus" />
           </InputGroupButton>
         </template>

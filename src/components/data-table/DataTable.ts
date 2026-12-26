@@ -25,12 +25,12 @@ export const dataTableSortClasses = `
 
   [&_svg]:size-4
   [&_svg]:shrink-0
-`;
+`
 
 /**
  * Classes of the icon of a column that sorts.
  */
-export const dataTableSortActiveClasses = 'text-signal';
+export const dataTableSortActiveClasses = 'text-signal'
 
 /**
  * Classes of the icon of a column that can sort but does not: quiet until pointed at.
@@ -41,7 +41,7 @@ export const dataTableSortIdleClasses = `
 
   group-hover:opacity-100
   group-focus-visible:opacity-100
-`;
+`
 
 /**
  * Classes of a column's place in the sort, shown while several columns sort.
@@ -50,7 +50,7 @@ export const dataTableSortPositionClasses = `
   text-micro
   text-muted-foreground
   tabular-nums
-`;
+`
 
 /**
  * Classes that keep a heading and its filter side by side. Those of a numeric column run backwards,
@@ -60,7 +60,7 @@ export const dataTableHeadClasses = `
   flex
   items-center
   gap-1
-`;
+`
 
 /**
  * Classes of the filter in a heading. It keeps its place but stays out of sight until the headings
@@ -79,7 +79,7 @@ export const dataTableFilterIconClasses = `
   aria-expanded:opacity-100
   data-filtered:opacity-100
   pointer-coarse:opacity-100
-`;
+`
 
 /**
  * Classes of the line with the filters and the search. Its parts carry the space under it, so it
@@ -92,7 +92,7 @@ export const dataTableFilterBarClasses = `
   gap-x-4
 
   *:mb-2
-`;
+`
 
 /**
  * Classes of the sign that a filter opens.
@@ -103,7 +103,7 @@ export const dataTableFilterChevronClasses = `
   size-4
 
   opacity-60
-`;
+`
 
 /**
  * Classes of the icon that opens the filters of a compact table while there are some: filled, so it
@@ -113,7 +113,7 @@ export const dataTableFilterActiveClasses = `
   text-signal
 
   fill-current
-`;
+`
 
 /**
  * Classes of the panel of a filter. Its content scrolls and its foot does not; it takes the room
@@ -128,7 +128,7 @@ export const dataTableFilterPanelClasses = `
   p-0
 
   overflow-hidden
-`;
+`
 
 /**
  * Classes of what scrolls in the panel. It reaches both edges, so the scroll bar runs beside the
@@ -141,7 +141,7 @@ export const dataTableFilterListClasses = `
 
   overflow-y-auto
   overscroll-contain
-`;
+`
 
 /**
  * Classes of the list of filters, in the panel that holds them all.
@@ -151,7 +151,7 @@ export const dataTableFilterRowsClasses = `
   flex-col
 
   p-1
-`;
+`
 
 /**
  * Classes of a filter's line in the list, which opens its control under it.
@@ -177,7 +177,7 @@ export const dataTableFilterRowClasses = `
   focus-visible:ring-2
   focus-visible:ring-ring
   focus-visible:ring-inset
-`;
+`
 
 /**
  * Classes of the control of the open filter. The space around it is wider than a focus ring, so
@@ -187,7 +187,7 @@ export const dataTableFilterOpenClasses = `
   px-2
   pt-1
   pb-3
-`;
+`
 
 /**
  * Classes of the foot of the panel.
@@ -200,7 +200,7 @@ export const dataTableFilterFootClasses = `
 
   border-t
   border-rule
-`;
+`
 
 /**
  * Classes of a filter's two ends: a line each, with the names in a column of their own.
@@ -211,7 +211,7 @@ export const dataTableFilterRangeClasses = `
   items-center
   gap-x-3
   gap-y-2
-`;
+`
 
 /**
  * Classes of an option: the whole line can be pressed.
@@ -227,7 +227,7 @@ export const dataTableFilterOptionClasses = `
 
   cursor-pointer
   select-none
-`;
+`
 
 /**
  * Classes of the bar under the table: what it shows at the start, where to go at the end. Its text
@@ -246,7 +246,7 @@ export const dataTablePaginationClasses = `
   text-control
   text-muted-foreground
   tabular-nums
-`;
+`
 
 /**
  * Classes of the range of rows when it also opens the page sizes. It stays text, with an arrow that
@@ -261,7 +261,7 @@ export const dataTableRangeClasses = `
   tabular-nums
 
   data-[state=open]:text-foreground
-`;
+`
 
 /**
  * Classes of the list of page sizes: as wide as its title needs, and never less than the range.
@@ -271,7 +271,7 @@ export const dataTablePageSizeListClasses = `
   min-w-(--reka-select-trigger-width)
 
   tabular-nums
-`;
+`
 
 /**
  * Classes of the line above the table, for the sort menu of a compact one and the actions on the
@@ -290,7 +290,7 @@ export const dataTableToolbarClasses = `
   mb-1
 
   text-control
-`;
+`
 
 /**
  * Classes of that line while rows are selected: one strip in the colour of those rows.
@@ -304,7 +304,7 @@ export const dataTableBulkBarClasses = `
   rounded
 
   bg-signal-soft
-`;
+`
 
 /**
  * Classes of the part of that line that tells how many rows are selected.
@@ -317,7 +317,7 @@ export const dataTableSelectedClasses = `
   font-medium
   whitespace-nowrap
   tabular-nums
-`;
+`
 
 /**
  * Classes of the buttons that act on the selected rows, at the end of the bar.
@@ -329,7 +329,7 @@ export const dataTableBulkActionsClasses = `
   gap-1
 
   ms-auto
-`;
+`
 
 /**
  * Classes of the bar's own buttons. While an action is at work one says it is disabled without being so, which would
@@ -338,7 +338,7 @@ export const dataTableBulkActionsClasses = `
 export const dataTableBulkActionClasses = `
   aria-disabled:cursor-default
   aria-disabled:opacity-60
-`;
+`
 
 /**
  * Classes of what an action failed with, on a line of its own. Only its icon is red, which would be
@@ -357,7 +357,7 @@ export const dataTableBulkErrorClasses = `
   [&_svg]:size-4
   [&_svg]:mt-0.5
   [&_svg]:text-destructive
-`;
+`
 
 /**
  * Classes of the cell with the checkbox of a row. All of it can be pressed, so it is easy to hit
@@ -370,7 +370,7 @@ export const dataTableSelectCellClasses = `
   ps-3
 
   select-none
-`;
+`
 
 /**
  * Classes of the column the table is sorted by, in the button of the sort menu.
@@ -382,7 +382,7 @@ export const dataTableSortedByClasses = `
 
   font-normal
   text-muted-foreground
-`;
+`
 
 /**
  * Classes of what a sort menu's item says about its column, at the end of the line.
@@ -394,7 +394,7 @@ export const dataTableSortItemStateClasses = `
 
   ms-auto
   ps-4
-`;
+`
 
 /**
  * Classes of the cell with the button that opens a row. The button fills it, so it is easy to hit
@@ -404,7 +404,7 @@ export const dataTableToggleCellClasses = `
   w-11
   p-0
   ps-1
-`;
+`
 
 /**
  * Classes of the button that opens a row.
@@ -413,7 +413,7 @@ export const dataTableToggleClasses = `
   size-10
 
   text-muted-foreground
-`;
+`
 
 /**
  * Classes of the sign in that button, a plus or a minus. It is a box of its own, so a theme can draw
@@ -424,29 +424,29 @@ export const dataTableToggleIconClasses = `
   place-items-center
 
   size-5
-`;
+`
 
 /**
  * Classes of a row of data: while its details follow it, even as they slide shut, the line under it
  * is theirs.
  */
-export const dataTableRowClasses = 'has-[+[data-slot=data-table-details]]:*:border-b-0!';
+export const dataTableRowClasses = 'has-[+[data-slot=data-table-details]]:*:border-b-0!'
 
 /**
  * Classes of the row of details, which does not light up as if it were another row of data.
  */
-export const dataTableDetailsRowClasses = 'in-data-[slot=table-body]:hover:bg-transparent';
+export const dataTableDetailsRowClasses = 'in-data-[slot=table-body]:hover:bg-transparent'
 
 /**
  * Classes that keep the details level with the first cell when a checkbox comes before it.
  */
-export const dataTableSelectableDetailsClasses = 'ps-22';
+export const dataTableSelectableDetailsClasses = 'ps-22'
 
 /**
  * Classes of the cell with the button that opens a row when a checkbox comes before it, which leaves
  * the focus ring its room.
  */
-export const dataTableToggleAfterSelectClasses = 'w-10 ps-0';
+export const dataTableToggleAfterSelectClasses = 'w-10 ps-0'
 
 /**
  * Classes of the details: a column a line, its name at the start, level with the first cell of the
@@ -456,7 +456,7 @@ export const dataTableDetailsClasses = `
   ps-14
   pe-3
   pb-3
-`;
+`
 
 /**
  * Classes of a line of the details.
@@ -474,4 +474,4 @@ export const dataTableDetailClasses = `
   *:[dd]:wrap-anywhere
   *:[dt]:shrink-0
   *:[dt]:text-muted-foreground
-`;
+`

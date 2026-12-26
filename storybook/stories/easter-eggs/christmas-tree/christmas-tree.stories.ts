@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { useArgs } from 'storybook/preview-api';
-import { ChristmasTree, christmasTreeDefaults, type ChristmasTreeProps } from '@north-foundry/web-ui/christmas-tree';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { useArgs } from 'storybook/preview-api'
+import { ChristmasTree, christmasTreeDefaults, type ChristmasTreeProps } from '@north-foundry/web-ui/christmas-tree'
 
 const meta = {
   title: 'Easter Eggs/Christmas Tree',
@@ -14,18 +14,18 @@ const meta = {
     size: { name: 'Maximum width (px)', control: { type: 'range', min: 160, max: 800, step: 8 } },
     ditherOrder: { name: 'Bayer matrix order', control: 'inline-radio', options: [1, 2, 3, 4] },
     shimmer: { name: 'Shimmer intensity', control: { type: 'range', min: 0, max: 2, step: 0.05 } },
-    snowflakes: { name: 'Snowflake count', control: { type: 'range', min: 0, max: 200, step: 1 } },
-  },
-} satisfies Meta<typeof ChristmasTree>;
+    snowflakes: { name: 'Snowflake count', control: { type: 'range', min: 0, max: 200, step: 1 } }
+  }
+} satisfies Meta<typeof ChristmasTree>
 
-export default meta;
+export default meta
 
 export const Animated: StoryObj<typeof meta> = {
   /**
    * Mirrors changes from the preview's playback button back to the Controls panel.
    */
   render: (args: ChristmasTreeProps) => {
-    const [, updateArgs] = useArgs<ChristmasTreeProps>();
+    const [, updateArgs] = useArgs<ChristmasTreeProps>()
 
     return {
       components: { ChristmasTree },
@@ -33,7 +33,7 @@ export const Animated: StoryObj<typeof meta> = {
        * Makes Storybook's reactive arguments available to the preview.
        */
       setup() {
-        return { args, updateArgs };
+        return { args, updateArgs }
       },
       template: `
         <main class="flex min-h-svh flex-col items-center justify-center bg-background p-4">
@@ -43,7 +43,7 @@ export const Animated: StoryObj<typeof meta> = {
             @update:paused="updateArgs({ paused: $event })"
           />
         </main>
-      `,
-    };
-  },
-};
+      `
+    }
+  }
+}

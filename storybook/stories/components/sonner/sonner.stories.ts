@@ -2,10 +2,10 @@
  * Stories for the shadcn-vue Sonner toaster, which the Windows XP and Vista themes draw as their
  * notification balloons.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { onMounted } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { onMounted } from 'vue'
 
-import { Button, type ExternalToast, Toaster, toast } from '@north-foundry/web-ui';
+import { Button, type ExternalToast, Toaster, toast } from '@north-foundry/web-ui'
 
 const positions = [
   'top-left',
@@ -13,16 +13,16 @@ const positions = [
   'top-right',
   'bottom-left',
   'bottom-center',
-  'bottom-right',
-] as const;
+  'bottom-right'
+] as const
 
 interface SonnerStoryArgs {
-  position: (typeof positions)[number];
-  closeButton: boolean;
-  expand: boolean;
+  position: (typeof positions)[number],
+  closeButton: boolean,
+  expand: boolean
 }
 
-const components = { Button, Toaster };
+const components = { Button, Toaster }
 
 /**
  * Senders for one toast of each kind, each taking the options of the toaster it goes to.
@@ -33,21 +33,21 @@ const senders = {
   'With action': (options: ExternalToast) =>
     toast('File moved to the Recycle Bin', {
       ...options,
-      action: { label: 'Undo', onClick: () => undefined },
+      action: { label: 'Undo', onClick: () => undefined }
     }),
   Success: (options: ExternalToast) => toast.success('Your changes were saved', options),
   Info: (options: ExternalToast) =>
     toast.info('New updates are available', {
       ...options,
-      description: 'Click here to install them.',
+      description: 'Click here to install them.'
     }),
   Warning: (options: ExternalToast) => toast.warning('Your battery is running low', options),
   Error: (options: ExternalToast) =>
     toast.error('The connection was lost', {
       ...options,
-      description: 'Check the network cable and try again.',
-    }),
-};
+      description: 'Check the network cable and try again.'
+    })
+}
 
 /**
  * Sends one toast of every kind. They leave a few milliseconds apart, as toasts do in use: sent in
@@ -55,8 +55,8 @@ const senders = {
  */
 async function sendAll(options: ExternalToast = {}): Promise<void> {
   for (const send of Object.values(senders)) {
-    send(options);
-    await new Promise((resolve) => setTimeout(resolve, 30));
+    send(options)
+    await new Promise((resolve) => setTimeout(resolve, 30))
   }
 }
 
@@ -67,8 +67,8 @@ function sendLoading(): void {
   toast.promise(new Promise((resolve) => setTimeout(resolve, 2000)), {
     loading: 'Copying files…',
     success: 'The files were copied',
-    error: 'The files could not be copied',
-  });
+    error: 'The files could not be copied'
+  })
 }
 
 /**
@@ -80,12 +80,12 @@ const meta = {
   args: {
     position: 'bottom-right',
     closeButton: false,
-    expand: false,
+    expand: false
   },
   argTypes: {
     position: { control: 'select', options: positions },
     closeButton: { control: 'boolean' },
-    expand: { control: 'boolean' },
+    expand: { control: 'boolean' }
   },
   /**
    * The toaster with a button per kind of toast.
@@ -100,8 +100,8 @@ const meta = {
         args,
         senders,
         sendLoading,
-        sendAll: () => void sendAll(),
-      };
+        sendAll: () => void sendAll()
+      }
     },
     template: `
       <div class="flex min-h-96 flex-wrap content-start gap-2 p-6">
@@ -112,16 +112,16 @@ const meta = {
         <Button variant="outline" @click="sendAll">All of them</Button>
         <Toaster :position="args.position" :close-button="args.closeButton" :expand="args.expand" />
       </div>
-    `,
-  }),
-} satisfies Meta<SonnerStoryArgs>;
+    `
+  })
+} satisfies Meta<SonnerStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** A toaster placed by the controls, with a button per kind of toast. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** Every kind of toast, spread out and kept open, on dark and on paper. */
 export const Overview: Story = {
@@ -136,10 +136,10 @@ export const Overview: Story = {
      */
     setup() {
       onMounted(() => {
-        void sendAll({ toasterId: 'dark', duration: Infinity });
-        void sendAll({ toasterId: 'paper', duration: Infinity });
-      });
-      return { schemes: ['dark', 'paper'] };
+        void sendAll({ toasterId: 'dark', duration: Infinity })
+        void sendAll({ toasterId: 'paper', duration: Infinity })
+      })
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -154,6 +154,6 @@ export const Overview: Story = {
           />
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

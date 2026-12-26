@@ -1,6 +1,6 @@
-import { cva } from 'class-variance-authority';
+import { cva } from 'class-variance-authority'
 
-import { buttonVariants } from '../button/Button';
+import { buttonVariants } from '../button/Button'
 
 /**
  * Returns an item's classes for a size: an outline button filled while chosen, with the accent or, on
@@ -24,11 +24,11 @@ export const toggleGroupItemVariants = cva(
         icon: buttonVariants({ variant: 'outline', size: 'icon' }),
         'icon-xs': buttonVariants({ variant: 'outline', size: 'icon-xs' }),
         'icon-sm': buttonVariants({ variant: 'outline', size: 'icon-sm' }),
-        'icon-lg': buttonVariants({ variant: 'outline', size: 'icon-lg' }),
-      },
+        'icon-lg': buttonVariants({ variant: 'outline', size: 'icon-lg' })
+      }
     },
     defaultVariants: {
-      size: 'default',
-    },
-  },
-);
+      size: 'default'
+    }
+  }
+)

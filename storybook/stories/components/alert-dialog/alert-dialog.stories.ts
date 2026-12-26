@@ -4,8 +4,8 @@
  * The backdrop and panel are teleported to `body`, so these stories also check that the dialog
  * keeps the scheme of the band its trigger sits in.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref } from 'vue'
 
 import {
   AlertDialog,
@@ -17,15 +17,15 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-  Button,
-} from '@north-foundry/web-ui';
+  Button
+} from '@north-foundry/web-ui'
 
 interface AlertDialogStoryArgs {
-  title: string;
-  description: string;
-  action: string;
-  cancel: string;
-  destructive: boolean;
+  title: string,
+  description: string,
+  action: string,
+  cancel: string,
+  destructive: boolean
 }
 
 const components = {
@@ -38,8 +38,8 @@ const components = {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-  Button,
-};
+  Button
+}
 
 /**
  * A single alert dialog with its copy as controls, on the scheme picked in the Backgrounds
@@ -53,14 +53,14 @@ const meta = {
       'This action cannot be undone. This will permanently delete the project and remove its plates from our servers.',
     action: 'Continue',
     cancel: 'Cancel',
-    destructive: false,
+    destructive: false
   },
   argTypes: {
     title: { control: 'text' },
     description: { control: 'text' },
     action: { control: 'text' },
     cancel: { control: 'text' },
-    destructive: { control: 'boolean', description: 'Gives the action the destructive variant.' },
+    destructive: { control: 'boolean', description: 'Gives the action the destructive variant.' }
   },
   /**
    * Centres the trigger and the last choice on the canvas.
@@ -71,8 +71,8 @@ const meta = {
      * Exposes the story args and the last choice to the template.
      */
     setup() {
-      const choice = ref('none yet');
-      return { args, choice };
+      const choice = ref('none yet')
+      return { args, choice }
     },
     template: `
       <div class="grid min-h-72 place-items-center content-center gap-4 p-12">
@@ -98,16 +98,16 @@ const meta = {
         </AlertDialog>
         <p class="font-mono text-caption text-muted-foreground">last choice: {{ choice }}</p>
       </div>
-    `,
-  }),
-} satisfies Meta<AlertDialogStoryArgs>;
+    `
+  })
+} satisfies Meta<AlertDialogStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One alert dialog, with its copy and variant as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** A destructive confirmation: the action takes the destructive button variant. */
 export const Destructive: Story = {
@@ -115,9 +115,9 @@ export const Destructive: Story = {
     title: 'Delete this project?',
     description: 'Its plates, notes and share links will be removed. This cannot be undone.',
     action: 'Delete project',
-    destructive: true,
-  },
-};
+    destructive: true
+  }
+}
 
 /**
  * The dialog driven by `v-model:open` instead of a trigger, as when a confirmation follows another
@@ -135,8 +135,8 @@ export const Controlled: Story = {
      * Exposes the open state to the template.
      */
     setup() {
-      const open = ref(false);
-      return { open };
+      const open = ref(false)
+      return { open }
     },
     template: `
       <div class="grid min-h-72 place-items-center content-center gap-4 p-12">
@@ -157,9 +157,9 @@ export const Controlled: Story = {
           </AlertDialogContent>
         </AlertDialog>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * The same dialog opened from a dark band and from a paper band, to compare backdrop and panel on
@@ -176,7 +176,7 @@ export const Overview: Story = {
      * Exposes the schemes to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">
@@ -227,6 +227,6 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

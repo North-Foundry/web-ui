@@ -3,5 +3,5 @@
  *
  * @packageDocumentation
  */
-export { default as Badge } from './Badge.vue';
-export { type BadgeVariants, badgeVariants } from './Badge';
+export { default as Badge } from './Badge.vue'
+export { type BadgeVariants, badgeVariants } from './Badge'

@@ -1,16 +1,16 @@
 /**
  * Stories for the shadcn-vue progress bar.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-import { Button, Label, Progress, type ProgressStatus } from '@north-foundry/web-ui';
+import { Button, Label, Progress, type ProgressStatus } from '@north-foundry/web-ui'
 
 interface ProgressStoryArgs {
-  value: number;
-  max: number;
-  indeterminate: boolean;
-  status: ProgressStatus;
+  value: number,
+  max: number,
+  indeterminate: boolean,
+  status: ProgressStatus
 }
 
 /**
@@ -23,13 +23,13 @@ const meta = {
     value: 45,
     max: 100,
     indeterminate: false,
-    status: 'normal',
+    status: 'normal'
   },
   argTypes: {
     value: { control: { type: 'range', min: 0, max: 100, step: 1 } },
     max: { control: { type: 'number', min: 1 } },
     indeterminate: { control: 'boolean' },
-    status: { control: 'inline-radio', options: ['normal', 'paused', 'error'] },
+    status: { control: 'inline-radio', options: ['normal', 'paused', 'error'] }
   },
   /**
    * Labels the bar with its percentage, or with a waiting message while the amount is unknown.
@@ -40,7 +40,7 @@ const meta = {
      * Exposes the controls to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div class="mx-auto grid min-h-64 w-full max-w-sm content-center gap-2 p-6 sm:p-8">
@@ -54,18 +54,18 @@ const meta = {
           :status="args.status"
         />
       </div>
-    `,
-  }),
-} satisfies Meta<ProgressStoryArgs>;
+    `
+  })
+} satisfies Meta<ProgressStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One bar with its value, maximum, status and indeterminate state as controls. */
 export const Playground: Story = {
-  parameters: { layout: 'fullscreen' },
-};
+  parameters: { layout: 'fullscreen' }
+}
 
 /** Empty, partly filled, complete, paused, failed and indeterminate bars on dark and paper. */
 export const Overview: Story = {
@@ -79,16 +79,16 @@ export const Overview: Story = {
      * Exposes the scheme names and the sample states to the template.
      */
     setup() {
-      const states: { label: string; value: number | null; status?: ProgressStatus }[] = [
+      const states: { label: string, value: number | null, status?: ProgressStatus }[] = [
         { label: 'Empty', value: 0 },
         { label: 'A third', value: 33 },
         { label: 'Nearly done', value: 87 },
         { label: 'Complete', value: 100 },
         { label: 'Paused', value: 60, status: 'paused' },
         { label: 'Error', value: 60, status: 'error' },
-        { label: 'Indeterminate', value: null },
-      ];
-      return { schemes: ['dark', 'paper'], states };
+        { label: 'Indeterminate', value: null }
+      ]
+      return { schemes: ['dark', 'paper'], states }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -113,9 +113,9 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** A copy that fills the bar over a few seconds and can be started again. */
 export const Running: Story = {
@@ -129,26 +129,26 @@ export const Running: Story = {
      * Owns the timer and stops it when the story unmounts.
      */
     setup() {
-      const value = ref(0);
-      let timer: ReturnType<typeof setInterval> | undefined;
+      const value = ref(0)
+      let timer: ReturnType<typeof setInterval> | undefined
 
       /**
        * Starts the copy over from zero.
        */
       const start = (): void => {
-        clearInterval(timer);
-        value.value = 0;
+        clearInterval(timer)
+        value.value = 0
         timer = setInterval(() => {
-          value.value = Math.min(value.value + 4, 100);
+          value.value = Math.min(value.value + 4, 100)
           if (value.value === 100) {
-            clearInterval(timer);
+            clearInterval(timer)
           }
-        }, 200);
-      };
+        }, 200)
+      }
 
-      onMounted(start);
-      onBeforeUnmount(() => clearInterval(timer));
-      return { value, start };
+      onMounted(start)
+      onBeforeUnmount(() => clearInterval(timer))
+      return { value, start }
     },
     template: `
       <div class="grid w-80 gap-3">
@@ -156,6 +156,6 @@ export const Running: Story = {
         <Progress aria-labelledby="running-label" :model-value="value" />
         <Button class="justify-self-end" variant="outline" @click="start">Restart</Button>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

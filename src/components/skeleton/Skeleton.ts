@@ -9,4 +9,4 @@ export const skeletonClasses = `
 
   animate-pulse
   motion-reduce:animate-none
-`;
+`

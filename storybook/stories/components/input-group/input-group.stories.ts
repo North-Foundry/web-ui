@@ -1,18 +1,18 @@
 /**
  * Stories for the input group on the North Foundry theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-import InputGroupButtonsExample from './examples/InputGroupButtonsExample.vue';
-import inputGroupButtonsSource from './examples/InputGroupButtonsExample.vue?raw';
-import InputGroupComposerExample from './examples/InputGroupComposerExample.vue';
-import inputGroupComposerSource from './examples/InputGroupComposerExample.vue?raw';
-import InputGroupPassiveAddonsExample from './examples/InputGroupPassiveAddonsExample.vue';
-import inputGroupPassiveAddonsSource from './examples/InputGroupPassiveAddonsExample.vue?raw';
-import InputGroupSearchExample from './examples/InputGroupSearchExample.vue';
-import inputGroupSearchSource from './examples/InputGroupSearchExample.vue?raw';
-import InputGroupStatesExample from './examples/InputGroupStatesExample.vue';
-import inputGroupStatesSource from './examples/InputGroupStatesExample.vue?raw';
+import InputGroupButtonsExample from './examples/InputGroupButtonsExample.vue'
+import inputGroupButtonsSource from './examples/InputGroupButtonsExample.vue?raw'
+import InputGroupComposerExample from './examples/InputGroupComposerExample.vue'
+import inputGroupComposerSource from './examples/InputGroupComposerExample.vue?raw'
+import InputGroupPassiveAddonsExample from './examples/InputGroupPassiveAddonsExample.vue'
+import inputGroupPassiveAddonsSource from './examples/InputGroupPassiveAddonsExample.vue?raw'
+import InputGroupSearchExample from './examples/InputGroupSearchExample.vue'
+import inputGroupSearchSource from './examples/InputGroupSearchExample.vue?raw'
+import InputGroupStatesExample from './examples/InputGroupStatesExample.vue'
+import inputGroupStatesSource from './examples/InputGroupStatesExample.vue?raw'
 
 /**
  * Input groups shown as they are used. The group is one field: it draws the border, the surface
@@ -21,19 +21,19 @@ import inputGroupStatesSource from './examples/InputGroupStatesExample.vue?raw';
 const meta = {
   title: 'Components/InputGroup',
   parameters: {
-    docs: { codePanel: true },
-  },
-} satisfies Meta;
+    docs: { codePanel: true }
+  }
+} satisfies Meta
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /**
  * Builds the Code panel parameters that show an example's complete source.
  */
 function sourceOf(code: string): Story['parameters'] {
-  return { docs: { source: { code, language: 'html', type: 'code' } } };
+  return { docs: { source: { code, language: 'html', type: 'code' } } }
 }
 
 /**
@@ -47,9 +47,9 @@ export const Search: Story = {
    */
   render: () => ({
     components: { InputGroupSearchExample },
-    template: '<div class="w-md max-w-full"><InputGroupSearchExample /></div>',
-  }),
-};
+    template: '<div class="w-md max-w-full"><InputGroupSearchExample /></div>'
+  })
+}
 
 /**
  * Passive addons: a leading icon, a unit suffix, and a prefix with a suffix. They have no states of
@@ -62,9 +62,9 @@ export const PassiveAddons: Story = {
    */
   render: () => ({
     components: { InputGroupPassiveAddonsExample },
-    template: '<div class="w-md max-w-full"><InputGroupPassiveAddonsExample /></div>',
-  }),
-};
+    template: '<div class="w-md max-w-full"><InputGroupPassiveAddonsExample /></div>'
+  })
+}
 
 /**
  * Interactive addons: a toggle, and a clear button beside an explicit submit button. Each button
@@ -78,9 +78,9 @@ export const Buttons: Story = {
    */
   render: () => ({
     components: { InputGroupButtonsExample },
-    template: '<div class="w-md max-w-full"><InputGroupButtonsExample /></div>',
-  }),
-};
+    template: '<div class="w-md max-w-full"><InputGroupButtonsExample /></div>'
+  })
+}
 
 /**
  * Disabled, invalid and read-only fields. Disabling the input dims the whole group once and stops
@@ -95,9 +95,9 @@ export const States: Story = {
    */
   render: () => ({
     components: { InputGroupStatesExample },
-    template: '<div class="w-md max-w-full"><InputGroupStatesExample /></div>',
-  }),
-};
+    template: '<div class="w-md max-w-full"><InputGroupStatesExample /></div>'
+  })
+}
 
 /**
  * Every composition and state on the dark and paper schemes side by side.
@@ -112,13 +112,13 @@ export const Overview: Story = {
       InputGroupButtonsExample,
       InputGroupPassiveAddonsExample,
       InputGroupSearchExample,
-      InputGroupStatesExample,
+      InputGroupStatesExample
     },
     /**
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -135,9 +135,9 @@ export const Overview: Story = {
           <InputGroupStatesExample />
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * A growing textarea with a toolbar row and a send button below it.
@@ -145,13 +145,13 @@ export const Overview: Story = {
 export const Composer: Story = {
   parameters: {
     layout: 'fullscreen',
-    ...sourceOf(inputGroupComposerSource),
+    ...sourceOf(inputGroupComposerSource)
   },
   /**
    * Renders the standalone chat composer shown in the Code panel.
    */
   render: () => ({
     components: { InputGroupComposerExample },
-    template: '<InputGroupComposerExample />',
-  }),
-};
+    template: '<InputGroupComposerExample />'
+  })
+}

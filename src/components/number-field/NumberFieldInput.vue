@@ -6,45 +6,45 @@
  * by steps, typing, pasting and deleting do nothing. It is not marked read-only then, since screen
  * readers would say so of a value that the keys do change.
  */
-import { reactiveOmit } from '@vueuse/core';
-import type { NumberFieldInputProps } from 'reka-ui';
-import { injectNumberFieldRootContext, NumberFieldInput, useForwardProps } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
-import { computed } from 'vue';
+import { reactiveOmit } from '@vueuse/core'
+import type { NumberFieldInputProps } from 'reka-ui'
+import { injectNumberFieldRootContext, NumberFieldInput, useForwardProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
+import { computed } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { inputClasses } from '../input/Input';
+import { cn } from '../../lib/utils'
+import { inputClasses } from '../input/Input'
 import {
   injectNumberFieldSettings,
   joinedNumberFieldClasses,
   numberFieldClasses,
-  stepsOnlyInputClasses,
-} from './NumberField';
+  stepsOnlyInputClasses
+} from './NumberField'
 
-const props = defineProps<NumberFieldInputProps & { class?: HTMLAttributes['class'] }>();
+const props = defineProps<NumberFieldInputProps & { class?: HTMLAttributes['class'] }>()
 
-const delegatedProps = reactiveOmit(props, 'class');
+const delegatedProps = reactiveOmit(props, 'class')
 
-const forwarded = useForwardProps(delegatedProps);
+const forwarded = useForwardProps(delegatedProps)
 
-const { numpad, stepsOnly, variant } = injectNumberFieldSettings();
-const { textValue } = injectNumberFieldRootContext();
+const { numpad, stepsOnly, variant } = injectNumberFieldSettings()
+const { textValue } = injectNumberFieldRootContext()
 
 /** The attributes a numpad adds, left out while they do not apply so the field's own ones stay. */
 const numpadAttributes = computed(() => {
-  const handle = stepsOnly.value ? undefined : numpad.value;
+  const handle = stepsOnly.value ? undefined : numpad.value
   return {
     ...(handle && { 'aria-keyshortcuts': 'Alt+ArrowDown' }),
     ...(handle?.replacesKeyboard.value && { inputmode: 'none' as const }),
-    ...(handle?.invalid.value && { 'aria-invalid': true }),
-  };
-});
+    ...(handle?.invalid.value && { 'aria-invalid': true })
+  }
+})
 
 /**
  * Refuses an edit before it happens.
  */
 function refuseEdit(event: Event): void {
-  event.preventDefault();
+  event.preventDefault()
 }
 
 /**
@@ -54,7 +54,7 @@ function refuseEdit(event: Event): void {
  */
 function undoEdit(event: Event): void {
   if (!(event as InputEvent).isComposing) {
-    (event.target as HTMLInputElement).value = textValue.value;
+    (event.target as HTMLInputElement).value = textValue.value
   }
 }
 
@@ -62,20 +62,20 @@ function undoEdit(event: Event): void {
  * Drops what an input method wrote, by way of an ordinary edit that is then undone.
  */
 function undoComposition(event: Event): void {
-  event.target?.dispatchEvent(new Event('input', { bubbles: true }));
+  event.target?.dispatchEvent(new Event('input', { bubbles: true }))
 }
 
 /** What keeps the value from being typed, on-screen keyboard included. */
 const stepsOnlyAttributes = computed(() =>
   stepsOnly.value
     ? {
-        inputmode: 'none' as const,
-        onBeforeinput: refuseEdit,
-        onCompositionend: undoComposition,
-        onInputCapture: undoEdit,
-      }
-    : {},
-);
+      inputmode: 'none' as const,
+      onBeforeinput: refuseEdit,
+      onCompositionend: undoComposition,
+      onInputCapture: undoEdit
+    }
+    : {}
+)
 </script>
 
 <template>

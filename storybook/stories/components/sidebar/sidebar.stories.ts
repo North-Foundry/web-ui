@@ -1,9 +1,9 @@
 /**
  * Stories for the sidebar, shown as the navigation of a small mail application.
  */
-import { Ellipsis, Inbox, Plus, Send, Trash2, Users } from '@lucide/vue';
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref } from 'vue';
+import { Ellipsis, Inbox, Plus, Send, Trash2, Users } from '@lucide/vue'
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref } from 'vue'
 
 import {
   Avatar,
@@ -29,8 +29,8 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarSeparator,
-  SidebarTrigger,
-} from '@north-foundry/web-ui';
+  SidebarTrigger
+} from '@north-foundry/web-ui'
 
 /**
  * The folders of the sample, the first with a count of unread messages.
@@ -38,8 +38,8 @@ import {
 const folders = [
   { name: 'Inbox', icon: Inbox, unread: 12 },
   { name: 'Sent', icon: Send },
-  { name: 'Trash', icon: Trash2 },
-];
+  { name: 'Trash', icon: Trash2 }
+]
 
 /**
  * The parts the sample templates draw with.
@@ -71,8 +71,8 @@ const components = {
   SidebarProvider,
   SidebarRail,
   SidebarSeparator,
-  SidebarTrigger,
-};
+  SidebarTrigger
+}
 
 /**
  * What both stories put inside the sidebar.
@@ -137,12 +137,12 @@ const navigation = `
       </SidebarMenuItem>
     </SidebarMenu>
   </SidebarFooter>
-`;
+`
 
 interface SidebarStoryArgs {
-  side: 'left' | 'right';
-  variant: 'sidebar' | 'floating' | 'inset';
-  collapsible: 'offcanvas' | 'icon' | 'none';
+  side: 'left' | 'right',
+  variant: 'sidebar' | 'floating' | 'inset',
+  collapsible: 'offcanvas' | 'icon' | 'none'
 }
 
 /**
@@ -153,12 +153,12 @@ const meta = {
   args: {
     side: 'left',
     variant: 'sidebar',
-    collapsible: 'icon',
+    collapsible: 'icon'
   },
   argTypes: {
     side: { control: 'inline-radio', options: ['left', 'right'] },
     variant: { control: 'inline-radio', options: ['sidebar', 'floating', 'inset'] },
-    collapsible: { control: 'inline-radio', options: ['offcanvas', 'icon', 'none'] },
+    collapsible: { control: 'inline-radio', options: ['offcanvas', 'icon', 'none'] }
   },
   parameters: { layout: 'fullscreen' },
   /**
@@ -170,7 +170,7 @@ const meta = {
      * Holds the folder on screen.
      */
     setup() {
-      return { args, folders, active: ref('Inbox') };
+      return { args, folders, active: ref('Inbox') }
     },
     template: `
       <SidebarProvider default-open :class="args.side === 'right' && 'flex-row-reverse'">
@@ -185,16 +185,16 @@ const meta = {
           </header>
         </SidebarInset>
       </SidebarProvider>
-    `,
-  }),
-} satisfies Meta<SidebarStoryArgs>;
+    `
+  })
+} satisfies Meta<SidebarStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** The sidebar beside a page, with its side, kind and way of collapsing as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** The same navigation, always open, on dark and paper. */
 export const Overview: Story = {
@@ -208,7 +208,7 @@ export const Overview: Story = {
      * Holds the folder both sidebars mark.
      */
     setup() {
-      return { folders, active: ref('Inbox') };
+      return { folders, active: ref('Inbox') }
     },
     template: `
       <div class="grid sm:grid-cols-2">
@@ -220,6 +220,6 @@ export const Overview: Story = {
           </SidebarProvider>
         </div>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

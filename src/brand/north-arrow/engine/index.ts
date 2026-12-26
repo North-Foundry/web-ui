@@ -4,8 +4,8 @@
  * is transparent, so the mark falls away into the page exactly like a plate does.
  */
 
-export type { Ground, Layer, Glyph, Mask } from './types';
-export { LEVELS, GROUNDS, TONES, ditherLevel, Surface, type Tones } from './surface';
-export { fit, drawSolid, rasterize } from './rendering';
-export { distanceField } from './distance-field';
-export { hash, noise, clamp01, smoothstep } from './math';
+export type { Ground, Layer, Glyph, Mask } from './types'
+export { LEVELS, GROUNDS, TONES, ditherLevel, Surface, type Tones } from './surface'
+export { fit, drawSolid, rasterize } from './rendering'
+export { distanceField } from './distance-field'
+export { hash, noise, clamp01, smoothstep } from './math'

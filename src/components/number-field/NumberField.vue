@@ -7,42 +7,42 @@
  * and a plus button side by side in all of them. In any look, `steps-only` keeps the value from
  * being typed: the buttons, the arrow keys and the wheel still step it, unlike with `readonly`.
  */
-import { reactiveOmit } from '@vueuse/core';
-import type { NumberFieldRootEmits, NumberFieldRootProps } from 'reka-ui';
-import { NumberFieldRoot, useForwardPropsEmits } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
-import { computed, shallowRef } from 'vue';
+import { reactiveOmit } from '@vueuse/core'
+import type { NumberFieldRootEmits, NumberFieldRootProps } from 'reka-ui'
+import { NumberFieldRoot, useForwardPropsEmits } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
+import { computed, shallowRef } from 'vue'
 
-import { cn } from '../../lib/utils';
+import { cn } from '../../lib/utils'
 import {
   type NumberFieldVariant,
   numberFieldClasses,
-  provideNumberFieldSettings,
-} from './NumberField';
+  provideNumberFieldSettings
+} from './NumberField'
 
 const props = withDefaults(
   defineProps<
     NumberFieldRootProps & {
-      class?: HTMLAttributes['class'];
-      stepsOnly?: boolean;
-      variant?: NumberFieldVariant;
+      class?: HTMLAttributes['class'],
+      stepsOnly?: boolean,
+      variant?: NumberFieldVariant
     }
   >(),
   /* Left out it is on, as in reka-ui, instead of the `false` Vue gives an absent boolean. */
-  { stepSnapping: undefined, variant: 'default' },
-);
-const emits = defineEmits<NumberFieldRootEmits>();
+  { stepSnapping: undefined, variant: 'default' }
+)
+const emits = defineEmits<NumberFieldRootEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'stepsOnly', 'variant');
+const delegatedProps = reactiveOmit(props, 'class', 'stepsOnly', 'variant')
 
-const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
 
 provideNumberFieldSettings({
   numpad: shallowRef(),
   props,
   stepsOnly: computed(() => props.stepsOnly),
-  variant: computed(() => props.variant),
-});
+  variant: computed(() => props.variant)
+})
 </script>
 
 <template>

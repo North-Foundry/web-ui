@@ -10,4 +10,4 @@ export const cardActionClasses = `
   row-start-1
   self-start
   justify-self-end
-`;
+`

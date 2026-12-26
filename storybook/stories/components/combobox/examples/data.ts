@@ -2,24 +2,24 @@
  * A country option with the fields shown by the custom-template example.
  */
 export interface Country {
-  code: string;
-  name: string;
-  flag: string;
-  region: string;
-  dial: string;
+  code: string,
+  name: string,
+  flag: string,
+  region: string,
+  dial: string
 }
 
 /**
  * A person returned by the fake remote directory.
  */
 export interface Person {
-  id: number;
-  name: string;
-  email: string;
-  team: string;
+  id: number,
+  name: string,
+  email: string,
+  team: string
 }
 
-export const materials = ['Graphite', 'Steel', 'Cobalt', 'Paper', 'Copper', 'Brass', 'Titanium', 'Walnut'];
+export const materials = ['Graphite', 'Steel', 'Cobalt', 'Paper', 'Copper', 'Brass', 'Titanium', 'Walnut']
 
 export const countries: Country[] = [
   { code: 'AR', name: 'Argentina', flag: '🇦🇷', region: 'South America', dial: '+54' },
@@ -52,12 +52,12 @@ export const countries: Country[] = [
   { code: 'SE', name: 'Sweden', flag: '🇸🇪', region: 'Europe', dial: '+46' },
   { code: 'CH', name: 'Switzerland', flag: '🇨🇭', region: 'Europe', dial: '+41' },
   { code: 'GB', name: 'United Kingdom', flag: '🇬🇧', region: 'Europe', dial: '+44' },
-  { code: 'US', name: 'United States', flag: '🇺🇸', region: 'North America', dial: '+1' },
-];
+  { code: 'US', name: 'United States', flag: '🇺🇸', region: 'North America', dial: '+1' }
+]
 
-const firstNames = ['Ada', 'Bruno', 'Chiara', 'Dmitri', 'Elena', 'Farah', 'Giulio', 'Hana', 'Ivo', 'Jonas'];
-const lastNames = ['Rossi', 'Lindqvist', 'Okafor', 'Moreau', 'Tanaka', 'Novak'];
-const teams = ['Design', 'Platform', 'Research', 'Operations'];
+const firstNames = ['Ada', 'Bruno', 'Chiara', 'Dmitri', 'Elena', 'Farah', 'Giulio', 'Hana', 'Ivo', 'Jonas']
+const lastNames = ['Rossi', 'Lindqvist', 'Okafor', 'Moreau', 'Tanaka', 'Novak']
+const teams = ['Design', 'Platform', 'Research', 'Operations']
 
 /**
  * The directory the fake API searches: every first name paired with every last name.
@@ -67,9 +67,9 @@ const people: Person[] = firstNames.flatMap((first, i) =>
     id: i * lastNames.length + j + 1,
     name: `${first} ${last}`,
     email: `${first}.${last}@northfoundry.test`.toLowerCase(),
-    team: teams[(i + j) % teams.length]!,
-  })),
-);
+    team: teams[(i + j) % teams.length]
+  }))
+)
 
 /**
  * The initials shown in a person's avatar.
@@ -78,7 +78,7 @@ export function initials(name: string): string {
   return name
     .split(' ')
     .map((part) => part[0])
-    .join('');
+    .join('')
 }
 
 /**
@@ -86,26 +86,26 @@ export function initials(name: string): string {
  * `failureRate`, honours the abort signal and records every request in `log`.
  */
 export function createPeopleSearch(
-  settings: () => { latency: number; failureRate: number },
-  log: { sent: number; aborted: number; last: string },
+  settings: () => { latency: number, failureRate: number },
+  log: { sent: number, aborted: number, last: string }
 ) {
   return (query: string, { signal }: { signal: AbortSignal }) =>
     new Promise<Person[]>((resolve, reject) => {
-      log.sent++;
-      log.last = query;
-      const { latency, failureRate } = settings();
+      log.sent++
+      log.last = query
+      const { latency, failureRate } = settings()
       const timer = setTimeout(() => {
         if (Math.random() < failureRate) {
-          reject(new Error('The directory is unavailable'));
-          return;
+          reject(new Error('The directory is unavailable'))
+          return
         }
-        const term = query.toLowerCase();
-        resolve(people.filter((person) => `${person.name} ${person.email} ${person.team}`.toLowerCase().includes(term)));
-      }, latency);
+        const term = query.toLowerCase()
+        resolve(people.filter((person) => `${person.name} ${person.email} ${person.team}`.toLowerCase().includes(term)))
+      }, latency)
       signal.addEventListener('abort', () => {
-        log.aborted++;
-        clearTimeout(timer);
-        reject(new DOMException('Aborted', 'AbortError'));
-      });
-    });
+        log.aborted++
+        clearTimeout(timer)
+        reject(new DOMException('Aborted', 'AbortError'))
+      })
+    })
 }

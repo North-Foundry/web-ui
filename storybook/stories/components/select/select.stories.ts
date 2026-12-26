@@ -4,21 +4,21 @@
  * The list is teleported to `body`, so these stories also check that it keeps the scheme of the
  * band its trigger sits in.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-import SelectOverviewExample from './examples/SelectOverviewExample.vue';
-import selectOverviewSource from './examples/SelectOverviewExample.vue?raw';
-import SelectPlaygroundExample from './examples/SelectPlaygroundExample.vue';
-import selectPlaygroundSource from './examples/SelectPlaygroundExample.vue?raw';
-import SelectScrollSpeedExample from './examples/SelectScrollSpeedExample.vue';
-import selectScrollSpeedSource from './examples/SelectScrollSpeedExample.vue?raw';
+import SelectOverviewExample from './examples/SelectOverviewExample.vue'
+import selectOverviewSource from './examples/SelectOverviewExample.vue?raw'
+import SelectPlaygroundExample from './examples/SelectPlaygroundExample.vue'
+import selectPlaygroundSource from './examples/SelectPlaygroundExample.vue?raw'
+import SelectScrollSpeedExample from './examples/SelectScrollSpeedExample.vue'
+import selectScrollSpeedSource from './examples/SelectScrollSpeedExample.vue?raw'
 
 interface SelectStoryArgs {
-  size: 'default' | 'sm';
-  placeholder: string;
-  disabled: boolean;
-  invalid: boolean;
-  scrollSpeedFactor: number;
+  size: 'default' | 'sm',
+  placeholder: string,
+  disabled: boolean,
+  invalid: boolean,
+  scrollSpeedFactor: number
 }
 
 /**
@@ -32,7 +32,7 @@ const meta = {
     placeholder: 'Choose a material',
     disabled: false,
     invalid: false,
-    scrollSpeedFactor: 0.25,
+    scrollSpeedFactor: 0.25
   },
   argTypes: {
     size: { control: 'inline-radio', options: ['default', 'sm'] },
@@ -41,11 +41,11 @@ const meta = {
     invalid: { control: 'boolean' },
     scrollSpeedFactor: {
       control: { type: 'number', min: 0, max: 2, step: 0.05 },
-      description: 'Arrow scrolling multiplier. Defaults to 0.25; 1 restores the original speed and 0 stops scrolling.',
-    },
+      description: 'Arrow scrolling multiplier. Defaults to 0.25; 1 restores the original speed and 0 stops scrolling.'
+    }
   },
   parameters: {
-    docs: { codePanel: true },
+    docs: { codePanel: true }
   },
   /**
    * Passes the controls to the standalone example shown in the Code panel.
@@ -56,24 +56,24 @@ const meta = {
      * Exposes the story args to the example.
      */
     setup() {
-      return { args };
+      return { args }
     },
-    template: '<SelectPlaygroundExample v-bind="args" />',
-  }),
-} satisfies Meta<SelectStoryArgs>;
+    template: '<SelectPlaygroundExample v-bind="args" />'
+  })
+} satisfies Meta<SelectStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One select, with its trigger props as controls. */
 export const Playground: Story = {
   parameters: {
     docs: {
-      source: { code: selectPlaygroundSource, language: 'html', type: 'code' },
-    },
-  },
-};
+      source: { code: selectPlaygroundSource, language: 'html', type: 'code' }
+    }
+  }
+}
 
 /** Adjusts the scroll speed of the long list's up and down arrows. */
 export const ScrollSpeed: Story = {
@@ -81,8 +81,8 @@ export const ScrollSpeed: Story = {
   parameters: {
     controls: { include: ['scrollSpeedFactor'] },
     docs: {
-      source: { code: selectScrollSpeedSource, language: 'html', type: 'code' },
-    },
+      source: { code: selectScrollSpeedSource, language: 'html', type: 'code' }
+    }
   },
   /**
    * Passes the scroll multiplier to the long-list example.
@@ -93,11 +93,11 @@ export const ScrollSpeed: Story = {
      * Exposes the story args to the example.
      */
     setup() {
-      return { args };
+      return { args }
     },
-    template: '<SelectScrollSpeedExample v-bind="args" />',
-  }),
-};
+    template: '<SelectScrollSpeedExample v-bind="args" />'
+  })
+}
 
 /**
  * Sizes, groups with labels, a disabled item, a long list and the invalid and disabled states, on
@@ -108,14 +108,14 @@ export const Overview: Story = {
     layout: 'fullscreen',
     controls: { disable: true },
     docs: {
-      source: { code: selectOverviewSource, language: 'html', type: 'code' },
-    },
+      source: { code: selectOverviewSource, language: 'html', type: 'code' }
+    }
   },
   /**
    * Renders the complete overview shown in the Code panel.
    */
   render: () => ({
     components: { SelectOverviewExample },
-    template: '<SelectOverviewExample />',
-  }),
-};
+    template: '<SelectOverviewExample />'
+  })
+}

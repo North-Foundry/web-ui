@@ -1,4 +1,4 @@
-import { cva } from 'class-variance-authority';
+import { cva } from 'class-variance-authority'
 
 /**
  * Classes of the agenda list, a centred column of days.
@@ -12,7 +12,7 @@ export const calendarAgendaViewClasses = `
   pb-5.5
 
   @max-2xl/calendar:px-2.5
-`;
+`
 
 /**
  * Classes of one day: its date block beside its entries.
@@ -30,7 +30,7 @@ export const calendarAgendaDayClasses = `
 
   @max-2xl/calendar:grid-cols-[--spacing(14)_minmax(0,1fr)]
   @max-2xl/calendar:gap-2
-`;
+`
 
 /**
  * Returns the classes of a day's date block: weekday, number and month.
@@ -47,10 +47,10 @@ export const calendarAgendaDateVariants = cva(
   `,
   {
     variants: {
-      today: { true: 'text-signal', false: '' },
-    },
-  },
-);
+      today: { true: 'text-signal', false: '' }
+    }
+  }
+)
 
 /**
  * Classes of the weekday in a date block.
@@ -60,7 +60,7 @@ export const calendarAgendaWeekdayClasses = `
   font-semibold
   tracking-label
   uppercase
-`;
+`
 
 /**
  * Returns the classes of the day number in a date block.
@@ -73,15 +73,15 @@ export const calendarAgendaNumberVariants = cva(
   `,
   {
     variants: {
-      today: { true: 'text-signal', false: 'text-foreground' },
-    },
-  },
-);
+      today: { true: 'text-signal', false: 'text-foreground' }
+    }
+  }
+)
 
 /**
  * Classes of the month and year in a date block.
  */
-export const calendarAgendaMonthClasses = 'text-[11px]';
+export const calendarAgendaMonthClasses = 'text-[11px]'
 
 /**
  * Classes of the empty state shown when the period has no entries.
@@ -94,4 +94,4 @@ export const calendarAgendaEmptyClasses = `
   p-4
 
   text-muted-foreground
-`;
+`

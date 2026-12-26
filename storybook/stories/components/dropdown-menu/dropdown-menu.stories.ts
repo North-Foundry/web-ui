@@ -4,9 +4,9 @@
  * The panel is teleported to `body`, so these stories also check that it keeps the scheme of the
  * band its trigger sits in.
  */
-import { Copy, LogOut, Monitor, Moon, RefreshCw, Settings, Sun, Trash2, User } from '@lucide/vue';
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref } from 'vue';
+import { Copy, LogOut, Monitor, Moon, RefreshCw, Settings, Sun, Trash2, User } from '@lucide/vue'
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref } from 'vue'
 
 import {
   Avatar,
@@ -26,13 +26,13 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-  Icon,
-} from '@north-foundry/web-ui';
+  Icon
+} from '@north-foundry/web-ui'
 
 interface DropdownMenuStoryArgs {
-  side: 'top' | 'right' | 'bottom' | 'left';
-  align: 'start' | 'center' | 'end';
-  avatar?: boolean;
+  side: 'top' | 'right' | 'bottom' | 'left',
+  align: 'start' | 'center' | 'end',
+  avatar?: boolean
 }
 
 const components = {
@@ -53,10 +53,10 @@ const components = {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-  Icon,
-};
+  Icon
+}
 
-const icons = { Copy, LogOut, Monitor, Moon, RefreshCw, Settings, Sun, Trash2, User };
+const icons = { Copy, LogOut, Monitor, Moon, RefreshCw, Settings, Sun, Trash2, User }
 
 /**
  * The theme choices of the account menu example, shown as segments.
@@ -64,8 +64,8 @@ const icons = { Copy, LogOut, Monitor, Moon, RefreshCw, Settings, Sun, Trash2, U
 const themes = [
   { value: 'light', label: 'Light', icon: Sun },
   { value: 'dark', label: 'Dark', icon: Moon },
-  { value: 'system', label: 'System', icon: Monitor },
-];
+  { value: 'system', label: 'System', icon: Monitor }
+]
 
 /**
  * A menu of actions with its placement as controls, on the scheme picked in the Backgrounds
@@ -75,11 +75,11 @@ const meta = {
   title: 'Components/DropdownMenu',
   args: {
     side: 'bottom',
-    align: 'start',
+    align: 'start'
   },
   argTypes: {
     side: { control: 'inline-radio', options: ['top', 'right', 'bottom', 'left'] },
-    align: { control: 'inline-radio', options: ['start', 'center', 'end'] },
+    align: { control: 'inline-radio', options: ['start', 'center', 'end'] }
   },
   /**
    * Places the trigger in the middle of the canvas, leaving room for the panel on every side.
@@ -90,7 +90,7 @@ const meta = {
      * Exposes the story args and the icons to the template.
      */
     setup() {
-      return { args, ...icons };
+      return { args, ...icons }
     },
     template: `
       <div class="grid min-h-96 place-items-center p-12">
@@ -110,16 +110,16 @@ const meta = {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-    `,
-  }),
-} satisfies Meta<DropdownMenuStoryArgs>;
+    `
+  })
+} satisfies Meta<DropdownMenuStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One menu, with its placement as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /**
  * An account menu: the account's heading, with its avatar as a control, a theme switcher of radio
@@ -138,9 +138,9 @@ export const AccountMenu: Story = {
      * Exposes the choices, their selected values and the icons to the template.
      */
     setup() {
-      const theme = ref('system');
-      const density = ref('comfortable');
-      return { args, theme, density, themes, schemes: ['dark', 'paper'], ...icons };
+      const theme = ref('system')
+      const density = ref('comfortable')
+      return { args, theme, density, themes, schemes: ['dark', 'paper'], ...icons }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">
@@ -189,9 +189,9 @@ export const AccountMenu: Story = {
           </DropdownMenu>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * An application's View menu with every kind of row: options that turn on and off, a radio group
@@ -209,11 +209,11 @@ export const ViewMenu: Story = {
      * Exposes the options, the chosen layout and sort order, and the icons to the template.
      */
     setup() {
-      const toolbar = ref(true);
-      const statusBar = ref(true);
-      const preview = ref(false);
-      const layout = ref('details');
-      const sort = ref('name');
+      const toolbar = ref(true)
+      const statusBar = ref(true)
+      const preview = ref(false)
+      const layout = ref('details')
+      const sort = ref('name')
       return {
         toolbar,
         statusBar,
@@ -221,8 +221,8 @@ export const ViewMenu: Story = {
         layout,
         sort,
         schemes: ['dark', 'paper'],
-        ...icons,
-      };
+        ...icons
+      }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">
@@ -293,6 +293,6 @@ export const ViewMenu: Story = {
           </DropdownMenu>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

@@ -11,4 +11,4 @@ export const separatorClasses = `
   data-[orientation=vertical]:self-stretch
 
   bg-border
-`;
+`

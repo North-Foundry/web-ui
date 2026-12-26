@@ -8,4 +8,4 @@ export const emptyTitleClasses = `
   wrap-anywhere
 
   group-data-[size=default]/empty:text-lede
-`;
+`

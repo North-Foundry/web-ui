@@ -12,4 +12,4 @@ export const emptyDescriptionClasses = `
 
   [&_a]:underline
   [&_a]:underline-offset-3
-`;
+`

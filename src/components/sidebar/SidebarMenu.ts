@@ -8,4 +8,4 @@ export const sidebarMenuClasses = `
 
   w-full
   min-w-0
-`;
+`

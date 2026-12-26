@@ -15,7 +15,7 @@ export const sliderClasses = `
   data-[orientation=vertical]:min-h-44
   data-[orientation=vertical]:w-auto
   data-[orientation=vertical]:flex-col
-`;
+`
 
 /**
  * The rail the thumbs travel along, in the field-edge colour the switch's track uses, so it reads
@@ -34,7 +34,7 @@ export const sliderTrackClasses = `
   rounded-full
 
   bg-input
-`;
+`
 
 /**
  * The filled part of the rail, from the start to the thumb or between two thumbs.
@@ -46,7 +46,7 @@ export const sliderRangeClasses = `
   data-[orientation=vertical]:w-full
 
   bg-primary
-`;
+`
 
 /**
  * A draggable thumb: a round knob on the page ground with the theme's focus ring.
@@ -72,4 +72,4 @@ export const sliderThumbClasses = `
   focus-visible:outline-hidden
   disabled:pointer-events-none
   disabled:opacity-50
-`;
+`

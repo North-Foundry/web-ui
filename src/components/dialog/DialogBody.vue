@@ -13,30 +13,30 @@
  * When its content changes height, as when switching tabs, the dialog moves to the new one smoothly;
  * `:animate-height="false"` makes it change at once.
  */
-import { useMutationObserver, useResizeObserver } from '@vueuse/core';
-import { injectDialogRootContext } from 'reka-ui';
-import { computed, type HTMLAttributes, onMounted, ref, useTemplateRef } from 'vue';
+import { useMutationObserver, useResizeObserver } from '@vueuse/core'
+import { injectDialogRootContext } from 'reka-ui'
+import { computed, type HTMLAttributes, onMounted, ref, useTemplateRef } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { dialogBodyClasses } from './DialogBody';
-import { useBodyResize } from './useBodyResize';
+import { cn } from '../../lib/utils'
+import { dialogBodyClasses } from './DialogBody'
+import { useBodyResize } from './useBodyResize'
 
 const props = withDefaults(
-  defineProps<{ class?: HTMLAttributes['class']; animateHeight?: boolean }>(),
-  { animateHeight: true },
-);
+  defineProps<{ class?: HTMLAttributes['class'], animateHeight?: boolean }>(),
+  { animateHeight: true }
+)
 
 /**
  * What the Tab key can reach inside the body, which then scrolls to it by itself.
  */
 const focusable = `:is(
   a[href], button, input, select, textarea, summary, [tabindex], [contenteditable]
-):not(:disabled, [tabindex='-1'], [type='hidden'])`;
+):not(:disabled, [tabindex='-1'], [type='hidden'])`
 
-const rootContext = injectDialogRootContext(null);
-const body = useTemplateRef<HTMLDivElement>('body');
-const scrolled = ref(false);
-const needsFocus = ref(false);
+const rootContext = injectDialogRootContext(null)
+const body = useTemplateRef<HTMLDivElement>('body')
+const scrolled = ref(false)
+const needsFocus = ref(false)
 
 /**
  * The attributes that let the keyboard reach the body; none while it does not need them.
@@ -44,14 +44,14 @@ const needsFocus = ref(false);
 const region = computed(() =>
   needsFocus.value
     ? { tabindex: 0, role: 'region', 'aria-labelledby': rootContext?.titleId || undefined }
-    : {},
-);
+    : {}
+)
 
 /**
  * Notes whether the content has left its top, past the few pixels a touch can move it by.
  */
 function trackScroll(): void {
-  scrolled.value = (body.value?.scrollTop ?? 0) > 4;
+  scrolled.value = (body.value?.scrollTop ?? 0) > 4
 }
 
 /**
@@ -59,21 +59,21 @@ function trackScroll(): void {
  */
 function measure(): void {
   if (!body.value) {
-    return;
+    return
   }
-  const overflows = body.value.scrollHeight > body.value.clientHeight;
-  needsFocus.value = overflows && !body.value.querySelector(focusable);
-  trackScroll();
+  const overflows = body.value.scrollHeight > body.value.clientHeight
+  needsFocus.value = overflows && !body.value.querySelector(focusable)
+  trackScroll()
 }
 
 /**
  * Measured at once as well, before the dialog looks for what to focus: a long text comes first, so
  * the arrow keys scroll it as soon as it opens.
  */
-onMounted(measure);
-useResizeObserver(body, measure);
-useMutationObserver(body, measure, { childList: true, characterData: true, subtree: true });
-useBodyResize(body, () => props.animateHeight);
+onMounted(measure)
+useResizeObserver(body, measure)
+useMutationObserver(body, measure, { childList: true, characterData: true, subtree: true })
+useBodyResize(body, () => props.animateHeight)
 </script>
 
 <template>

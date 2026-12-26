@@ -4,14 +4,14 @@
  * panel closes when dragged below its smallest size; its slot and its ref can also `collapse`,
  * `expand` and `resize` it.
  */
-import type { SplitterPanelEmits, SplitterPanelProps } from 'reka-ui';
-import { SplitterPanel, useForwardExpose, useForwardPropsEmits } from 'reka-ui';
+import type { SplitterPanelEmits, SplitterPanelProps } from 'reka-ui'
+import { SplitterPanel, useForwardExpose, useForwardPropsEmits } from 'reka-ui'
 
-const props = defineProps<SplitterPanelProps>();
-const emits = defineEmits<SplitterPanelEmits>();
+const props = defineProps<SplitterPanelProps>()
+const emits = defineEmits<SplitterPanelEmits>()
 
-const forwarded = useForwardPropsEmits(props, emits);
-const { forwardRef } = useForwardExpose();
+const forwarded = useForwardPropsEmits(props, emits)
+const { forwardRef } = useForwardExpose()
 </script>
 
 <template>

@@ -1,112 +1,115 @@
 <script setup lang="ts">
-import { EllipsisVertical, Pencil, Trash2, X } from '@lucide/vue';
-import { computed, type Component } from 'vue';
-import { Button } from '../button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '../dropdown-menu';
-import CalendarEvent from './CalendarEvent.vue';
-import CalendarEventDetails from './CalendarEventDetails.vue';
-import CalendarEventEditor from './CalendarEventEditor.vue';
-import { useCalendar } from './composables/context';
-import { eventDateLabel, formatDay } from './core/format';
+import { EllipsisVertical, Pencil, Trash2, X } from '@lucide/vue'
+import { computed, type Component } from 'vue'
+import { Button } from '../button'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '../dropdown-menu'
+import CalendarEvent from './CalendarEvent.vue'
+import CalendarEventDetails from './CalendarEventDetails.vue'
+import CalendarEventEditor from './CalendarEventEditor.vue'
+import { useCalendar } from './composables/context'
+import { eventDateLabel, formatDay } from './core/format'
 import {
   calendarSurfaceBarClasses,
   calendarSurfaceHeaderClasses,
   calendarSurfaceMarkClasses,
   calendarSurfaceOverflowClasses,
   calendarSurfaceTitleClasses,
-  type CalendarSurfaceView,
-} from './CalendarSurfaceBody';
-import type { CalendarEventDraft } from './core/model';
-import { CalendarSlotOutlet, hasCalendarSlot } from './composables/slots';
+  type CalendarSurfaceView
+} from './CalendarSurfaceBody'
+import type { CalendarEventDraft } from './core/model'
+import { CalendarSlotOutlet, hasCalendarSlot } from './composables/slots'
 
 const props = defineProps<{
-  view: CalendarSurfaceView;
+  view: CalendarSurfaceView,
   /** Renders the heading, such as a dialog title. */
-  titleAs: Component | string;
+  titleAs: Component | string,
   /** Renders the description, such as a dialog description. */
-  descriptionAs: Component | string;
-  titleId?: string;
-}>();
+  descriptionAs: Component | string,
+  titleId?: string
+}>()
 const emit = defineEmits<{
-  close: [];
-  edit: [];
-  remove: [];
-  submit: [draft: CalendarEventDraft];
-  cancel: [];
-}>();
+  close: [],
+  edit: [],
+  remove: [],
+  submit: [draft: CalendarEventDraft],
+  cancel: []
+}>()
 
-const calendar = useCalendar();
-const hasMenu = hasCalendarSlot('event-menu');
-const labels = computed(() => calendar.labels.value);
-const locale = computed(() => calendar.locale.value);
+const calendar = useCalendar()
+const hasMenu = hasCalendarSlot('event-menu')
+const labels = computed(() => calendar.labels.value)
+const locale = computed(() => calendar.locale.value)
 const event = computed(() =>
-  props.view.mode === 'details' || props.view.mode === 'edit' ? props.view.event : undefined,
-);
-const permissions = computed(() => (event.value ? calendar.permissions(event.value) : undefined));
+  props.view.mode === 'details' || props.view.mode === 'edit' ? props.view.event : undefined
+)
+const permissions = computed(() => (event.value ? calendar.permissions(event.value) : undefined))
 const editorDraft = computed<CalendarEventDraft | undefined>(() => {
   if (props.view.mode === 'create') {
-    return props.view.draft;
+    return props.view.draft
   }
-  return props.view.mode === 'edit' ? props.view.event : undefined;
-});
+  return props.view.mode === 'edit' ? props.view.event : undefined
+})
 const title = computed(() => {
   if (props.view.mode === 'overflow') {
-    return formatDay(props.view.day, locale.value, true);
+    return formatDay(props.view.day, locale.value, true)
   }
   if (props.view.mode === 'create') {
-    return labels.value.newEvent;
+    return labels.value.newEvent
   }
-  return props.view.event.title || labels.value.untitled;
-});
+  return props.view.event.title || labels.value.untitled
+})
 const description = computed(() => {
   if (props.view.mode === 'overflow') {
-    return calendar.period.value;
+    return calendar.period.value
   }
   return eventDateLabel(
     props.view.mode === 'create' ? { ...props.view.draft, id: '' } : props.view.event,
-    locale.value,
-  );
-});
+    locale.value
+  )
+})
 const color = computed(() => {
   if (props.view.mode === 'overflow') {
-    return undefined;
+    return undefined
   }
-  return (props.view.mode === 'create' ? props.view.draft : props.view.event).color;
-});
+  return (props.view.mode === 'create' ? props.view.draft : props.view.event).color
+})
 
 /**
  * Closes the surface; passed to the host's slots.
  */
 function close(): void {
-  emit('close');
+  emit('close')
 }
 
 /**
  * Switches the surface to the editor; passed to the host's slots.
  */
 function edit(): void {
-  emit('edit');
+  emit('edit')
 }
 
 /**
  * Sends edited values; passed to the host's editor slot.
  */
 function submit(draft: CalendarEventDraft): void {
-  emit('submit', draft);
+  emit('submit', draft)
 }
 
 /**
  * Leaves the editor; passed to the host's editor slot.
  */
 function cancel(): void {
-  emit('cancel');
+  emit('cancel')
 }
 </script>
 
 <template>
   <div :class="calendarSurfaceBarClasses">
     <template v-if="view.mode === 'details' && event">
-      <CalendarSlotOutlet name="event-actions" :scope="{ event, close, edit }" />
+      <CalendarSlotOutlet
+        name="event-actions"
+        :scope="{ event, close, edit }"
+      />
       <Button
         v-if="permissions?.edit"
         type="button"
@@ -141,8 +144,14 @@ function cancel(): void {
             <EllipsisVertical aria-hidden="true" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" class="min-w-44">
-          <CalendarSlotOutlet name="event-menu" :scope="{ event, close, edit }" />
+        <DropdownMenuContent
+          align="end"
+          class="min-w-44"
+        >
+          <CalendarSlotOutlet
+            name="event-menu"
+            :scope="{ event, close, edit }"
+          />
         </DropdownMenuContent>
       </DropdownMenu>
     </template>
@@ -163,12 +172,21 @@ function cancel(): void {
       :class="calendarSurfaceMarkClasses"
       :style="{ '--calendar-event-color': color ?? 'var(--color-signal)' }"
       aria-hidden="true"
-    ></span>
-    <component :is="titleAs" :id="titleId" :class="calendarSurfaceTitleClasses">
+    />
+    <component
+      :is="titleAs"
+      :id="titleId"
+      :class="calendarSurfaceTitleClasses"
+    >
       {{ title }}
     </component>
   </header>
-  <component :is="descriptionAs" class="sr-only">{{ description }}</component>
+  <component
+    :is="descriptionAs"
+    class="sr-only"
+  >
+    {{ description }}
+  </component>
 
   <div data-slot="calendar-surface-body">
     <CalendarSlotOutlet
@@ -200,9 +218,19 @@ function cancel(): void {
       />
     </CalendarSlotOutlet>
 
-    <ul v-else-if="view.mode === 'overflow'" :class="calendarSurfaceOverflowClasses">
-      <li v-for="entry in view.events" :key="entry.id">
-        <CalendarEvent :event="entry" :day="view.day" variant="agenda" />
+    <ul
+      v-else-if="view.mode === 'overflow'"
+      :class="calendarSurfaceOverflowClasses"
+    >
+      <li
+        v-for="entry in view.events"
+        :key="entry.id"
+      >
+        <CalendarEvent
+          :event="entry"
+          :day="view.day"
+          variant="agenda"
+        />
       </li>
     </ul>
   </div>

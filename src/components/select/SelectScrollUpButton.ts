@@ -9,4 +9,4 @@ export const selectScrollUpButtonClasses = `
   py-1
 
   cursor-default
-`;
+`

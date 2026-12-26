@@ -7,58 +7,58 @@
  *
  * Put the content in a `DialogBody` to keep the title and the buttons in view while it scrolls.
  */
-import { X } from '@lucide/vue';
-import { reactiveOmit } from '@vueuse/core';
-import type { DialogContentEmits, DialogContentProps } from 'reka-ui';
+import { X } from '@lucide/vue'
+import { reactiveOmit } from '@vueuse/core'
+import type { DialogContentEmits, DialogContentProps } from 'reka-ui'
 import {
   DialogClose,
   DialogContent,
   DialogOverlay,
   DialogPortal,
   injectDialogRootContext,
-  useForwardPropsEmits,
-} from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+  useForwardPropsEmits
+} from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { useExposedLayer } from '../../lib/layer';
-import { useScheme } from '../../lib/scheme';
-import { cn } from '../../lib/utils';
+import { useExposedLayer } from '../../lib/layer'
+import { useScheme } from '../../lib/scheme'
+import { cn } from '../../lib/utils'
 import {
   alertDialogContentClasses,
-  alertDialogOverlayClasses,
-} from '../alert-dialog/AlertDialogContent';
+  alertDialogOverlayClasses
+} from '../alert-dialog/AlertDialogContent'
 import {
   type DialogContentVariants,
   dialogCloseButtonClasses,
-  dialogContentVariants,
-} from './DialogContent';
+  dialogContentVariants
+} from './DialogContent'
 
 defineOptions({
-  inheritAttrs: false,
-});
+  inheritAttrs: false
+})
 
 const props = withDefaults(
   defineProps<
     DialogContentProps & {
-      class?: HTMLAttributes['class'];
-      showCloseButton?: boolean;
-      closeLabel?: string;
+      class?: HTMLAttributes['class'],
+      showCloseButton?: boolean,
+      closeLabel?: string,
       /**
        * How wide the dialog can get: `sm`, `default`, `lg` or `xl`.
        */
-      size?: DialogContentVariants['size'];
+      size?: DialogContentVariants['size'],
       /**
        * Makes the dialog as tall as the screen, less a margin, whatever it holds.
        */
-      fullHeight?: boolean;
+      fullHeight?: boolean
     }
   >(),
   {
     showCloseButton: true,
-    closeLabel: 'Close',
-  },
-);
-const emits = defineEmits<DialogContentEmits>();
+    closeLabel: 'Close'
+  }
+)
+const emits = defineEmits<DialogContentEmits>()
 
 const delegatedProps = reactiveOmit(
   props,
@@ -66,20 +66,27 @@ const delegatedProps = reactiveOmit(
   'showCloseButton',
   'closeLabel',
   'size',
-  'fullHeight',
-);
+  'fullHeight'
+)
 
-const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
 
-const rootContext = injectDialogRootContext();
-const scheme = useScheme(rootContext.triggerElement, rootContext.open);
-const layer = useExposedLayer();
+const rootContext = injectDialogRootContext()
+const scheme = useScheme(rootContext.triggerElement, rootContext.open)
+useExposedLayer('layer')
 </script>
 
 <template>
   <DialogPortal>
-    <div ref="layer" :class="scheme" class="contents">
-      <DialogOverlay data-slot="dialog-overlay" :class="alertDialogOverlayClasses" />
+    <div
+      ref="layer"
+      :class="scheme"
+      class="contents"
+    >
+      <DialogOverlay
+        data-slot="dialog-overlay"
+        :class="alertDialogOverlayClasses"
+      />
       <DialogContent
         data-slot="dialog-content"
         v-bind="{ ...$attrs, ...forwarded }"

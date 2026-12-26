@@ -8,4 +8,4 @@ export const alertDialogFooterClasses = `
   gap-2
   sm:flex-row
   sm:justify-end
-`;
+`

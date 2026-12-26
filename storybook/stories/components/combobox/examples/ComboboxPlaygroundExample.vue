@@ -1,27 +1,27 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref } from 'vue'
 
-import { Combobox } from '@north-foundry/web-ui';
+import { Combobox } from '@north-foundry/web-ui'
 
-import { countries, type Country } from './data';
+import { countries, type Country } from './data'
 
 const props = withDefaults(defineProps<{
-  size?: 'default' | 'sm';
-  placeholder?: string;
-  searchPlaceholder?: string;
-  emptyText?: string;
-  disabled?: boolean;
-  invalid?: boolean;
+  size?: 'default' | 'sm',
+  placeholder?: string,
+  searchPlaceholder?: string,
+  emptyText?: string,
+  disabled?: boolean,
+  invalid?: boolean
 }>(), {
   size: 'default',
   placeholder: 'Choose a country',
   searchPlaceholder: 'Search countries…',
   emptyText: 'No country found',
   disabled: false,
-  invalid: false,
-});
+  invalid: false
+})
 
-const value = ref<Country | null>(null);
+const value = ref<Country | null>(null)
 </script>
 
 <template>

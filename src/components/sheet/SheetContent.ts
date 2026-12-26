@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the classes of the panel, which stands against a side of the screen at its full height
@@ -48,19 +48,19 @@ export const sheetContentVariants = cva(
 
           data-[state=open]:slide-in-from-left-10
           data-[state=closed]:slide-out-to-left-10
-        `,
+        `
       },
       size: {
         sm: 'sm:max-w-sm',
         default: 'sm:max-w-lg',
-        lg: 'sm:max-w-2xl',
-      },
+        lg: 'sm:max-w-2xl'
+      }
     },
     defaultVariants: {
       side: 'right',
-      size: 'default',
-    },
-  },
-);
+      size: 'default'
+    }
+  }
+)
 
-export type SheetContentVariants = VariantProps<typeof sheetContentVariants>;
+export type SheetContentVariants = VariantProps<typeof sheetContentVariants>

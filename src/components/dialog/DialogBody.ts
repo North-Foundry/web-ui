@@ -25,4 +25,4 @@ export const dialogBodyClasses = `
   [[data-slot=tabs-list][data-variant=border]+&]:pt-4
   has-[+[data-slot=dialog-footer]]:-mb-4
   has-[+[data-slot=dialog-footer]]:pb-4
-`;
+`

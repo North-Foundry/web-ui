@@ -1,21 +1,21 @@
-import { useEventListener } from '@vueuse/core';
-import type { Ref } from 'vue';
+import { useEventListener } from '@vueuse/core'
+import type { Ref } from 'vue'
 
-import type { Announcement } from './useAnnouncement';
-import type { NumberEdit } from './useNumberEdit';
-import type { NumberFieldRules } from './useNumberRules';
-import type { NumpadPanel } from './useNumpadPanel';
+import type { Announcement } from './useAnnouncement'
+import type { NumberEdit } from './useNumberEdit'
+import type { NumberFieldRules } from './useNumberRules'
+import type { NumpadPanel } from './useNumpadPanel'
 
 /** What the field's events act on. */
 export interface NumpadInputOptions {
-  announce: Announcement['announce'];
-  edit: NumberEdit;
+  announce: Announcement['announce'],
+  edit: NumberEdit,
   /** Moves the focus to the keys. */
-  focusKeys: () => void;
-  open: Readonly<Ref<boolean>>;
-  opensOnPress: () => boolean;
-  panel: NumpadPanel;
-  rules: NumberFieldRules;
+  focusKeys: () => void,
+  open: Readonly<Ref<boolean>>,
+  opensOnPress: () => boolean,
+  panel: NumpadPanel,
+  rules: NumberFieldRules
 }
 
 /**
@@ -29,28 +29,28 @@ export function useNumpadInput({
   open,
   opensOnPress,
   panel,
-  rules,
+  rules
 }: NumpadInputOptions): void {
   useEventListener(input, 'click', (event) => {
     if (opensOnPress() && !open.value) {
       /* A click with no pointer behind it is a screen reader's, which then needs the keys. */
-      panel.show(event.detail === 0 && !(event as PointerEvent).pointerType);
+      panel.show(event.detail === 0 && !(event).pointerType)
     }
-  });
+  })
 
   /* Typed digits there is no room for are refused, like the pad's, instead of changed later. */
   useEventListener(input, 'beforeinput', (event: InputEvent) => {
     if (!open.value || !event.data || event.isComposing) {
-      return;
+      return
     }
-    const { text: before, start, end } = current();
-    const after = before.slice(0, start) + event.data + before.slice(end);
-    const refusal = rules.refusalOf(after, before);
+    const { text: before, start, end } = current()
+    const after = before.slice(0, start) + event.data + before.slice(end)
+    const refusal = rules.refusalOf(after, before)
     if (refusal) {
-      event.preventDefault();
-      void announce(refusal);
+      event.preventDefault()
+      void announce(refusal)
     }
-  });
+  })
 
   /*
    * The field takes its number when it loses the focus. While the focus only moves to the pad the
@@ -61,21 +61,21 @@ export function useNumpadInput({
     'blur',
     (event: FocusEvent) => {
       if (panel.isInside(event.relatedTarget)) {
-        event.stopImmediatePropagation();
+        event.stopImmediatePropagation()
       }
     },
-    { capture: true },
-  );
+    { capture: true }
+  )
   useEventListener(
     input,
     'change',
     (event) => {
       if (open.value) {
-        event.stopImmediatePropagation();
+        event.stopImmediatePropagation()
       }
     },
-    { capture: true },
-  );
+    { capture: true }
+  )
 
   /* Captured before the field's own handler, which would step the number and take it on Enter. */
   useEventListener(
@@ -83,19 +83,21 @@ export function useNumpadInput({
     'keydown',
     (event: KeyboardEvent) => {
       if (event.key === 'ArrowDown' && event.altKey) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
+        event.preventDefault()
+        event.stopImmediatePropagation()
         if (open.value) {
-          focusKeys();
-        } else {
-          panel.show(true);
+          focusKeys()
         }
-      } else if (event.key === 'Enter' && open.value && !event.isComposing) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        panel.confirm();
+        else {
+          panel.show(true)
+        }
+      }
+      else if (event.key === 'Enter' && open.value && !event.isComposing) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+        panel.confirm()
       }
     },
-    { capture: true },
-  );
+    { capture: true }
+  )
 }

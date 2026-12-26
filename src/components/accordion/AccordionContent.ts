@@ -9,4 +9,4 @@ export const accordionContentClasses = `
 
   motion-safe:data-[state=closed]:animate-accordion-up
   motion-safe:data-[state=open]:animate-accordion-down
-`;
+`

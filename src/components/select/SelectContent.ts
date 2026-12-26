@@ -30,7 +30,7 @@ export const selectContentClasses = `
   data-[side=left]:slide-in-from-right-2
   data-[side=right]:slide-in-from-left-2
   data-[side=top]:slide-in-from-bottom-2
-`;
+`
 
 /**
  * Extra classes when the list is positioned next to the trigger: exactly the trigger's width, as
@@ -43,12 +43,12 @@ export const selectContentPopperClasses = `
   data-[side=left]:-translate-x-1
   data-[side=right]:translate-x-1
   data-[side=top]:-translate-y-1
-`;
+`
 
 /**
  * Classes of the scrolling viewport inside the list.
  */
-export const selectViewportClasses = 'p-1';
+export const selectViewportClasses = 'p-1'
 
 /**
  * Extra viewport classes next to the trigger: the list's full width.
@@ -57,4 +57,4 @@ export const selectViewportPopperClasses = `
   h-(--reka-select-trigger-height)
   w-full
   scroll-my-1
-`;
+`

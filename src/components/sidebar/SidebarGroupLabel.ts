@@ -29,4 +29,4 @@ export const sidebarGroupLabelClasses = `
 
   [&>svg]:size-4
   [&>svg]:shrink-0
-`;
+`

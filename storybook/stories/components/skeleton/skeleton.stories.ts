@@ -1,14 +1,14 @@
 /**
  * Stories for the shadcn-vue skeleton on the North Foundry theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-import { Skeleton } from '@north-foundry/web-ui';
+import { Skeleton } from '@north-foundry/web-ui'
 
 interface SkeletonStoryArgs {
-  width: number;
-  height: number;
-  round: boolean;
+  width: number,
+  height: number,
+  round: boolean
 }
 
 /**
@@ -20,7 +20,7 @@ const meta = {
   argTypes: {
     width: { control: { type: 'range', min: 16, max: 400 } },
     height: { control: { type: 'range', min: 4, max: 200 } },
-    round: { control: 'boolean' },
+    round: { control: 'boolean' }
   },
   /**
    * Shows the skeleton at the size of the controls.
@@ -31,7 +31,7 @@ const meta = {
      * Exposes the story args to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div class="p-6">
@@ -40,16 +40,16 @@ const meta = {
           :style="{ width: args.width + 'px', height: args.height + 'px' }"
         />
       </div>
-    `,
-  }),
-} satisfies Meta<SkeletonStoryArgs>;
+    `
+  })
+} satisfies Meta<SkeletonStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One skeleton, with size and shape controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /**
  * The loading states skeletons are made for, beside what takes their place, on both schemes.
@@ -67,9 +67,9 @@ export const Overview: Story = {
     setup() {
       const messages = [
         { from: 'elena', subject: 'Re: Friday design review', date: 'Oct 3' },
-        { from: 'billing', subject: 'Invoice NF-2026-031', date: 'Oct 2' },
-      ];
-      return { schemes: ['dark', 'paper'], messages };
+        { from: 'billing', subject: 'Invoice NF-2026-031', date: 'Oct 2' }
+      ]
+      return { schemes: ['dark', 'paper'], messages }
     },
     template: `
       <div class="grid md:grid-cols-2">
@@ -117,6 +117,6 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

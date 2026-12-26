@@ -32,4 +32,4 @@ export const selectItemClasses = `
   *:[span]:last:flex
   *:[span]:last:items-center
   *:[span]:last:gap-2
-`;
+`

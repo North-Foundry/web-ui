@@ -6,7 +6,7 @@ export const calendarEventDetailsClasses = `
   gap-4
 
   mt-2
-`;
+`
 
 /**
  * Classes of the date line with its icon.
@@ -20,12 +20,12 @@ export const calendarEventDetailsDateClasses = `
   text-muted-foreground
 
   [&_svg]:mt-0.5
-`;
+`
 
 /**
  * Classes of the description, which keeps the entry's line breaks.
  */
-export const calendarEventDetailsDescriptionClasses = 'whitespace-pre-wrap wrap-anywhere';
+export const calendarEventDetailsDescriptionClasses = 'whitespace-pre-wrap wrap-anywhere'
 
 /**
  * Classes of a label and value row of the field list.
@@ -45,7 +45,7 @@ export const calendarEventDetailsFieldClasses = `
   *:[dd]:whitespace-pre-wrap
   *:[dd]:wrap-anywhere
   *:[dt]:text-muted-foreground
-`;
+`
 
 /**
  * Classes of the entry's external link.
@@ -59,4 +59,4 @@ export const calendarEventDetailsLinkClasses = `
   text-signal
   underline
   underline-offset-3
-`;
+`

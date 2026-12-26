@@ -3,5 +3,5 @@
  *
  * @packageDocumentation
  */
-export { default as DatePicker } from './DatePicker.vue';
-export { datePickerCalendarClasses, datePickerTriggerClasses } from './DatePicker';
+export { default as DatePicker } from './DatePicker.vue'
+export { datePickerCalendarClasses, datePickerTriggerClasses } from './DatePicker'

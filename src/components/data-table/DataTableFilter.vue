@@ -3,69 +3,69 @@
  * The control of a column's filter: a text, a list of options, or the two ends of a range. What is
  * typed counts after a short pause, or at once with Enter; an option counts at once.
  */
-import { type DateValue, parseDate } from '@internationalized/date';
-import { onBeforeUnmount, onMounted, ref, shallowRef, useId, watch } from 'vue';
+import { type DateValue, parseDate } from '@internationalized/date'
+import { onBeforeUnmount, onMounted, ref, shallowRef, useId, watch } from 'vue'
 
-import { type Translate, useUiI18n } from '../../lib/i18n';
-import { Checkbox } from '../checkbox';
-import { DatePicker } from '../date-picker';
-import { Input } from '../input';
-import { Label } from '../label';
-import { Spinner } from '../spinner';
+import { type Translate, useUiI18n } from '../../lib/i18n'
+import { Checkbox } from '../checkbox'
+import { DatePicker } from '../date-picker'
+import { Input } from '../input'
+import { Label } from '../label'
+import { Spinner } from '../spinner'
 import {
   type DataTableFilterOption,
   type FilterRange,
   isEmptyFilter,
   readFilter,
   readOption,
-  TYPING_PAUSE,
-} from './core/filter';
-import { type DataTableColumn, readHeader } from './core/model';
-import { dataTableFilterOptionClasses, dataTableFilterRangeClasses } from './DataTable';
+  TYPING_PAUSE
+} from './core/filter'
+import { type DataTableColumn, readHeader } from './core/model'
+import { dataTableFilterOptionClasses, dataTableFilterRangeClasses } from './DataTable'
 
 const props = defineProps<{
-  column: DataTableColumn<T>;
-  value: unknown;
-  translate?: Translate;
+  column: DataTableColumn<T>,
+  value: unknown,
+  translate?: Translate,
   /**
    * The language that days are written in.
    */
-  locale?: string;
-}>();
+  locale?: string
+}>()
 
 const emit = defineEmits<{
   /**
    * The new value, `undefined` when it is empty.
    */
-  change: [value: unknown];
+  change: [value: unknown],
   /**
    * The options are known, fetched or not.
    */
-  options: [options: readonly DataTableFilterOption[]];
+  options: [options: readonly DataTableFilterOption[]],
   /**
    * Enter was pressed: there is nothing more to type.
    */
-  done: [];
-}>();
+  done: []
+}>()
 
-const fieldId = useId();
-const { translate } = useUiI18n({ translate: () => props.translate, locale: () => undefined });
-const filter = readFilter(props.column);
+const fieldId = useId()
+const { translate } = useUiI18n({ translate: () => props.translate, locale: () => undefined })
+const filter = readFilter(props.column)
 
 /**
  * What the control shows, ahead of the table while someone types.
  */
-const draft = shallowRef(props.value);
-let timer: ReturnType<typeof setTimeout> | undefined;
+const draft = shallowRef(props.value)
+let timer: ReturnType<typeof setTimeout> | undefined
 
 /**
  * Filters by what the control shows, if the table does not already.
  */
 function commit(): void {
   if (timer !== undefined) {
-    clearTimeout(timer);
-    timer = undefined;
-    emit('change', isEmptyFilter(draft.value) ? undefined : draft.value);
+    clearTimeout(timer)
+    timer = undefined
+    emit('change', isEmptyFilter(draft.value) ? undefined : draft.value)
   }
 }
 
@@ -73,11 +73,11 @@ function commit(): void {
  * Shows a value and filters by it after a pause.
  */
 function change(value: unknown, pause = TYPING_PAUSE): void {
-  draft.value = value;
-  clearTimeout(timer);
-  timer = setTimeout(commit, pause);
+  draft.value = value
+  clearTimeout(timer)
+  timer = setTimeout(commit, pause)
   if (pause === 0) {
-    commit();
+    commit()
   }
 }
 
@@ -85,23 +85,23 @@ function change(value: unknown, pause = TYPING_PAUSE): void {
  * Filters at once by what was typed.
  */
 function finish(): void {
-  commit();
-  emit('done');
+  commit()
+  emit('done')
 }
 
 /**
  * One end of the range, as its field shows it.
  */
 function readEnd(end: 'from' | 'to'): string | number {
-  return (draft.value as FilterRange | undefined)?.[end] ?? '';
+  return (draft.value as FilterRange | undefined)?.[end] ?? ''
 }
 
 /**
  * One end of a range of days, for the calendar.
  */
 function readDate(end: 'from' | 'to'): DateValue | undefined {
-  const day = readEnd(end);
-  return day ? parseDate(String(day)) : undefined;
+  const day = readEnd(end)
+  return day ? parseDate(String(day)) : undefined
 }
 
 /**
@@ -109,22 +109,22 @@ function readDate(end: 'from' | 'to'): DateValue | undefined {
  * counts at once.
  */
 function changeEnd(end: 'from' | 'to', typed: string | number): void {
-  const isNumber = filter?.type === 'number';
-  const value = typed === '' ? null : isNumber ? Number(typed) : typed;
+  const isNumber = filter?.type === 'number'
+  const value = typed === '' ? null : isNumber ? Number(typed) : typed
   change(
     { ...(draft.value as FilterRange | undefined), [end]: value },
-    isNumber ? TYPING_PAUSE : 0,
-  );
+    isNumber ? TYPING_PAUSE : 0
+  )
 }
 
-const options = shallowRef<readonly { value: string | number | boolean; label: string }[]>([]);
-const status = ref<'loading' | 'ready' | 'error'>('ready');
+const options = shallowRef<readonly { value: string | number | boolean, label: string }[]>([])
+const status = ref<'loading' | 'ready' | 'error'>('ready')
 
 /**
  * Whether an option is chosen.
  */
 function isChosen(value: unknown): boolean {
-  return Array.isArray(draft.value) && draft.value.includes(value);
+  return Array.isArray(draft.value) && draft.value.includes(value)
 }
 
 /**
@@ -133,32 +133,34 @@ function isChosen(value: unknown): boolean {
 function toggleOption(value: unknown): void {
   const chosen = options.value
     .map((option) => option.value)
-    .filter((other) => (other === value ? !isChosen(other) : isChosen(other)));
-  change(chosen, 0);
+    .filter((other) => (other === value ? !isChosen(other) : isChosen(other)))
+  change(chosen, 0)
 }
 
 /**
  * Lists the options with their words, asking for them when they come from a function.
  */
 async function loadOptions(): Promise<void> {
-  const source = filter?.options ?? [];
+  const source = filter?.options ?? []
   try {
-    let found: readonly DataTableFilterOption[];
+    let found: readonly DataTableFilterOption[]
     if (typeof source === 'function') {
-      status.value = 'loading';
-      found = await source();
-    } else {
-      found = source;
+      status.value = 'loading'
+      found = await source()
     }
-    options.value = found.map(readOption);
-    emit('options', found);
-    status.value = 'ready';
-  } catch {
-    status.value = 'error';
+    else {
+      found = source
+    }
+    options.value = found.map(readOption)
+    emit('options', found)
+    status.value = 'ready'
+  }
+  catch {
+    status.value = 'error'
   }
 }
 
-onMounted(loadOptions);
+onMounted(loadOptions)
 
 /**
  * Follows a value set from outside, such as when the filter is cleared.
@@ -166,13 +168,13 @@ onMounted(loadOptions);
 watch(
   () => props.value,
   (value) => {
-    clearTimeout(timer);
-    timer = undefined;
-    draft.value = value;
-  },
-);
+    clearTimeout(timer)
+    timer = undefined
+    draft.value = value
+  }
+)
 
-onBeforeUnmount(commit);
+onBeforeUnmount(commit)
 </script>
 
 <template>
@@ -191,8 +193,14 @@ onBeforeUnmount(commit);
     :aria-label="translate('dataTable.filterColumn', { column: readHeader(props.column) })"
     :class="dataTableFilterRangeClasses"
   >
-    <template v-for="end in ['from', 'to'] as const" :key="end">
-      <Label :id="`${fieldId}-${end}-label`" :for="`${fieldId}-${end}`">
+    <template
+      v-for="end in ['from', 'to'] as const"
+      :key="end"
+    >
+      <Label
+        :id="`${fieldId}-${end}-label`"
+        :for="`${fieldId}-${end}`"
+      >
         {{ translate(end === 'from' ? 'dataTable.filterFrom' : 'dataTable.filterTo', {}) }}
       </Label>
       <DatePicker
@@ -225,8 +233,16 @@ onBeforeUnmount(commit);
     role="group"
     :aria-label="translate('dataTable.filterColumn', { column: readHeader(props.column) })"
   >
-    <Spinner v-if="status === 'loading'" :label="translate('dataTable.loading', {})" />
-    <p v-else-if="status === 'error'" role="alert">{{ translate('dataTable.error', {}) }}</p>
+    <Spinner
+      v-if="status === 'loading'"
+      :label="translate('dataTable.loading', {})"
+    />
+    <p
+      v-else-if="status === 'error'"
+      role="alert"
+    >
+      {{ translate('dataTable.error', {}) }}
+    </p>
     <template v-else>
       <label
         v-for="option in options"

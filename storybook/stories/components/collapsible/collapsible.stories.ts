@@ -1,8 +1,8 @@
 /**
  * Stories for the shadcn-vue collapsible on the North Foundry theme.
  */
-import { BookOpen, ChevronDown } from '@lucide/vue';
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { BookOpen, ChevronDown } from '@lucide/vue'
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
 import {
   Button,
@@ -13,12 +13,12 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-  Input,
-} from '@north-foundry/web-ui';
+  Input
+} from '@north-foundry/web-ui'
 
 interface CollapsibleStoryArgs {
-  defaultOpen: boolean;
-  disabled: boolean;
+  defaultOpen: boolean,
+  disabled: boolean
 }
 
 const components = {
@@ -32,8 +32,8 @@ const components = {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-  Input,
-};
+  Input
+}
 
 /**
  * The settings of a form that most people leave alone, on the scheme picked in the Backgrounds
@@ -44,7 +44,7 @@ const meta = {
   args: { defaultOpen: false, disabled: false },
   argTypes: {
     defaultOpen: { control: 'boolean' },
-    disabled: { control: 'boolean' },
+    disabled: { control: 'boolean' }
   },
   /**
    * Hides two fields behind a line of text.
@@ -55,7 +55,7 @@ const meta = {
      * Exposes the story args to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div class="mx-auto w-full max-w-sm p-6">
@@ -80,16 +80,16 @@ const meta = {
           </CollapsibleContent>
         </Collapsible>
       </div>
-    `,
-  }),
-} satisfies Meta<CollapsibleStoryArgs>;
+    `
+  })
+} satisfies Meta<CollapsibleStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One collapsible, with its first state and whether it can be used as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** Closed, open, disabled and opened by a button, on both schemes. */
 export const Overview: Story = {
@@ -103,7 +103,7 @@ export const Overview: Story = {
      * Exposes the scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -147,6 +147,6 @@ export const Overview: Story = {
           </Collapsible>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

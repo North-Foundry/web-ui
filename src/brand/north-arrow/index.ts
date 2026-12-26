@@ -4,12 +4,12 @@
  * @packageDocumentation
  */
 
-export { default as NorthArrow } from './NorthArrow.vue';
+export { default as NorthArrow } from './NorthArrow.vue'
 export {
   NORTH_ARROW_DEFAULTS,
   gridSide,
   mountNorthArrow,
   type NorthArrowHandle,
-  type NorthArrowOptions,
-} from './mount';
-export type { Ground } from './engine';
+  type NorthArrowOptions
+} from './mount'
+export type { Ground } from './engine'

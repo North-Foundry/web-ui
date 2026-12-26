@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns an addon's classes for its position: before or after the control on the same line, or
@@ -74,13 +74,13 @@ export const inputGroupAddonVariants = cva(
           group-has-[>input]/input-group:pb-2.5
 
           [.border-t]:pt-3
-        `,
-      },
+        `
+      }
     },
     defaultVariants: {
-      align: 'inline-start',
-    },
-  },
-);
+      align: 'inline-start'
+    }
+  }
+)
 
-export type InputGroupAddonVariants = VariantProps<typeof inputGroupAddonVariants>;
+export type InputGroupAddonVariants = VariantProps<typeof inputGroupAddonVariants>

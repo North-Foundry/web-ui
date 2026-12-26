@@ -16,4 +16,4 @@ export const sidebarMenuSubClasses = `
   border-sidebar-border
 
   group-data-[collapsible=icon]:hidden
-`;
+`

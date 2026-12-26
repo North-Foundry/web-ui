@@ -18,4 +18,4 @@ export const fieldDescriptionClasses = `
   [&>a]:decoration-link-decoration
   [&>a]:underline-offset-4
   [&>a:hover]:decoration-current
-`;
+`

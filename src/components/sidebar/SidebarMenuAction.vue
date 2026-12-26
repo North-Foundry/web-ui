@@ -4,22 +4,22 @@
  * `show-on-hover` it stays out of sight until the row is in use; the icon rail hides it. It
  * is the theme's own ghost button.
  */
-import type { PrimitiveProps } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import type { PrimitiveProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { Button } from '../button';
-import { sidebarMenuActionClasses, sidebarMenuActionHoverClasses } from './SidebarMenuAction';
-import { sidebarRowOffsetClasses } from './SidebarMenuBadge';
+import { cn } from '../../lib/utils'
+import { Button } from '../button'
+import { sidebarMenuActionClasses, sidebarMenuActionHoverClasses } from './SidebarMenuAction'
+import { sidebarRowOffsetClasses } from './SidebarMenuBadge'
 
 interface Props extends PrimitiveProps {
-  showOnHover?: boolean;
-  class?: HTMLAttributes['class'];
+  showOnHover?: boolean,
+  class?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  as: 'button',
-});
+  as: 'button'
+})
 </script>
 
 <template>

@@ -3,20 +3,20 @@
  * A small button beside the name of a group, such as one to add a row. The icon rail
  * hides it. It is the theme's own ghost button.
  */
-import type { PrimitiveProps } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import type { PrimitiveProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { Button } from '../button';
-import { sidebarGroupActionClasses } from './SidebarGroupAction';
+import { cn } from '../../lib/utils'
+import { Button } from '../button'
+import { sidebarGroupActionClasses } from './SidebarGroupAction'
 
 interface Props extends PrimitiveProps {
-  class?: HTMLAttributes['class'];
+  class?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  as: 'button',
-});
+  as: 'button'
+})
 </script>
 
 <template>

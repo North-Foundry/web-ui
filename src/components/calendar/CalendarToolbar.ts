@@ -18,7 +18,7 @@ export const calendarToolbarClasses = `
 
   @max-2xl/calendar:ps-1.5
   @max-2xl/calendar:pe-2
-`;
+`
 
 /**
  * Classes of the toolbar's start side: Today, the arrows and the period title.
@@ -31,7 +31,7 @@ export const calendarToolbarStartClasses = `
   min-w-0
 
   @max-2xl/calendar:basis-full
-`;
+`
 
 /**
  * Classes of the toolbar's end side: the host's actions and the view menu.
@@ -45,7 +45,7 @@ export const calendarToolbarEndClasses = `
 
   @max-2xl/calendar:basis-full
   @max-2xl/calendar:justify-end
-`;
+`
 
 /**
  * Classes of the period title.
@@ -62,7 +62,7 @@ export const calendarPeriodClasses = `
   capitalize
 
   @max-2xl/calendar:text-base
-`;
+`
 
 /**
  * Classes of the button that opens the view menu.
@@ -73,7 +73,7 @@ export const calendarViewTriggerClasses = `
   min-w-28
 
   @max-2xl/calendar:min-w-0
-`;
+`
 
 /**
  * Classes of a view's shortcut key in the view menu.
@@ -85,4 +85,4 @@ export const calendarShortcutClasses = `
   font-mono
   text-[11px]
   text-muted-foreground
-`;
+`

@@ -3,28 +3,28 @@
  * A busy indicator for work whose length is unknown, announced as a status with its label. The
  * Windows Vista theme draws it as Windows 7's busy ring.
  */
-import { LoaderCircle } from '@lucide/vue';
-import type { HTMLAttributes } from 'vue';
+import { LoaderCircle } from '@lucide/vue'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { ICON_STROKE_WIDTH } from '../icon/Icon';
+import { cn } from '../../lib/utils'
+import { ICON_STROKE_WIDTH } from '../icon/Icon'
 import {
   SPINNER_LABEL,
   type SpinnerVariants,
   spinnerGlyphClasses,
-  spinnerVariants,
-} from './Spinner';
+  spinnerVariants
+} from './Spinner'
 
 interface Props {
-  size?: SpinnerVariants['size'];
-  label?: string;
-  class?: HTMLAttributes['class'];
+  size?: SpinnerVariants['size'],
+  label?: string,
+  class?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<Props>(), {
   size: 'md',
-  label: SPINNER_LABEL,
-});
+  label: SPINNER_LABEL
+})
 </script>
 
 <template>
@@ -34,6 +34,10 @@ const props = withDefaults(defineProps<Props>(), {
     :aria-label="label"
     :class="cn(spinnerVariants({ size }), props.class)"
   >
-    <LoaderCircle aria-hidden="true" :stroke-width="ICON_STROKE_WIDTH" :class="spinnerGlyphClasses" />
+    <LoaderCircle
+      aria-hidden="true"
+      :stroke-width="ICON_STROKE_WIDTH"
+      :class="spinnerGlyphClasses"
+    />
   </span>
 </template>

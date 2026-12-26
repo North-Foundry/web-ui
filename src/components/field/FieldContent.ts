@@ -10,4 +10,4 @@ export const fieldContentClasses = `
   gap-1.5
 
   leading-snug
-`;
+`

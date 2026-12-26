@@ -15,7 +15,7 @@ export const sidebarMenuActionClasses = `
   group-data-[collapsible=icon]:hidden
   peer-hover/menu-button:text-sidebar-accent-foreground
   peer-data-active/menu-button:text-sidebar-active-foreground
-`;
+`
 
 /**
  * Hides the button until its row is under the pointer, has focus or has its menu open. Touch screens
@@ -27,4 +27,4 @@ export const sidebarMenuActionHoverClasses = `
   aria-expanded:opacity-100
   group-focus-within/menu-item:opacity-100
   group-hover/menu-item:opacity-100
-`;
+`

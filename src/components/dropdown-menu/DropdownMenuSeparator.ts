@@ -9,4 +9,4 @@ export const dropdownMenuSeparatorClasses = `
   bg-rule
 
   pointer-events-none
-`;
+`

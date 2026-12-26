@@ -7,4 +7,4 @@ export const kbdGroupClasses = `
   gap-1
 
   font-(family-name:--font-family-sans)
-`;
+`

@@ -1,4 +1,4 @@
-import { onScopeDispose } from 'vue';
+import { onScopeDispose } from 'vue'
 
 /** The keys that are not digits, by what they do. */
 export type NumpadAction =
@@ -7,21 +7,21 @@ export type NumpadAction =
   | 'decimal'
   | 'decrease'
   | 'increase'
-  | 'sign';
+  | 'sign'
 
 /** A key of the pad: a digit, always written 0 to 9 whatever the locale shows, or an action. */
-export type NumpadKey = `${0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9}` | NumpadAction;
+export type NumpadKey = `${0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9}` | NumpadAction
 
 /** The names assistive technology reads for the pad and its keys, and the clear key's legend. */
 export interface NumpadLabels {
-  backspace: string;
-  clear: string;
-  clearKey: string;
-  decimal: string;
-  decrease: string;
-  increase: string;
-  pad: string;
-  sign: string;
+  backspace: string,
+  clear: string,
+  clearKey: string,
+  decimal: string,
+  decrease: string,
+  increase: string,
+  pad: string,
+  sign: string
 }
 
 /** The labels used where the caller gives none. */
@@ -33,11 +33,11 @@ export const numpadLabels: NumpadLabels = {
   decrease: 'Decrease',
   increase: 'Increase',
   pad: 'Numeric keypad',
-  sign: 'Change sign',
-};
+  sign: 'Change sign'
+}
 
 /** How large the keys are: a control's height, or more for a pad in a dialog of its own. */
-export type NumpadSize = 'default' | 'lg';
+export type NumpadSize = 'default' | 'lg'
 
 /** Classes of the pad: four columns of equal keys, taller where the pointer is a finger. */
 export const numpadClasses = {
@@ -54,11 +54,11 @@ export const numpadClasses = {
     tabular-nums
 
     aria-disabled:opacity-50
-  `,
-};
+  `
+}
 
 /** Classes each size adds to the pad, to its keys and to the icons on them. */
-export const numpadSizeClasses: Record<NumpadSize, { root: string; key: string; icon: string }> = {
+export const numpadSizeClasses: Record<NumpadSize, { root: string, key: string, icon: string }> = {
   default: {
     root: `
       gap-1.5
@@ -69,7 +69,7 @@ export const numpadSizeClasses: Record<NumpadSize, { root: string; key: string; 
 
       text-base
     `,
-    icon: '',
+    icon: ''
   },
   lg: {
     root: `
@@ -82,15 +82,15 @@ export const numpadSizeClasses: Record<NumpadSize, { root: string; key: string; 
     `,
     icon: `
       size-5
-    `,
-  },
-};
+    `
+  }
+}
 
 /** Where a key sits: its column, counted from 0, and how many columns it covers. */
 interface NumpadCell {
-  key: NumpadKey;
-  column: number;
-  span: number;
+  key: NumpadKey,
+  column: number,
+  span: number
 }
 
 /**
@@ -98,23 +98,23 @@ interface NumpadCell {
  * down the last column. The zero widens over the places of the keys a number has no use for.
  */
 export function numpadRows(decimal: boolean, signed: boolean): NumpadCell[][] {
-  const zeroColumn = signed ? 1 : 0;
+  const zeroColumn = signed ? 1 : 0
   const last: NumpadCell[] = [
     { key: '0', column: zeroColumn, span: (decimal ? 2 : 3) - zeroColumn },
-    { key: 'decrease', column: 3, span: 1 },
-  ];
+    { key: 'decrease', column: 3, span: 1 }
+  ]
   if (signed) {
-    last.unshift({ key: 'sign', column: 0, span: 1 });
+    last.unshift({ key: 'sign', column: 0, span: 1 })
   }
   if (decimal) {
-    last.splice(-1, 0, { key: 'decimal', column: 2, span: 1 });
+    last.splice(-1, 0, { key: 'decimal', column: 2, span: 1 })
   }
   const full: NumpadKey[][] = [
     ['1', '2', '3', 'backspace'],
     ['4', '5', '6', 'clear'],
-    ['7', '8', '9', 'increase'],
-  ];
-  return [...full.map((row) => row.map((key, column) => ({ key, column, span: 1 }))), last];
+    ['7', '8', '9', 'increase']
+  ]
+  return [...full.map((row) => row.map((key, column) => ({ key, column, span: 1 }))), last]
 }
 
 /**
@@ -124,78 +124,78 @@ export function numpadRows(decimal: boolean, signed: boolean): NumpadCell[][] {
 export function nextNumpadKey(
   rows: NumpadCell[][],
   from: NumpadKey,
-  pressed: string,
+  pressed: string
 ): NumpadKey | undefined {
-  const rowIndex = rows.findIndex((row) => row.some((cell) => cell.key === from));
-  const row = rows[rowIndex];
+  const rowIndex = rows.findIndex((row) => row.some((cell) => cell.key === from))
+  const row = rows[rowIndex]
   if (!row) {
-    return undefined;
+    return undefined
   }
-  const index = row.findIndex((cell) => cell.key === from);
-  const column = row[index]?.column ?? 0;
+  const index = row.findIndex((cell) => cell.key === from)
+  const column = row[index]?.column ?? 0
 
   switch (pressed) {
     case 'ArrowLeft':
-      return row[Math.max(index - 1, 0)]?.key;
+      return row[Math.max(index - 1, 0)]?.key
     case 'ArrowRight':
-      return row[Math.min(index + 1, row.length - 1)]?.key;
+      return row[Math.min(index + 1, row.length - 1)]?.key
     case 'Home':
-      return row[0]?.key;
+      return row[0]?.key
     case 'End':
-      return row.at(-1)?.key;
+      return row.at(-1)?.key
     case 'ArrowUp':
     case 'ArrowDown': {
-      const target = rows[rowIndex + (pressed === 'ArrowUp' ? -1 : 1)];
+      const target = rows[rowIndex + (pressed === 'ArrowUp' ? -1 : 1)]
       const under = target?.find(
-        (cell) => column >= cell.column && column < cell.column + cell.span,
-      );
-      return under?.key ?? from;
+        (cell) => column >= cell.column && column < cell.column + cell.span
+      )
+      return under?.key ?? from
     }
     default:
-      return undefined;
+      return undefined
   }
 }
 
 /** The keys that repeat while held. */
-const repeatingKeys: readonly NumpadKey[] = ['backspace', 'decrease', 'increase'];
+const repeatingKeys: readonly NumpadKey[] = ['backspace', 'decrease', 'increase']
 
 /** How long a key is held before it repeats, and the time between repeats, in milliseconds. */
-const repeatDelay = 450;
-const repeatInterval = 90;
+const repeatDelay = 450
+const repeatInterval = 90
 
 /**
  * Turns pointer and click events into presses. A click presses once, which covers the keyboard and
  * assistive technology; a repeating key held down presses on, and its closing click is dropped.
  */
 export function useNumpadPress(press: (key: NumpadKey) => void) {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  let repeated = false;
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let repeated = false
 
   /**
    * Stops a repeat in course.
    */
   function release(): void {
-    clearTimeout(timer);
-    timer = undefined;
+    clearTimeout(timer)
+    timer = undefined
   }
 
   /**
    * Presses the key and asks for the next repeat.
    */
   function repeat(key: NumpadKey): void {
-    repeated = true;
-    press(key);
-    timer = setTimeout(() => repeat(key), repeatInterval);
+    repeated = true
+    press(key)
+    timer = setTimeout(() => repeat(key), repeatInterval)
   }
 
   /**
    * Starts waiting for a hold on the keys that repeat.
    */
   function hold(key: NumpadKey, event: PointerEvent): void {
-    release();
-    repeated = false;
+    release()
+    repeated = false
     if (event.button === 0 && repeatingKeys.includes(key)) {
-      timer = setTimeout(() => repeat(key), repeatDelay);
+      timer = setTimeout(() => repeat(key), repeatDelay)
     }
   }
 
@@ -203,14 +203,14 @@ export function useNumpadPress(press: (key: NumpadKey) => void) {
    * Presses once, unless the click ends a hold that has already pressed.
    */
   function click(key: NumpadKey): void {
-    release();
+    release()
     if (!repeated) {
-      press(key);
+      press(key)
     }
-    repeated = false;
+    repeated = false
   }
 
-  onScopeDispose(release);
+  onScopeDispose(release)
 
-  return { click, hold, release };
+  return { click, hold, release }
 }

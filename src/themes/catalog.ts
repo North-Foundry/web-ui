@@ -1,4 +1,4 @@
-import type { Theme } from './theme';
+import type { Theme } from './theme'
 
 /*
  * Each theme is a constant of its own, so an application that imports only some of them leaves the
@@ -7,13 +7,13 @@ import type { Theme } from './theme';
  */
 
 /** The default look, which is part of `base.css` and so has no stylesheet of its own to load. */
-export const northFoundryTheme: Theme = { value: 'north-foundry', name: 'North Foundry' };
+export const northFoundryTheme: Theme = { value: 'north-foundry', name: 'North Foundry' }
 
 export const sandpostTheme: Theme = {
   value: 'sandpost',
   name: 'Sandpost',
-  load: () => import('@north-foundry/web-ui/themes/sandpost.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/sandpost.css')
+}
 
 export const newYorkTheme: Theme = {
   value: 'new-york',
@@ -25,95 +25,95 @@ export const newYorkTheme: Theme = {
     { value: 'mauve', name: 'Mauve' },
     { value: 'olive', name: 'Olive' },
     { value: 'mist', name: 'Mist' },
-    { value: 'taupe', name: 'Taupe' },
+    { value: 'taupe', name: 'Taupe' }
   ],
-  load: () => import('@north-foundry/web-ui/themes/new-york.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/new-york.css')
+}
 
 export const systemTheme: Theme = {
   value: 'system',
   name: 'System',
-  load: () => import('@north-foundry/web-ui/themes/system.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/system.css')
+}
 
 export const platinumTheme: Theme = {
   value: 'platinum',
   name: 'Platinum',
-  load: () => import('@north-foundry/web-ui/themes/platinum.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/platinum.css')
+}
 
 export const aquaTheme: Theme = {
   value: 'aqua',
   name: 'Aqua',
-  load: () => import('@north-foundry/web-ui/themes/aqua.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/aqua.css')
+}
 
 export const windows98Theme: Theme = {
   value: 'windows-98',
   name: 'Windows 98',
-  load: () => import('@north-foundry/web-ui/themes/windows-98.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/windows-98.css')
+}
 
 export const windowsXpTheme: Theme = {
   value: 'windows-xp',
   name: 'Windows XP',
-  load: () => import('@north-foundry/web-ui/themes/windows-xp.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/windows-xp.css')
+}
 
 export const windowsVistaTheme: Theme = {
   value: 'windows-vista',
   name: 'Windows Vista',
-  load: () => import('@north-foundry/web-ui/themes/windows-vista.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/windows-vista.css')
+}
 
 export const windows7Theme: Theme = {
   value: 'windows-7',
   name: 'Windows 7',
-  load: () => import('@north-foundry/web-ui/themes/windows-7.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/windows-7.css')
+}
 
 export const windowsPhoneTheme: Theme = {
   value: 'windows-phone',
   name: 'Windows Phone',
-  load: () => import('@north-foundry/web-ui/themes/windows-phone.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/windows-phone.css')
+}
 
 export const windows81Theme: Theme = {
   value: 'windows-8-1',
   name: 'Windows 8.1',
-  load: () => import('@north-foundry/web-ui/themes/windows-8-1.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/windows-8-1.css')
+}
 
 export const valentineTheme: Theme = {
   value: 'valentine',
   name: 'Valentine',
-  load: () => import('@north-foundry/web-ui/themes/valentine.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/valentine.css')
+}
 
 export const divisummaTheme: Theme = {
   value: 'divisumma',
   name: 'Divisumma 18',
-  load: () => import('@north-foundry/web-ui/themes/divisumma.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/divisumma.css')
+}
 
 export const teletextTheme: Theme = {
   value: 'teletext',
   name: 'Teletext',
-  load: () => import('@north-foundry/web-ui/themes/teletext.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/teletext.css')
+}
 
 export const identTheme: Theme = {
   value: 'ident',
   name: 'Ident',
-  load: () => import('@north-foundry/web-ui/themes/ident.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/ident.css')
+}
 
 export const kittTheme: Theme = {
   value: 'kitt',
   name: 'KITT',
   scheme: 'dark',
-  load: () => import('@north-foundry/web-ui/themes/kitt.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/kitt.css')
+}
 
 export const pocket89Theme: Theme = {
   value: 'pocket-89',
@@ -121,10 +121,10 @@ export const pocket89Theme: Theme = {
   accents: [
     { value: 'green', name: 'Green' },
     { value: 'grey', name: 'Grey' },
-    { value: 'teal', name: 'Teal' },
+    { value: 'teal', name: 'Teal' }
   ],
-  load: () => import('@north-foundry/web-ui/themes/pocket-89.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/pocket-89.css')
+}
 
 export const minidiscTheme: Theme = {
   value: 'minidisc',
@@ -132,11 +132,11 @@ export const minidiscTheme: Theme = {
   accents: [
     { value: 'silver', name: 'Silver', scheme: 'light' },
     { value: 'titanium', name: 'Titanium', scheme: 'dark' },
-    { value: 'ice-blue', name: 'Ice Blue', scheme: 'light' },
+    { value: 'ice-blue', name: 'Ice Blue', scheme: 'light' }
   ],
   schemes: false,
-  load: () => import('@north-foundry/web-ui/themes/minidisc.css'),
-};
+  load: () => import('@north-foundry/web-ui/themes/minidisc.css')
+}
 
 /**
  * Every theme of the package, in the package's own order: North Foundry's own, the default first,
@@ -162,12 +162,12 @@ export const themes = [
   identTheme,
   kittTheme,
   pocket89Theme,
-  minidiscTheme,
-] as const satisfies readonly Theme[];
+  minidiscTheme
+] as const satisfies readonly Theme[]
 
 /**
  * Finds a theme of the package by its `data-theme` value; an unknown one gives the default.
  */
 export function themeFor(value: unknown): Theme {
-  return themes.find((theme) => theme.value === value) ?? northFoundryTheme;
+  return themes.find((theme) => theme.value === value) ?? northFoundryTheme
 }

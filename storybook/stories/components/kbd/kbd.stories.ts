@@ -5,8 +5,8 @@
  * Each theme draws the key as a cap of its own machine, so the overview is the page to compare
  * them, on every ground a key can stand on.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ArrowDown, ArrowUp, Command, CornerDownLeft, Search } from '@lucide/vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ArrowDown, ArrowUp, Command, CornerDownLeft, Search } from '@lucide/vue'
 
 import {
   Button,
@@ -23,11 +23,11 @@ import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@north-foundry/web-ui';
+  TooltipTrigger
+} from '@north-foundry/web-ui'
 
 interface KbdStoryArgs {
-  label: string;
+  label: string
 }
 
 const components = {
@@ -50,8 +50,8 @@ const components = {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-};
+  TooltipTrigger
+}
 
 /** Single keys: symbols, letters, names and icons. */
 const keys = `
@@ -69,7 +69,7 @@ const keys = `
     <Kbd><ArrowDown aria-hidden="true" /><span class="sr-only">Down</span></Kbd>
     <Kbd><CornerDownLeft aria-hidden="true" />Enter</Kbd>
   </div>
-`;
+`
 
 /** Shortcuts of several keys, and one inside a sentence. */
 const shortcuts = `
@@ -82,7 +82,7 @@ const shortcuts = `
       Press <KbdGroup><Kbd>Ctrl</Kbd><Kbd>B</Kbd></KbdGroup> to hide the sidebar.
     </p>
   </div>
-`;
+`
 
 /** Keys on buttons, one of them disabled. */
 const buttons = `
@@ -93,7 +93,7 @@ const buttons = `
     <Button variant="destructive">Delete <Kbd>Del</Kbd></Button>
     <Button variant="outline" disabled>Undo <Kbd>Z</Kbd></Button>
   </div>
-`;
+`
 
 /** A search field with its shortcut at the end. */
 const field = `
@@ -104,7 +104,7 @@ const field = `
       <KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
     </InputGroupAddon>
   </InputGroup>
-`;
+`
 
 /** A button whose tooltip tells its shortcut. */
 const tooltip = `
@@ -118,7 +118,7 @@ const tooltip = `
       </TooltipContent>
     </Tooltip>
   </TooltipProvider>
-`;
+`
 
 /** A menu whose items end with their shortcuts. */
 const menu = `
@@ -139,7 +139,7 @@ const menu = `
       </DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>
-`;
+`
 
 /**
  * One key with its label as a control.
@@ -157,15 +157,15 @@ const meta = {
      * Exposes the label to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
-    template: '<Kbd>{{ args.label }}</Kbd>',
-  }),
-} satisfies Meta<KbdStoryArgs>;
+    template: '<Kbd>{{ args.label }}</Kbd>'
+  })
+} satisfies Meta<KbdStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /**
  * Builds a story around one of the compositions above.
@@ -182,30 +182,30 @@ function composition(template: string, open = false): Story {
        * Says whether the tooltip starts open.
        */
       setup() {
-        return { open };
+        return { open }
       },
-      template: `<div class="p-6">${template}</div>`,
-    }),
-  };
+      template: `<div class="p-6">${template}</div>`
+    })
+  }
 }
 
 /** One key with its label as a control. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** Several keys for one shortcut. */
-export const Group: Story = composition(shortcuts);
+export const Group: Story = composition(shortcuts)
 
 /** Keys on every button variant. */
-export const InButtons: Story = composition(buttons);
+export const InButtons: Story = composition(buttons)
 
 /** A shortcut at the end of a search field. */
-export const InInputGroup: Story = composition(field);
+export const InInputGroup: Story = composition(field)
 
 /** A shortcut in an open tooltip. */
-export const InTooltip: Story = composition(tooltip, true);
+export const InTooltip: Story = composition(tooltip, true)
 
 /** Shortcuts at the end of menu items. */
-export const InMenu: Story = composition(menu);
+export const InMenu: Story = composition(menu)
 
 /**
  * Every composition on the dark and paper schemes side by side, the tooltips open.
@@ -221,7 +221,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template and opens the tooltips.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], open: true };
+      return { schemes: ['dark', 'paper'], open: true }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -240,6 +240,6 @@ export const Overview: Story = {
           <div>${menu}</div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

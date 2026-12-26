@@ -1,4 +1,4 @@
-import type { ToastClasses } from 'vue-sonner';
+import type { ToastClasses } from 'vue-sonner'
 
 /**
  * Classes of each part of a toast. vue-sonner's own stylesheet sits in the `components` layer, so
@@ -96,5 +96,5 @@ export const toastClasses: ToastClasses = {
     hover:text-foreground
     focus-visible:ring-[3px]
     focus-visible:ring-ring/50
-  `,
-};
+  `
+}

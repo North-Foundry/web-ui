@@ -8,8 +8,8 @@
  * search has moved on to other results. The `option` and `value` slots replace how an option
  * looks in the list and in the trigger.
  */
-import { ChevronDown, LoaderCircle, Search } from '@lucide/vue';
-import { unrefElement } from '@vueuse/core';
+import { ChevronDown, LoaderCircle, Search } from '@lucide/vue'
+import { unrefElement } from '@vueuse/core'
 import {
   ComboboxAnchor,
   ComboboxContent,
@@ -19,14 +19,14 @@ import {
   ComboboxRoot,
   ComboboxTrigger,
   ComboboxViewport,
-  useFilter,
-} from 'reka-ui';
-import { type HTMLAttributes, computed, nextTick, ref, useTemplateRef, watch } from 'vue';
+  useFilter
+} from 'reka-ui'
+import { type HTMLAttributes, computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 
-import { useExposedLayer } from '../../lib/layer';
-import { useScheme } from '../../lib/scheme';
-import { cn } from '../../lib/utils';
-import { selectTriggerClasses } from '../select/SelectTrigger';
+import { useExposedLayer } from '../../lib/layer'
+import { useScheme } from '../../lib/scheme'
+import { cn } from '../../lib/utils'
+import { selectTriggerClasses } from '../select/SelectTrigger'
 import {
   type ComboboxAccessor,
   type ComboboxOption,
@@ -40,46 +40,46 @@ import {
   comboboxViewportClasses,
   defaultOptionKey,
   defaultOptionLabel,
-  readOption,
-} from './Combobox';
-import { useComboboxSearch } from './useComboboxSearch';
+  readOption
+} from './Combobox'
+import { useComboboxSearch } from './useComboboxSearch'
 
 defineOptions({
-  inheritAttrs: false,
-});
+  inheritAttrs: false
+})
 
 const props = withDefaults(
   defineProps<{
     /** The options to search locally. Ignored when `search` is given. */
-    options?: readonly T[];
+    options?: readonly T[],
     /** Fetches options for a query; turns the combobox into a remote search. */
-    search?: ComboboxSearch<T>;
+    search?: ComboboxSearch<T>,
     /** Replaces the local match test, which looks for the query in the label. */
-    filter?: (option: T, query: string) => boolean;
+    filter?: (option: T, query: string) => boolean,
     /** The text of an option; defaults to the primitive itself or `label`, `name`, `value`. */
-    optionLabel?: ComboboxAccessor<T, string>;
+    optionLabel?: ComboboxAccessor<T, string>,
     /** The identity of an option; defaults to the primitive itself or `value`, `id`. */
-    optionKey?: ComboboxAccessor<T, string | number>;
+    optionKey?: ComboboxAccessor<T, string | number>,
     /** Marks options that are listed but cannot be picked. */
-    optionDisabled?: ComboboxAccessor<T, boolean>;
-    placeholder?: string;
-    searchPlaceholder?: string;
-    emptyText?: string;
+    optionDisabled?: ComboboxAccessor<T, boolean>,
+    placeholder?: string,
+    searchPlaceholder?: string,
+    emptyText?: string,
     /** Shown in remote mode while the query is shorter than `minQueryLength`. */
-    promptText?: string;
+    promptText?: string,
     /** Shown in remote mode while the first results are on their way. */
-    loadingText?: string;
-    errorText?: string;
+    loadingText?: string,
+    errorText?: string,
     /** Milliseconds to wait after the last keystroke before a remote search. */
-    debounce?: number;
+    debounce?: number,
     /** Characters a remote query needs before it is sent; 0 searches on open. */
-    minQueryLength?: number;
-    size?: 'sm' | 'default';
-    disabled?: boolean;
-    name?: string;
-    required?: boolean;
-    class?: HTMLAttributes['class'];
-    contentClass?: HTMLAttributes['class'];
+    minQueryLength?: number,
+    size?: 'sm' | 'default',
+    disabled?: boolean,
+    name?: string,
+    required?: boolean,
+    class?: HTMLAttributes['class'],
+    contentClass?: HTMLAttributes['class']
   }>(),
   {
     placeholder: 'Select an option',
@@ -90,12 +90,12 @@ const props = withDefaults(
     errorText: 'The search failed',
     debounce: 250,
     minQueryLength: 1,
-    size: 'default',
-  },
-);
+    size: 'default'
+  }
+)
 
-const model = defineModel<T | null>({ default: null });
-const open = defineModel<boolean>('open', { default: false });
+const model = defineModel<T | null>({ default: null })
+const open = defineModel<boolean>('open', { default: false })
 
 defineSlots<{
   /**
@@ -103,49 +103,49 @@ defineSlots<{
    * one the keyboard or the pointer is on, which Enter would pick.
    */
   option?: (props: {
-    option: T;
-    label: string;
-    selected: boolean;
-    highlighted: boolean;
-    query: string;
-  }) => unknown;
+    option: T,
+    label: string,
+    selected: boolean,
+    highlighted: boolean,
+    query: string
+  }) => unknown,
   /** The selected option inside the trigger. */
-  value?: (props: { option: T; label: string }) => unknown;
+  value?: (props: { option: T, label: string }) => unknown,
   /** The trigger's content while nothing is selected. */
-  placeholder?: () => unknown;
+  placeholder?: () => unknown,
   /** Shown when the query matches nothing. */
-  empty?: (props: { query: string }) => unknown;
+  empty?: (props: { query: string }) => unknown,
   /** Shown in remote mode before the query is long enough. */
-  prompt?: (props: { query: string; minQueryLength: number }) => unknown;
+  prompt?: (props: { query: string, minQueryLength: number }) => unknown,
   /** Shown in remote mode while a search runs and no earlier results are on screen. */
-  loading?: (props: { query: string }) => unknown;
+  loading?: (props: { query: string }) => unknown,
   /** Shown when a remote search fails. */
-  error?: (props: { error: unknown; retry: () => void }) => unknown;
-}>();
+  error?: (props: { error: unknown, retry: () => void }) => unknown
+}>()
 
-const query = ref('');
-const highlightedKey = ref<string | number>();
-const { contains } = useFilter({ sensitivity: 'base' });
+const query = ref('')
+const highlightedKey = ref<string | number>()
+const { contains } = useFilter({ sensitivity: 'base' })
 
 /**
  * The text of `option`.
  */
 function labelOf(option: T): string {
-  return readOption(option, props.optionLabel, defaultOptionLabel);
+  return readOption(option, props.optionLabel, defaultOptionLabel)
 }
 
 /**
  * The identity of `option`, used for list keys and to recognise the selected one.
  */
 function keyOf(option: T): string | number {
-  return readOption(option, props.optionKey, defaultOptionKey);
+  return readOption(option, props.optionKey, defaultOptionKey)
 }
 
 /**
  * Whether `option` is listed but cannot be picked.
  */
 function isDisabled(option: T): boolean {
-  return readOption(option, props.optionDisabled, () => false) === true;
+  return readOption(option, props.optionDisabled, () => false) === true
 }
 
 /**
@@ -154,9 +154,9 @@ function isDisabled(option: T): boolean {
  */
 function sameOption(a: T | null | undefined, b: T | null | undefined): boolean {
   if (a == null || b == null) {
-    return a === b;
+    return a === b
   }
-  return keyOf(a) === keyOf(b);
+  return keyOf(a) === keyOf(b)
 }
 
 const remote = useComboboxSearch<T>({
@@ -164,49 +164,49 @@ const remote = useComboboxSearch<T>({
   query,
   open,
   debounce: () => props.debounce,
-  minQueryLength: () => props.minQueryLength,
-});
+  minQueryLength: () => props.minQueryLength
+})
 
-const isRemote = computed(() => props.search !== undefined);
+const isRemote = computed(() => props.search !== undefined)
 
 const visibleOptions = computed<readonly T[]>(() => {
   if (isRemote.value) {
-    return remote.results.value;
+    return remote.results.value
   }
 
-  const options = props.options ?? [];
-  const term = query.value.trim();
+  const options = props.options ?? []
+  const term = query.value.trim()
   if (!term) {
-    return options;
+    return options
   }
-  return options.filter((option) => (props.filter ? props.filter(option, term) : contains(labelOf(option), term)));
-});
+  return options.filter((option) => (props.filter ? props.filter(option, term) : contains(labelOf(option), term)))
+})
 
 const showPrompt = computed(
-  () => isRemote.value && remote.status.value === 'idle' && query.value.trim().length < props.minQueryLength,
-);
+  () => isRemote.value && remote.status.value === 'idle' && query.value.trim().length < props.minQueryLength
+)
 const showEmpty = computed(
-  () => visibleOptions.value.length === 0 && !showPrompt.value && remote.status.value !== 'loading' && remote.status.value !== 'error',
-);
+  () => visibleOptions.value.length === 0 && !showPrompt.value && remote.status.value !== 'loading' && remote.status.value !== 'error'
+)
 
-const root = useTemplateRef<{ highlightFirstItem?: () => void }>('root');
-const trigger = useTemplateRef('trigger');
-const scheme = useScheme(() => unrefElement(trigger) as HTMLElement | undefined, open);
-const layer = useExposedLayer();
+const root = useTemplateRef<{ highlightFirstItem?: () => void }>('root')
+const trigger = useTemplateRef('trigger')
+const scheme = useScheme(() => unrefElement(trigger) as HTMLElement | undefined, open)
+useExposedLayer('layer')
 
 watch(visibleOptions, async () => {
   if (!query.value.trim()) {
-    return;
+    return
   }
-  await nextTick();
-  root.value?.highlightFirstItem?.();
-});
+  await nextTick()
+  root.value?.highlightFirstItem?.()
+})
 
 watch(open, (isOpen) => {
   if (!isOpen) {
-    query.value = '';
+    query.value = ''
   }
-});
+})
 
 /**
  * Lets the closed trigger act like a select's: arrow keys open the list, and a printable key
@@ -214,18 +214,19 @@ watch(open, (isOpen) => {
  */
 function onTriggerKeydown(event: KeyboardEvent): void {
   if (open.value || props.disabled) {
-    return;
+    return
   }
 
-  const target = event.currentTarget as HTMLElement;
-  const printable = event.key.length === 1 && event.key !== ' ' && !event.ctrlKey && !event.metaKey && !event.altKey;
+  const target = event.currentTarget as HTMLElement
+  const printable = event.key.length === 1 && event.key !== ' ' && !event.ctrlKey && !event.metaKey && !event.altKey
   if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-    event.preventDefault();
-    target.click();
-  } else if (printable) {
-    event.preventDefault();
-    query.value = event.key;
-    target.click();
+    event.preventDefault()
+    target.click()
+  }
+  else if (printable) {
+    event.preventDefault()
+    query.value = event.key
+    target.click()
   }
 }
 
@@ -234,7 +235,7 @@ function onTriggerKeydown(event: KeyboardEvent): void {
  * `option` slot needs it as a value.
  */
 function onHighlight(payload: { value: unknown } | undefined): void {
-  highlightedKey.value = payload ? keyOf(payload.value as T) : undefined;
+  highlightedKey.value = payload ? keyOf(payload.value as T) : undefined
 }
 
 /**
@@ -242,7 +243,15 @@ function onHighlight(payload: { value: unknown } | undefined): void {
  * trigger already shows.
  */
 function displayQuery(): string {
-  return query.value;
+  return query.value
+}
+
+/**
+ * The name given to the trigger, bound even when there is none: Reka would call it "Show popup",
+ * which hides its label and the chosen option from assistive technology.
+ */
+function triggerLabel(attrs: Record<string, unknown>): string | undefined {
+  return attrs['aria-label'] as string | undefined
 }
 </script>
 
@@ -268,30 +277,48 @@ function displayQuery(): string {
         :data-size="size"
         :data-placeholder="model == null ? '' : undefined"
         tabindex="0"
-        :aria-label="$attrs['aria-label'] as string | undefined"
+        :aria-label="triggerLabel($attrs)"
         v-bind="$attrs"
         :class="cn(selectTriggerClasses, props.class)"
         @keydown="onTriggerKeydown"
       >
-        <span data-slot="combobox-value" :class="comboboxValueClasses">
-          <slot v-if="model != null" name="value" :option="model" :label="labelOf(model)">
+        <span
+          data-slot="combobox-value"
+          :class="comboboxValueClasses"
+        >
+          <slot
+            v-if="model != null"
+            name="value"
+            :option="model"
+            :label="labelOf(model)"
+          >
             {{ labelOf(model) }}
           </slot>
-          <slot v-else name="placeholder">{{ placeholder }}</slot>
+          <slot
+            v-else
+            name="placeholder"
+          >{{ placeholder }}</slot>
         </span>
         <ChevronDown class="size-4 opacity-50" />
       </ComboboxTrigger>
     </ComboboxAnchor>
 
     <ComboboxPortal>
-      <div ref="layer" :class="scheme" class="contents">
+      <div
+        ref="layer"
+        :class="scheme"
+        class="contents"
+      >
         <ComboboxContent
           data-slot="combobox-content"
           position="popper"
           :side-offset="4"
           :class="cn(comboboxContentClasses, contentClass)"
         >
-          <div data-slot="combobox-search" :class="comboboxSearchClasses">
+          <div
+            data-slot="combobox-search"
+            :class="comboboxSearchClasses"
+          >
             <Search />
             <ComboboxInput
               v-model="query"
@@ -301,10 +328,16 @@ function displayQuery(): string {
               auto-focus
               :class="comboboxInputClasses"
             />
-            <LoaderCircle v-if="remote.status.value === 'loading'" class="animate-spin" />
+            <LoaderCircle
+              v-if="remote.status.value === 'loading'"
+              class="animate-spin"
+            />
           </div>
 
-          <ComboboxViewport data-slot="combobox-viewport" :class="comboboxViewportClasses">
+          <ComboboxViewport
+            data-slot="combobox-viewport"
+            :class="comboboxViewportClasses"
+          >
             <!--
               Reka memoises each item's render on its attributes, so `data-highlighted-key` makes
               the item render again, and the `option` slot see the new state, when the highlight
@@ -332,8 +365,18 @@ function displayQuery(): string {
               </slot>
             </ComboboxItem>
 
-            <div v-if="showPrompt" data-slot="combobox-prompt" :class="comboboxMessageClasses">
-              <slot name="prompt" :query="query" :min-query-length="minQueryLength">{{ promptText }}</slot>
+            <div
+              v-if="showPrompt"
+              data-slot="combobox-prompt"
+              :class="comboboxMessageClasses"
+            >
+              <slot
+                name="prompt"
+                :query="query"
+                :min-query-length="minQueryLength"
+              >
+                {{ promptText }}
+              </slot>
             </div>
             <div
               v-else-if="remote.status.value === 'loading' && visibleOptions.length === 0"
@@ -341,7 +384,12 @@ function displayQuery(): string {
               role="status"
               :class="comboboxMessageClasses"
             >
-              <slot name="loading" :query="query">{{ loadingText }}</slot>
+              <slot
+                name="loading"
+                :query="query"
+              >
+                {{ loadingText }}
+              </slot>
             </div>
             <div
               v-else-if="remote.status.value === 'error'"
@@ -349,10 +397,25 @@ function displayQuery(): string {
               role="alert"
               :class="comboboxMessageClasses"
             >
-              <slot name="error" :error="remote.error.value" :retry="remote.retry">{{ errorText }}</slot>
+              <slot
+                name="error"
+                :error="remote.error.value"
+                :retry="remote.retry"
+              >
+                {{ errorText }}
+              </slot>
             </div>
-            <div v-else-if="showEmpty" data-slot="combobox-empty" :class="comboboxMessageClasses">
-              <slot name="empty" :query="query">{{ emptyText }}</slot>
+            <div
+              v-else-if="showEmpty"
+              data-slot="combobox-empty"
+              :class="comboboxMessageClasses"
+            >
+              <slot
+                name="empty"
+                :query="query"
+              >
+                {{ emptyText }}
+              </slot>
             </div>
           </ComboboxViewport>
         </ComboboxContent>

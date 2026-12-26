@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { CodeEditor } from '@north-foundry/web-ui/code-editor';
-import { Field, FieldDescription, FieldLabel } from '@north-foundry/web-ui/field';
-import { CircleAlert, CircleCheck } from '@lucide/vue';
-import { computed, ref } from 'vue';
+import { CodeEditor } from '@north-foundry/web-ui/code-editor'
+import { Field, FieldDescription, FieldLabel } from '@north-foundry/web-ui/field'
+import { CircleAlert, CircleCheck } from '@lucide/vue'
+import { computed, ref } from 'vue'
 
-import { problemsOf, recipe, recipeLanguage } from './recipe';
+import { problemsOf, recipe, recipeLanguage } from './recipe'
 
-const text = ref(recipe.replace('stir', 'shake'));
-const problems = computed(() => problemsOf(text.value));
+const text = ref(recipe.replace('stir', 'shake'))
+const problems = computed(() => problemsOf(text.value))
 </script>
 
 <template>
@@ -23,13 +23,23 @@ const problems = computed(() => problemsOf(text.value));
       aria-describedby="recipe-problems-status recipe-problems-help"
     >
       <template #status="{ line, column }">
-        <span id="recipe-problems-status" class="flex min-w-0 items-center gap-1.5" aria-live="polite">
+        <span
+          id="recipe-problems-status"
+          class="flex min-w-0 items-center gap-1.5"
+          aria-live="polite"
+        >
           <template v-if="problems[0]">
-            <CircleAlert class="size-3.5 shrink-0 text-destructive" aria-hidden="true" />
+            <CircleAlert
+              class="size-3.5 shrink-0 text-destructive"
+              aria-hidden="true"
+            />
             <span class="truncate text-destructive">{{ problems[0].message }}</span>
           </template>
           <template v-else>
-            <CircleCheck class="size-3.5 shrink-0 text-success" aria-hidden="true" />
+            <CircleCheck
+              class="size-3.5 shrink-0 text-success"
+              aria-hidden="true"
+            />
             <span>Ready to cook</span>
           </template>
         </span>

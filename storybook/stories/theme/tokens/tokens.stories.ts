@@ -1,38 +1,38 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-import { NorthArrow } from '@north-foundry/web-ui';
+import { NorthArrow } from '@north-foundry/web-ui'
 
 /**
  * Every colour primitive, by family, in the order of the shared lightness scale.
  */
-const families: { name: string; steps: string[] }[] = [
+const families: { name: string, steps: string[] }[] = [
   {
     name: 'graphite',
-    steps: ['950', '900', '850', '800', '700', '600', '550', '500', '400', '350', '300', '250', '200', '150', '100', '75', '50', '25'],
+    steps: ['950', '900', '850', '800', '700', '600', '550', '500', '400', '350', '300', '250', '200', '150', '100', '75', '50', '25']
   },
   { name: 'navy', steps: ['800', '700', '500'] },
   { name: 'blue', steps: ['800', '750', '700', '600', '500', '400', '350', '300', '200'] },
   { name: 'cyan', steps: ['300'] },
-  { name: 'red', steps: ['600', '400'] },
-];
+  { name: 'red', steps: ['600', '400'] }
+]
 
 /**
  * The scheme-dependent colour tokens, grouped as in the theme file.
  */
-const groups: { name: string; tokens: string[] }[] = [
+const groups: { name: string, tokens: string[] }[] = [
   {
     name: 'Surfaces and text',
-    tokens: ['background', 'foreground', 'card', 'muted', 'muted-foreground', 'faint-foreground'],
+    tokens: ['background', 'foreground', 'card', 'muted', 'muted-foreground', 'faint-foreground']
   },
   {
     name: 'Actions',
-    tokens: ['primary', 'primary-foreground', 'secondary', 'accent', 'destructive', 'destructive-foreground', 'warning'],
+    tokens: ['primary', 'primary-foreground', 'secondary', 'accent', 'destructive', 'destructive-foreground', 'warning']
   },
   { name: 'Lines and focus', tokens: ['border', 'input', 'ring', 'rule', 'rule-strong'] },
-  { name: 'Editorial', tokens: ['signal', 'signal-soft', 'link', 'link-decoration', 'selection', 'annotation'] },
-];
+  { name: 'Editorial', tokens: ['signal', 'signal-soft', 'link', 'link-decoration', 'selection', 'annotation'] }
+]
 
-const levels = [1, 2, 3, 4, 5];
+const levels = [1, 2, 3, 4, 5]
 
 /**
  * The palette and the semantic contract on one page: primitives on top, then the same tokens in
@@ -46,9 +46,9 @@ const meta = {
     setup() {
       const schemes = [
         { name: 'dark', ground: 'dark' as const },
-        { name: 'paper', ground: 'light' as const },
-      ];
-      return { families, groups, levels, schemes };
+        { name: 'paper', ground: 'light' as const }
+      ]
+      return { families, groups, levels, schemes }
     },
     template: `
       <div class="flex flex-col gap-12 p-10" style="background: var(--background)">
@@ -113,13 +113,13 @@ const meta = {
           </div>
         </section>
       </div>
-    `,
-  }),
-} satisfies Meta;
+    `
+  })
+} satisfies Meta
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** The full palette, then both colour schemes with the same semantic tokens. */
-export const Tokens: Story = {};
+export const Tokens: Story = {}

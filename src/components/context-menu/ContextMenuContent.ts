@@ -32,4 +32,4 @@ export const contextMenuContentClasses = `
   data-[side=left]:slide-in-from-right-2
   data-[side=right]:slide-in-from-left-2
   data-[side=top]:slide-in-from-bottom-2
-`;
+`

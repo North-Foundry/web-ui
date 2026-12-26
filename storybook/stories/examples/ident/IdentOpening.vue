@@ -3,43 +3,43 @@
  * The ident before the mailbox: rings open from the middle, the word lights up and comes near. It is
  * decoration, hidden from screen readers; a click or any key skips it.
  */
-import { onBeforeUnmount, onMounted } from 'vue';
+import { onBeforeUnmount, onMounted } from 'vue'
 
-import IdentWord from './IdentWord.vue';
+import IdentWord from './IdentWord.vue'
 
 const emit = defineEmits<{
   /** The ident is over, or was skipped. */
-  end: [];
-}>();
+  end: []
+}>()
 
 /** Milliseconds on screen: the rings, the word, and the word coming near. */
-const length = 3500;
+const length = 3500
 
 const rings = [
   { radius: 145, colour: 'var(--id-stripe-1)' },
   { radius: 165, colour: 'var(--id-stripe-2)' },
   { radius: 185, colour: 'var(--id-stripe-3)' },
-  { radius: 205, colour: 'var(--id-stripe-4)' },
-];
+  { radius: 205, colour: 'var(--id-stripe-4)' }
+]
 
-let timer: ReturnType<typeof setTimeout> | undefined;
+let timer: ReturnType<typeof setTimeout> | undefined
 
 /**
  * Ends the ident at a key, whichever it is.
  */
 function skip(): void {
-  emit('end');
+  emit('end')
 }
 
 onMounted(() => {
-  timer = setTimeout(skip, length);
-  window.addEventListener('keydown', skip);
-});
+  timer = setTimeout(skip, length)
+  window.addEventListener('keydown', skip)
+})
 
 onBeforeUnmount(() => {
-  clearTimeout(timer);
-  window.removeEventListener('keydown', skip);
-});
+  clearTimeout(timer)
+  window.removeEventListener('keydown', skip)
+})
 </script>
 
 <template>
@@ -51,14 +51,31 @@ onBeforeUnmount(() => {
     "
     @click="skip"
   >
-    <svg viewBox="-40 -140 440 430" class="near w-[min(28rem,70vw)] overflow-visible">
+    <svg
+      viewBox="-40 -140 440 430"
+      class="near w-[min(28rem,70vw)] overflow-visible"
+    >
       <defs>
         <!-- The rings leave a band free for the word. -->
-        <mask id="ident-band" maskUnits="userSpaceOnUse" x="-60" y="-160" width="480" height="470">
-          <path fill="#fff" d="M-60-160H420V-14H-60zM-60 160H420V310H-60z" />
+        <mask
+          id="ident-band"
+          maskUnits="userSpaceOnUse"
+          x="-60"
+          y="-160"
+          width="480"
+          height="470"
+        >
+          <path
+            fill="#fff"
+            d="M-60-160H420V-14H-60zM-60 160H420V310H-60z"
+          />
         </mask>
       </defs>
-      <g mask="url(#ident-band)" fill="none" stroke-width="7">
+      <g
+        mask="url(#ident-band)"
+        fill="none"
+        stroke-width="7"
+      >
         <circle
           v-for="(ring, index) in rings"
           :key="ring.radius"

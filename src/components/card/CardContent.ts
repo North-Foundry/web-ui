@@ -4,4 +4,4 @@
 export const cardContentClasses = `
   min-w-0
   px-(--card-space)
-`;
+`

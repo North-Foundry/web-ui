@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the classes of the surface panel: a popover beside its entry, a centred dialog or a
@@ -75,13 +75,13 @@ export const calendarSurfaceVariants = cva(
           border-b-0
 
           data-[state=open]:slide-in-from-bottom-4
-        `,
-      },
-    },
-  },
-);
+        `
+      }
+    }
+  }
+)
 
-export type CalendarSurfaceVariants = VariantProps<typeof calendarSurfaceVariants>;
+export type CalendarSurfaceVariants = VariantProps<typeof calendarSurfaceVariants>
 
 /**
  * Classes of the backdrop behind the dialog and the sheet.
@@ -97,4 +97,4 @@ export const calendarSurfaceOverlayClasses = `
   data-[state=open]:fade-in-0
   data-[state=closed]:animate-out
   data-[state=closed]:fade-out-0
-`;
+`

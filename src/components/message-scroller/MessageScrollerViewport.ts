@@ -15,4 +15,4 @@ export const messageScrollerViewportClasses = `
   [scrollbar-width:thin]
 
   data-autoscrolling:[scrollbar-color:transparent_transparent]
-`;
+`

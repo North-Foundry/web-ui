@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref } from 'vue'
 
-import { Plus } from '@lucide/vue';
+import { Plus } from '@lucide/vue'
 
-import { ChatInput, Icon, InputGroupButton } from '@north-foundry/web-ui';
+import { ChatInput, Icon, InputGroupButton } from '@north-foundry/web-ui'
 
-const message = ref('');
+const message = ref('')
 </script>
 
 <template>
@@ -15,9 +15,16 @@ const message = ref('');
       The input follows its container, not the viewport. Try a long word or a link:
       https://example.com/condominium/regulations/article-1123-extraordinary-expenses
     </p>
-    <ChatInput v-model="message" placeholder="Ask the assistant…" @submit="message = ''">
+    <ChatInput
+      v-model="message"
+      placeholder="Ask the assistant…"
+      @submit="message = ''"
+    >
       <template #leading>
-        <InputGroupButton size="icon-sm" aria-label="Add attachment">
+        <InputGroupButton
+          size="icon-sm"
+          aria-label="Add attachment"
+        >
           <Icon :icon="Plus" />
         </InputGroupButton>
       </template>

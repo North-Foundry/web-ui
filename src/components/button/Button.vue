@@ -2,22 +2,22 @@
 /**
  * A button, or with `as-child` any element styled as one, in one of the theme's variants.
  */
-import type { PrimitiveProps } from 'reka-ui';
-import { Primitive } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import type { PrimitiveProps } from 'reka-ui'
+import { Primitive } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { type ButtonVariants, buttonVariants } from './Button';
+import { cn } from '../../lib/utils'
+import { type ButtonVariants, buttonVariants } from './Button'
 
 interface Props extends PrimitiveProps {
-  variant?: ButtonVariants['variant'];
-  size?: ButtonVariants['size'];
-  class?: HTMLAttributes['class'];
+  variant?: ButtonVariants['variant'],
+  size?: ButtonVariants['size'],
+  class?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  as: 'button',
-});
+  as: 'button'
+})
 </script>
 
 <template>

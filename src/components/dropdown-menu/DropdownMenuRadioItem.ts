@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the classes of one choice in a radio group of the menu.
@@ -50,13 +50,13 @@ export const dropdownMenuRadioItemVariants = cva(
           data-[state=checked]:text-foreground
           data-[state=checked]:inset-ring
           data-[state=checked]:inset-ring-rule-strong
-        `,
-      },
+        `
+      }
     },
     defaultVariants: {
-      appearance: 'row',
-    },
-  },
-);
+      appearance: 'row'
+    }
+  }
+)
 
-export type DropdownMenuRadioItemVariants = VariantProps<typeof dropdownMenuRadioItemVariants>;
+export type DropdownMenuRadioItemVariants = VariantProps<typeof dropdownMenuRadioItemVariants>

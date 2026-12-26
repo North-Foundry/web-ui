@@ -4,31 +4,31 @@
  * the label in a tooltip. While the action runs the icon gives way to a spinner. An action's own
  * `component` can wrap it to change its look.
  */
-import type { HTMLAttributes } from 'vue';
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { Button, type ButtonVariants } from '../button';
-import { Spinner } from '../spinner';
-import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip';
-import type { DataTableBulkScope } from './core/bulk';
-import { dataTableBulkActionClasses } from './DataTable';
+import { cn } from '../../lib/utils'
+import { Button, type ButtonVariants } from '../button'
+import { Spinner } from '../spinner'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip'
+import type { DataTableBulkScope } from './core/bulk'
+import { dataTableBulkActionClasses } from './DataTable'
 
-defineOptions({ inheritAttrs: false });
+defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<
     Pick<DataTableBulkScope, 'label' | 'busy' | 'running' | 'run'> &
       Partial<Pick<DataTableBulkScope, 'icon' | 'iconOnly'>> & {
-        variant?: ButtonVariants['variant'];
+        variant?: ButtonVariants['variant'],
         /**
          * Names the spinner; the label of the action when left out.
          */
-        busyLabel?: string;
-        class?: HTMLAttributes['class'];
+        busyLabel?: string,
+        class?: HTMLAttributes['class']
       }
   >(),
-  { variant: 'ghost' },
-);
+  { variant: 'ghost' }
+)
 </script>
 
 <template>
@@ -44,8 +44,15 @@ const props = withDefaults(
         :class="cn(dataTableBulkActionClasses, props.class)"
         @click="props.run"
       >
-        <Spinner v-if="props.running" :label="props.busyLabel ?? props.label" />
-        <component :is="props.icon" v-else-if="props.icon" aria-hidden="true" />
+        <Spinner
+          v-if="props.running"
+          :label="props.busyLabel ?? props.label"
+        />
+        <component
+          :is="props.icon"
+          v-else-if="props.icon"
+          aria-hidden="true"
+        />
         <template v-if="!props.iconOnly">{{ props.label }}</template>
       </Button>
     </TooltipTrigger>

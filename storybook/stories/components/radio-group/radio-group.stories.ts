@@ -1,22 +1,22 @@
 /**
  * Stories for the shadcn-vue radio group on the North Foundry theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref, watch } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref, watch } from 'vue'
 
-import { Label, RadioGroup, RadioGroupItem } from '@north-foundry/web-ui';
+import { Label, RadioGroup, RadioGroupItem } from '@north-foundry/web-ui'
 
-type RadioValue = 'standard' | 'express' | 'pickup';
+type RadioValue = 'standard' | 'express' | 'pickup'
 
 interface RadioGroupStoryArgs {
-  value: RadioValue;
-  disabled: boolean;
-  expressDisabled: boolean;
-  required: boolean;
-  invalid: boolean;
-  orientation: 'vertical' | 'horizontal';
-  loop: boolean;
-  dir: 'ltr' | 'rtl';
+  value: RadioValue,
+  disabled: boolean,
+  expressDisabled: boolean,
+  required: boolean,
+  invalid: boolean,
+  orientation: 'vertical' | 'horizontal',
+  loop: boolean,
+  dir: 'ltr' | 'rtl'
 }
 
 /**
@@ -32,12 +32,12 @@ const meta = {
     invalid: false,
     orientation: 'vertical',
     loop: true,
-    dir: 'ltr',
+    dir: 'ltr'
   },
   argTypes: {
     value: {
       control: 'inline-radio',
-      options: ['standard', 'express', 'pickup'],
+      options: ['standard', 'express', 'pickup']
     },
     disabled: { control: 'boolean' },
     expressDisabled: { control: 'boolean', name: 'express disabled' },
@@ -45,13 +45,13 @@ const meta = {
     invalid: { control: 'boolean' },
     orientation: {
       control: 'inline-radio',
-      options: ['vertical', 'horizontal'],
+      options: ['vertical', 'horizontal']
     },
     loop: { control: 'boolean' },
     dir: {
       control: 'inline-radio',
-      options: ['ltr', 'rtl'],
-    },
+      options: ['ltr', 'rtl']
+    }
   },
   /**
    * Frames the selectable delivery options and their live model value.
@@ -62,11 +62,11 @@ const meta = {
      * Provides a real v-model and syncs value changes made through Storybook controls.
      */
     setup() {
-      const value = ref<RadioValue>(args.value);
+      const value = ref<RadioValue>(args.value)
       watch(() => args.value, (nextValue) => {
-        value.value = nextValue;
-      });
-      return { args, value };
+        value.value = nextValue
+      })
+      return { args, value }
     },
     template: `
       <div class="mx-auto grid min-h-56 w-full max-w-2xl place-items-center p-6 sm:p-8">
@@ -101,18 +101,18 @@ const meta = {
           <p id="radio-group-playground-description" class="text-sm text-muted-foreground">Current value: {{ value }}</p>
         </div>
       </div>
-    `,
-  }),
-} satisfies Meta<RadioGroupStoryArgs>;
+    `
+  })
+} satisfies Meta<RadioGroupStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** A controlled radio group with selection, availability and direction controls. */
 export const Playground: Story = {
-  parameters: { layout: 'fullscreen' },
-};
+  parameters: { layout: 'fullscreen' }
+}
 
 /** Default, disabled, individually disabled and invalid groups on dark and paper. */
 export const Overview: Story = {
@@ -126,7 +126,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -221,6 +221,6 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

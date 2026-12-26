@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useId } from 'vue';
+import { useId } from 'vue'
 
 import {
   Checkbox,
@@ -10,14 +10,14 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet,
-  Input,
-} from '@north-foundry/web-ui';
+  Input
+} from '@north-foundry/web-ui'
 
-const id = useId();
+const id = useId()
 const passwordErrors = [
   { message: 'Use at least 12 characters.' },
-  { message: 'Include a number or a symbol.' },
-];
+  { message: 'Include a number or a symbol.' }
+]
 </script>
 
 <template>
@@ -45,7 +45,10 @@ const passwordErrors = [
             aria-invalid="true"
             :aria-describedby="`${id}-password-error`"
           />
-          <FieldError :id="`${id}-password-error`" :errors="passwordErrors" />
+          <FieldError
+            :id="`${id}-password-error`"
+            :errors="passwordErrors"
+          />
         </Field>
       </FieldGroup>
     </FieldSet>
@@ -56,11 +59,25 @@ const passwordErrors = [
       <FieldGroup>
         <Field data-disabled="true">
           <FieldLabel :for="`${id}-team`">Team name</FieldLabel>
-          <Input :id="`${id}-team`" default-value="North Foundry" />
+          <Input
+            :id="`${id}-team`"
+            default-value="North Foundry"
+          />
         </Field>
-        <Field orientation="horizontal" data-disabled="true">
-          <Checkbox :id="`${id}-invites`" :default-value="true" />
-          <FieldLabel :for="`${id}-invites`" class="font-normal">Members can invite guests</FieldLabel>
+        <Field
+          orientation="horizontal"
+          data-disabled="true"
+        >
+          <Checkbox
+            :id="`${id}-invites`"
+            :default-value="true"
+          />
+          <FieldLabel
+            :for="`${id}-invites`"
+            class="font-normal"
+          >
+            Members can invite guests
+          </FieldLabel>
         </Field>
       </FieldGroup>
     </FieldSet>

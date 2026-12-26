@@ -1,4 +1,4 @@
-import { cva } from 'class-variance-authority';
+import { cva } from 'class-variance-authority'
 
 /**
  * Returns a panel's classes for a kind of tabs: it fills the space below the list, and folder tabs
@@ -21,10 +21,10 @@ export const tabsContentVariants = cva('flex-1 outline-none', {
 
         bg-card
         text-card-foreground
-      `,
-    },
+      `
+    }
   },
   defaultVariants: {
-    variant: 'theme',
-  },
-});
+    variant: 'theme'
+  }
+})

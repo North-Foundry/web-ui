@@ -6,4 +6,4 @@ export const nativeSelectOptGroupClasses = `
   bg-popover
 
   text-popover-foreground
-`;
+`

@@ -14,7 +14,7 @@ export const tableContainerClasses = `
   focus-visible:rounded
   focus-visible:ring-3
   focus-visible:ring-ring/50
-`;
+`
 
 /**
  * Classes of the table. Borders are separate, since collapsed ones do not follow a sticky cell, so
@@ -28,4 +28,4 @@ export const tableClasses = `
 
   text-control
   text-foreground
-`;
+`

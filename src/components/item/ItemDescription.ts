@@ -13,4 +13,4 @@ export const itemDescriptionClasses = `
 
   [&_a]:underline
   [&_a]:underline-offset-3
-`;
+`

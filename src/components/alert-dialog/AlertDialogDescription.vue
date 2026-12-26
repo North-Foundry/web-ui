@@ -2,17 +2,17 @@
 /**
  * The dialog's accessible description: what will happen and whether it can be undone.
  */
-import { reactiveOmit } from '@vueuse/core';
-import type { AlertDialogDescriptionProps } from 'reka-ui';
-import { AlertDialogDescription } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { reactiveOmit } from '@vueuse/core'
+import type { AlertDialogDescriptionProps } from 'reka-ui'
+import { AlertDialogDescription } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { alertDialogDescriptionClasses } from './AlertDialogDescription';
+import { cn } from '../../lib/utils'
+import { alertDialogDescriptionClasses } from './AlertDialogDescription'
 
-const props = defineProps<AlertDialogDescriptionProps & { class?: HTMLAttributes['class'] }>();
+const props = defineProps<AlertDialogDescriptionProps & { class?: HTMLAttributes['class'] }>()
 
-const delegatedProps = reactiveOmit(props, 'class');
+const delegatedProps = reactiveOmit(props, 'class')
 </script>
 
 <template>

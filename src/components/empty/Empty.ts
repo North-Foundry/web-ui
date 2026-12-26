@@ -5,7 +5,7 @@
  * `default` for a page or a panel with nothing else in it, `sm` for a part of a page, such as a
  * card or a table without rows.
  */
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the empty state's variant and size classes.
@@ -36,18 +36,18 @@ export const emptyVariants = cva(
           border
           border-dashed
           border-border
-        `,
+        `
       },
       size: {
         default: 'gap-5 px-6 py-10',
-        sm: 'gap-3 px-4 py-5',
-      },
+        sm: 'gap-3 px-4 py-5'
+      }
     },
     defaultVariants: {
       variant: 'default',
-      size: 'default',
-    },
-  },
-);
+      size: 'default'
+    }
+  }
+)
 
-export type EmptyVariants = VariantProps<typeof emptyVariants>;
+export type EmptyVariants = VariantProps<typeof emptyVariants>

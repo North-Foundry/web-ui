@@ -7,4 +7,4 @@ export const selectLabelClasses = `
 
   text-xs
   text-muted-foreground
-`;
+`

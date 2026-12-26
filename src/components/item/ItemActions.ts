@@ -6,4 +6,4 @@ export const itemActionsClasses = `
   items-center
   gap-2
   shrink-0
-`;
+`

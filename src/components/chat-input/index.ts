@@ -5,7 +5,7 @@
  * @packageDocumentation
  */
 
-export { default as ChatInput } from './ChatInput.vue';
+export { default as ChatInput } from './ChatInput.vue'
 export {
   CHAT_INPUT_DEFAULT_MAX_ROWS,
   type ChatInputAddonVariants,
@@ -20,5 +20,5 @@ export {
   chatInputTextareaVariants,
   isSubmitKey,
   nextAutoExpanded,
-  resolveRows,
-} from './ChatInput';
+  resolveRows
+} from './ChatInput'

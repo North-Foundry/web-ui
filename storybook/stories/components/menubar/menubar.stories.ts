@@ -4,9 +4,9 @@
  * The panels are teleported to `body`, so these stories also check that they keep the scheme of
  * the band their bar sits in.
  */
-import { FilePlus, FolderOpen, Printer } from '@lucide/vue';
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref } from 'vue';
+import { FilePlus, FolderOpen, Printer } from '@lucide/vue'
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref } from 'vue'
 
 import {
   Icon,
@@ -26,8 +26,8 @@ import {
   MenubarSub,
   MenubarSubContent,
   MenubarSubTrigger,
-  MenubarTrigger,
-} from '@north-foundry/web-ui';
+  MenubarTrigger
+} from '@north-foundry/web-ui'
 
 const components = {
   Icon,
@@ -47,8 +47,8 @@ const components = {
   MenubarSub,
   MenubarSubContent,
   MenubarSubTrigger,
-  MenubarTrigger,
-};
+  MenubarTrigger
+}
 
 /**
  * An editor's bar with every kind of row: icons, shortcuts, a submenu, options that turn on and
@@ -115,7 +115,7 @@ const bar = `
       <MenubarContent><MenubarItem>About</MenubarItem></MenubarContent>
     </MenubarMenu>
   </Menubar>
-`;
+`
 
 /**
  * Returns the state the bar's template reads: its options, the chosen zoom and its icons.
@@ -127,8 +127,8 @@ function barState() {
     zoom: ref('fit'),
     FilePlus,
     FolderOpen,
-    Printer,
-  };
+    Printer
+  }
 }
 
 /**
@@ -142,16 +142,16 @@ const meta = {
   render: () => ({
     components,
     setup: barState,
-    template: `<div class="min-h-96 p-6">${bar}</div>`,
-  }),
-} satisfies Meta;
+    template: `<div class="min-h-96 p-6">${bar}</div>`
+  })
+} satisfies Meta
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One bar, with every kind of row in its menus. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** The same bar on the dark scheme and on paper, side by side. */
 export const Overview: Story = {
@@ -165,7 +165,7 @@ export const Overview: Story = {
      * Exposes the bar's state and the schemes to the template.
      */
     setup() {
-      return { ...barState(), schemes: ['dark', 'paper'] };
+      return { ...barState(), schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">
@@ -179,6 +179,6 @@ export const Overview: Story = {
           ${bar}
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

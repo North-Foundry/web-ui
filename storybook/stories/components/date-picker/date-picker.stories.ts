@@ -5,20 +5,20 @@
  * The panel is teleported to `body`, so these stories also check that it keeps the scheme of the
  * band its field sits in.
  */
-import { CalendarDate, type DateValue } from '@internationalized/date';
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref } from 'vue';
+import { CalendarDate, type DateValue } from '@internationalized/date'
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref } from 'vue'
 
-import { DatePicker, Label } from '@north-foundry/web-ui';
+import { DatePicker, Label } from '@north-foundry/web-ui'
 
 interface DatePickerStoryArgs {
-  locale: string;
-  size: 'sm' | 'default';
-  disabled: boolean;
-  weekStartsOn: 0 | 1;
+  locale: string,
+  size: 'sm' | 'default',
+  disabled: boolean,
+  weekStartsOn: 0 | 1
 }
 
-const components = { DatePicker, Label };
+const components = { DatePicker, Label }
 
 /**
  * One date picker with its locale, size and first weekday as controls, on the scheme picked in
@@ -30,13 +30,13 @@ const meta = {
     locale: 'en-US',
     size: 'default',
     disabled: false,
-    weekStartsOn: 0,
+    weekStartsOn: 0
   },
   argTypes: {
     locale: { control: 'select', options: ['en-US', 'en-GB', 'it-IT', 'de-DE', 'ja-JP'] },
     size: { control: 'inline-radio', options: ['sm', 'default'] },
     disabled: { control: 'boolean' },
-    weekStartsOn: { control: 'inline-radio', options: [0, 1] },
+    weekStartsOn: { control: 'inline-radio', options: [0, 1] }
   },
   /**
    * The picker under a label, with the chosen date printed below it.
@@ -47,8 +47,8 @@ const meta = {
      * Exposes the controls and the chosen date to the template.
      */
     setup() {
-      const date = ref<DateValue>();
-      return { args, date };
+      const date = ref<DateValue>()
+      return { args, date }
     },
     template: `
       <div class="flex min-h-120 flex-col items-start gap-2 p-6">
@@ -63,16 +63,16 @@ const meta = {
         />
         <p class="text-sm text-muted-foreground">Chosen: {{ date?.toString() ?? 'none' }}</p>
       </div>
-    `,
-  }),
-} satisfies Meta<DatePickerStoryArgs>;
+    `
+  })
+} satisfies Meta<DatePickerStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One picker with its locale, size and first weekday as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** An empty field, a filled one and an open calendar, on dark and on paper. */
 export const Overview: Story = {
@@ -93,8 +93,8 @@ export const Overview: Story = {
         /**
          * Marks weekends as unavailable.
          */
-        weekend: (date: DateValue) => [0, 6].includes(date.toDate('UTC').getUTCDay()),
-      };
+        weekend: (date: DateValue) => [0, 6].includes(date.toDate('UTC').getUTCDay())
+      }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -114,6 +114,6 @@ export const Overview: Story = {
           />
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

@@ -1,8 +1,8 @@
 /**
  * Stories for the shadcn-vue native select on the North Foundry theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref } from 'vue'
 
 import {
   Field,
@@ -18,18 +18,18 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@north-foundry/web-ui';
+  SelectValue
+} from '@north-foundry/web-ui'
 
 interface NativeSelectStoryArgs {
-  size: 'default' | 'sm';
-  disabled: boolean;
-  invalid: boolean;
+  size: 'default' | 'sm',
+  disabled: boolean,
+  invalid: boolean
 }
 
-const parts = { NativeSelect, NativeSelectOptGroup, NativeSelectOption };
-const fields = { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input };
-const select = { Select, SelectContent, SelectItem, SelectTrigger, SelectValue };
+const parts = { NativeSelect, NativeSelectOptGroup, NativeSelectOption }
+const fields = { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input }
+const select = { Select, SelectContent, SelectItem, SelectTrigger, SelectValue }
 
 /**
  * One native select with its states as controls, on the scheme picked in the Backgrounds toolbar.
@@ -40,7 +40,7 @@ const meta = {
   argTypes: {
     size: { control: 'inline-radio', options: ['default', 'sm'] },
     disabled: { control: 'boolean' },
-    invalid: { control: 'boolean' },
+    invalid: { control: 'boolean' }
   },
   /**
    * Chooses how a connection is protected.
@@ -51,7 +51,7 @@ const meta = {
      * Exposes the story args and the chosen value to the template.
      */
     setup() {
-      return { args, security: ref('starttls') };
+      return { args, security: ref('starttls') }
     },
     template: `
       <div class="flex justify-center p-6">
@@ -67,16 +67,16 @@ const meta = {
           <NativeSelectOption value="none">None</NativeSelectOption>
         </NativeSelect>
       </div>
-    `,
-  }),
-} satisfies Meta<NativeSelectStoryArgs>;
+    `
+  })
+} satisfies Meta<NativeSelectStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One native select, with its states as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** A form with native selects beside other fields, then every state, in both schemes. */
 export const Overview: Story = {
@@ -95,8 +95,8 @@ export const Overview: Story = {
         security: ref('starttls'),
         parent: ref('support'),
         status: ref('all'),
-        missing: ref(''),
-      };
+        missing: ref('')
+      }
     },
     template: `
       <div class="grid md:grid-cols-2">
@@ -155,9 +155,9 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** The native select beside the select: the same field, with a list drawn by the system or by the theme. */
 export const BesideSelect: Story = {
@@ -171,7 +171,7 @@ export const BesideSelect: Story = {
      * Exposes the choices and the chosen values to the template.
      */
     setup() {
-      return { roles: ['Owner', 'Administrator', 'Member'], native: ref('Member'), themed: ref('Member') };
+      return { roles: ['Owner', 'Administrator', 'Member'], native: ref('Member'), themed: ref('Member') }
     },
     template: `
       <div class="mx-auto grid max-w-xl gap-6 p-6 sm:grid-cols-2">
@@ -193,6 +193,6 @@ export const BesideSelect: Story = {
           <FieldDescription>The theme draws the list.</FieldDescription>
         </Field>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

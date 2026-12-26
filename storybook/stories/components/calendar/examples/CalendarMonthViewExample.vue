@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref } from 'vue'
 import {
   CalendarMonthView,
   addDays,
   dateKey,
   type CalendarDate,
   type CalendarEntry,
-  type CalendarEventSelection,
-} from '@north-foundry/web-ui/calendar';
+  type CalendarEventSelection
+} from '@north-foundry/web-ui/calendar'
 
-const today = dateKey(new Date());
-const date = addDays(today, 4);
-const announcement = ref('Choose a date or event.');
+const today = dateKey(new Date())
+const date = addDays(today, 4)
+const announcement = ref('Choose a date or event.')
 
 const events: CalendarEntry[] = [
   {
@@ -19,7 +19,7 @@ const events: CalendarEntry[] = [
     title: 'Studio closed',
     kind: 'all-day',
     start: addDays(today, 2),
-    end: addDays(today, 5),
+    end: addDays(today, 5)
   },
   ...['Design review', 'Materials call', 'Prototype check', 'Team sync'].map(
     (title, index): CalendarEntry => ({
@@ -27,30 +27,30 @@ const events: CalendarEntry[] = [
       title,
       kind: 'instant',
       start: new Date(`${addDays(today, 4)}T${10 + index}:00:00`).getTime(),
-      end: new Date(`${addDays(today, 4)}T${10 + index}:45:00`).getTime(),
-    }),
-  ),
-];
+      end: new Date(`${addDays(today, 4)}T${10 + index}:45:00`).getTime()
+    })
+  )
+]
 
 /**
  * Reports which date the user chose from the month grid.
  */
 function selectDay(day: CalendarDate): void {
-  announcement.value = `Selected ${day}`;
+  announcement.value = `Selected ${day}`
 }
 
 /**
  * Announces the selected event without opening a dialog.
  */
 function selectEvent(selection: CalendarEventSelection): void {
-  announcement.value = `Selected event: ${selection.event.title}`;
+  announcement.value = `Selected event: ${selection.event.title}`
 }
 
 /**
  * Shows all entries for the selected date when its overflow control is pressed.
  */
 function showOverflow(day: CalendarDate, entries: CalendarEntry[]): void {
-  announcement.value = `Events on ${day}: ${entries.map(({ title }) => title).join(', ')}`;
+  announcement.value = `Events on ${day}: ${entries.map(({ title }) => title).join(', ')}`
 }
 </script>
 
@@ -68,7 +68,10 @@ function showOverflow(day: CalendarDate, entries: CalendarEntry[]): void {
         @overflow="showOverflow"
       />
     </div>
-    <p class="text-sm text-muted-foreground" aria-live="polite">
+    <p
+      class="text-sm text-muted-foreground"
+      aria-live="polite"
+    >
       {{ announcement }}
     </p>
   </section>

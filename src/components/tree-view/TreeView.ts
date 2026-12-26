@@ -6,21 +6,21 @@
  * - `tee`: the row's own connector, with more siblings below it.
  * - `elbow`: the row's own connector, as the last of its siblings.
  */
-export type TreeViewGuide = 'line' | 'blank' | 'tee' | 'elbow';
+export type TreeViewGuide = 'line' | 'blank' | 'tee' | 'elbow'
 
 /**
  * The part of a Reka flattened tree item the layout needs.
  */
 export interface TreeViewFlatItem {
-  level: number;
+  level: number
 }
 
 /**
  * A visible row and the guides drawn in its indent columns, one per level above its own.
  */
 export interface TreeViewRow<I extends TreeViewFlatItem> {
-  item: I;
-  guides: TreeViewGuide[];
+  item: I,
+  guides: TreeViewGuide[]
 }
 
 /**
@@ -35,34 +35,34 @@ export function treeViewRows<I extends TreeViewFlatItem>(items: readonly I[]): T
   const isLast = items.map((item, index) => {
     for (const next of items.slice(index + 1)) {
       if (next.level < item.level) {
-        return true;
+        return true
       }
       if (next.level === item.level) {
-        return false;
+        return false
       }
     }
-    return true;
-  });
+    return true
+  })
 
   /**
    * Whether the ancestor at each level of the current branch was the last of its siblings.
    */
-  const lastAtLevel: boolean[] = [];
+  const lastAtLevel: boolean[] = []
 
   return items.map((item, index) => {
-    lastAtLevel[item.level] = isLast[index] ?? true;
-    lastAtLevel.length = item.level + 1;
+    lastAtLevel[item.level] = isLast[index] ?? true
+    lastAtLevel.length = item.level + 1
 
-    const guides: TreeViewGuide[] = [];
+    const guides: TreeViewGuide[] = []
     for (let level = 2; level < item.level; level += 1) {
-      guides.push(lastAtLevel[level] ? 'blank' : 'line');
+      guides.push(lastAtLevel[level] ? 'blank' : 'line')
     }
     if (item.level > 1) {
-      guides.push(isLast[index] ? 'elbow' : 'tee');
+      guides.push(isLast[index] ? 'elbow' : 'tee')
     }
 
-    return { item, guides };
-  });
+    return { item, guides }
+  })
 }
 
 /**
@@ -77,7 +77,7 @@ export const treeViewClasses = `
 
   text-control
   text-foreground
-`;
+`
 
 /**
  * One row, after the file tree of shadcn-vue's sidebar block: a rounded line that lights up under
@@ -116,7 +116,7 @@ export const treeViewItemClasses = `
   [&_svg]:pointer-events-none
   [&_svg]:shrink-0
   [&_svg:not([class*='size-'])]:size-4
-`;
+`
 
 /**
  * An indent column. It only takes room here; each theme's chrome draws the connector line in it.
@@ -126,7 +126,7 @@ export const treeViewGuideClasses = `
   shrink-0
 
   w-5
-`;
+`
 
 /**
  * The expander's column: the chevron of a branch, or an empty slot of the same width on a leaf.
@@ -141,22 +141,22 @@ export const treeViewToggleClasses = `
   w-5
 
   text-muted-foreground
-`;
+`
 
 /**
  * The chevron; the component turns it down while its branch is open.
  */
-export const treeViewChevronClasses = 'size-4 transition-transform';
+export const treeViewChevronClasses = 'size-4 transition-transform'
 
 /**
  * The folder or file glyph in front of the label.
  */
-export const treeViewIconClasses = 'size-4 text-muted-foreground';
+export const treeViewIconClasses = 'size-4 text-muted-foreground'
 
 /**
  * The label, cut short with an ellipsis rather than wrapped.
  */
-export const treeViewLabelClasses = 'truncate';
+export const treeViewLabelClasses = 'truncate'
 
 /**
  * The large row's text: the label with its description below.
@@ -168,7 +168,7 @@ export const treeViewContentClasses = `
   items-start
 
   min-w-0
-`;
+`
 
 /**
  * The large row's second line. It fades the row's own colour, so it stays readable on whatever a
@@ -181,7 +181,7 @@ export const treeViewDescriptionClasses = `
   opacity-75
 
   truncate
-`;
+`
 
 /**
  * The controls at the end of a row, always in sight so that they work without a pointer. Ghost
@@ -196,4 +196,4 @@ export const treeViewActionsClasses = `
   ml-auto
 
   [&_[data-variant=ghost]:not(:hover)]:text-inherit!
-`;
+`

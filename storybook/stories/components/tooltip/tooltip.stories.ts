@@ -4,8 +4,8 @@
  * The label is teleported to `body`, so these stories also check that it keeps the scheme of the
  * band its trigger sits in.
  */
-import { Bold, Italic, Underline } from '@lucide/vue';
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { Bold, Italic, Underline } from '@lucide/vue'
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
 import {
   Button,
@@ -13,16 +13,16 @@ import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@north-foundry/web-ui';
+  TooltipTrigger
+} from '@north-foundry/web-ui'
 
 interface TooltipStoryArgs {
-  label: string;
-  side: 'top' | 'right' | 'bottom' | 'left';
-  align: 'start' | 'center' | 'end';
+  label: string,
+  side: 'top' | 'right' | 'bottom' | 'left',
+  align: 'start' | 'center' | 'end'
 }
 
-const components = { Button, Icon, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger };
+const components = { Button, Icon, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger }
 
 /**
  * One button with a tooltip, its text and placement as controls, on the scheme picked in the
@@ -33,12 +33,12 @@ const meta = {
   args: {
     label: 'Save the document',
     side: 'top',
-    align: 'center',
+    align: 'center'
   },
   argTypes: {
     label: { control: 'text' },
     side: { control: 'inline-radio', options: ['top', 'right', 'bottom', 'left'] },
-    align: { control: 'inline-radio', options: ['start', 'center', 'end'] },
+    align: { control: 'inline-radio', options: ['start', 'center', 'end'] }
   },
   /**
    * Centres the button so the tooltip has room on every side.
@@ -49,7 +49,7 @@ const meta = {
      * Exposes the controls to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div class="grid min-h-64 place-items-center p-12">
@@ -60,16 +60,16 @@ const meta = {
           <TooltipContent :side="args.side" :align="args.align">{{ args.label }}</TooltipContent>
         </Tooltip>
       </div>
-    `,
-  }),
-} satisfies Meta<TooltipStoryArgs>;
+    `
+  })
+} satisfies Meta<TooltipStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One tooltip with its text and placement as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** An open tooltip on dark and on paper, beside a toolbar whose buttons share one delay. */
 export const Overview: Story = {
@@ -88,9 +88,9 @@ export const Overview: Story = {
         tools: [
           { label: 'Bold (Ctrl+B)', icon: Bold },
           { label: 'Italic (Ctrl+I)', icon: Italic },
-          { label: 'Underline (Ctrl+U)', icon: Underline },
-        ],
-      };
+          { label: 'Underline (Ctrl+U)', icon: Underline }
+        ]
+      }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -121,6 +121,6 @@ export const Overview: Story = {
           </TooltipProvider>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

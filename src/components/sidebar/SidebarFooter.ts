@@ -7,4 +7,4 @@ export const sidebarFooterClasses = `
   gap-2
 
   p-2
-`;
+`

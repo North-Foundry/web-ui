@@ -1,7 +1,7 @@
 /**
  * Classes of the item's media. Beside a description it stays at the top, on the title's line.
  */
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the media's variant classes.
@@ -52,13 +52,13 @@ export const itemMediaVariants = cva(
 
           [&_img]:size-full
           [&_img]:object-cover
-        `,
-      },
+        `
+      }
     },
     defaultVariants: {
-      variant: 'default',
-    },
-  },
-);
+      variant: 'default'
+    }
+  }
+)
 
-export type ItemMediaVariants = VariantProps<typeof itemMediaVariants>;
+export type ItemMediaVariants = VariantProps<typeof itemMediaVariants>

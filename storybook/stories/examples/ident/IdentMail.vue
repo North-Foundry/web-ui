@@ -4,8 +4,8 @@
  * shuts to a line and the mailbox opens from it. With reduced motion there is no ident, nor a button
  * to see it again.
  */
-import { ArrowLeft, Inbox, RotateCcw } from '@lucide/vue';
-import { computed, ref } from 'vue';
+import { ArrowLeft, Inbox, RotateCcw } from '@lucide/vue'
+import { computed, ref } from 'vue'
 
 import {
   AlertDialog,
@@ -41,19 +41,19 @@ import {
   TabsList,
   TabsTrigger,
   ViewStack,
-  ViewStackItem,
-} from '@north-foundry/web-ui';
+  ViewStackItem
+} from '@north-foundry/web-ui'
 
-import IdentOpening from './IdentOpening.vue';
-import IdentWord from './IdentWord.vue';
+import IdentOpening from './IdentOpening.vue'
+import IdentWord from './IdentWord.vue'
 
 interface Message {
-  id: string;
-  from: string;
-  subject: string;
-  body: string;
-  unread?: boolean;
-  bounced?: boolean;
+  id: string,
+  from: string,
+  subject: string,
+  body: string,
+  unread?: boolean,
+  bounced?: boolean
 }
 
 const messages: Message[] = [
@@ -62,59 +62,62 @@ const messages: Message[] = [
     from: 'Elena Ricci',
     subject: 'The new ident is ready, watch it tonight',
     body: 'The backlit cards are filmed. The rings open from the middle, then the word lights up. It goes out tonight, before the film.',
-    unread: true,
+    unread: true
   },
   {
     id: 'invoice',
     from: 'Billing',
     subject: 'Invoice NF-1042, December',
     body: 'Your invoice for December is ready. There is nothing to do: it is paid from your account on the 31st.',
-    unread: true,
+    unread: true
   },
   {
     id: 'tickets',
     from: 'New Theatre',
     subject: 'Your two tickets for Saturday',
     body: 'Row F, seats 11 and 12. Doors open at half past seven.',
-    bounced: true,
+    bounced: true
   },
   {
     id: 'photos',
     from: 'Marco Villa',
     subject: 'Photos of the towers, all three',
-    body: 'I took them at dusk, when the lights come on. The second one would make a good title card.',
+    body: 'I took them at dusk, when the lights come on. The second one would make a good title card.'
   },
   {
     id: 'support',
     from: 'Support',
     subject: 'We answered your request',
-    body: 'The aerial on the roof had turned in the wind. We set it straight this morning.',
-  },
-];
+    body: 'The aerial on the roof had turned in the wind. We set it straight this morning.'
+  }
+]
 
-const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const programme = ref(still ? 'mail' : 'ident');
-const opened = ref<string>();
-const lastOpened = ref(messages[0]!.id);
-const name = ref('Elena Ricci');
-const notify = ref(true);
-const showIdent = ref(false);
+const programme = ref(still ? 'mail' : 'ident')
+const opened = ref<string>()
+const lastOpened = ref(messages[0].id)
+const name = ref('Elena Ricci')
+const notify = ref(true)
+const showIdent = ref(false)
 
 /** What the message view shows, also while it leaves. */
-const message = computed(() => messages.find(({ id }) => id === lastOpened.value) ?? messages[0]!);
+const message = computed(() => messages.find(({ id }) => id === lastOpened.value) ?? messages[0])
 
 /**
  * Opens a message in place of the list.
  */
 function open(id: string): void {
-  lastOpened.value = id;
-  opened.value = id;
+  lastOpened.value = id
+  opened.value = id
 }
 </script>
 
 <template>
-  <ViewStack :view="programme" animation="tube">
+  <ViewStack
+    :view="programme"
+    animation="tube"
+  >
     <ViewStackItem value="ident">
       <IdentOpening @end="programme = 'mail'" />
     </ViewStackItem>
@@ -124,30 +127,58 @@ function open(id: string): void {
         <header class="flex flex-wrap items-center justify-between gap-4">
           <h1 class="m-0">
             <span class="sr-only">Post</span>
-            <svg viewBox="0 -8 352 158" aria-hidden="true" class="logo h-20 w-45 overflow-visible">
+            <svg
+              viewBox="0 -8 352 158"
+              aria-hidden="true"
+              class="logo h-20 w-45 overflow-visible"
+            >
               <IdentWord />
             </svg>
           </h1>
-          <Button v-if="!still" id="ident-again" variant="outline" @click="programme = 'ident'">
+          <Button
+            v-if="!still"
+            id="ident-again"
+            variant="outline"
+            @click="programme = 'ident'"
+          >
             <RotateCcw />
             Play the ident
           </Button>
         </header>
 
-        <div aria-hidden="true" class="stripes h-7" />
+        <div
+          aria-hidden="true"
+          class="stripes h-7"
+        />
 
-        <Tabs default-value="inbox" variant="border">
+        <Tabs
+          default-value="inbox"
+          variant="border"
+        >
           <TabsList variant="border">
             <TabsTrigger value="inbox">Inbox</TabsTrigger>
             <TabsTrigger value="settings">Settings</TabsTrigger>
             <TabsTrigger value="off-air">Off air</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="inbox" variant="border">
-            <ViewStack :view="opened ? 'message' : 'list'" animation="tube">
-              <ViewStackItem value="list" class="flex flex-col gap-6">
+          <TabsContent
+            value="inbox"
+            variant="border"
+          >
+            <ViewStack
+              :view="opened ? 'message' : 'list'"
+              animation="tube"
+            >
+              <ViewStackItem
+                value="list"
+                class="flex flex-col gap-6"
+              >
                 <ul class="flex flex-col">
-                  <li v-for="item in messages" :key="item.id" class="border-b border-rule">
+                  <li
+                    v-for="item in messages"
+                    :key="item.id"
+                    class="border-b border-rule"
+                  >
                     <button
                       :id="`message-${item.id}`"
                       type="button"
@@ -160,8 +191,14 @@ function open(id: string): void {
                       "
                       @click="open(item.id)"
                     >
-                      <span :class="item.unread && 'target'" class="size-5">
-                        <span v-if="item.unread" class="sr-only">Unread</span>
+                      <span
+                        :class="item.unread && 'target'"
+                        class="size-5"
+                      >
+                        <span
+                          v-if="item.unread"
+                          class="sr-only"
+                        >Unread</span>
                       </span>
                       <span class="name truncate">{{ item.from }}</span>
                       <span
@@ -194,7 +231,11 @@ function open(id: string): void {
                     <p class="max-w-prose">{{ message.body }}</p>
                   </CardContent>
                   <CardFooter class="flex flex-wrap gap-3">
-                    <Button id="message-back" variant="outline" @click="opened = undefined">
+                    <Button
+                      id="message-back"
+                      variant="outline"
+                      @click="opened = undefined"
+                    >
                       <ArrowLeft />
                       Inbox
                     </Button>
@@ -222,26 +263,50 @@ function open(id: string): void {
             </ViewStack>
           </TabsContent>
 
-          <TabsContent value="settings" variant="border" class="flex max-w-md flex-col gap-6">
+          <TabsContent
+            value="settings"
+            variant="border"
+            class="flex max-w-md flex-col gap-6"
+          >
             <Field>
               <FieldLabel for="ident-name">Name</FieldLabel>
-              <Input id="ident-name" v-model="name" autocomplete="off" />
+              <Input
+                id="ident-name"
+                v-model="name"
+                autocomplete="off"
+              />
             </Field>
             <Field orientation="horizontal">
-              <Switch id="ident-notify" v-model="notify" />
+              <Switch
+                id="ident-notify"
+                v-model="notify"
+              />
               <FieldLabel for="ident-notify">Tell me when post arrives</FieldLabel>
             </Field>
             <Field orientation="horizontal">
-              <Switch id="ident-show" v-model="showIdent" />
+              <Switch
+                id="ident-show"
+                v-model="showIdent"
+              />
               <FieldLabel for="ident-show">Show the ident at the start</FieldLabel>
             </Field>
             <div class="flex flex-col gap-2">
-              <span id="ident-space" class="name">Space used: 68%</span>
-              <Progress :model-value="68" aria-labelledby="ident-space" />
+              <span
+                id="ident-space"
+                class="name"
+              >Space used: 68%</span>
+              <Progress
+                :model-value="68"
+                aria-labelledby="ident-space"
+              />
             </div>
           </TabsContent>
 
-          <TabsContent value="off-air" variant="border" class="grid gap-6 sm:grid-cols-2">
+          <TabsContent
+            value="off-air"
+            variant="border"
+            class="grid gap-6 sm:grid-cols-2"
+          >
             <Empty class="border">
               <EmptyHeader>
                 <EmptyMedia variant="icon"><Inbox /></EmptyMedia>

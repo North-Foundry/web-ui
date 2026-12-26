@@ -10,58 +10,58 @@ import {
   DialogOverlay,
   DialogPortal,
   DialogRoot,
-  DialogTitle,
-} from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+  DialogTitle
+} from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { useExposedLayer } from '../../lib/layer';
-import { useScheme } from '../../lib/scheme';
-import { cn } from '../../lib/utils';
-import { alertDialogOverlayClasses } from '../alert-dialog/AlertDialogContent';
+import { useExposedLayer } from '../../lib/layer'
+import { useScheme } from '../../lib/scheme'
+import { cn } from '../../lib/utils'
+import { alertDialogOverlayClasses } from '../alert-dialog/AlertDialogContent'
 import {
   sidebarContainerClasses,
   sidebarDrawerClasses,
   sidebarGapClasses,
   sidebarPanelClasses,
-  sidebarStaticClasses,
-} from './Sidebar';
-import { useSidebar } from './SidebarProvider';
+  sidebarStaticClasses
+} from './Sidebar'
+import { useSidebar } from './SidebarProvider'
 
 defineOptions({
-  inheritAttrs: false,
-});
+  inheritAttrs: false
+})
 
 const props = withDefaults(
   defineProps<{
-    side?: 'left' | 'right';
+    side?: 'left' | 'right',
     /**
      * `sidebar` for a column against the edge, `floating` for a framed panel, `inset` for one that
      * shares its ground with the page's surroundings.
      */
-    variant?: 'sidebar' | 'floating' | 'inset';
+    variant?: 'sidebar' | 'floating' | 'inset',
     /**
      * What collapsing does: `offcanvas` slides it away, `icon` leaves a rail, `none` turns it off.
      */
-    collapsible?: 'offcanvas' | 'icon' | 'none';
+    collapsible?: 'offcanvas' | 'icon' | 'none',
     /**
      * The drawer's accessible name and description.
      */
-    label?: string;
-    description?: string;
-    class?: HTMLAttributes['class'];
+    label?: string,
+    description?: string,
+    class?: HTMLAttributes['class']
   }>(),
   {
     side: 'left',
     variant: 'sidebar',
     collapsible: 'offcanvas',
     label: 'Sidebar',
-    description: 'Navigation of the application.',
-  },
-);
+    description: 'Navigation of the application.'
+  }
+)
 
-const { isMobile, state, openMobile, setOpenMobile, wrapper } = useSidebar();
-const scheme = useScheme(wrapper, openMobile);
-const layer = useExposedLayer();
+const { isMobile, state, openMobile, setOpenMobile, wrapper } = useSidebar()
+const scheme = useScheme(wrapper, openMobile)
+useExposedLayer('layer')
 </script>
 
 <template>
@@ -75,10 +75,21 @@ const layer = useExposedLayer();
     <slot />
   </div>
 
-  <DialogRoot v-else-if="isMobile" :open="openMobile" @update:open="setOpenMobile">
+  <DialogRoot
+    v-else-if="isMobile"
+    :open="openMobile"
+    @update:open="setOpenMobile"
+  >
     <DialogPortal>
-      <div ref="layer" :class="scheme" class="contents">
-        <DialogOverlay data-slot="sidebar-overlay" :class="alertDialogOverlayClasses" />
+      <div
+        ref="layer"
+        :class="scheme"
+        class="contents"
+      >
+        <DialogOverlay
+          data-slot="sidebar-overlay"
+          :class="alertDialogOverlayClasses"
+        />
         <!--
           The class of the sidebar places it beside the page, so the drawer leaves it out.
         -->
@@ -107,14 +118,21 @@ const layer = useExposedLayer();
     :data-variant="variant"
     :data-side="side"
   >
-    <div data-slot="sidebar-gap" :class="sidebarGapClasses" />
+    <div
+      data-slot="sidebar-gap"
+      :class="sidebarGapClasses"
+    />
     <div
       data-slot="sidebar-container"
       :data-side="side"
       v-bind="$attrs"
       :class="cn(sidebarContainerClasses, props.class)"
     >
-      <div data-slot="sidebar-panel" data-sidebar="sidebar" :class="sidebarPanelClasses">
+      <div
+        data-slot="sidebar-panel"
+        data-sidebar="sidebar"
+        :class="sidebarPanelClasses"
+      >
         <slot />
       </div>
     </div>

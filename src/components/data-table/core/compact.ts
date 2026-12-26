@@ -1,4 +1,4 @@
-import type { DataTableColumn, DataTableCompact } from './model';
+import type { DataTableColumn, DataTableCompact } from './model'
 
 /**
  * The columns of a compact table, by where they go.
@@ -7,11 +7,11 @@ export interface CompactColumns<T> {
   /**
    * Those that stay in the row.
    */
-  visible: readonly DataTableColumn<T>[];
+  visible: readonly DataTableColumn<T>[],
   /**
    * Those listed under the row once it is opened.
    */
-  details: readonly DataTableColumn<T>[];
+  details: readonly DataTableColumn<T>[]
 }
 
 /**
@@ -19,7 +19,7 @@ export interface CompactColumns<T> {
  * the details.
  */
 function placeOf<T>(column: DataTableColumn<T>): DataTableCompact {
-  return column.compact ?? (column.rowHeader ? 'visible' : 'details');
+  return column.compact ?? (column.rowHeader ? 'visible' : 'details')
 }
 
 /**
@@ -27,10 +27,10 @@ function placeOf<T>(column: DataTableColumn<T>): DataTableCompact {
  * does, since a row must show something.
  */
 export function splitColumns<T>(columns: readonly DataTableColumn<T>[]): CompactColumns<T> {
-  const visible = columns.filter((column) => placeOf(column) === 'visible');
-  const details = columns.filter((column) => placeOf(column) === 'details');
+  const visible = columns.filter((column) => placeOf(column) === 'visible')
+  const details = columns.filter((column) => placeOf(column) === 'details')
   if (visible.length === 0) {
-    return { visible: details.slice(0, 1), details: details.slice(1) };
+    return { visible: details.slice(0, 1), details: details.slice(1) }
   }
-  return { visible, details };
+  return { visible, details }
 }

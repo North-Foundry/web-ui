@@ -9,4 +9,4 @@ export const selectSeparatorClasses = `
   bg-border
 
   pointer-events-none
-`;
+`

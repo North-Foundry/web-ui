@@ -3,15 +3,15 @@
  * The frame of a message thread. It exposes which edges can still be scrolled to through
  * `data-scrollable` and marks programmatic scrolling with `data-autoscrolling`.
  */
-import type { HTMLAttributes } from 'vue';
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { messageScrollerClasses } from './MessageScroller';
-import { useMessageScrollerContext } from './useMessageScroller';
+import { cn } from '../../lib/utils'
+import { messageScrollerClasses } from './MessageScroller'
+import { useMessageScrollerContext } from './useMessageScroller'
 
-const props = defineProps<{ class?: HTMLAttributes['class'] }>();
+const props = defineProps<{ class?: HTMLAttributes['class'] }>()
 
-const { autoscrolling, scrollableAttr } = useMessageScrollerContext();
+const { autoscrolling, scrollableAttr } = useMessageScrollerContext()
 </script>
 
 <template>

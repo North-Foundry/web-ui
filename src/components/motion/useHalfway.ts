@@ -1,12 +1,12 @@
-import { onBeforeUpdate } from 'vue';
+import { onBeforeUpdate } from 'vue'
 
 /** Everything the effects move. */
-const MOVING_PROPERTIES = ['translate', 'scale', 'opacity', 'transform', '--motion-sweep'];
+const MOVING_PROPERTIES = ['translate', 'scale', 'opacity', 'transform', '--motion-sweep']
 
 /** How far an element had gone, and by which effect. */
 interface Halfway {
-  effect: string | null;
-  values: [property: string, value: string][];
+  effect: string | null,
+  values: [property: string, value: string][]
 }
 
 /**
@@ -14,30 +14,30 @@ interface Halfway {
  * one that was leaving and puts a new one in its place, which would otherwise start from outside.
  */
 export function useHalfway(): {
-  leave: (element: Element | null) => void;
-  resume: (element: Element, effect: string) => void;
-  release: (element: Element) => void;
+  leave: (element: Element | null) => void,
+  resume: (element: Element, effect: string) => void,
+  release: (element: Element) => void
 } {
-  let leaving: Element | null = null;
-  let halfway: Halfway | null = null;
+  let leaving: Element | null = null
+  let halfway: Halfway | null = null
 
   // The last moment when the element that leaves is still in the page.
   onBeforeUpdate(() => {
-    halfway = null;
+    halfway = null
     if (leaving?.isConnected) {
-      const style = getComputedStyle(leaving);
+      const style = getComputedStyle(leaving)
       halfway = {
         effect: leaving.getAttribute('data-motion'),
-        values: MOVING_PROPERTIES.map((name) => [name, style.getPropertyValue(name)]),
-      };
+        values: MOVING_PROPERTIES.map((name) => [name, style.getPropertyValue(name)])
+      }
     }
-  });
+  })
 
   /**
    * Notes the element that is leaving, or that none is.
    */
   function leave(element: Element | null): void {
-    leaving = element;
+    leaving = element
   }
 
   /**
@@ -46,7 +46,7 @@ export function useHalfway(): {
   function resume(element: Element, effect: string): void {
     if (halfway?.effect === effect) {
       for (const [name, value] of halfway.values) {
-        (element as HTMLElement).style.setProperty(name, value);
+        (element as HTMLElement).style.setProperty(name, value)
       }
     }
   }
@@ -56,16 +56,16 @@ export function useHalfway(): {
    */
   function release(element: Element): void {
     if (halfway) {
-      halfway = null;
+      halfway = null
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           for (const name of MOVING_PROPERTIES) {
-            (element as HTMLElement).style.removeProperty(name);
+            (element as HTMLElement).style.removeProperty(name)
           }
-        });
-      });
+        })
+      })
     }
   }
 
-  return { leave, resume, release };
+  return { leave, resume, release }
 }

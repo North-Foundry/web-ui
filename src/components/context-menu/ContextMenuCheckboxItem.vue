@@ -3,24 +3,24 @@
  * An option in the menu that turns on and off, such as showing a toolbar. Bind it with
  * `v-model`; prevent its `select` event to keep the menu open while the user flips several.
  */
-import { Check } from '@lucide/vue';
-import { reactiveOmit } from '@vueuse/core';
-import type { ContextMenuCheckboxItemEmits, ContextMenuCheckboxItemProps } from 'reka-ui';
-import { ContextMenuCheckboxItem, ContextMenuItemIndicator, useForwardPropsEmits } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { Check } from '@lucide/vue'
+import { reactiveOmit } from '@vueuse/core'
+import type { ContextMenuCheckboxItemEmits, ContextMenuCheckboxItemProps } from 'reka-ui'
+import { ContextMenuCheckboxItem, ContextMenuItemIndicator, useForwardPropsEmits } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
+import { cn } from '../../lib/utils'
 import {
   dropdownMenuCheckboxIndicatorClasses,
-  dropdownMenuCheckboxItemClasses,
-} from '../dropdown-menu/DropdownMenuCheckboxItem';
+  dropdownMenuCheckboxItemClasses
+} from '../dropdown-menu/DropdownMenuCheckboxItem'
 
-const props = defineProps<ContextMenuCheckboxItemProps & { class?: HTMLAttributes['class'] }>();
-const emits = defineEmits<ContextMenuCheckboxItemEmits>();
+const props = defineProps<ContextMenuCheckboxItemProps & { class?: HTMLAttributes['class'] }>()
+const emits = defineEmits<ContextMenuCheckboxItemEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class');
+const delegatedProps = reactiveOmit(props, 'class')
 
-const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
@@ -34,7 +34,10 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
       :class="dropdownMenuCheckboxIndicatorClasses"
     >
       <ContextMenuItemIndicator>
-        <Check data-slot="context-menu-check" class="size-4" />
+        <Check
+          data-slot="context-menu-check"
+          class="size-4"
+        />
       </ContextMenuItemIndicator>
     </span>
     <slot />

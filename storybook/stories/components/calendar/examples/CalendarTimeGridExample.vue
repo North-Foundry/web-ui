@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref } from 'vue'
 import {
   CalendarTimeGrid,
   dateKey,
   viewRange,
   type CalendarEntry,
-  type CalendarEventSelection,
-} from '@north-foundry/web-ui/calendar';
+  type CalendarEventSelection
+} from '@north-foundry/web-ui/calendar'
 
-const now = new Date();
-const today = dateKey(now);
+const now = new Date()
+const today = dateKey(now)
 // Use 'day' instead of 'week' to render one column.
-const range = viewRange(today, 'week');
-const message = ref('Select an event or a day header.');
+const range = viewRange(today, 'week')
+const message = ref('Select an event or a day header.')
 
 const events: CalendarEntry[] = [
   {
@@ -20,22 +20,22 @@ const events: CalendarEntry[] = [
     title: 'Design review',
     kind: 'floating',
     start: `${today}T09:00:00`,
-    end: `${today}T10:30:00`,
+    end: `${today}T10:30:00`
   },
   {
     id: 'research-sync',
     title: 'Research sync',
     kind: 'floating',
     start: `${today}T09:45:00`,
-    end: `${today}T11:00:00`,
-  },
-];
+    end: `${today}T11:00:00`
+  }
+]
 
 /**
  * Reports which event was selected in the grid.
  */
 function select({ event }: CalendarEventSelection): void {
-  message.value = `Selected: ${event.title}`;
+  message.value = `Selected: ${event.title}`
 }
 </script>
 
@@ -49,5 +49,10 @@ function select({ event }: CalendarEventSelection): void {
       @day="message = `Selected day: ${$event}`"
     />
   </div>
-  <p class="mt-3 text-sm text-muted-foreground" aria-live="polite">{{ message }}</p>
+  <p
+    class="mt-3 text-sm text-muted-foreground"
+    aria-live="polite"
+  >
+    {{ message }}
+  </p>
 </template>

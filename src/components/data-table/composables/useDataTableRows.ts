@@ -1,45 +1,45 @@
-import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue';
+import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
 
-import { filterItems, type FilterState, readFilters, searchItems } from '../core/filter';
+import { filterItems, type FilterState, readFilters, searchItems } from '../core/filter'
 import type {
   DataTableColumn,
   DataTableLoad,
   DataTableMode,
   DataTableStatus,
   PageState,
-  SortState,
-} from '../core/model';
-import { countPages, type PageFacts, readAnswer, readPage } from '../core/page';
-import { completeSort, readSort, sortItems } from '../core/sort';
+  SortState
+} from '../core/model'
+import { countPages, type PageFacts, readAnswer, readPage } from '../core/page'
+import { completeSort, readSort, sortItems } from '../core/sort'
 
 /**
  * Where the rows come from and who filters, sorts and pages them, read again at every use.
  */
 interface DataTableRowsOptions<T> {
-  items: () => readonly T[] | undefined;
-  load: () => DataTableLoad<T> | undefined;
-  columns: () => readonly DataTableColumn<T>[];
-  sort: () => SortState;
-  filters: () => FilterState;
-  search: () => string;
+  items: () => readonly T[] | undefined,
+  load: () => DataTableLoad<T> | undefined,
+  columns: () => readonly DataTableColumn<T>[],
+  sort: () => SortState,
+  filters: () => FilterState,
+  search: () => string,
   /**
    * The page asked for; `undefined` for a table without pages.
    */
-  page: () => PageState | undefined;
+  page: () => PageState | undefined,
   /**
    * The rows on all pages, when the host fetches `items` a page at a time.
    */
-  total: () => number | undefined;
-  mode: () => DataTableMode;
-  locale: () => string | undefined;
+  total: () => number | undefined,
+  mode: () => DataTableMode,
+  locale: () => string | undefined
 }
 
 /**
  * The last answer to a load, with the page it was given for.
  */
 interface Answer<T> extends PageFacts {
-  items: readonly T[];
-  page: PageState | undefined;
+  items: readonly T[],
+  page: PageState | undefined
 }
 
 /**
@@ -51,112 +51,115 @@ interface Answer<T> extends PageFacts {
  * The first load is left to the caller, so it runs in the browser and not on a server.
  */
 export function useDataTableRows<T>(options: DataTableRowsOptions<T>) {
-  const answer = shallowRef<Answer<T>>();
-  const status = ref<DataTableStatus>(options.load() ? 'loading' : 'idle');
-  const error = shallowRef<unknown>();
-  let controller: AbortController | undefined;
+  const answer = shallowRef<Answer<T>>()
+  const status = ref<DataTableStatus>(options.load() ? 'loading' : 'idle')
+  const error = shallowRef<unknown>()
+  let controller: AbortController | undefined
 
   const page = computed(() => {
-    const asked = options.page();
-    return asked && readPage(asked);
-  });
+    const asked = options.page()
+    return asked && readPage(asked)
+  })
 
   /**
    * Every row the table has, filtered and sorted when that is its job.
    */
   const sorted = computed(() => {
-    const items = options.load() ? (answer.value?.items ?? []) : (options.items() ?? []);
+    const items = options.load() ? (answer.value?.items ?? []) : (options.items() ?? [])
     if (options.mode() === 'server') {
-      return items;
+      return items
     }
-    const columns = options.columns();
-    const found = filterItems(items, options.filters(), columns);
-    const matched = searchItems(found, options.search(), columns, options.locale());
-    return sortItems(matched, options.sort(), columns, options.locale());
-  });
+    const columns = options.columns()
+    const found = filterItems(items, options.filters(), columns)
+    const matched = searchItems(found, options.search(), columns, options.locale())
+    return sortItems(matched, options.sort(), columns, options.locale())
+  })
 
   const total = computed(() => {
     if (options.mode() === 'client') {
-      return sorted.value.length;
+      return sorted.value.length
     }
-    return options.load() ? answer.value?.total : options.total();
-  });
+    return options.load() ? answer.value?.total : options.total()
+  })
 
   const pageCount = computed(() =>
-    page.value && total.value !== undefined ? countPages(total.value, page.value.size) : undefined,
-  );
+    page.value && total.value !== undefined ? countPages(total.value, page.value.size) : undefined
+  )
 
   /**
    * The page that the rows belong to: while the next one is on its way, still the last answered.
    */
   const shownPage = computed(() => {
     if (!page.value || options.mode() === 'client') {
-      const last = pageCount.value ?? 1;
-      return page.value && { ...page.value, number: Math.min(page.value.number, last) };
+      const last = pageCount.value ?? 1
+      return page.value && { ...page.value, number: Math.min(page.value.number, last) }
     }
-    return options.load() ? answer.value?.page : page.value;
-  });
+    return options.load() ? answer.value?.page : page.value
+  })
 
   const rows = computed(() => {
     if (!shownPage.value || options.mode() === 'server') {
-      return sorted.value;
+      return sorted.value
     }
-    const { number, size } = shownPage.value;
-    return sorted.value.slice((number - 1) * size, number * size);
-  });
+    const { number, size } = shownPage.value
+    return sorted.value.slice((number - 1) * size, number * size)
+  })
 
   const hasNext = computed(() => {
     if (!page.value) {
-      return false;
-    } else if (pageCount.value !== undefined) {
-      return page.value.number < pageCount.value;
-    } else if (options.load()) {
-      return status.value === 'success' && !!answer.value?.hasNext;
+      return false
     }
-    return rows.value.length >= page.value.size;
-  });
+    else if (pageCount.value !== undefined) {
+      return page.value.number < pageCount.value
+    }
+    else if (options.load()) {
+      return status.value === 'success' && !!answer.value?.hasNext
+    }
+    return rows.value.length >= page.value.size
+  })
 
   /**
    * Asks for the rows and keeps the answer unless a newer request superseded it.
    */
   async function refresh(): Promise<void> {
-    const load = options.load();
-    controller?.abort();
+    const load = options.load()
+    controller?.abort()
     if (!load) {
-      status.value = 'idle';
-      return;
+      status.value = 'idle'
+      return
     }
 
-    const own = new AbortController();
-    controller = own;
-    status.value = 'loading';
-    error.value = undefined;
+    const own = new AbortController()
+    controller = own
+    status.value = 'loading'
+    error.value = undefined
 
-    const isServer = options.mode() === 'server';
-    const asked = isServer ? page.value : undefined;
+    const isServer = options.mode() === 'server'
+    const asked = isServer ? page.value : undefined
     try {
-      const sort = isServer ? completeSort(options.sort(), options.columns()) : {};
-      const filters = isServer ? readFilters(options.filters()) : {};
-      const search = isServer ? options.search().trim() : '';
+      const sort = isServer ? completeSort(options.sort(), options.columns()) : {}
+      const filters = isServer ? readFilters(options.filters()) : {}
+      const search = isServer ? options.search().trim() : ''
       const found = await load(
         { sort, filters, search, page: asked && { ...asked } },
-        { signal: own.signal },
-      );
+        { signal: own.signal }
+      )
       if (own.signal.aborted) {
-        return;
+        return
       }
-      answer.value = { ...readAnswer(found, asked), page: asked };
-      status.value = 'success';
-    } catch (reason) {
+      answer.value = { ...readAnswer(found, asked), page: asked }
+      status.value = 'success'
+    }
+    catch (reason) {
       if (own.signal.aborted) {
-        return;
+        return
       }
       /**
        * The number of rows outlives the error, so there is still a way to the other pages.
        */
-      answer.value = answer.value && { ...answer.value, items: [] };
-      error.value = reason;
-      status.value = 'error';
+      answer.value = answer.value && { ...answer.value, items: [] }
+      error.value = reason
+      status.value = 'error'
     }
   }
 
@@ -168,20 +171,20 @@ export function useDataTableRows<T>(options: DataTableRowsOptions<T>) {
     () =>
       options.mode() === 'server'
         ? JSON.stringify([
-            readSort(options.sort()),
-            readFilters(options.filters()),
-            options.search().trim(),
-            page.value,
-          ])
+          readSort(options.sort()),
+          readFilters(options.filters()),
+          options.search().trim(),
+          page.value
+        ])
         : '',
     () => {
       if (options.load()) {
-        void refresh();
+        void refresh()
       }
-    },
-  );
+    }
+  )
 
-  onScopeDispose(() => controller?.abort());
+  onScopeDispose(() => controller?.abort())
 
-  return { rows, status, error, refresh, page, shownPage, pageCount, total, hasNext };
+  return { rows, status, error, refresh, page, shownPage, pageCount, total, hasNext }
 }

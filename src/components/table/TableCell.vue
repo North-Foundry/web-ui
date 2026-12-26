@@ -2,12 +2,12 @@
 /**
  * A cell of data. Set `numeric` for figures that are compared down the column.
  */
-import type { HTMLAttributes } from 'vue';
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { tableCellVariants } from './TableCell';
+import { cn } from '../../lib/utils'
+import { tableCellVariants } from './TableCell'
 
-const props = defineProps<{ class?: HTMLAttributes['class']; numeric?: boolean }>();
+const props = defineProps<{ class?: HTMLAttributes['class'], numeric?: boolean }>()
 </script>
 
 <template>

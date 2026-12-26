@@ -25,4 +25,4 @@ export const fieldLabelClasses = `
   *:data-[slot=field]:p-4
 
   dark:has-data-[state=checked]:bg-primary/10
-`;
+`

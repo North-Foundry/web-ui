@@ -6,22 +6,22 @@
  * and moves the controls to a toolbar row below it. Only grid placement and padding change
  * between the two, so the textarea and the controls keep their DOM nodes, focus and selection.
  */
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * The layout the chat input is drawn in.
  */
-export type ChatInputLayout = 'compact' | 'expanded';
+export type ChatInputLayout = 'compact' | 'expanded'
 
 /**
  * How the layout is chosen: `auto` follows the text, `expanded` pins the expanded layout.
  */
-export type ChatInputLayoutMode = 'auto' | 'expanded';
+export type ChatInputLayoutMode = 'auto' | 'expanded'
 
 /**
  * The tallest the textarea grows, in rows, before it scrolls.
  */
-export const CHAT_INPUT_DEFAULT_MAX_ROWS = 8;
+export const CHAT_INPUT_DEFAULT_MAX_ROWS = 8
 
 /**
  * Classes added to the group: the grid that places the controls around the textarea. A missing
@@ -33,7 +33,7 @@ export const chatInputClasses = `
   items-center
 
   h-auto
-`;
+`
 
 /**
  * Returns the textarea's placement and padding for a layout. Its padding facing a control in the
@@ -68,28 +68,28 @@ export const chatInputTextareaVariants = cva(
           px-3
           pt-3
           pb-1.5
-        `,
+        `
       },
       leading: {
         true: '',
-        false: '',
+        false: ''
       },
       overflowing: {
         true: 'overflow-y-auto',
-        false: 'overflow-y-hidden',
-      },
+        false: 'overflow-y-hidden'
+      }
     },
     compoundVariants: [
       { layout: 'compact', leading: true, class: 'pl-1.5' },
-      { layout: 'compact', leading: false, class: 'pl-3' },
+      { layout: 'compact', leading: false, class: 'pl-3' }
     ],
     defaultVariants: {
       layout: 'compact',
       leading: false,
-      overflowing: false,
-    },
-  },
-);
+      overflowing: false
+    }
+  }
+)
 
 /**
  * Returns the placement of a group of controls. The controls keep the same inset from the border
@@ -109,12 +109,12 @@ export const chatInputAddonVariants = cva(
     variants: {
       side: {
         leading: 'col-start-1',
-        trailing: '',
+        trailing: ''
       },
       layout: {
         compact: 'row-start-1',
-        expanded: 'row-start-2',
-      },
+        expanded: 'row-start-2'
+      }
     },
     compoundVariants: [
       { side: 'leading', layout: 'compact', class: 'pr-0' },
@@ -126,18 +126,18 @@ export const chatInputAddonVariants = cva(
           col-span-2
           col-start-2
           justify-end
-        `,
-      },
+        `
+      }
     ],
     defaultVariants: {
       side: 'leading',
-      layout: 'compact',
-    },
-  },
-);
+      layout: 'compact'
+    }
+  }
+)
 
-export type ChatInputTextareaVariants = VariantProps<typeof chatInputTextareaVariants>;
-export type ChatInputAddonVariants = VariantProps<typeof chatInputAddonVariants>;
+export type ChatInputTextareaVariants = VariantProps<typeof chatInputTextareaVariants>
+export type ChatInputAddonVariants = VariantProps<typeof chatInputAddonVariants>
 
 /**
  * Returns whether the automatic layout is expanded after a measurement.
@@ -151,27 +151,29 @@ export type ChatInputAddonVariants = VariantProps<typeof chatInputAddonVariants>
 export function nextAutoExpanded(
   expanded: boolean,
   previousMultiline: boolean | undefined,
-  multiline: boolean,
+  multiline: boolean
 ): boolean {
   if (previousMultiline === undefined) {
-    return expanded || multiline;
-  } else if (multiline && !previousMultiline) {
-    return true;
-  } else if (!multiline && previousMultiline) {
-    return false;
+    return expanded || multiline
   }
-  return expanded;
+  else if (multiline && !previousMultiline) {
+    return true
+  }
+  else if (!multiline && previousMultiline) {
+    return false
+  }
+  return expanded
 }
 
 /**
  * The state that decides whether a message can be submitted.
  */
 export interface ChatInputSubmitState {
-  value: string;
-  disabled: boolean;
-  readonly: boolean;
-  loading: boolean;
-  allowEmptySubmit: boolean;
+  value: string,
+  disabled: boolean,
+  readonly: boolean,
+  loading: boolean,
+  allowEmptySubmit: boolean
 }
 
 /**
@@ -180,9 +182,9 @@ export interface ChatInputSubmitState {
  */
 export function canSubmitMessage(state: ChatInputSubmitState): boolean {
   if (state.disabled || state.readonly || state.loading) {
-    return false;
+    return false
   }
-  return state.allowEmptySubmit || state.value.trim().length > 0;
+  return state.allowEmptySubmit || state.value.trim().length > 0
 }
 
 /**
@@ -191,7 +193,7 @@ export function canSubmitMessage(state: ChatInputSubmitState): boolean {
 export type ChatInputKeyEvent = Pick<
   KeyboardEvent,
   'key' | 'shiftKey' | 'altKey' | 'ctrlKey' | 'metaKey' | 'isComposing' | 'keyCode'
->;
+>
 
 /**
  * Returns whether a key press asks to submit. Enter submits when `submitOnEnter` is on, and
@@ -201,21 +203,23 @@ export type ChatInputKeyEvent = Pick<
  */
 export function isSubmitKey(event: ChatInputKeyEvent, submitOnEnter: boolean): boolean {
   if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) {
-    return false;
-  } else if (event.ctrlKey || event.metaKey) {
-    return true;
-  } else if (event.shiftKey || event.altKey) {
-    return false;
+    return false
   }
-  return submitOnEnter;
+  else if (event.ctrlKey || event.metaKey) {
+    return true
+  }
+  else if (event.shiftKey || event.altKey) {
+    return false
+  }
+  return submitOnEnter
 }
 
 /**
  * Returns the row limits as whole numbers of at least one, with the maximum never below the
  * minimum.
  */
-export function resolveRows(minRows: number, maxRows: number): { min: number; max: number } {
-  const min = Number.isFinite(minRows) ? Math.max(1, Math.floor(minRows)) : 1;
-  const max = Number.isFinite(maxRows) ? Math.max(min, Math.floor(maxRows)) : Math.max(min, CHAT_INPUT_DEFAULT_MAX_ROWS);
-  return { min, max };
+export function resolveRows(minRows: number, maxRows: number): { min: number, max: number } {
+  const min = Number.isFinite(minRows) ? Math.max(1, Math.floor(minRows)) : 1
+  const max = Number.isFinite(maxRows) ? Math.max(min, Math.floor(maxRows)) : Math.max(min, CHAT_INPUT_DEFAULT_MAX_ROWS)
+  return { min, max }
 }

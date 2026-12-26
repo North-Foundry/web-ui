@@ -7,10 +7,10 @@ import {
   SelectLabel,
   SelectSeparator,
   SelectTrigger,
-  SelectValue,
-} from '@north-foundry/web-ui';
+  SelectValue
+} from '@north-foundry/web-ui'
 
-import { materials, zones } from './data';
+import { materials, zones } from './data'
 </script>
 
 <template>
@@ -26,12 +26,23 @@ import { materials, zones } from './data';
       <div class="flex flex-col gap-3">
         <p class="font-mono text-caption text-muted-foreground">sizes</p>
         <div class="flex flex-wrap items-center gap-3">
-          <Select v-for="size in ['default', 'sm']" :key="size" default-value="Cobalt">
-            <SelectTrigger :size="size" class="w-44">
+          <Select
+            v-for="size in ['default', 'sm']"
+            :key="size"
+            default-value="Cobalt"
+          >
+            <SelectTrigger
+              :size="size"
+              class="w-44"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem v-for="material in materials" :key="material" :value="material">
+              <SelectItem
+                v-for="material in materials"
+                :key="material"
+                :value="material"
+              >
                 {{ material }}
               </SelectItem>
             </SelectContent>
@@ -50,7 +61,12 @@ import { materials, zones } from './data';
               <SelectLabel>Metal</SelectLabel>
               <SelectItem value="brushed">Brushed</SelectItem>
               <SelectItem value="anodised">Anodised</SelectItem>
-              <SelectItem value="gilded" disabled>Gilded</SelectItem>
+              <SelectItem
+                value="gilded"
+                disabled
+              >
+                Gilded
+              </SelectItem>
             </SelectGroup>
             <SelectSeparator />
             <SelectGroup>
@@ -69,7 +85,13 @@ import { materials, zones } from './data';
             <SelectValue />
           </SelectTrigger>
           <SelectContent class="max-h-64">
-            <SelectItem v-for="zone in zones" :key="zone" :value="zone">{{ zone }}</SelectItem>
+            <SelectItem
+              v-for="zone in zones"
+              :key="zone"
+              :value="zone"
+            >
+              {{ zone }}
+            </SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -78,11 +100,18 @@ import { materials, zones } from './data';
         <p class="font-mono text-caption text-muted-foreground">invalid, disabled</p>
         <div class="flex flex-wrap items-center gap-3">
           <Select>
-            <SelectTrigger aria-invalid="true" class="w-44">
+            <SelectTrigger
+              aria-invalid="true"
+              class="w-44"
+            >
               <SelectValue placeholder="Required" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem v-for="material in materials" :key="material" :value="material">
+              <SelectItem
+                v-for="material in materials"
+                :key="material"
+                :value="material"
+              >
                 {{ material }}
               </SelectItem>
             </SelectContent>

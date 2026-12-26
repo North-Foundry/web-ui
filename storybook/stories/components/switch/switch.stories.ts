@@ -1,16 +1,16 @@
 /**
  * Stories for the shadcn-vue switch on the North Foundry theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref, watch } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref, watch } from 'vue'
 
-import { Label, Switch } from '@north-foundry/web-ui';
+import { Label, Switch } from '@north-foundry/web-ui'
 
 interface SwitchStoryArgs {
-  value: boolean;
-  disabled: boolean;
-  required: boolean;
-  invalid: boolean;
+  value: boolean,
+  disabled: boolean,
+  required: boolean,
+  invalid: boolean
 }
 
 /**
@@ -22,13 +22,13 @@ const meta = {
     value: false,
     disabled: false,
     required: false,
-    invalid: false,
+    invalid: false
   },
   argTypes: {
     value: { control: 'boolean' },
     disabled: { control: 'boolean' },
     required: { control: 'boolean' },
-    invalid: { control: 'boolean' },
+    invalid: { control: 'boolean' }
   },
   /**
    * Frames the switch and its live boolean model value.
@@ -39,11 +39,11 @@ const meta = {
      * Provides a real v-model and syncs changes made through the Storybook controls.
      */
     setup() {
-      const value = ref(args.value);
+      const value = ref(args.value)
       watch(() => args.value, (nextValue) => {
-        value.value = nextValue;
-      });
-      return { args, value };
+        value.value = nextValue
+      })
+      return { args, value }
     },
     template: `
       <div class="mx-auto grid min-h-56 w-full max-w-2xl place-items-center p-6 sm:p-8">
@@ -67,18 +67,18 @@ const meta = {
           <p class="text-sm text-muted-foreground">Current value: {{ value }}</p>
         </div>
       </div>
-    `,
-  }),
-} satisfies Meta<SwitchStoryArgs>;
+    `
+  })
+} satisfies Meta<SwitchStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** A switch with boolean, disabled, required and invalid controls. */
 export const Playground: Story = {
-  parameters: { layout: 'fullscreen' },
-};
+  parameters: { layout: 'fullscreen' }
+}
 
 /** Unchecked, checked, disabled and invalid states on dark and paper. */
 export const Overview: Story = {
@@ -92,7 +92,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -151,6 +151,6 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

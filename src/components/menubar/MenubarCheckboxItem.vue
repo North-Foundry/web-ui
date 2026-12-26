@@ -3,24 +3,24 @@
  * An option in the menu that turns on and off, such as showing a toolbar. Bind it with
  * `v-model`; prevent its `select` event to keep the menu open while the user flips several.
  */
-import { Check } from '@lucide/vue';
-import { reactiveOmit } from '@vueuse/core';
-import type { MenubarCheckboxItemEmits, MenubarCheckboxItemProps } from 'reka-ui';
-import { MenubarCheckboxItem, MenubarItemIndicator, useForwardPropsEmits } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { Check } from '@lucide/vue'
+import { reactiveOmit } from '@vueuse/core'
+import type { MenubarCheckboxItemEmits, MenubarCheckboxItemProps } from 'reka-ui'
+import { MenubarCheckboxItem, MenubarItemIndicator, useForwardPropsEmits } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
+import { cn } from '../../lib/utils'
 import {
   dropdownMenuCheckboxIndicatorClasses,
-  dropdownMenuCheckboxItemClasses,
-} from '../dropdown-menu/DropdownMenuCheckboxItem';
+  dropdownMenuCheckboxItemClasses
+} from '../dropdown-menu/DropdownMenuCheckboxItem'
 
-const props = defineProps<MenubarCheckboxItemProps & { class?: HTMLAttributes['class'] }>();
-const emits = defineEmits<MenubarCheckboxItemEmits>();
+const props = defineProps<MenubarCheckboxItemProps & { class?: HTMLAttributes['class'] }>()
+const emits = defineEmits<MenubarCheckboxItemEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class');
+const delegatedProps = reactiveOmit(props, 'class')
 
-const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
@@ -34,7 +34,10 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
       :class="dropdownMenuCheckboxIndicatorClasses"
     >
       <MenubarItemIndicator>
-        <Check data-slot="menubar-check" class="size-4" />
+        <Check
+          data-slot="menubar-check"
+          class="size-4"
+        />
       </MenubarItemIndicator>
     </span>
     <slot />

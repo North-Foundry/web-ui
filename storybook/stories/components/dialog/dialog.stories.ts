@@ -5,8 +5,8 @@
  * The backdrop and panel are teleported to `body`, so these stories also check that the dialog
  * keeps the scheme of the band its trigger sits in.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref } from 'vue'
 
 import {
   Badge,
@@ -33,16 +33,16 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-  Textarea,
-} from '@north-foundry/web-ui';
+  Textarea
+} from '@north-foundry/web-ui'
 
 interface DialogStoryArgs {
-  title: string;
-  description: string;
-  showCloseButton: boolean;
-  size: DialogContentVariants['size'];
-  fullHeight: boolean;
-  animateHeight: boolean;
+  title: string,
+  description: string,
+  showCloseButton: boolean,
+  size: DialogContentVariants['size'],
+  fullHeight: boolean,
+  animateHeight: boolean
 }
 
 const components = {
@@ -69,8 +69,8 @@ const components = {
   TabsContent,
   TabsList,
   TabsTrigger,
-  Textarea,
-};
+  Textarea
+}
 
 /**
  * A profile form, the dialog's usual work, shared by the stories.
@@ -86,7 +86,7 @@ const form = `
       <Input id="dialog-handle" v-model="handle" />
     </div>
   </DialogBody>
-`;
+`
 
 /**
  * The fields of a form too long for the screen.
@@ -102,8 +102,8 @@ const shippingFields = [
   'Postcode',
   'Region',
   'Country',
-  'Delivery notes',
-];
+  'Delivery notes'
+]
 
 /**
  * The long form and its buttons, for the dialog at its default height.
@@ -129,7 +129,7 @@ const shipping = `
       <Button>Save details</Button>
     </DialogClose>
   </DialogFooter>
-`;
+`
 
 /**
  * The groups of a form that deserves the whole height. A wide field takes both columns.
@@ -141,8 +141,8 @@ const clientGroups = [
       { id: 'name', label: 'Client', placeholder: 'Harbour Press' },
       { id: 'person', label: 'Contact person', placeholder: 'Ada Lovelace' },
       { id: 'email', label: 'Email', placeholder: 'ada@example.com' },
-      { id: 'phone', label: 'Phone', placeholder: '+39 055 010 0000' },
-    ],
+      { id: 'phone', label: 'Phone', placeholder: '+39 055 010 0000' }
+    ]
   },
   {
     title: 'Address',
@@ -151,8 +151,8 @@ const clientGroups = [
       { id: 'city', label: 'City', placeholder: 'Florence' },
       { id: 'postcode', label: 'Postcode', placeholder: '50122' },
       { id: 'region', label: 'Region', placeholder: 'Tuscany' },
-      { id: 'country', label: 'Country', placeholder: 'Italy' },
-    ],
+      { id: 'country', label: 'Country', placeholder: 'Italy' }
+    ]
   },
   {
     title: 'Billing',
@@ -160,10 +160,10 @@ const clientGroups = [
       { id: 'vat', label: 'VAT number', placeholder: 'IT00000000000' },
       { id: 'currency', label: 'Currency', placeholder: 'EUR' },
       { id: 'rate', label: 'Hourly rate', placeholder: '€80.00' },
-      { id: 'terms', label: 'Payment terms', placeholder: '30 days' },
-    ],
-  },
-];
+      { id: 'terms', label: 'Payment terms', placeholder: '30 days' }
+    ]
+  }
+]
 
 /**
  * One dialog with its copy and close button as controls, on the scheme picked in the Backgrounds
@@ -173,11 +173,11 @@ const meta = {
   title: 'Components/Dialog',
   args: {
     title: 'Edit profile',
-    description: "Make changes to your profile here. Click save when you're done.",
+    description: 'Make changes to your profile here. Click save when you\'re done.',
     showCloseButton: true,
     size: 'default',
     fullHeight: false,
-    animateHeight: true,
+    animateHeight: true
   },
   argTypes: {
     title: { control: 'text' },
@@ -185,7 +185,7 @@ const meta = {
     showCloseButton: { control: 'boolean' },
     size: { control: 'inline-radio', options: ['sm', 'default', 'lg', 'xl'] },
     fullHeight: { control: 'boolean' },
-    animateHeight: { control: 'boolean' },
+    animateHeight: { control: 'boolean' }
   },
   /**
    * Centres the trigger and the saved name on the canvas.
@@ -196,10 +196,10 @@ const meta = {
      * Exposes the story args, the form fields and the saved name to the template.
      */
     setup() {
-      const name = ref('Ada Lovelace');
-      const handle = ref('@ada');
-      const saved = ref('nothing yet');
-      return { args, name, handle, saved };
+      const name = ref('Ada Lovelace')
+      const handle = ref('@ada')
+      const saved = ref('nothing yet')
+      return { args, name, handle, saved }
     },
     template: `
       <div class="grid min-h-96 place-items-center content-center gap-4 p-12">
@@ -229,18 +229,18 @@ const meta = {
         </Dialog>
         <p class="font-mono text-caption text-muted-foreground">saved: {{ saved }}</p>
       </div>
-    `,
-  }),
-} satisfies Meta<DialogStoryArgs>;
+    `
+  })
+} satisfies Meta<DialogStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One dialog, with its copy and close button as controls. */
 export const Playground: Story = {
-  parameters: { controls: { exclude: ['animateHeight'] } },
-};
+  parameters: { controls: { exclude: ['animateHeight'] } }
+}
 
 /** A dialog that opens at once, so its window can be looked at without a click. */
 export const Open: Story = {
@@ -254,7 +254,7 @@ export const Open: Story = {
      * Exposes the open state and the form fields to the template.
      */
     setup() {
-      return { open: ref(true), name: ref('Ada Lovelace'), handle: ref('@ada') };
+      return { open: ref(true), name: ref('Ada Lovelace'), handle: ref('@ada') }
     },
     template: `
       <div class="grid min-h-96 place-items-center content-center gap-4 p-12">
@@ -279,9 +279,9 @@ export const Open: Story = {
           </DialogContent>
         </Dialog>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * The four widths, each with the kind of content it suits: one question, a short form, a form in two
@@ -301,31 +301,31 @@ export const Sizes: Story = {
       const invoices = [
         {
           id: 'INV-042', client: 'Harbour Press', issued: '2 Dec',
-          due: '1 Jan', status: 'Sent', amount: '€2,400.00',
+          due: '1 Jan', status: 'Sent', amount: '€2,400.00'
         },
         {
           id: 'INV-041', client: 'Atelier Nove', issued: '24 Nov',
-          due: '24 Dec', status: 'Paid', amount: '€860.00',
+          due: '24 Dec', status: 'Paid', amount: '€860.00'
         },
         {
           id: 'INV-040', client: 'Studio Lark', issued: '18 Nov',
-          due: '18 Dec', status: 'Late', amount: '€1,150.00',
+          due: '18 Dec', status: 'Late', amount: '€1,150.00'
         },
         {
           id: 'INV-039', client: 'Paper & Co', issued: '3 Nov',
-          due: '3 Dec', status: 'Paid', amount: '€540.00',
+          due: '3 Dec', status: 'Paid', amount: '€540.00'
         },
         {
           id: 'INV-038', client: 'Harbour Press', issued: '1 Nov',
-          due: '1 Dec', status: 'Paid', amount: '€2,400.00',
-        },
-      ];
+          due: '1 Dec', status: 'Paid', amount: '€2,400.00'
+        }
+      ]
       return {
         invoices,
         name: ref('Ada Lovelace'),
         handle: ref('@ada'),
-        project: ref('North Arrow'),
-      };
+        project: ref('North Arrow')
+      }
     },
     template: `
       <div class="flex min-h-96 flex-wrap items-center justify-center gap-3 p-12">
@@ -466,9 +466,9 @@ export const Sizes: Story = {
           </DialogContent>
         </Dialog>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * Content longer than the dialog: only the body scrolls. By default the dialog stops at a
@@ -486,7 +486,7 @@ export const LongContent: Story = {
      * Exposes the fields of both forms to the template.
      */
     setup() {
-      return { fields: shippingFields, groups: clientGroups };
+      return { fields: shippingFields, groups: clientGroups }
     },
     template: `
       <div class="flex min-h-96 flex-wrap items-center justify-center gap-3 p-12">
@@ -558,9 +558,9 @@ export const LongContent: Story = {
           </DialogContent>
         </Dialog>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * Tabs of different heights: the dialog moves from one to the other instead of jumping, unless
@@ -577,7 +577,7 @@ export const ChangingHeight: Story = {
      * Exposes the story args, the open state and the longer tab's fields to the template.
      */
     setup() {
-      return { args, open: ref(true), fields: shippingFields.slice(0, 4) };
+      return { args, open: ref(true), fields: shippingFields.slice(0, 4) }
     },
     template: `
       <div class="grid min-h-96 place-items-center p-12">
@@ -617,9 +617,9 @@ export const ChangingHeight: Story = {
           </DialogContent>
         </Dialog>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** Tabs that stay in place with the title, while the panel scrolls right up to their line. */
 export const TabsInPlace: Story = {
@@ -633,7 +633,7 @@ export const TabsInPlace: Story = {
      * Exposes the open state and enough fields to scroll to the template.
      */
     setup() {
-      return { open: ref(true), fields: [...shippingFields, ...shippingFields] };
+      return { open: ref(true), fields: [...shippingFields, ...shippingFields] }
     },
     template: `
       <div class="grid min-h-96 place-items-center p-12">
@@ -673,9 +673,9 @@ export const TabsInPlace: Story = {
           </DialogContent>
         </Dialog>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** A name without spaces wider than the dialog: it breaks, and the buttons stay in place. */
 export const LongName: Story = {
@@ -689,7 +689,7 @@ export const LongName: Story = {
      * Exposes the open state and the file name to the template.
      */
     setup() {
-      return { open: ref(true), file: `quarterly-report-${'0123456789abcdef'.repeat(5)}.pdf` };
+      return { open: ref(true), file: `quarterly-report-${'0123456789abcdef'.repeat(5)}.pdf` }
     },
     template: `
       <div class="grid min-h-96 place-items-center p-12">
@@ -711,9 +711,9 @@ export const LongName: Story = {
           </DialogContent>
         </Dialog>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** Triggers on a dark band and on a paper band, to compare the window on both schemes. */
 export const Overview: Story = {
@@ -727,7 +727,7 @@ export const Overview: Story = {
      * Exposes the schemes and the form fields to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], name: ref('Ada Lovelace'), handle: ref('@ada') };
+      return { schemes: ['dark', 'paper'], name: ref('Ada Lovelace'), handle: ref('@ada') }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">
@@ -782,6 +782,6 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

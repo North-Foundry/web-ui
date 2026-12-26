@@ -7,4 +7,4 @@ export const tableRowHeaderClasses = `
   text-start
   align-middle
   font-medium
-`;
+`

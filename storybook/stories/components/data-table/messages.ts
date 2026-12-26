@@ -2,8 +2,8 @@ import type {
   DataTableMessageCode,
   MessageParams,
   PaginationMessageCode,
-  Translate,
-} from '@north-foundry/web-ui';
+  Translate
+} from '@north-foundry/web-ui'
 
 /**
  * The words of the stories themselves, beside those of the table: the columns, the caption, the
@@ -19,7 +19,7 @@ type InvoiceMessageCode =
   | 'invoices.asleep'
   | 'invoices.markPaid'
   | 'invoices.delete'
-  | 'invoices.locked';
+  | 'invoices.locked'
 
 /**
  * A sentence for every code. Leaving one out is a type error.
@@ -27,9 +27,9 @@ type InvoiceMessageCode =
 type Catalog = Record<
   DataTableMessageCode | PaginationMessageCode | InvoiceMessageCode,
   string
->;
+>
 
-export type Language = 'en' | 'it';
+export type Language = 'en' | 'it'
 
 /**
  * The catalogs, as an application would keep them. The Italian one is not in English on purpose:
@@ -89,7 +89,7 @@ const catalogs: Record<Language, Catalog> = {
     'invoices.markPaid': 'Mark as paid',
     'invoices.delete': 'Delete',
     'invoices.locked': '{count} invoices are locked by the accountant. Try again later.',
-    'invoices.asleep': 'The invoice service is asleep. It wakes up in {seconds} seconds.',
+    'invoices.asleep': 'The invoice service is asleep. It wakes up in {seconds} seconds.'
   },
   it: {
     'dataTable.loading': 'Caricamento…',
@@ -144,15 +144,15 @@ const catalogs: Record<Language, Catalog> = {
     'invoices.markPaid': 'Segna come pagate',
     'invoices.delete': 'Elimina',
     'invoices.locked': 'Fatture bloccate dal contabile: {count}. Riprova più tardi.',
-    'invoices.asleep': 'Il servizio fatture dorme. Si sveglia tra {seconds} secondi.',
-  },
-};
+    'invoices.asleep': 'Il servizio fatture dorme. Si sveglia tra {seconds} secondi.'
+  }
+}
 
 /**
  * Puts the parameters in the places a sentence keeps for them.
  */
 function fill(sentence: string, params: MessageParams): string {
-  return sentence.replace(/\{(\w+)\}/g, (place, name: string) => String(params[name] ?? place));
+  return sentence.replace(/\{(\w+)\}/g, (place, name: string) => String(params[name] ?? place))
 }
 
 /**
@@ -161,7 +161,7 @@ function fill(sentence: string, params: MessageParams): string {
  */
 export function createTranslate(language: () => Language): Translate {
   return (code, params) => {
-    const catalog: Record<string, string> = catalogs[language()];
-    return fill(catalog[code] ?? code, params);
-  };
+    const catalog: Record<string, string> = catalogs[language()]
+    return fill(catalog[code] ?? code, params)
+  }
 }

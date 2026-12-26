@@ -8,4 +8,4 @@ export const dropdownMenuLabelClasses = `
 
   text-xs
   text-muted-foreground
-`;
+`

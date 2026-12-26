@@ -12,12 +12,12 @@
  * The large size is for trees people work in rather than browse: each row has room for a
  * description and for controls, such as one that adds a child.
  */
-import { ChevronRight, File, Folder, FolderOpen } from '@lucide/vue';
-import { reactiveOmit } from '@vueuse/core';
-import { TreeItem, TreeRoot, useForwardPropsEmits } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { ChevronRight, File, Folder, FolderOpen } from '@lucide/vue'
+import { reactiveOmit } from '@vueuse/core'
+import { TreeItem, TreeRoot, useForwardPropsEmits } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
+import { cn } from '../../lib/utils'
 import {
   treeViewActionsClasses,
   treeViewChevronClasses,
@@ -29,74 +29,74 @@ import {
   treeViewItemClasses,
   treeViewLabelClasses,
   treeViewRows,
-  treeViewToggleClasses,
-} from './TreeView';
+  treeViewToggleClasses
+} from './TreeView'
 
 const props = withDefaults(defineProps<{
   /** The root items. */
-  items: T[];
+  items: T[],
   /** A stable, unique key per item; expanded branches are tracked by it. */
-  getKey: (item: T) => string;
+  getKey: (item: T) => string,
   /** An item's children. Defaults to its `children` field. */
-  getChildren?: (item: T) => T[] | undefined;
+  getChildren?: (item: T) => T[] | undefined,
   /** The text shown for an item. Defaults to its `label`, `title` or `name`, then its key. */
-  getLabel?: (item: T) => string;
+  getLabel?: (item: T) => string,
   /** The selected item, or items when `multiple` is set. */
-  modelValue?: T | T[];
+  modelValue?: T | T[],
   /** The initial selection when the tree is not controlled. */
-  defaultValue?: T | T[];
+  defaultValue?: T | T[],
   /** Keys of the open branches. */
-  expanded?: string[];
+  expanded?: string[],
   /** Keys of the branches open at first when the tree is not controlled. */
-  defaultExpanded?: string[];
+  defaultExpanded?: string[],
   /** Allows more than one selected item. */
-  multiple?: boolean;
+  multiple?: boolean,
   /** Whether selecting a row adds to the selection or replaces it. */
-  selectionBehavior?: 'toggle' | 'replace';
+  selectionBehavior?: 'toggle' | 'replace',
   /** Selecting a branch also selects its descendants. */
-  propagateSelect?: boolean;
+  propagateSelect?: boolean,
   /** Selecting every child also selects the branch. */
-  bubbleSelect?: boolean;
+  bubbleSelect?: boolean,
   /** `lg` gives rows room for a description and actions. */
-  size?: 'default' | 'lg';
+  size?: 'default' | 'lg',
   /** The second line of a large row. */
-  getDescription?: (item: T) => string | undefined;
+  getDescription?: (item: T) => string | undefined,
   /** Joins the rows with connector lines, drawn in the theme's own style. */
-  lines?: boolean;
+  lines?: boolean,
   /** Disables the whole tree. */
-  disabled?: boolean;
-  class?: HTMLAttributes['class'];
-}>(), { lines: true });
+  disabled?: boolean,
+  class?: HTMLAttributes['class']
+}>(), { lines: true })
 
 const emits = defineEmits<{
-  'update:modelValue': [value: T | T[]];
-  'update:expanded': [value: string[]];
-}>();
+  'update:modelValue': [value: T | T[]],
+  'update:expanded': [value: string[]]
+}>()
 
 defineSlots<{
   /** Replaces a row's icon and label. */
   item?: (props: {
-    item: T;
-    level: number;
-    hasChildren: boolean;
-    isExpanded: boolean;
-    isSelected: boolean;
-  }) => unknown;
+    item: T,
+    level: number,
+    hasChildren: boolean,
+    isExpanded: boolean,
+    isSelected: boolean
+  }) => unknown,
   /** Controls at the end of a row. Using them neither selects the row nor opens its branch. */
-  actions?: (props: { item: T; isSelected: boolean }) => unknown;
-}>();
+  actions?: (props: { item: T, isSelected: boolean }) => unknown
+}>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'getLabel', 'getDescription', 'size', 'lines');
-const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const delegatedProps = reactiveOmit(props, 'class', 'getLabel', 'getDescription', 'size', 'lines')
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
 
 /**
  * The text of an item: the caller's choice, else the usual label fields, else its key.
  */
 function labelOf(item: T): string {
   if (props.getLabel) {
-    return props.getLabel(item);
+    return props.getLabel(item)
   }
-  return String(item.label ?? item.title ?? item.name ?? props.getKey(item));
+  return String(item.label ?? item.title ?? item.name ?? props.getKey(item))
 }
 
 /**
@@ -104,13 +104,13 @@ function labelOf(item: T): string {
  * when the row was clicked, selecting the row when its chevron was. Keys do one thing already.
  */
 function keepApart(action: 'select' | 'toggle', event: CustomEvent<{ originalEvent: Event }>): void {
-  const click = event.detail.originalEvent;
+  const click = event.detail.originalEvent
   if (!props.multiple || click.type !== 'click') {
-    return;
+    return
   }
-  const onChevron = (click.target as Element).closest('[data-slot=tree-view-toggle][data-branch]') !== null;
+  const onChevron = (click.target as Element).closest('[data-slot=tree-view-toggle][data-branch]') !== null
   if (onChevron !== (action === 'toggle')) {
-    event.preventDefault();
+    event.preventDefault()
   }
 }
 </script>
@@ -166,8 +166,15 @@ function keepApart(action: 'select' | 'toggle', event: CustomEvent<{ originalEve
         :is-expanded="isExpanded"
         :is-selected="isSelected"
       >
-        <span v-if="size === 'lg'" data-slot="tree-view-content" :class="treeViewContentClasses">
-          <span data-slot="tree-view-label" :class="cn(treeViewLabelClasses, 'max-w-full')">
+        <span
+          v-if="size === 'lg'"
+          data-slot="tree-view-content"
+          :class="treeViewContentClasses"
+        >
+          <span
+            data-slot="tree-view-label"
+            :class="cn(treeViewLabelClasses, 'max-w-full')"
+          >
             {{ labelOf(row.item.value as T) }}
           </span>
           <span
@@ -179,19 +186,33 @@ function keepApart(action: 'select' | 'toggle', event: CustomEvent<{ originalEve
           </span>
         </span>
         <component
-          v-else
           :is="row.item.hasChildren ? (isExpanded ? FolderOpen : Folder) : File"
+          v-else
           data-slot="tree-view-icon"
           aria-hidden="true"
           :class="treeViewIconClasses"
         />
-        <span v-if="size !== 'lg'" data-slot="tree-view-label" :class="treeViewLabelClasses">
+        <span
+          v-if="size !== 'lg'"
+          data-slot="tree-view-label"
+          :class="treeViewLabelClasses"
+        >
           {{ labelOf(row.item.value as T) }}
         </span>
       </slot>
 
-      <span v-if="$slots.actions" data-slot="tree-view-actions" :class="treeViewActionsClasses" @click.stop @keydown.stop>
-        <slot name="actions" :item="row.item.value as T" :is-selected="isSelected" />
+      <span
+        v-if="$slots.actions"
+        data-slot="tree-view-actions"
+        :class="treeViewActionsClasses"
+        @click.stop
+        @keydown.stop
+      >
+        <slot
+          name="actions"
+          :item="row.item.value as T"
+          :is-selected="isSelected"
+        />
       </span>
     </TreeItem>
   </TreeRoot>

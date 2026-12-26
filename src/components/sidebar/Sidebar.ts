@@ -10,7 +10,7 @@ export const sidebarStaticClasses = `
   bg-sidebar
 
   text-sidebar-foreground
-`;
+`
 
 /**
  * Classes of the empty column that keeps the room of the sidebar, which is fixed, in the page. Its
@@ -29,7 +29,7 @@ export const sidebarGapClasses = `
   group-data-[collapsible=icon]:w-(--sidebar-width-icon)
   group-data-[collapsible=icon]:group-data-[variant=floating]:w-[calc(var(--sidebar-width-icon)+1rem)]
   group-data-[collapsible=icon]:group-data-[variant=inset]:w-[calc(var(--sidebar-width-icon)+1rem)]
-`;
+`
 
 /**
  * Classes of the fixed column that holds the panel. Collapsed, it narrows to the icon rail or slides
@@ -63,7 +63,7 @@ export const sidebarContainerClasses = `
   group-data-[variant=inset]:p-2
   group-data-[collapsible=icon]:group-data-[variant=floating]:w-[calc(var(--sidebar-width-icon)+1rem)]
   group-data-[collapsible=icon]:group-data-[variant=inset]:w-[calc(var(--sidebar-width-icon)+1rem)]
-`;
+`
 
 /**
  * Classes of the panel itself; a `floating` one is framed.
@@ -80,7 +80,7 @@ export const sidebarPanelClasses = `
   group-data-[variant=floating]:shadow-sm
   group-data-[variant=floating]:ring-1
   group-data-[variant=floating]:ring-sidebar-border
-`;
+`
 
 /**
  * Classes of the drawer that takes the sidebar's place on a small screen. It leaves a strip of the
@@ -118,4 +118,4 @@ export const sidebarDrawerClasses = `
   data-[side=left]:data-[state=closed]:slide-out-to-left-10
   data-[side=right]:data-[state=open]:slide-in-from-right-10
   data-[side=right]:data-[state=closed]:slide-out-to-right-10
-`;
+`

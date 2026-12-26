@@ -6,4 +6,4 @@ export const tableFooterClasses = `
 
   [&>tr:first-child>*]:border-t
   [&>tr:first-child>*]:border-rule-strong
-`;
+`

@@ -11,4 +11,4 @@ export const inputGroupTextClasses = `
 
   [&_svg]:pointer-events-none
   [&_svg:not([class*='size-'])]:size-4
-`;
+`

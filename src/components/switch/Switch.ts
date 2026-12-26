@@ -31,7 +31,7 @@ export const switchClasses = `
 
   dark:data-[state=unchecked]:bg-input/80
   dark:aria-invalid:ring-destructive/40
-`;
+`
 
 /**
  * Moves the thumb between the track's ends, following the surrounding reading direction.
@@ -54,4 +54,4 @@ export const switchThumbClasses = `
   data-[state=checked]:bg-primary-foreground
   data-[state=unchecked]:translate-x-0
   rtl:data-[state=checked]:-translate-x-4
-`;
+`

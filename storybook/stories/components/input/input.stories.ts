@@ -1,8 +1,8 @@
 /**
  * Stories for the native input on the North Foundry theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref, watch } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref, watch } from 'vue'
 
 import {
   Button,
@@ -13,20 +13,20 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-  Textarea,
-} from '@north-foundry/web-ui';
+  Textarea
+} from '@north-foundry/web-ui'
 
 interface InputStoryArgs {
-  type: string;
-  value: string | number;
-  placeholder: string;
-  disabled: boolean;
-  readonly: boolean;
-  required: boolean;
-  invalid: boolean;
+  type: string,
+  value: string | number,
+  placeholder: string,
+  disabled: boolean,
+  readonly: boolean,
+  required: boolean,
+  invalid: boolean
 }
 
-const components = { Button, Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Textarea };
+const components = { Button, Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Textarea }
 
 /**
  * A single input with its native attributes as controls, on the scheme picked in the Backgrounds
@@ -41,7 +41,7 @@ const meta = {
     disabled: false,
     readonly: false,
     required: false,
-    invalid: false,
+    invalid: false
   },
   argTypes: {
     type: { control: 'text' },
@@ -50,7 +50,7 @@ const meta = {
     disabled: { control: 'boolean' },
     readonly: { control: 'boolean' },
     required: { control: 'boolean' },
-    invalid: { control: 'boolean' },
+    invalid: { control: 'boolean' }
   },
   /**
    * Frames the field and its live model value.
@@ -61,11 +61,11 @@ const meta = {
      * Provides a real v-model and exposes its current value beneath the field.
      */
     setup() {
-      const value = ref<string | number>(args.value);
+      const value = ref<string | number>(args.value)
       watch(() => args.value, (nextValue) => {
-        value.value = nextValue;
-      });
-      return { args, value };
+        value.value = nextValue
+      })
+      return { args, value }
     },
     template: `
       <div class="mx-auto grid min-h-56 w-full max-w-2xl place-items-center p-6 sm:p-8">
@@ -85,18 +85,18 @@ const meta = {
           <p id="input-playground-help" class="wrap-anywhere whitespace-pre-wrap text-sm text-muted-foreground">Current value: {{ value === '' ? '—' : value }}</p>
         </div>
       </div>
-    `,
-  }),
-} satisfies Meta<InputStoryArgs>;
+    `
+  })
+} satisfies Meta<InputStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** A wider input with native attributes and its model value available as controls. */
 export const Playground: Story = {
-  parameters: { layout: 'fullscreen' },
-};
+  parameters: { layout: 'fullscreen' }
+}
 
 /**
  * Default, filled, disabled, read-only and invalid fields on dark and paper, plus a compact
@@ -113,7 +113,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -192,6 +192,6 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

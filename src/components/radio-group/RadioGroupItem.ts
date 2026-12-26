@@ -35,7 +35,7 @@ export const radioGroupItemClasses = `
   dark:bg-input/30
   dark:hover:bg-input/50
   dark:aria-invalid:ring-destructive/40
-`;
+`
 
 /**
  * Centers the default dot or a consumer's custom selected indicator.
@@ -47,4 +47,4 @@ export const radioGroupIndicatorClasses = `
 
   [&_svg]:pointer-events-none
   [&_svg]:shrink-0
-`;
+`

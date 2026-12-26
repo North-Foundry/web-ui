@@ -10,4 +10,4 @@ export const breadcrumbListClasses = `
   text-sm
   text-muted-foreground
   wrap-break-word
-`;
+`

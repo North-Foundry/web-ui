@@ -1,18 +1,18 @@
 /**
  * Stories for the shadcn-vue checkbox on the North Foundry theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref, watch } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref, watch } from 'vue'
 
-import { Checkbox, Label } from '@north-foundry/web-ui';
+import { Checkbox, Label } from '@north-foundry/web-ui'
 
-type CheckboxValue = boolean | 'indeterminate';
+type CheckboxValue = boolean | 'indeterminate'
 
 interface CheckboxStoryArgs {
-  value: CheckboxValue;
-  disabled: boolean;
-  required: boolean;
-  invalid: boolean;
+  value: CheckboxValue,
+  disabled: boolean,
+  required: boolean,
+  invalid: boolean
 }
 
 /**
@@ -25,16 +25,16 @@ const meta = {
     value: false,
     disabled: false,
     required: false,
-    invalid: false,
+    invalid: false
   },
   argTypes: {
     value: {
       control: 'inline-radio',
-      options: [false, true, 'indeterminate'],
+      options: [false, true, 'indeterminate']
     },
     disabled: { control: 'boolean' },
     required: { control: 'boolean' },
-    invalid: { control: 'boolean' },
+    invalid: { control: 'boolean' }
   },
   /**
    * Frames the checkbox and its live tri-state model value.
@@ -45,11 +45,11 @@ const meta = {
      * Provides a real v-model and syncs changes made through the Storybook controls.
      */
     setup() {
-      const value = ref<CheckboxValue>(args.value);
+      const value = ref<CheckboxValue>(args.value)
       watch(() => args.value, (nextValue) => {
-        value.value = nextValue;
-      });
-      return { args, value };
+        value.value = nextValue
+      })
+      return { args, value }
     },
     template: `
       <div class="mx-auto grid min-h-56 w-full max-w-2xl place-items-center p-6 sm:p-8">
@@ -73,18 +73,18 @@ const meta = {
           <p class="text-sm text-muted-foreground">Current value: {{ value }}</p>
         </div>
       </div>
-    `,
-  }),
-} satisfies Meta<CheckboxStoryArgs>;
+    `
+  })
+} satisfies Meta<CheckboxStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** A checkbox with tri-state, disabled, required and invalid controls. */
 export const Playground: Story = {
-  parameters: { layout: 'fullscreen' },
-};
+  parameters: { layout: 'fullscreen' }
+}
 
 /** Unchecked, checked, indeterminate, disabled and invalid states on dark and paper. */
 export const Overview: Story = {
@@ -98,7 +98,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -153,6 +153,6 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

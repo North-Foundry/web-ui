@@ -1,80 +1,80 @@
 <script setup lang="ts">
-import { computed, type HTMLAttributes } from 'vue';
-import { cn } from '../../lib/utils';
+import { computed, type HTMLAttributes } from 'vue'
+import { cn } from '../../lib/utils'
 import {
   calendarEventBodyClasses,
   calendarEventClockVariants,
   calendarEventMetaClasses,
   calendarEventResizeVariants,
   calendarEventTitleVariants,
-  calendarEventVariants,
-} from './CalendarEvent';
-import { injectCalendar } from './composables/context';
-import { CALENDAR_DRAFT_ID, sameTiming, shiftEvent } from './core/edit';
-import { eventClockParts, eventDateLabel } from './core/format';
-import { calendarMessages, DEFAULT_CALENDAR_LOCALE } from './core/messages';
-import type { CalendarDate, CalendarEvent, CalendarEventSelection } from './core/model';
-import { CalendarSlotOutlet } from './composables/slots';
+  calendarEventVariants
+} from './CalendarEvent'
+import { injectCalendar } from './composables/context'
+import { CALENDAR_DRAFT_ID, sameTiming, shiftEvent } from './core/edit'
+import { eventClockParts, eventDateLabel } from './core/format'
+import { calendarMessages, DEFAULT_CALENDAR_LOCALE } from './core/messages'
+import type { CalendarDate, CalendarEvent, CalendarEventSelection } from './core/model'
+import { CalendarSlotOutlet } from './composables/slots'
 
 const props = defineProps<{
-  event: CalendarEvent;
-  variant: 'month' | 'bar' | 'timed' | 'agenda';
+  event: CalendarEvent,
+  variant: 'month' | 'bar' | 'timed' | 'agenda',
   /** Defaults to the enclosing calendar's locale. */
-  locale?: string;
-  day?: CalendarDate;
-  continuesBefore?: boolean;
-  continuesAfter?: boolean;
+  locale?: string,
+  day?: CalendarDate,
+  continuesBefore?: boolean,
+  continuesAfter?: boolean,
   /** Overrides the "All day" label of agenda rows. */
-  allDayLabel?: string;
-  spanEnd?: string;
+  allDayLabel?: string,
+  spanEnd?: string,
   /** Shows the end edge handle when the entry may be resized. */
-  resizable?: boolean;
+  resizable?: boolean,
   /** Puts the title and start time of a short timed entry on one line. */
-  compact?: boolean;
-  class?: HTMLAttributes['class'];
-}>();
-const emit = defineEmits<{ select: [selection: CalendarEventSelection] }>();
+  compact?: boolean,
+  class?: HTMLAttributes['class']
+}>()
+const emit = defineEmits<{ select: [selection: CalendarEventSelection] }>()
 
-const calendar = injectCalendar();
-const locale = computed(() => props.locale ?? calendar?.locale.value ?? DEFAULT_CALENDAR_LOCALE);
-const labels = computed(() => calendar?.labels.value ?? calendarMessages(locale.value));
-const isDraft = computed(() => props.event.id === CALENDAR_DRAFT_ID);
-const permissions = computed(() => calendar?.permissions(props.event));
-const editable = computed(() => Boolean(permissions.value?.move || permissions.value?.resize));
-const dragging = computed(() => calendar?.interaction.value?.eventId === props.event.id);
+const calendar = injectCalendar()
+const locale = computed(() => props.locale ?? calendar?.locale.value ?? DEFAULT_CALENDAR_LOCALE)
+const labels = computed(() => calendar?.labels.value ?? calendarMessages(locale.value))
+const isDraft = computed(() => props.event.id === CALENDAR_DRAFT_ID)
+const permissions = computed(() => calendar?.permissions(props.event))
+const editable = computed(() => Boolean(permissions.value?.move || permissions.value?.resize))
+const dragging = computed(() => calendar?.interaction.value?.eventId === props.event.id)
 const title = computed(
-  () => props.event.title || (isDraft.value ? labels.value.newEvent : labels.value.untitled),
-);
-const clock = computed(() => eventClockParts(props.event, locale.value, props.day));
+  () => props.event.title || (isDraft.value ? labels.value.newEvent : labels.value.untitled)
+)
+const clock = computed(() => eventClockParts(props.event, locale.value, props.day))
 const timeLabel = computed(() => {
-  const parts = clock.value;
+  const parts = clock.value
   if (!parts) {
-    return props.variant === 'agenda' ? (props.allDayLabel ?? labels.value.allDay) : '';
+    return props.variant === 'agenda' ? (props.allDayLabel ?? labels.value.allDay) : ''
   }
   if (props.variant === 'bar') {
-    return props.continuesBefore ? '' : parts.start;
+    return props.continuesBefore ? '' : parts.start
   }
   if (props.variant === 'month' || props.compact) {
-    return parts.start;
+    return parts.start
   }
-  const separator = props.variant === 'timed' ? '–' : ' – ';
-  return parts.start === parts.end ? parts.start : `${parts.start}${separator}${parts.end}`;
-});
+  const separator = props.variant === 'timed' ? '–' : ' – '
+  return parts.start === parts.end ? parts.start : `${parts.start}${separator}${parts.end}`
+})
 const meta = computed(() => {
-  const parts = [timeLabel.value, props.event.location].filter(Boolean).join(' · ');
-  return props.spanEnd ? `${parts} → ${props.spanEnd}` : parts;
-});
+  const parts = [timeLabel.value, props.event.location].filter(Boolean).join(' · ')
+  return props.spanEnd ? `${parts} → ${props.spanEnd}` : parts
+})
 const accessibleLabel = computed(
-  () => `${title.value} · ${eventDateLabel(props.event, locale.value)}`,
-);
+  () => `${title.value} · ${eventDateLabel(props.event, locale.value)}`
+)
 const tone = computed(() => ({
-  '--calendar-event-color': props.event.color ?? 'var(--color-signal)',
-}));
-const hostAttrs = computed(() => (isDraft.value ? undefined : calendar?.eventAttrs(props.event)));
+  '--calendar-event-color': props.event.color ?? 'var(--color-signal)'
+}))
+const hostAttrs = computed(() => (isDraft.value ? undefined : calendar?.eventAttrs(props.event)))
 const hostRest = computed(() => {
-  const { class: _class, ...rest } = hostAttrs.value ?? {};
-  return rest;
-});
+  const { class: _class, ...rest } = hostAttrs.value ?? {}
+  return rest
+})
 const classes = computed(() =>
   cn(
     calendarEventVariants({
@@ -84,12 +84,12 @@ const classes = computed(() =>
       continuesBefore: props.continuesBefore,
       continuesAfter: props.continuesAfter,
       draft: isDraft.value,
-      dragging: dragging.value,
+      dragging: dragging.value
     }),
     hostAttrs.value?.class as HTMLAttributes['class'],
-    props.class,
-  ),
-);
+    props.class
+  )
+)
 const scope = computed(() => ({
   event: props.event,
   variant: props.variant,
@@ -100,19 +100,19 @@ const scope = computed(() => ({
   continuesBefore: props.continuesBefore ?? false,
   continuesAfter: props.continuesAfter ?? false,
   isDraft: isDraft.value,
-  isDragging: dragging.value,
-}));
+  isDragging: dragging.value
+}))
 
 /**
  * Reports a click to the host and the enclosing calendar.
  */
 function onClick(event: MouseEvent): void {
   if (isDraft.value) {
-    return;
+    return
   }
-  const trigger = event.currentTarget as HTMLElement;
-  emit('select', { event: props.event, trigger });
-  calendar?.clickEvent(props.event, trigger, event);
+  const trigger = event.currentTarget as HTMLElement
+  emit('select', { event: props.event, trigger })
+  calendar?.clickEvent(props.event, trigger, event)
 }
 
 /**
@@ -120,7 +120,7 @@ function onClick(event: MouseEvent): void {
  */
 function onDoubleClick(event: MouseEvent): void {
   if (!isDraft.value) {
-    calendar?.doubleClickEvent(props.event, event.currentTarget as HTMLElement, event);
+    calendar?.doubleClickEvent(props.event, event.currentTarget as HTMLElement, event)
   }
 }
 
@@ -129,7 +129,7 @@ function onDoubleClick(event: MouseEvent): void {
  */
 function onContextMenu(event: MouseEvent): void {
   if (!isDraft.value) {
-    calendar?.contextMenuEvent(props.event, event.currentTarget as HTMLElement, event);
+    calendar?.contextMenuEvent(props.event, event.currentTarget as HTMLElement, event)
   }
 }
 
@@ -143,32 +143,33 @@ function onKeyDown(event: KeyboardEvent): void {
     ArrowUp: -1,
     ArrowLeft: -1,
     ArrowDown: 1,
-    ArrowRight: 1,
-  };
-  const direction = directions[event.key];
+    ArrowRight: 1
+  }
+  const direction = directions[event.key]
   if (!calendar || !direction || !event.altKey || event.ctrlKey || event.metaKey) {
-    return;
+    return
   }
-  const allowed = event.shiftKey ? permissions.value?.resize : permissions.value?.move;
+  const allowed = event.shiftKey ? permissions.value?.resize : permissions.value?.move
   if (!allowed) {
-    return;
+    return
   }
-  event.preventDefault();
-  const vertical = event.key === 'ArrowUp' || event.key === 'ArrowDown';
-  const snap = calendar.timeGrid.value.snapMinutes;
-  let amount: { days?: number; minutes?: number } = { days: direction };
+  event.preventDefault()
+  const vertical = event.key === 'ArrowUp' || event.key === 'ArrowDown'
+  const snap = calendar.timeGrid.value.snapMinutes
+  let amount: { days?: number, minutes?: number } = { days: direction }
   if (props.variant === 'timed' && vertical) {
-    amount = { minutes: direction * snap };
-  } else if (props.variant !== 'timed' && props.variant !== 'agenda' && vertical) {
-    amount = { days: direction * 7 };
+    amount = { minutes: direction * snap }
   }
-  const next = shiftEvent(props.event, amount, event.shiftKey ? 'end' : 'both');
-  const collapsed = next.end === next.start && props.event.end !== props.event.start;
+  else if (props.variant !== 'timed' && props.variant !== 'agenda' && vertical) {
+    amount = { days: direction * 7 }
+  }
+  const next = shiftEvent(props.event, amount, event.shiftKey ? 'end' : 'both')
+  const collapsed = next.end === next.start && props.event.end !== props.event.start
   if (collapsed || sameTiming(next, props.event)) {
-    return;
+    return
   }
-  calendar.change(props.event, next, 'keyboard');
-  calendar.focusEvent(props.event.id);
+  calendar.change(props.event, next, 'keyboard')
+  calendar.focusEvent(props.event.id)
 }
 </script>
 
@@ -193,14 +194,23 @@ function onKeyDown(event: KeyboardEvent): void {
     @contextmenu="onContextMenu"
     @keydown="onKeyDown"
   >
-    <CalendarSlotOutlet name="event" :scope="scope">
-      <span v-if="variant === 'agenda'" :class="calendarEventBodyClasses">
+    <CalendarSlotOutlet
+      name="event"
+      :scope="scope"
+    >
+      <span
+        v-if="variant === 'agenda'"
+        :class="calendarEventBodyClasses"
+      >
         <span :class="cn(calendarEventTitleVariants({ variant }))">{{ title }}</span>
         <span :class="calendarEventMetaClasses">{{ meta }}</span>
       </span>
       <template v-else>
         <span :class="cn(calendarEventTitleVariants({ variant, compact }))">{{ title }}</span>
-        <span v-if="timeLabel" :class="cn(calendarEventClockVariants({ variant, compact }))">{{
+        <span
+          v-if="timeLabel"
+          :class="cn(calendarEventClockVariants({ variant, compact }))"
+        >{{
           timeLabel
         }}</span>
       </template>
@@ -210,6 +220,6 @@ function onKeyDown(event: KeyboardEvent): void {
       :class="cn(calendarEventResizeVariants({ variant }))"
       data-calendar-resize
       aria-hidden="true"
-    ></span>
+    />
   </button>
 </template>

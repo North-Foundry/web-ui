@@ -1,4 +1,4 @@
-import { cva } from 'class-variance-authority';
+import { cva } from 'class-variance-authority'
 
 /**
  * Returns a tab's classes for its kind. In a tray it is flat, and lifted onto the background with a
@@ -85,11 +85,11 @@ export const tabsTriggerVariants = cva(
           data-[state=active]:border-b-card
           data-[state=active]:bg-card
           data-[state=active]:text-card-foreground
-        `,
-      },
+        `
+      }
     },
     defaultVariants: {
-      variant: 'box',
-    },
-  },
-);
+      variant: 'box'
+    }
+  }
+)

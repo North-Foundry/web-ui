@@ -11,4 +11,4 @@ export const tableCaptionClasses = `
   text-start
   text-control
   text-muted-foreground
-`;
+`

@@ -1,8 +1,8 @@
-import './preview.css';
+import './preview.css'
 
-import type { Decorator, Preview } from '@storybook/vue3-vite';
+import type { Decorator, Preview } from '@storybook/vue3-vite'
 
-import { accentFor, themeFor, themes } from '@north-foundry/web-ui/themes';
+import { accentFor, themeFor, themes } from '@north-foundry/web-ui/themes'
 
 /**
  * Backgrounds offered in the toolbar, one per colour scheme of the theme. Both paint the canvas
@@ -10,8 +10,8 @@ import { accentFor, themeFor, themes } from '@north-foundry/web-ui/themes';
  */
 const backgrounds = {
   dark: { name: 'Dark', value: 'var(--background)' },
-  light: { name: 'Paper', value: 'var(--background)' },
-};
+  light: { name: 'Paper', value: 'var(--background)' }
+}
 
 /**
  * Puts the scheme matching the toolbar background on `<html>`, so the whole canvas switches,
@@ -19,42 +19,45 @@ const backgrounds = {
  * the canvas falls back to the dark scheme, the theme's default.
  */
 const withScheme: Decorator = (story, context) => {
-  const background = context.globals.backgrounds?.value;
-  const root = document.documentElement;
-  root.classList.toggle('paper', background === 'light');
-  root.classList.toggle('dark', background !== 'light');
-  return story();
-};
+  const { backgrounds } = context.globals as { backgrounds?: { value?: string } }
+  const background = backgrounds?.value
+  const root = document.documentElement
+  root.classList.toggle('paper', background === 'light')
+  root.classList.toggle('dark', background !== 'light')
+  return story()
+}
 
 /**
  * Puts the theme picked in the toolbar on `<html>` as `data-theme`. North Foundry is the default
  * and needs no attribute; any other theme remaps the semantic tokens under its own selector.
  */
 const withTheme: Decorator = (story, context) => {
-  const theme = context.globals.theme;
-  const root = document.documentElement;
+  const { theme } = context.globals as { theme?: string }
+  const root = document.documentElement
   if (theme && theme !== 'north-foundry') {
-    root.dataset.theme = theme;
-  } else {
-    delete root.dataset.theme;
+    root.dataset.theme = theme
   }
-  return story();
-};
+  else {
+    delete root.dataset.theme
+  }
+  return story()
+}
 
 /**
  * Puts the accent picked in the toolbar on `<html>` as `data-accent`, for a theme that has any.
  * The menu itself is in `manager.ts`, since it changes with the theme.
  */
 const withAccent: Decorator = (story, context) => {
-  const accent = accentFor(themeFor(context.globals.theme), context.globals.accent)?.value;
-  const root = document.documentElement;
+  const accent = accentFor(themeFor(context.globals.theme), context.globals.accent)?.value
+  const root = document.documentElement
   if (accent) {
-    root.dataset.accent = accent;
-  } else {
-    delete root.dataset.accent;
+    root.dataset.accent = accent
   }
-  return story();
-};
+  else {
+    delete root.dataset.accent
+  }
+  return story()
+}
 
 /**
  * The group of each theme, where NF is North Foundry, and the year of what it follows, beside its name
@@ -80,8 +83,8 @@ const groups: Record<string, string> = {
   ident: 'TV 1984',
   kitt: '1982',
   'pocket-89': '1989',
-  minidisc: '1997',
-};
+  minidisc: '1997'
+}
 
 /** Global settings shared by every story: marks are small, so they read better centred. */
 const preview: Preview = {
@@ -93,25 +96,25 @@ const preview: Preview = {
         title: 'Theme',
         icon: 'paintbrush',
         items: themes.map(({ value, name }) => ({ value, title: name, right: groups[value] })),
-        dynamicTitle: true,
-      },
+        dynamicTitle: true
+      }
     },
     accent: {
-      description: 'Accent of the picked theme, for themes that have any',
-    },
+      description: 'Accent of the picked theme, for themes that have any'
+    }
   },
   parameters: {
     layout: 'centered',
     backgrounds: { options: backgrounds },
     controls: {
-      disableSaveFromUI: true,
-    },
+      disableSaveFromUI: true
+    }
   },
   initialGlobals: {
     theme: 'north-foundry',
     accent: '',
-    backgrounds: { value: 'dark' },
-  },
-};
+    backgrounds: { value: 'dark' }
+  }
+}
 
-export default preview;
+export default preview

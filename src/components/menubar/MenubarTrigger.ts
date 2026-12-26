@@ -23,4 +23,4 @@ export const menubarTriggerClasses = `
   data-[state=open]:text-accent-foreground
   data-disabled:pointer-events-none
   data-disabled:opacity-50
-`;
+`

@@ -1,33 +1,33 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { Copy, DoorOpen, Lock } from '@lucide/vue';
-import { Avatar, DropdownMenuItem } from '@north-foundry/web-ui';
-import { Badge } from '@north-foundry/web-ui/badge';
+import { ref } from 'vue'
+import { Copy, DoorOpen, Lock } from '@lucide/vue'
+import { Avatar, DropdownMenuItem } from '@north-foundry/web-ui'
+import { Badge } from '@north-foundry/web-ui/badge'
 import {
   CalendarRoot,
   dateKey,
   shiftEvent,
   type CalendarEntry,
   type CalendarEventChange,
-  type CalendarView,
-} from '@north-foundry/web-ui/calendar';
+  type CalendarView
+} from '@north-foundry/web-ui/calendar'
 
 /** The host's own payload, typed through every slot and event. */
 interface Booking {
-  owner: string;
-  room: string;
-  priority: 'normal' | 'high';
+  owner: string,
+  room: string,
+  priority: 'normal' | 'high'
 }
 
-const me = 'Ada Lovelace';
-const today = dateKey(new Date());
-const view = ref<CalendarView>('day');
+const me = 'Ada Lovelace'
+const today = dateKey(new Date())
+const view = ref<CalendarView>('day')
 
 /**
  * Returns a floating wall time on today's date.
  */
 function at(time: string): string {
-  return `${today}T${time}:00`;
+  return `${today}T${time}:00`
 }
 
 const events = ref<CalendarEntry<Booking>[]>([
@@ -37,7 +37,7 @@ const events = ref<CalendarEntry<Booking>[]>([
     kind: 'floating',
     start: at('10:00'),
     end: at('11:30'),
-    data: { owner: me, room: 'North room', priority: 'high' },
+    data: { owner: me, room: 'North room', priority: 'high' }
   },
   {
     id: 'kiln',
@@ -46,7 +46,7 @@ const events = ref<CalendarEntry<Booking>[]>([
     start: at('13:00'),
     end: at('16:00'),
     color: 'var(--destructive)',
-    data: { owner: 'Grace Hopper', room: 'Workshop', priority: 'normal' },
+    data: { owner: 'Grace Hopper', room: 'Workshop', priority: 'normal' }
   },
   {
     id: 'sketch',
@@ -55,34 +55,34 @@ const events = ref<CalendarEntry<Booking>[]>([
     start: at('17:00'),
     end: at('18:00'),
     color: 'var(--annotation)',
-    data: { owner: me, room: 'Library', priority: 'normal' },
-  },
-]);
+    data: { owner: me, room: 'Library', priority: 'normal' }
+  }
+])
 
 /**
  * Applies a moved or resized booking.
  */
 function change({ next }: CalendarEventChange<Booking>): void {
-  events.value = events.value.map((event) => (event.id === next.id ? next : event));
+  events.value = events.value.map((event) => (event.id === next.id ? next : event))
 }
 
 /**
  * Copies a booking's room to the clipboard.
  */
 function copyRoom(event: CalendarEntry<Booking>): void {
-  void navigator.clipboard?.writeText(event.data?.room ?? '');
+  void navigator.clipboard?.writeText(event.data?.room ?? '')
 }
 
 /**
  * Adds a copy of a booking one hour later.
  */
 function duplicate(event: CalendarEntry<Booking>, close: () => void): void {
-  const copy = shiftEvent(event, { minutes: 60 });
+  const copy = shiftEvent(event, { minutes: 60 })
   events.value = [
     ...events.value,
-    { ...copy, id: crypto.randomUUID(), title: `${event.title} (copy)` },
-  ];
-  close();
+    { ...copy, id: crypto.randomUUID(), title: `${event.title} (copy)` }
+  ]
+  close()
 }
 </script>
 
@@ -106,7 +106,10 @@ function duplicate(event: CalendarEntry<Booking>, close: () => void): void {
         />
         <span class="truncate font-medium">{{ event.title }}</span>
       </span>
-      <span v-if="variant === 'timed'" class="truncate opacity-85">
+      <span
+        v-if="variant === 'timed'"
+        class="truncate opacity-85"
+      >
         {{ timeLabel }} · {{ event.data?.room }}
       </span>
     </template>
@@ -122,7 +125,10 @@ function duplicate(event: CalendarEntry<Booking>, close: () => void): void {
 
     <template #event-details="{ event }">
       <div class="mt-4 flex items-center gap-3">
-        <Avatar :name="event.data?.owner ?? ''" size="md" />
+        <Avatar
+          :name="event.data?.owner ?? ''"
+          size="md"
+        />
         <div class="min-w-0">
           <p class="text-sm font-medium">{{ event.data?.owner }}</p>
           <p class="text-sm text-muted-foreground">{{ event.data?.room }}</p>
@@ -131,10 +137,14 @@ function duplicate(event: CalendarEntry<Booking>, close: () => void): void {
           v-if="event.data?.priority === 'high'"
           variant="destructive"
           class="ms-auto"
-          >High priority</Badge
         >
+          High priority
+        </Badge>
       </div>
-      <p v-if="event.data?.owner !== me" class="mt-4 text-sm text-muted-foreground">
+      <p
+        v-if="event.data?.owner !== me"
+        class="mt-4 text-sm text-muted-foreground"
+      >
         Only {{ event.data?.owner }} can move this booking.
       </p>
     </template>

@@ -1,7 +1,7 @@
-import { createContext } from 'reka-ui';
-import type { Ref } from 'vue';
+import { createContext } from 'reka-ui'
+import type { Ref } from 'vue'
 
-import type { MotionEffect } from '../motion/Motion';
+import type { MotionEffect } from '../motion/Motion'
 
 /**
  * How one view gives way to another.
@@ -13,52 +13,52 @@ import type { MotionEffect } from '../motion/Motion';
  * - `tube`: the current view shuts to a bright line, as the picture of an old television, and the
  *   next one opens from it.
  */
-export type ViewStackAnimation = 'slide' | 'depth' | 'cube' | 'dither' | 'tube';
+export type ViewStackAnimation = 'slide' | 'depth' | 'cube' | 'dither' | 'tube'
 
 /** Whether the next view is after the current one or before it. */
-export type ViewDirection = 'forward' | 'back';
+export type ViewDirection = 'forward' | 'back'
 
 /**
  * The effects of the view that enters and of the one that leaves.
  */
 export const viewStackEffects: Record<
   ViewStackAnimation,
-  Record<ViewDirection, { enter: MotionEffect; leave: MotionEffect }>
+  Record<ViewDirection, { enter: MotionEffect, leave: MotionEffect }>
 > = {
   slide: {
     forward: { enter: 'slide-end', leave: 'slide-start' },
-    back: { enter: 'slide-start', leave: 'slide-end' },
+    back: { enter: 'slide-start', leave: 'slide-end' }
   },
   depth: {
     forward: { enter: 'far', leave: 'near' },
-    back: { enter: 'near', leave: 'far' },
+    back: { enter: 'near', leave: 'far' }
   },
   cube: {
     forward: { enter: 'turn-end', leave: 'turn-start' },
-    back: { enter: 'turn-start', leave: 'turn-end' },
+    back: { enter: 'turn-start', leave: 'turn-end' }
   },
   dither: {
     forward: { enter: 'dither-end', leave: 'dither-start' },
-    back: { enter: 'dither-start', leave: 'dither-end' },
+    back: { enter: 'dither-start', leave: 'dither-end' }
   },
   tube: {
     forward: { enter: 'tube-far', leave: 'tube-near' },
-    back: { enter: 'tube-near', leave: 'tube-far' },
-  },
-};
+    back: { enter: 'tube-near', leave: 'tube-far' }
+  }
+}
 
 /** What the stack shares with its views. */
 interface ViewStackContext {
   /** The value of the view on screen. */
-  view: Readonly<Ref<string>>;
-  effects: Readonly<Ref<{ enter: MotionEffect; leave: MotionEffect }>>;
+  view: Readonly<Ref<string>>,
+  effects: Readonly<Ref<{ enter: MotionEffect, leave: MotionEffect }>>,
   /** Adds a view after the others; returns how to take it away. */
-  register: (value: string, element: () => HTMLElement | null) => () => void;
+  register: (value: string, element: () => HTMLElement | null) => () => void,
   /** Notes a view that starts or stops moving. */
-  setMoving: (element: Element, moving: boolean) => void;
+  setMoving: (element: Element, moving: boolean) => void
 }
 
-export const [injectViewStack, provideViewStack] = createContext<ViewStackContext>('ViewStack');
+export const [injectViewStack, provideViewStack] = createContext<ViewStackContext>('ViewStack')
 
 /**
  * Classes of the stack. Its views share one cell, as tall as the taller while they change. It clips
@@ -76,4 +76,4 @@ export const viewStackClasses = `
   [--motion-gap:--spacing(6)]
 
   data-moving:overflow-clip
-`;
+`

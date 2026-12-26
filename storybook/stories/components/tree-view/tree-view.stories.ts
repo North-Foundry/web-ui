@@ -1,20 +1,20 @@
 /**
  * Stories for the tree view, built on Reka UI's tree after the file tree of shadcn-vue's sidebar.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { Plus } from '@lucide/vue';
-import { ref } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { Plus } from '@lucide/vue'
+import { ref } from 'vue'
 
-import { Badge, Button, Checkbox, TreeView } from '@north-foundry/web-ui';
+import { Badge, Button, Checkbox, TreeView } from '@north-foundry/web-ui'
 
 /**
  * One node of the sample project tree.
  */
 interface FileNode {
-  id: string;
-  name: string;
-  status?: 'M' | 'U';
-  children?: FileNode[];
+  id: string,
+  name: string,
+  status?: 'M' | 'U',
+  children?: FileNode[]
 }
 
 /**
@@ -32,18 +32,18 @@ const files: FileNode[] = [
           {
             id: 'app/api/hello',
             name: 'hello',
-            children: [{ id: 'app/api/hello/route.ts', name: 'route.ts', status: 'U' }],
-          },
-        ],
+            children: [{ id: 'app/api/hello/route.ts', name: 'route.ts', status: 'U' }]
+          }
+        ]
       },
       { id: 'app/page.tsx', name: 'page.tsx' },
       { id: 'app/layout.tsx', name: 'layout.tsx', status: 'M' },
       {
         id: 'app/blog',
         name: 'blog',
-        children: [{ id: 'app/blog/page.tsx', name: 'page.tsx' }],
-      },
-    ],
+        children: [{ id: 'app/blog/page.tsx', name: 'page.tsx' }]
+      }
+    ]
   },
   {
     id: 'components',
@@ -54,33 +54,33 @@ const files: FileNode[] = [
         name: 'ui',
         children: [
           { id: 'components/ui/button.tsx', name: 'button.tsx' },
-          { id: 'components/ui/card.tsx', name: 'card.tsx' },
-        ],
+          { id: 'components/ui/card.tsx', name: 'card.tsx' }
+        ]
       },
       { id: 'components/header.tsx', name: 'header.tsx' },
-      { id: 'components/footer.tsx', name: 'footer.tsx' },
-    ],
+      { id: 'components/footer.tsx', name: 'footer.tsx' }
+    ]
   },
   { id: 'lib', name: 'lib', children: [{ id: 'lib/util.ts', name: 'util.ts' }] },
   { id: 'package.json', name: 'package.json' },
-  { id: 'README.md', name: 'README.md', status: 'M' },
-];
+  { id: 'README.md', name: 'README.md', status: 'M' }
+]
 
 /**
  * Every node's key, its path.
  */
-const getKey = (node: FileNode): string => node.id;
+const getKey = (node: FileNode): string => node.id
 
 /**
  * Branches open at first, so the nesting shows without a click.
  */
-const opened = ['app', 'app/api', 'app/api/hello', 'components', 'components/ui'];
+const opened = ['app', 'app/api', 'app/api/hello', 'components', 'components/ui']
 
 interface TreeViewStoryArgs {
-  multiple: boolean;
-  propagateSelect: boolean;
-  lines: boolean;
-  disabled: boolean;
+  multiple: boolean,
+  propagateSelect: boolean,
+  lines: boolean,
+  disabled: boolean
 }
 
 /**
@@ -93,13 +93,13 @@ const meta = {
     multiple: false,
     propagateSelect: false,
     lines: true,
-    disabled: false,
+    disabled: false
   },
   argTypes: {
     multiple: { control: 'boolean' },
     propagateSelect: { control: 'boolean' },
     lines: { control: 'boolean' },
-    disabled: { control: 'boolean' },
+    disabled: { control: 'boolean' }
   },
   /**
    * Frames the tree in a panel and prints the current selection under it.
@@ -110,16 +110,16 @@ const meta = {
      * Provides real v-models for the selection and the open branches.
      */
     setup() {
-      const selected = ref<FileNode | FileNode[]>();
-      const expanded = ref([...opened]);
+      const selected = ref<FileNode | FileNode[]>()
+      const expanded = ref([...opened])
       /**
        * The selected names, for the line under the tree.
        */
       const summary = (): string => {
-        const nodes = [selected.value ?? []].flat();
-        return nodes.length ? nodes.map((node) => node.name).join(', ') : 'nothing';
-      };
-      return { args, files, getKey, selected, expanded, summary };
+        const nodes = [selected.value ?? []].flat()
+        return nodes.length ? nodes.map((node) => node.name).join(', ') : 'nothing'
+      }
+      return { args, files, getKey, selected, expanded, summary }
     },
     template: `
       <div class="mx-auto grid min-h-96 w-full max-w-sm content-center gap-3 p-6 sm:p-8">
@@ -138,18 +138,18 @@ const meta = {
         />
         <p class="text-sm text-muted-foreground">Selected: {{ summary() }}</p>
       </div>
-    `,
-  }),
-} satisfies Meta<TreeViewStoryArgs>;
+    `
+  })
+} satisfies Meta<TreeViewStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** The sample project with selection and disabled controls. */
 export const Playground: Story = {
-  parameters: { layout: 'fullscreen' },
-};
+  parameters: { layout: 'fullscreen' }
+}
 
 /** The same tree on dark and paper, with a selected file. */
 export const Overview: Story = {
@@ -163,8 +163,8 @@ export const Overview: Story = {
      * Exposes the scheme names and the sample data to the comparison template.
      */
     setup() {
-      const layout = files[0]?.children?.[2];
-      return { schemes: ['dark', 'paper'], files, getKey, opened, layout };
+      const layout = files[0]?.children?.[2]
+      return { schemes: ['dark', 'paper'], files, getKey, opened, layout }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -185,9 +185,9 @@ export const Overview: Story = {
           />
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** The same tree with its connector lines, as by default, and without them. */
 export const Lines: Story = {
@@ -201,7 +201,7 @@ export const Lines: Story = {
      * Exposes the sample data to the template.
      */
     setup() {
-      return { files, getKey, opened };
+      return { files, getKey, opened }
     },
     template: `
       <div class="flex flex-wrap gap-6">
@@ -217,9 +217,9 @@ export const Lines: Story = {
           />
         </div>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** Rows drawn through the item slot: the default icon and label, plus a change badge. */
 export const CustomRows: Story = {
@@ -233,7 +233,7 @@ export const CustomRows: Story = {
      * Exposes the sample data to the template.
      */
     setup() {
-      return { files, getKey, opened };
+      return { files, getKey, opened }
     },
     template: `
       <TreeView
@@ -248,9 +248,9 @@ export const CustomRows: Story = {
           <Badge v-if="item.status" variant="secondary" class="ml-auto">{{ item.status }}</Badge>
         </template>
       </TreeView>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** A checkbox on every row, to pick several. The row is the control: its checkbox only shows the state. */
 export const Checkboxes: Story = {
@@ -264,7 +264,7 @@ export const Checkboxes: Story = {
      * Holds the picked files.
      */
     setup() {
-      return { files, getKey, opened, picked: ref([files[0]!.children![0]!]) };
+      return { files, getKey, opened, picked: ref([files[0].children![0]]) }
     },
     template: `
       <TreeView
@@ -281,19 +281,19 @@ export const Checkboxes: Story = {
           <span class="truncate">{{ item.name }}</span>
         </template>
       </TreeView>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * One access scope: a name and the filter that decides its mail.
  */
 interface ScopeNode {
-  id: string;
-  name: string;
-  filter: string;
-  people?: number;
-  children?: ScopeNode[];
+  id: string,
+  name: string,
+  filter: string,
+  people?: number,
+  children?: ScopeNode[]
 }
 
 const scopes: ScopeNode[] = [
@@ -307,13 +307,13 @@ const scopes: ScopeNode[] = [
         name: 'Billing',
         filter: 'subject contains "invoice"',
         people: 2,
-        children: [{ id: 'refunds', name: 'Refunds', filter: 'subject contains "refund"' }],
+        children: [{ id: 'refunds', name: 'Refunds', filter: 'subject contains "refund"' }]
       },
-      { id: 'support', name: 'Support', filter: 'subject contains "help"', people: 1 },
-    ],
+      { id: 'support', name: 'Support', filter: 'subject contains "help"', people: 1 }
+    ]
   },
-  { id: 'staging', name: 'Staging', filter: 'from.domain == "staging.test"' },
-];
+  { id: 'staging', name: 'Staging', filter: 'from.domain == "staging.test"' }
+]
 
 /** Large rows, with a description and a control that adds a child, as an editor's side panel. */
 export const Large: Story = {
@@ -327,7 +327,7 @@ export const Large: Story = {
      * Holds the selection and the last scope asked to have a child.
      */
     setup() {
-      return { scopes, selected: ref<ScopeNode>(scopes[0]!.children![0]!), added: ref('') };
+      return { scopes, selected: ref<ScopeNode>(scopes[0].children![0]), added: ref('') }
     },
     template: `
       <div class="flex w-96 flex-col gap-2">
@@ -351,6 +351,6 @@ export const Large: Story = {
         </TreeView>
         <p class="text-sm text-muted-foreground">{{ added ? 'New scope inside ' + added : 'Nothing added yet' }}</p>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

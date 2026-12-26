@@ -13,4 +13,4 @@ export const fieldGroupClasses = `
 
   data-[slot=checkbox-group]:gap-3
   *:data-[slot=field-group]:gap-4
-`;
+`

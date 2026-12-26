@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-import { NorthArrow } from '@north-foundry/web-ui';
+import { NorthArrow } from '@north-foundry/web-ui'
 
 interface Swatch {
-  name: string;
-  hex: string;
-  value: string;
+  name: string,
+  hex: string,
+  value: string
 }
 
 /**
@@ -26,9 +26,9 @@ const meta = {
         { name: 'Ink', hex: '#EEF1F5', value: 'var(--foreground)' },
         { name: 'Rule', hex: '#3A4A5C', value: 'var(--rule)' },
         { name: 'Signal', hex: '#9FD3FF', value: 'var(--signal)' },
-        { name: 'Error', hex: '#E8877D', value: 'var(--nf-red-400)' },
-      ];
-      return { swatches };
+        { name: 'Error', hex: '#E8877D', value: 'var(--nf-red-400)' }
+      ]
+      return { swatches }
     },
     template: `
       <div class="grid min-h-screen place-items-center p-10" style="background: var(--nf-graphite-950)">
@@ -97,13 +97,13 @@ const meta = {
           </footer>
         </section>
       </div>
-    `,
-  }),
-} satisfies Meta;
+    `
+  })
+} satisfies Meta
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** The palette on one card: ground, mark, type scale and the five values the system leans on. */
-export const Palette: Story = {};
+export const Palette: Story = {}

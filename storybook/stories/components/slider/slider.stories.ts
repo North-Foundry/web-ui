@@ -1,19 +1,19 @@
 /**
  * Stories for the shadcn-vue slider on the North Foundry theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref, watch } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref, watch } from 'vue'
 
-import { Label, Slider } from '@north-foundry/web-ui';
+import { Label, Slider } from '@north-foundry/web-ui'
 
 interface SliderStoryArgs {
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  disabled: boolean;
-  orientation: 'horizontal' | 'vertical';
-  indicator: 'pointer' | 'box';
+  value: number,
+  min: number,
+  max: number,
+  step: number,
+  disabled: boolean,
+  orientation: 'horizontal' | 'vertical',
+  indicator: 'pointer' | 'box'
 }
 
 /**
@@ -29,7 +29,7 @@ const meta = {
     step: 1,
     disabled: false,
     orientation: 'horizontal',
-    indicator: 'pointer',
+    indicator: 'pointer'
   },
   argTypes: {
     value: { control: { type: 'number' } },
@@ -38,7 +38,7 @@ const meta = {
     step: { control: { type: 'number', min: 1 } },
     disabled: { control: 'boolean' },
     orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
-    indicator: { control: 'inline-radio', options: ['pointer', 'box'] },
+    indicator: { control: 'inline-radio', options: ['pointer', 'box'] }
   },
   /**
    * Frames the slider with a label and its live value.
@@ -49,11 +49,11 @@ const meta = {
      * Provides a real v-model and syncs changes made through the Storybook controls.
      */
     setup() {
-      const value = ref([args.value]);
+      const value = ref([args.value])
       watch(() => args.value, (nextValue) => {
-        value.value = [nextValue];
-      });
-      return { args, value };
+        value.value = [nextValue]
+      })
+      return { args, value }
     },
     template: `
       <div class="mx-auto grid min-h-72 w-full max-w-md place-items-center p-6 sm:p-8">
@@ -72,18 +72,18 @@ const meta = {
           <p class="text-sm text-muted-foreground">Current value: {{ value[0] }}</p>
         </div>
       </div>
-    `,
-  }),
-} satisfies Meta<SliderStoryArgs>;
+    `
+  })
+} satisfies Meta<SliderStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** A single-value slider with bounds, step, orientation, indicator and disabled controls. */
 export const Playground: Story = {
-  parameters: { layout: 'fullscreen' },
-};
+  parameters: { layout: 'fullscreen' }
+}
 
 /** Single value, range, steps, disabled and vertical sliders on dark and paper. */
 export const Overview: Story = {
@@ -97,7 +97,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -138,9 +138,9 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * XP.css's cowbell: a short vertical slider with three settings and the box indicator, which the
@@ -153,7 +153,7 @@ export const Cowbell: Story = {
     max: 3,
     step: 1,
     orientation: 'vertical',
-    indicator: 'box',
+    indicator: 'box'
   },
   /**
    * Labels the slider as XP.css's example does.
@@ -164,11 +164,11 @@ export const Cowbell: Story = {
      * Provides a real v-model and syncs changes made through the Storybook controls.
      */
     setup() {
-      const value = ref([args.value]);
+      const value = ref([args.value])
       watch(() => args.value, (nextValue) => {
-        value.value = [nextValue];
-      });
-      return { args, value };
+        value.value = [nextValue]
+      })
+      return { args, value }
     },
     template: `
       <div class="grid h-40 justify-items-start gap-3">
@@ -183,6 +183,6 @@ export const Cowbell: Story = {
           :indicator="args.indicator"
         />
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

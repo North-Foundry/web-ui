@@ -2,12 +2,12 @@
 /**
  * Vue owns the elements and props; the mount owns drawing and browser lifecycle.
  */
-import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 
-import { DITHER_GRADIENT_LEVELS, gradientFilter } from './gradient';
-import { DITHER_UNDERLAY_DEFAULTS, underlayLayout } from './layout';
-import { mountDitherUnderlay, type DitherUnderlayHandle } from './mount';
-import type { DitherUnderlayOptions, DitherUnderlayProps } from './types';
+import { DITHER_GRADIENT_LEVELS, gradientFilter } from './gradient'
+import { DITHER_UNDERLAY_DEFAULTS, underlayLayout } from './layout'
+import { mountDitherUnderlay, type DitherUnderlayHandle } from './mount'
+import type { DitherUnderlayOptions, DitherUnderlayProps } from './types'
 
 /**
  * Leave position unset here so the deprecated corner prop can still supply it.
@@ -16,11 +16,11 @@ const props = withDefaults(defineProps<DitherUnderlayProps & { reactionThickness
   ...DITHER_UNDERLAY_DEFAULTS,
   position: undefined,
   gradient: undefined,
-  gradientLevels: DITHER_GRADIENT_LEVELS,
-});
-const canvas = ref<HTMLCanvasElement>();
-const host = ref<HTMLDivElement>();
-let underlay: DitherUnderlayHandle | undefined;
+  gradientLevels: DITHER_GRADIENT_LEVELS
+})
+const canvas = ref<HTMLCanvasElement>()
+const host = ref<HTMLDivElement>()
+let underlay: DitherUnderlayHandle | undefined
 
 /**
  * Resolve reactive props into renderer options, preserving the legacy corner fallback.
@@ -39,56 +39,73 @@ const options = computed(() => ({
   intensity: props.intensity,
   duration: props.duration,
   timescale: props.timescale,
-  paused: props.paused,
-} satisfies Required<DitherUnderlayOptions>));
+  paused: props.paused
+} satisfies Required<DitherUnderlayOptions>))
 /**
  * Keep the canvas placement aligned with the current renderer options.
  */
-const placement = computed(() => underlayLayout(options.value).style);
+const placement = computed(() => underlayLayout(options.value).style)
 /**
  * A gradient on its own needs no ink texture; any explicit placement brings the texture back.
  */
-const ink = computed(() => !props.gradient || props.position !== undefined || props.corner !== undefined);
-const filterId = `nf-dither-gradient-${useId()}`;
+const ink = computed(() => !props.gradient || props.position !== undefined || props.corner !== undefined)
+const filterId = `nf-dither-gradient-${useId()}`
 /**
  * Dither filter parameters for the gradient ground, sharing the texture's grain size.
  */
-const filter = computed(() => (props.gradient ? gradientFilter(props.gradientLevels, props.pixelSize) : undefined));
+const filter = computed(() => (props.gradient ? gradientFilter(props.gradientLevels, props.pixelSize) : undefined))
 
 /**
  * Mount the canvas renderer when the texture is shown and release it when it is hidden.
  */
 function syncRenderer() {
   if (host.value && canvas.value) {
-    underlay ??= mountDitherUnderlay(host.value, canvas.value, options.value);
-  } else {
-    underlay?.destroy();
-    underlay = undefined;
+    underlay ??= mountDitherUnderlay(host.value, canvas.value, options.value)
+  }
+  else {
+    underlay?.destroy()
+    underlay = undefined
   }
 }
 
-onMounted(syncRenderer);
-watch(ink, syncRenderer, { flush: 'post' });
+onMounted(syncRenderer)
+watch(ink, syncRenderer, { flush: 'post' })
 /**
  * Forward reactive option changes to the mounted renderer.
  */
-watch(options, (next) => underlay?.update(next));
+watch(options, (next) => underlay?.update(next))
 /**
  * Release the renderer when Vue removes this component.
  */
-onBeforeUnmount(() => underlay?.destroy());
+onBeforeUnmount(() => underlay?.destroy())
 </script>
 
 <template>
-  <div ref="host" class="nf-dither-underlay nf-dither-overlay nf-dither-corner" aria-hidden="true">
+  <div
+    ref="host"
+    class="nf-dither-underlay nf-dither-overlay nf-dither-corner"
+    aria-hidden="true"
+  >
     <div
       v-if="filter"
       class="nf-dither-underlay__gradient"
       :class="`nf-dither-underlay__gradient--${gradient}`"
       :style="{ filter: `url(#${filterId})` }"
     >
-      <svg class="nf-dither-underlay__defs" width="0" height="0" focusable="false">
-        <filter :id="filterId" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <svg
+        class="nf-dither-underlay__defs"
+        width="0"
+        height="0"
+        focusable="false"
+      >
+        <filter
+          :id="filterId"
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          color-interpolation-filters="sRGB"
+        >
           <feImage
             :href="filter.image"
             x="0"
@@ -98,7 +115,10 @@ onBeforeUnmount(() => underlay?.destroy());
             preserveAspectRatio="none"
             result="threshold"
           />
-          <feTile in="threshold" result="pattern" />
+          <feTile
+            in="threshold"
+            result="pattern"
+          />
           <feComposite
             in="SourceGraphic"
             in2="pattern"
@@ -109,14 +129,27 @@ onBeforeUnmount(() => underlay?.destroy());
             k4="0"
           />
           <feComponentTransfer>
-            <feFuncR type="discrete" :tableValues="filter.table" />
-            <feFuncG type="discrete" :tableValues="filter.table" />
-            <feFuncB type="discrete" :tableValues="filter.table" />
+            <feFuncR
+              type="discrete"
+              :tableValues="filter.table"
+            />
+            <feFuncG
+              type="discrete"
+              :tableValues="filter.table"
+            />
+            <feFuncB
+              type="discrete"
+              :tableValues="filter.table"
+            />
           </feComponentTransfer>
         </filter>
       </svg>
     </div>
-    <canvas v-if="ink" ref="canvas" :style="placement" />
+    <canvas
+      v-if="ink"
+      ref="canvas"
+      :style="placement"
+    />
   </div>
 </template>
 

@@ -2,21 +2,21 @@
 /**
  * One tab, which shows the panel with the same value.
  */
-import { reactiveOmit } from '@vueuse/core';
-import type { TabsTriggerProps } from 'reka-ui';
-import { TabsTrigger, useForwardProps } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { reactiveOmit } from '@vueuse/core'
+import type { TabsTriggerProps } from 'reka-ui'
+import { TabsTrigger, useForwardProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { injectTabsSettings } from './Tabs';
-import { tabsTriggerVariants } from './TabsTrigger';
+import { cn } from '../../lib/utils'
+import { injectTabsSettings } from './Tabs'
+import { tabsTriggerVariants } from './TabsTrigger'
 
-const props = defineProps<TabsTriggerProps & { class?: HTMLAttributes['class'] }>();
+const props = defineProps<TabsTriggerProps & { class?: HTMLAttributes['class'] }>()
 
-const delegatedProps = reactiveOmit(props, 'class');
-const forwardedProps = useForwardProps(delegatedProps);
+const delegatedProps = reactiveOmit(props, 'class')
+const forwardedProps = useForwardProps(delegatedProps)
 
-const { variant } = injectTabsSettings();
+const { variant } = injectTabsSettings()
 </script>
 
 <template>

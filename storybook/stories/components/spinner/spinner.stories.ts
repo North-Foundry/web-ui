@@ -2,13 +2,13 @@
  * Stories for the spinner, the busy indicator the Windows Vista theme draws as Windows 7's busy
  * ring.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-import { Button, Spinner, type SpinnerVariants } from '@north-foundry/web-ui';
+import { Button, Spinner, type SpinnerVariants } from '@north-foundry/web-ui'
 
 interface SpinnerStoryArgs {
-  size: NonNullable<SpinnerVariants['size']>;
-  label: string;
+  size: NonNullable<SpinnerVariants['size']>,
+  label: string
 }
 
 /**
@@ -19,11 +19,11 @@ const meta = {
   title: 'Components/Spinner',
   args: {
     size: 'md',
-    label: 'Loading',
+    label: 'Loading'
   },
   argTypes: {
     size: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg'] },
-    label: { control: 'text' },
+    label: { control: 'text' }
   },
   /**
    * Shows the spinner beside a line of text, as it sits in a page.
@@ -34,23 +34,23 @@ const meta = {
      * Exposes the controls to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div class="flex items-center gap-2 text-control">
         <Spinner :size="args.size" :label="args.label" />
         <span aria-hidden="true">{{ args.label }}…</span>
       </div>
-    `,
-  }),
-} satisfies Meta<SpinnerStoryArgs>;
+    `
+  })
+} satisfies Meta<SpinnerStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One spinner with its size and label as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** Every size, inside buttons and enlarged, on dark and paper. */
 export const Overview: Story = {
@@ -64,7 +64,7 @@ export const Overview: Story = {
      * Exposes the scheme names and the size steps to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], sizes: ['xs', 'sm', 'md', 'lg'] };
+      return { schemes: ['dark', 'paper'], sizes: ['xs', 'sm', 'md', 'lg'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -97,6 +97,6 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

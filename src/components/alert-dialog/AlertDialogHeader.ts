@@ -8,4 +8,4 @@ export const alertDialogHeaderClasses = `
 
   text-center
   sm:text-left
-`;
+`

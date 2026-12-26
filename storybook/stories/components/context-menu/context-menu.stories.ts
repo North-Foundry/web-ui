@@ -4,9 +4,9 @@
  * The panels are teleported to `body`, so these stories also check that they keep the scheme of
  * the band their area sits in.
  */
-import { Copy, Pencil, Scissors } from '@lucide/vue';
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref } from 'vue';
+import { Copy, Pencil, Scissors } from '@lucide/vue'
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref } from 'vue'
 
 import {
   ContextMenu,
@@ -25,8 +25,8 @@ import {
   ContextMenuTrigger,
   Icon,
   Kbd,
-  KbdGroup,
-} from '@north-foundry/web-ui';
+  KbdGroup
+} from '@north-foundry/web-ui'
 
 const components = {
   ContextMenu,
@@ -45,8 +45,8 @@ const components = {
   ContextMenuTrigger,
   Icon,
   Kbd,
-  KbdGroup,
-};
+  KbdGroup
+}
 
 /**
  * A file area whose menu has every kind of row: icons, shortcuts, a submenu, options that turn on
@@ -105,7 +105,7 @@ const area = `
       <ContextMenuItem inset variant="destructive">Delete</ContextMenuItem>
     </ContextMenuContent>
   </ContextMenu>
-`;
+`
 
 /**
  * Returns the state the area's template reads: its option, the chosen order and its icons.
@@ -116,8 +116,8 @@ function areaState() {
     order: ref('name'),
     Copy,
     Pencil,
-    Scissors,
-  };
+    Scissors
+  }
 }
 
 /**
@@ -131,16 +131,16 @@ const meta = {
   render: () => ({
     components,
     setup: areaState,
-    template: `<div class="min-h-112 w-96 max-w-full p-6">${area}</div>`,
-  }),
-} satisfies Meta;
+    template: `<div class="min-h-112 w-96 max-w-full p-6">${area}</div>`
+  })
+} satisfies Meta
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One area, with every kind of row in its menu. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** The same area on the dark scheme and on paper, side by side. */
 export const Overview: Story = {
@@ -154,7 +154,7 @@ export const Overview: Story = {
      * Exposes the area's state and the schemes to the template.
      */
     setup() {
-      return { ...areaState(), schemes: ['dark', 'paper'] };
+      return { ...areaState(), schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">
@@ -168,6 +168,6 @@ export const Overview: Story = {
           ${area}
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

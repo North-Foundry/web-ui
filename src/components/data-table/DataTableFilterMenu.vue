@@ -3,28 +3,28 @@
  * One button that opens a list of the table's filters, with how many are in use. Each line says
  * what its filter lets through and opens its control, one at a time.
  */
-import { ChevronDown, Funnel } from '@lucide/vue';
-import { computed, ref, useId } from 'vue';
+import { ChevronDown, Funnel } from '@lucide/vue'
+import { computed, ref, useId } from 'vue'
 
-import { Button } from '../button';
-import { useDataTableFilters } from './composables/useDataTableFilters';
+import { Button } from '../button'
+import { useDataTableFilters } from './composables/useDataTableFilters'
 import {
   dataTableFilterActiveClasses,
   dataTableFilterChevronClasses,
   dataTableFilterOpenClasses,
   dataTableFilterRowClasses,
   dataTableFilterRowsClasses,
-  dataTableSortedByClasses,
-} from './DataTable';
-import DataTableFilter from './DataTableFilter.vue';
-import DataTableFilterPanel from './DataTableFilterPanel.vue';
+  dataTableSortedByClasses
+} from './DataTable'
+import DataTableFilter from './DataTableFilter.vue'
+import DataTableFilterPanel from './DataTableFilterPanel.vue'
 
 const props = defineProps<{
   /**
    * Draws it plain, next to the sort of a compact table.
    */
-  inToolbar?: boolean;
-}>();
+  inToolbar?: boolean
+}>()
 
 const {
   headings,
@@ -35,17 +35,17 @@ const {
   setFilter,
   clearFilters,
   keepOptions,
-  describe,
-} = useDataTableFilters();
+  describe
+} = useDataTableFilters()
 
-const panelId = useId();
+const panelId = useId()
 
 /**
  * The column whose control is open.
  */
-const current = ref<string>();
+const current = ref<string>()
 
-const used = computed(() => Object.keys(values.value).length);
+const used = computed(() => Object.keys(values.value).length)
 </script>
 
 <template>
@@ -70,12 +70,18 @@ const used = computed(() => Object.keys(values.value).length);
           :class="used > 0 ? dataTableFilterActiveClasses : undefined"
         />
         {{ translate('dataTable.filter', {}) }}
-        <span v-if="used > 0" :class="dataTableSortedByClasses">{{ used }}</span>
+        <span
+          v-if="used > 0"
+          :class="dataTableSortedByClasses"
+        >{{ used }}</span>
       </Button>
     </template>
     <template #default="{ close }">
       <div :class="dataTableFilterRowsClasses">
-        <div v-for="{ column, header } in headings" :key="column.id">
+        <div
+          v-for="{ column, header } in headings"
+          :key="column.id"
+        >
           <button
             type="button"
             data-slot="data-table-filter-row"

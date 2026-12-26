@@ -4,34 +4,34 @@
  * The glyphs come from Lucide's own `icons` map, so updating the package adds its new icons to
  * the controls and the catalogue without editing this file.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ArrowRight, icons } from '@lucide/vue';
-import { computed, ref } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ArrowRight, icons } from '@lucide/vue'
+import { computed, ref } from 'vue'
 
-import { ICON_STROKE_WIDTH, Icon, type IconVariants, Input } from '@north-foundry/web-ui';
+import { ICON_STROKE_WIDTH, Icon, type IconVariants, Input } from '@north-foundry/web-ui'
 
-type Size = NonNullable<IconVariants['size']>;
+type Size = NonNullable<IconVariants['size']>
 
 interface IconStoryArgs {
-  icon: keyof typeof icons;
-  size: Size;
-  strokeWidth: number;
-  label: string;
+  icon: keyof typeof icons,
+  size: Size,
+  strokeWidth: number,
+  label: string
 }
 
-const sizes: Size[] = ['xs', 'sm', 'md', 'lg'];
+const sizes: Size[] = ['xs', 'sm', 'md', 'lg']
 
 /**
  * Every Lucide icon name, in the PascalCase form it is imported by.
  */
-const names = Object.keys(icons).sort() as (keyof typeof icons)[];
+const names = Object.keys(icons).sort() as (keyof typeof icons)[]
 
 /**
  * Reduces a name or a query to lowercase letters and digits, so `arrow right`, `arrow-right`
  * and `ArrowRight` all match the same icon.
  */
 function normalise(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return value.toLowerCase().replace(/[^a-z0-9]/g, '')
 }
 
 /**
@@ -43,13 +43,13 @@ const meta = {
     icon: 'ArrowRight',
     size: 'lg',
     strokeWidth: ICON_STROKE_WIDTH,
-    label: '',
+    label: ''
   },
   argTypes: {
     icon: { control: 'select', options: names },
     size: { control: 'inline-radio', options: sizes },
     strokeWidth: { control: { type: 'range', min: 1, max: 3, step: 0.25 } },
-    label: { control: 'text' },
+    label: { control: 'text' }
   },
   /**
    * Centres the icon on the canvas.
@@ -60,7 +60,7 @@ const meta = {
      * Exposes the story args and the icon map to the template.
      */
     setup() {
-      return { args, icons };
+      return { args, icons }
     },
     template: `
       <div class="grid min-h-48 place-items-center p-12">
@@ -71,16 +71,16 @@ const meta = {
           :label="args.label || undefined"
         />
       </div>
-    `,
-  }),
-} satisfies Meta<IconStoryArgs>;
+    `
+  })
+} satisfies Meta<IconStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** The default icon, with every prop as a control. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /**
  * The four size steps and the text colours an icon inherits, on dark and paper.
@@ -101,8 +101,8 @@ export const Overview: Story = {
         sizes,
         colours: ['text-foreground', 'text-muted-foreground', 'text-primary', 'text-destructive'],
         ArrowRight,
-        schemes: ['dark', 'paper'],
-      };
+        schemes: ['dark', 'paper']
+      }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -135,9 +135,9 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * Every Lucide icon, searchable by name, with the name to import it by under each glyph.
@@ -153,12 +153,12 @@ export const Catalog: Story = {
      * Holds the query and derives the matching names from it.
      */
     setup() {
-      const query = ref('');
+      const query = ref('')
       const matches = computed(() => {
-        const needle = normalise(query.value);
-        return needle ? names.filter((name) => normalise(name).includes(needle)) : names;
-      });
-      return { query, matches, total: names.length, icons };
+        const needle = normalise(query.value)
+        return needle ? names.filter((name) => normalise(name).includes(needle)) : names
+      })
+      return { query, matches, total: names.length, icons }
     },
     template: `
       <div class="flex flex-col gap-6 p-10">
@@ -185,6 +185,6 @@ export const Catalog: Story = {
           </li>
         </ul>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

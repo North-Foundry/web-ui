@@ -3,9 +3,9 @@
  *
  * @packageDocumentation
  */
-export { default as Pagination } from './Pagination.vue';
+export { default as Pagination } from './Pagination.vue'
 export {
   type PaginationMessageCode,
   type PaginationMessages,
-  readTypedPage,
-} from './Pagination';
+  readTypedPage
+} from './Pagination'

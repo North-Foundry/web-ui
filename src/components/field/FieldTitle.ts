@@ -14,4 +14,4 @@ export const fieldTitleClasses = `
 
   group-data-[disabled=true]/field:opacity-50
   group-data-[invalid=true]/field:text-destructive
-`;
+`

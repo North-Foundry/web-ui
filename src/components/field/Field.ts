@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns a field's classes for its orientation: the label above the control, beside it, or
@@ -47,13 +47,13 @@ export const fieldVariants = cva(
           @md/field-group:*:data-[slot=field-label]:flex-auto
           @md/field-group:has-[>[data-slot=field-content]]:items-start
           @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px
-        `,
-      },
+        `
+      }
     },
     defaultVariants: {
-      orientation: 'vertical',
-    },
-  },
-);
+      orientation: 'vertical'
+    }
+  }
+)
 
-export type FieldVariants = VariantProps<typeof fieldVariants>;
+export type FieldVariants = VariantProps<typeof fieldVariants>

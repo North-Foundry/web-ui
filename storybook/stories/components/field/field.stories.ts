@@ -1,18 +1,18 @@
 /**
  * Stories for the field family: field sets, field groups and fields, on every theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-import FieldChoiceCardsExample from './examples/FieldChoiceCardsExample.vue';
-import fieldChoiceCardsSource from './examples/FieldChoiceCardsExample.vue?raw';
-import FieldChoicesExample from './examples/FieldChoicesExample.vue';
-import fieldChoicesSource from './examples/FieldChoicesExample.vue?raw';
-import FieldResponsiveExample from './examples/FieldResponsiveExample.vue';
-import fieldResponsiveSource from './examples/FieldResponsiveExample.vue?raw';
-import FieldSetFormExample from './examples/FieldSetFormExample.vue';
-import fieldSetFormSource from './examples/FieldSetFormExample.vue?raw';
-import FieldStatesExample from './examples/FieldStatesExample.vue';
-import fieldStatesSource from './examples/FieldStatesExample.vue?raw';
+import FieldChoiceCardsExample from './examples/FieldChoiceCardsExample.vue'
+import fieldChoiceCardsSource from './examples/FieldChoiceCardsExample.vue?raw'
+import FieldChoicesExample from './examples/FieldChoicesExample.vue'
+import fieldChoicesSource from './examples/FieldChoicesExample.vue?raw'
+import FieldResponsiveExample from './examples/FieldResponsiveExample.vue'
+import fieldResponsiveSource from './examples/FieldResponsiveExample.vue?raw'
+import FieldSetFormExample from './examples/FieldSetFormExample.vue'
+import fieldSetFormSource from './examples/FieldSetFormExample.vue?raw'
+import FieldStatesExample from './examples/FieldStatesExample.vue'
+import fieldStatesSource from './examples/FieldStatesExample.vue?raw'
 
 /**
  * Fields shown as they are used. A field set groups fields under a legend; on North Foundry it is
@@ -22,19 +22,19 @@ import fieldStatesSource from './examples/FieldStatesExample.vue?raw';
 const meta = {
   title: 'Components/Field',
   parameters: {
-    docs: { codePanel: true },
-  },
-} satisfies Meta;
+    docs: { codePanel: true }
+  }
+} satisfies Meta
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /**
  * Builds the Code panel parameters that show an example's complete source.
  */
 function sourceOf(code: string): Story['parameters'] {
-  return { docs: { source: { code, language: 'html', type: 'code' } } };
+  return { docs: { source: { code, language: 'html', type: 'code' } } }
 }
 
 /**
@@ -48,9 +48,9 @@ export const FieldSetForm: Story = {
    */
   render: () => ({
     components: { FieldSetFormExample },
-    template: '<div class="w-md max-w-full"><FieldSetFormExample /></div>',
-  }),
-};
+    template: '<div class="w-md max-w-full"><FieldSetFormExample /></div>'
+  })
+}
 
 /**
  * Check boxes and switches beside their labels. A legend with the `label` variant captions a short
@@ -63,9 +63,9 @@ export const Choices: Story = {
    */
   render: () => ({
     components: { FieldChoicesExample },
-    template: '<div class="w-md max-w-full"><FieldChoicesExample /></div>',
-  }),
-};
+    template: '<div class="w-md max-w-full"><FieldChoicesExample /></div>'
+  })
+}
 
 /**
  * A field label wrapped around a whole field becomes a choice card, highlighted once its radio is
@@ -78,9 +78,9 @@ export const ChoiceCards: Story = {
    */
   render: () => ({
     components: { FieldChoiceCardsExample },
-    template: '<div class="w-md max-w-full"><FieldChoiceCardsExample /></div>',
-  }),
-};
+    template: '<div class="w-md max-w-full"><FieldChoiceCardsExample /></div>'
+  })
+}
 
 /**
  * Invalid and disabled fields. `data-invalid` colours the field's text and `FieldError` states the
@@ -94,9 +94,9 @@ export const States: Story = {
    */
   render: () => ({
     components: { FieldStatesExample },
-    template: '<div class="w-md max-w-full"><FieldStatesExample /></div>',
-  }),
-};
+    template: '<div class="w-md max-w-full"><FieldStatesExample /></div>'
+  })
+}
 
 /**
  * Responsive fields put their label above the control in a narrow group and beside it once the
@@ -109,9 +109,9 @@ export const Responsive: Story = {
    */
   render: () => ({
     components: { FieldResponsiveExample },
-    template: '<div class="w-2xl max-w-full"><FieldResponsiveExample /></div>',
-  }),
-};
+    template: '<div class="w-2xl max-w-full"><FieldResponsiveExample /></div>'
+  })
+}
 
 /**
  * Every composition on the dark and paper schemes side by side.
@@ -126,13 +126,13 @@ export const Overview: Story = {
       FieldChoiceCardsExample,
       FieldChoicesExample,
       FieldSetFormExample,
-      FieldStatesExample,
+      FieldStatesExample
     },
     /**
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -149,6 +149,6 @@ export const Overview: Story = {
           <FieldStatesExample />
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

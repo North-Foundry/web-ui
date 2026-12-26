@@ -23,4 +23,4 @@ export const inputGroupControlClasses = `
 
   dark:bg-transparent
   dark:hover:bg-transparent
-`;
+`

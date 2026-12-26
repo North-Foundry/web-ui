@@ -2,23 +2,23 @@
 /**
  * The link or button of a nested row. `is-active` marks the page on screen; `sm` sets smaller text.
  */
-import type { PrimitiveProps } from 'reka-ui';
-import { Primitive } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import type { PrimitiveProps } from 'reka-ui'
+import { Primitive } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { sidebarMenuSubButtonClasses } from './SidebarMenuSubButton';
+import { cn } from '../../lib/utils'
+import { sidebarMenuSubButtonClasses } from './SidebarMenuSubButton'
 
 interface Props extends PrimitiveProps {
-  size?: 'sm' | 'default';
-  isActive?: boolean;
-  class?: HTMLAttributes['class'];
+  size?: 'sm' | 'default',
+  isActive?: boolean,
+  class?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<Props>(), {
   as: 'a',
-  size: 'default',
-});
+  size: 'default'
+})
 </script>
 
 <template>

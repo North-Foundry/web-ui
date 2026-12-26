@@ -8,13 +8,13 @@
  * layout, the sizing, the keyboard rules and the submit and stop events. It never clears its own
  * value: the application does that once it has accepted the message.
  */
-import { ArrowUp, Square } from '@lucide/vue';
-import { unrefElement, useMediaQuery } from '@vueuse/core';
-import { type HTMLAttributes, computed, onMounted, ref, useSlots, useTemplateRef, watch } from 'vue';
+import { ArrowUp, Square } from '@lucide/vue'
+import { unrefElement, useMediaQuery } from '@vueuse/core'
+import { type HTMLAttributes, computed, onMounted, ref, useSlots, useTemplateRef, watch } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { Icon } from '../icon';
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '../input-group';
+import { cn } from '../../lib/utils'
+import { Icon } from '../icon'
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '../input-group'
 import {
   CHAT_INPUT_DEFAULT_MAX_ROWS,
   type ChatInputLayoutMode,
@@ -23,51 +23,51 @@ import {
   chatInputClasses,
   chatInputTextareaVariants,
   isSubmitKey,
-  resolveRows,
-} from './ChatInput';
-import { useChatInputSize } from './useChatInputSize';
+  resolveRows
+} from './ChatInput'
+import { useChatInputSize } from './useChatInputSize'
 
 defineOptions({
-  inheritAttrs: false,
-});
+  inheritAttrs: false
+})
 
 const props = withDefaults(
   defineProps<{
-    placeholder?: string;
+    placeholder?: string,
     /** The textarea's accessible name. `aria-labelledby` on the component takes precedence. */
-    label?: string;
+    label?: string,
     /** The accessible name of the default send button. */
-    submitLabel?: string;
+    submitLabel?: string,
     /** The accessible name of the default stop button. */
-    stopLabel?: string;
+    stopLabel?: string,
     /** `auto` follows the text; `expanded` pins the expanded layout, even when empty. */
-    layout?: ChatInputLayoutMode;
+    layout?: ChatInputLayoutMode,
     /**
      * Starts the automatic layout expanded. It then collapses only once the text has needed
      * several rows and fits on one again; ignored while `layout` is `expanded`.
      */
-    defaultExpanded?: boolean;
+    defaultExpanded?: boolean,
     /** Rows the textarea shows at least in the expanded layout. The compact layout has one. */
-    minRows?: number;
+    minRows?: number,
     /** Rows the textarea grows to before it scrolls. */
-    maxRows?: number;
-    disabled?: boolean;
-    readonly?: boolean;
+    maxRows?: number,
+    disabled?: boolean,
+    readonly?: boolean,
     /**
      * A reply is being generated: submitting is blocked and the send button becomes a stop
      * button. Typing stays possible; add `readonly` or `disabled` to prevent it.
      */
-    loading?: boolean;
+    loading?: boolean,
     /**
      * Whether Enter submits. `auto` turns it on unless the device's main input is touch, where
      * Enter on the on-screen keyboard inserts a new line and the send button submits.
      */
-    submitOnEnter?: boolean | 'auto';
+    submitOnEnter?: boolean | 'auto',
     /** Allows submitting with no text, for example when the application holds attachments. */
-    allowEmptySubmit?: boolean;
+    allowEmptySubmit?: boolean,
     /** Focuses the textarea when the component mounts. */
-    autofocus?: boolean;
-    class?: HTMLAttributes['class'];
+    autofocus?: boolean,
+    class?: HTMLAttributes['class']
   }>(),
   {
     placeholder: 'Write a message…',
@@ -78,46 +78,46 @@ const props = withDefaults(
     defaultExpanded: false,
     minRows: 1,
     maxRows: CHAT_INPUT_DEFAULT_MAX_ROWS,
-    submitOnEnter: 'auto',
-  },
-);
+    submitOnEnter: 'auto'
+  }
+)
 
-const model = defineModel<string>({ default: '' });
+const model = defineModel<string>({ default: '' })
 
 const emit = defineEmits<{
   /** The user asked to send the current text. The component does not clear it. */
-  submit: [value: string];
+  submit: [value: string],
   /** The user asked to stop the reply being generated. */
-  stop: [];
-}>();
+  stop: []
+}>()
 
 defineSlots<{
   /** Controls before the text, such as an attachment or tools menu. */
-  leading?: (props: { disabled: boolean }) => unknown;
+  leading?: (props: { disabled: boolean }) => unknown,
   /** Controls before the send button, such as a model picker or a voice button. */
-  trailing?: (props: { disabled: boolean; loading: boolean }) => unknown;
+  trailing?: (props: { disabled: boolean, loading: boolean }) => unknown,
   /** Replaces the default send and stop button. */
   submit?: (props: {
-    canSubmit: boolean;
-    loading: boolean;
-    disabled: boolean;
-    submit: () => void;
-    stop: () => void;
-  }) => unknown;
-}>();
+    canSubmit: boolean,
+    loading: boolean,
+    disabled: boolean,
+    submit: () => void,
+    stop: () => void
+  }) => unknown
+}>()
 
-const slots = useSlots();
-const groupRef = useTemplateRef<InstanceType<typeof InputGroup>>('group');
-const textareaRef = useTemplateRef<InstanceType<typeof InputGroupTextarea>>('textarea');
-const leadingRef = useTemplateRef<InstanceType<typeof InputGroupAddon>>('leading');
-const trailingRef = useTemplateRef<InstanceType<typeof InputGroupAddon>>('trailing');
+const slots = useSlots()
+const groupRef = useTemplateRef<InstanceType<typeof InputGroup>>('group')
+const textareaRef = useTemplateRef<InstanceType<typeof InputGroupTextarea>>('textarea')
+const leadingRef = useTemplateRef<InstanceType<typeof InputGroupAddon>>('leading')
+const trailingRef = useTemplateRef<InstanceType<typeof InputGroupAddon>>('trailing')
 
-const mounted = ref(false);
-const touchFirst = useMediaQuery('(hover: none) and (pointer: coarse)');
+const mounted = ref(false)
+const touchFirst = useMediaQuery('(hover: none) and (pointer: coarse)')
 
-const hasLeading = computed(() => Boolean(slots.leading));
-const rows = computed(() => resolveRows(props.minRows, props.maxRows));
-const textarea = computed(() => unrefElement(textareaRef) as HTMLTextAreaElement | undefined);
+const hasLeading = computed(() => Boolean(slots.leading))
+const rows = computed(() => resolveRows(props.minRows, props.maxRows))
+const textarea = computed(() => unrefElement(textareaRef) as HTMLTextAreaElement | undefined)
 
 /**
  * Whether Enter submits; `auto` is decided only after mount, so the server and the first client
@@ -125,10 +125,10 @@ const textarea = computed(() => unrefElement(textareaRef) as HTMLTextAreaElement
  */
 const enterSubmits = computed(() => {
   if (props.submitOnEnter === 'auto') {
-    return !(mounted.value && touchFirst.value);
+    return !(mounted.value && touchFirst.value)
   }
-  return props.submitOnEnter;
-});
+  return props.submitOnEnter
+})
 
 const canSubmit = computed(() =>
   canSubmitMessage({
@@ -136,9 +136,9 @@ const canSubmit = computed(() =>
     disabled: props.disabled,
     readonly: props.readonly,
     loading: props.loading,
-    allowEmptySubmit: props.allowEmptySubmit,
-  }),
-);
+    allowEmptySubmit: props.allowEmptySubmit
+  })
+)
 
 const { expanded, overflowing, update } = useChatInputSize(
   {
@@ -146,26 +146,26 @@ const { expanded, overflowing, update } = useChatInputSize(
     textarea: () => textarea.value,
     addons: () =>
       [unrefElement(leadingRef), unrefElement(trailingRef)].filter(
-        (element): element is HTMLElement => element instanceof HTMLElement,
-      ),
+        (element): element is HTMLElement => element instanceof HTMLElement
+      )
   },
   {
     value: () => model.value,
     placeholder: () => props.placeholder,
     pinned: () => props.layout === 'expanded',
     defaultExpanded: props.defaultExpanded,
-    rows: () => rows.value,
-  },
-);
+    rows: () => rows.value
+  }
+)
 
-const layout = computed(() => (expanded.value ? 'expanded' : 'compact'));
+const shownLayout = computed(() => (expanded.value ? 'expanded' : 'compact'))
 
 /**
  * Emits `submit` with the current text when it can be sent.
  */
 function submit(): void {
   if (canSubmit.value) {
-    emit('submit', model.value);
+    emit('submit', model.value)
   }
 }
 
@@ -174,7 +174,7 @@ function submit(): void {
  */
 function stop(): void {
   if (props.loading && !props.disabled) {
-    emit('stop');
+    emit('stop')
   }
 }
 
@@ -184,8 +184,8 @@ function stop(): void {
  */
 function onKeydown(event: KeyboardEvent): void {
   if (isSubmitKey(event, enterSubmits.value)) {
-    event.preventDefault();
-    submit();
+    event.preventDefault()
+    submit()
   }
 }
 
@@ -196,7 +196,7 @@ function onKeydown(event: KeyboardEvent): void {
  */
 function keepTextFocus(event: MouseEvent): void {
   if (textarea.value && document.activeElement === textarea.value) {
-    event.preventDefault();
+    event.preventDefault()
   }
 }
 
@@ -204,31 +204,31 @@ function keepTextFocus(event: MouseEvent): void {
  * Moves focus to the textarea.
  */
 function focus(options?: FocusOptions): void {
-  textarea.value?.focus(options);
+  textarea.value?.focus(options)
 }
 
-watch(model, () => update(), { flush: 'post' });
+watch(model, () => update(), { flush: 'post' })
 watch(
   () => [props.layout, props.placeholder, rows.value.min, rows.value.max],
   () => update(),
-  { flush: 'post' },
-);
+  { flush: 'post' }
+)
 
 onMounted(() => {
-  mounted.value = true;
+  mounted.value = true
   if (props.autofocus) {
-    focus();
+    focus()
   }
-});
+})
 
-defineExpose({ focus, textarea });
+defineExpose({ focus, textarea })
 </script>
 
 <template>
   <InputGroup
     ref="group"
     data-slot="chat-input"
-    :data-layout="layout"
+    :data-layout="shownLayout"
     :class="cn(chatInputClasses, props.class)"
   >
     <InputGroupTextarea
@@ -242,26 +242,33 @@ defineExpose({ focus, textarea });
       :disabled="disabled"
       :readonly="readonly"
       :enterkeyhint="enterSubmits ? 'send' : undefined"
-      :class="chatInputTextareaVariants({ layout, leading: hasLeading, overflowing })"
+      :class="chatInputTextareaVariants({ layout: shownLayout, leading: hasLeading, overflowing })"
       @keydown="onKeydown"
     />
     <InputGroupAddon
       v-if="hasLeading"
       ref="leading"
       align="inline-start"
-      :class="chatInputAddonVariants({ side: 'leading', layout })"
+      :class="chatInputAddonVariants({ side: 'leading', layout: shownLayout })"
     >
-      <slot name="leading" :disabled="disabled" />
+      <slot
+        name="leading"
+        :disabled="disabled"
+      />
     </InputGroupAddon>
     <InputGroupAddon
       ref="trailing"
       align="inline-end"
-      :class="chatInputAddonVariants({ side: 'trailing', layout })"
+      :class="chatInputAddonVariants({ side: 'trailing', layout: shownLayout })"
     >
-      <slot name="trailing" :disabled="disabled" :loading="loading" />
+      <slot
+        name="trailing"
+        :disabled="disabled"
+        :loading="loading"
+      />
       <slot
         name="submit"
-        :canSubmit="canSubmit"
+        :can-submit="canSubmit"
         :loading="loading"
         :disabled="disabled"
         :submit="submit"
@@ -276,8 +283,16 @@ defineExpose({ focus, textarea });
           @mousedown="keepTextFocus"
           @click="loading ? stop() : submit()"
         >
-          <Icon v-if="loading" :icon="Square" size="sm" class="fill-current" />
-          <Icon v-else :icon="ArrowUp" />
+          <Icon
+            v-if="loading"
+            :icon="Square"
+            size="sm"
+            class="fill-current"
+          />
+          <Icon
+            v-else
+            :icon="ArrowUp"
+          />
         </InputGroupButton>
       </slot>
     </InputGroupAddon>

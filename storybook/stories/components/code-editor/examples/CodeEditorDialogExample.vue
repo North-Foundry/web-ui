@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button } from '@north-foundry/web-ui/button';
-import { CodeEditor } from '@north-foundry/web-ui/code-editor';
+import { Button } from '@north-foundry/web-ui/button'
+import { CodeEditor } from '@north-foundry/web-ui/code-editor'
 import {
   Dialog,
   DialogBody,
@@ -8,14 +8,14 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-} from '@north-foundry/web-ui/dialog';
-import { Label } from '@north-foundry/web-ui/label';
-import { ref } from 'vue';
+  DialogTrigger
+} from '@north-foundry/web-ui/dialog'
+import { Label } from '@north-foundry/web-ui/label'
+import { ref } from 'vue'
 
-import { recipe, recipeLanguage } from './recipe';
+import { recipe, recipeLanguage } from './recipe'
 
-const text = ref(recipe);
+const text = ref(recipe)
 </script>
 
 <template>

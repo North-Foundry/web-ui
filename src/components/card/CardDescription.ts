@@ -8,4 +8,4 @@ export const cardDescriptionClasses = `
   wrap-anywhere
 
   group-data-[size=sm]/card:text-caption
-`;
+`

@@ -2,8 +2,8 @@
  * Stories for the number field, which the Windows XP and Vista themes draw as Windows' up-down
  * control.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref } from 'vue'
 
 import {
   Label,
@@ -11,17 +11,17 @@ import {
   NumberFieldContent,
   NumberFieldDecrement,
   NumberFieldIncrement,
-  NumberFieldInput,
-} from '@north-foundry/web-ui';
+  NumberFieldInput
+} from '@north-foundry/web-ui'
 
 interface NumberFieldStoryArgs {
-  min: number;
-  max: number;
-  step: number;
-  format: 'plain' | 'currency' | 'percent' | 'unit';
-  variant: 'default' | 'joined';
-  stepsOnly: boolean;
-  disabled: boolean;
+  min: number,
+  max: number,
+  step: number,
+  format: 'plain' | 'currency' | 'percent' | 'unit',
+  variant: 'default' | 'joined',
+  stepsOnly: boolean,
+  disabled: boolean
 }
 
 const components = {
@@ -30,16 +30,16 @@ const components = {
   NumberFieldContent,
   NumberFieldDecrement,
   NumberFieldIncrement,
-  NumberFieldInput,
-};
+  NumberFieldInput
+}
 
 /** The `Intl.NumberFormat` options each format control picks. */
 const formats: Record<NumberFieldStoryArgs['format'], Intl.NumberFormatOptions> = {
   plain: {},
   currency: { style: 'currency', currency: 'EUR' },
   percent: { style: 'percent' },
-  unit: { style: 'unit', unit: 'kilogram' },
-};
+  unit: { style: 'unit', unit: 'kilogram' }
+}
 
 /**
  * One number field with its range, step and format as controls, on the scheme picked in the
@@ -54,7 +54,7 @@ const meta = {
     format: 'plain',
     variant: 'default',
     stepsOnly: false,
-    disabled: false,
+    disabled: false
   },
   argTypes: {
     min: { control: 'number' },
@@ -63,7 +63,7 @@ const meta = {
     format: { control: 'inline-radio', options: Object.keys(formats) },
     variant: { control: 'inline-radio', options: ['default', 'joined'] },
     stepsOnly: { control: 'boolean' },
-    disabled: { control: 'boolean' },
+    disabled: { control: 'boolean' }
   },
   /**
    * The field under a label, with the bound value printed below it.
@@ -74,8 +74,8 @@ const meta = {
      * Exposes the controls, the formats and the value to the template.
      */
     setup() {
-      const value = ref<number | null>(4);
-      return { args, formats, value };
+      const value = ref<number | null>(4)
+      return { args, formats, value }
     },
     template: `
       <div class="flex flex-col items-start gap-2 p-6">
@@ -100,16 +100,16 @@ const meta = {
         </NumberField>
         <p class="text-sm text-muted-foreground">Value: {{ value ?? 'empty' }}</p>
       </div>
-    `,
-  }),
-} satisfies Meta<NumberFieldStoryArgs>;
+    `
+  })
+} satisfies Meta<NumberFieldStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One field with its range, step and format as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** Plain, currency, percent, at its limit, disabled and joined fields, on dark and on paper. */
 export const Overview: Story = {
@@ -131,7 +131,7 @@ export const Overview: Story = {
             label: 'Price',
             value: 12.5,
             step: 0.5,
-            format: { style: 'currency', currency: 'EUR' },
+            format: { style: 'currency', currency: 'EUR' }
           },
           { label: 'Opacity', value: 0.8, step: 0.05, max: 1, format: { style: 'percent' } },
           { label: 'At its maximum', value: 10, max: 10 },
@@ -144,12 +144,12 @@ export const Overview: Story = {
             step: 10,
             format: { style: 'unit', unit: 'percent' },
             stepsOnly: true,
-            variant: 'joined',
+            variant: 'joined'
           },
           { label: 'Joined at its maximum', value: 10, max: 10, variant: 'joined' },
-          { label: 'Joined and disabled', value: 3, disabled: true, variant: 'joined' },
-        ],
-      };
+          { label: 'Joined and disabled', value: 3, disabled: true, variant: 'joined' }
+        ]
+      }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -182,6 +182,6 @@ export const Overview: Story = {
           </NumberField>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

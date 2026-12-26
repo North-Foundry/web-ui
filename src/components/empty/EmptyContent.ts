@@ -13,4 +13,4 @@ export const emptyContentClasses = `
   min-w-0
 
   empty:hidden
-`;
+`

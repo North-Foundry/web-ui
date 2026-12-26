@@ -6,29 +6,29 @@
  * With `single`, pressing the chosen item again clears the value; bind `modelValue` and ignore the
  * empty update where one option must always be chosen.
  */
-import { reactiveOmit } from '@vueuse/core';
-import type { ToggleGroupRootEmits, ToggleGroupRootProps } from 'reka-ui';
-import { ToggleGroupRoot, useForwardPropsEmits } from 'reka-ui';
-import { computed, type HTMLAttributes } from 'vue';
+import { reactiveOmit } from '@vueuse/core'
+import type { ToggleGroupRootEmits, ToggleGroupRootProps } from 'reka-ui'
+import { ToggleGroupRoot, useForwardPropsEmits } from 'reka-ui'
+import { computed, type HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { buttonGroupVariants } from '../button-group/ButtonGroup';
-import { type ToggleGroupVariants, provideToggleGroupSettings } from './ToggleGroup';
+import { cn } from '../../lib/utils'
+import { buttonGroupVariants } from '../button-group/ButtonGroup'
+import { type ToggleGroupVariants, provideToggleGroupSettings } from './ToggleGroup'
 
 interface Props extends ToggleGroupRootProps {
-  size?: ToggleGroupVariants['size'];
-  class?: HTMLAttributes['class'];
+  size?: ToggleGroupVariants['size'],
+  class?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  orientation: 'horizontal',
-});
-const emits = defineEmits<ToggleGroupRootEmits>();
+  orientation: 'horizontal'
+})
+const emits = defineEmits<ToggleGroupRootEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'size');
-const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const delegatedProps = reactiveOmit(props, 'class', 'size')
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
 
-provideToggleGroupSettings({ size: computed(() => props.size) });
+provideToggleGroupSettings({ size: computed(() => props.size) })
 </script>
 
 <template>

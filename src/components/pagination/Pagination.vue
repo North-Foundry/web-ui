@@ -5,12 +5,12 @@
  * only the buttons move. Its words come from `translate`, or from the translator given with
  * `provideUiI18n`.
  */
-import { ChevronLeft, ChevronRight } from '@lucide/vue';
-import { computed, nextTick, ref, useId, watch } from 'vue';
+import { ChevronLeft, ChevronRight } from '@lucide/vue'
+import { computed, nextTick, ref, useId, watch } from 'vue'
 
-import { type Translate, useUiI18n } from '../../lib/i18n';
-import { Button } from '../button';
-import { Input } from '../input';
+import { type Translate, useUiI18n } from '../../lib/i18n'
+import { Button } from '../button'
+import { Input } from '../input'
 import {
   paginationClasses,
   paginationCountClasses,
@@ -18,76 +18,76 @@ import {
   type PaginationMessageCode,
   type PaginationMessages,
   paginationStepClasses,
-  readTypedPage,
-} from './Pagination';
+  readTypedPage
+} from './Pagination'
 
 const props = defineProps<{
   /**
    * How many pages there are; left out when nobody knows.
    */
-  pageCount?: number;
+  pageCount?: number,
   /**
    * Whether a page follows, for when `pageCount` is left out.
    */
-  hasNext?: boolean;
+  hasNext?: boolean,
   /**
    * The language that numbers are written in; the provided one when left out.
    */
-  locale?: string;
+  locale?: string,
   /**
    * Writes the messages from their codes; the provided translator when left out.
    */
-  translate?: Translate;
-}>();
+  translate?: Translate
+}>()
 
 /**
  * The current page, from 1.
  */
-const page = defineModel<number>('page', { default: 1 });
+const page = defineModel<number>('page', { default: 1 })
 
 defineSlots<{
   /**
    * The content of the button that goes back.
    */
-  previous?: () => unknown;
+  previous?: () => unknown,
   /**
    * The content of the button that goes on.
    */
-  next?: () => unknown;
-}>();
+  next?: () => unknown
+}>()
 
-const countId = useId();
+const countId = useId()
 const { translate, locale } = useUiI18n({
   translate: () => props.translate,
-  locale: () => props.locale,
-});
+  locale: () => props.locale
+})
 
-const canGoBack = computed(() => page.value > 1);
+const canGoBack = computed(() => page.value > 1)
 const canGoOn = computed(() =>
-  props.pageCount === undefined ? props.hasNext : page.value < props.pageCount,
-);
+  props.pageCount === undefined ? props.hasNext : page.value < props.pageCount
+)
 
 /**
  * Room for the digits of the last page, and never less than two.
  */
 const fieldWidth = computed(() => {
-  const digits = Math.max(2, String(props.pageCount ?? '').length);
-  return `calc(${digits}ch + 1.5rem)`;
-});
+  const digits = Math.max(2, String(props.pageCount ?? '').length)
+  return `calc(${digits}ch + 1.5rem)`
+})
 
 /**
  * What the field shows: the current page, or what is being typed over it.
  */
-const draft = ref(String(page.value));
+const draft = ref(String(page.value))
 
 /**
  * Drops what was typed and shows the current page.
  */
 function resetDraft(): void {
-  draft.value = String(page.value);
+  draft.value = String(page.value)
 }
 
-watch(page, resetDraft);
+watch(page, resetDraft)
 
 /**
  * Writes one of the pagination's messages, checking that it gets the parameters it needs.
@@ -98,14 +98,14 @@ function say<TCode extends PaginationMessageCode>(
     ? []
     : [params: PaginationMessages[TCode]]
 ): string {
-  return translate(code, { ...params });
+  return translate(code, { ...params })
 }
 
 /**
  * Writes a number in the current language.
  */
 function formatNumber(value: number): string {
-  return new Intl.NumberFormat(locale.value).format(value);
+  return new Intl.NumberFormat(locale.value).format(value)
 }
 
 /**
@@ -113,7 +113,7 @@ function formatNumber(value: number): string {
  */
 function step(by: number, allowed: boolean | undefined): void {
   if (allowed) {
-    page.value += by;
+    page.value += by
   }
 }
 
@@ -121,9 +121,9 @@ function step(by: number, allowed: boolean | undefined): void {
  * Keeps anything but digits out of the field, typed or pasted.
  */
 function refuseLetters(event: Event): void {
-  const { data } = event as InputEvent;
+  const { data } = event as InputEvent
   if (data && /\D/.test(data)) {
-    event.preventDefault();
+    event.preventDefault()
   }
 }
 
@@ -131,7 +131,7 @@ function refuseLetters(event: Event): void {
  * Selects the current page, so that typing replaces it.
  */
 function selectField(event: Event): void {
-  (event.target as HTMLInputElement).select();
+  (event.target as HTMLInputElement).select()
 }
 
 /**
@@ -139,25 +139,29 @@ function selectField(event: Event): void {
  * current page back.
  */
 function commit(): void {
-  const target = readTypedPage(draft.value, props.pageCount);
+  const target = readTypedPage(draft.value, props.pageCount)
   if (target !== undefined && target !== page.value) {
-    page.value = target;
+    page.value = target
   }
-  resetDraft();
+  resetDraft()
 }
 
 /**
  * Goes to the typed page and leaves the number selected, ready for another one.
  */
 async function commitAndSelect(event: Event): Promise<void> {
-  commit();
-  await nextTick();
-  selectField(event);
+  commit()
+  await nextTick()
+  selectField(event)
 }
 </script>
 
 <template>
-  <nav data-slot="pagination" :aria-label="say('pagination.label')" :class="paginationClasses">
+  <nav
+    data-slot="pagination"
+    :aria-label="say('pagination.label')"
+    :class="paginationClasses"
+  >
     <Button
       type="button"
       variant="ghost"
@@ -186,11 +190,17 @@ async function commitAndSelect(event: Event): Promise<void> {
         @keydown.enter.prevent="commitAndSelect"
         @keydown.esc="resetDraft"
       />
-      <span :id="countId" :class="paginationCountClasses">
+      <span
+        :id="countId"
+        :class="paginationCountClasses"
+      >
         {{ say('pagination.count', { pageCount: formatNumber(props.pageCount) }) }}
       </span>
     </template>
-    <span v-else :class="paginationCountClasses">
+    <span
+      v-else
+      :class="paginationCountClasses"
+    >
       {{ say('pagination.page') }} {{ formatNumber(page) }}
     </span>
     <Button

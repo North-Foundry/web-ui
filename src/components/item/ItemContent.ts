@@ -10,4 +10,4 @@ export const itemContentClasses = `
   group-data-[size=xs]/item:flex
   group-data-[size=xs]/item:items-baseline
   group-data-[size=xs]/item:gap-2
-`;
+`

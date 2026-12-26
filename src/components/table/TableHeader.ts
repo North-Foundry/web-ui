@@ -2,4 +2,4 @@
 export const tableHeaderClasses = `
   [&>tr:last-child>*]:border-b
   [&>tr:last-child>*]:border-rule-strong
-`;
+`

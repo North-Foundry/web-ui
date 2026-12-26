@@ -3,5 +3,5 @@
  *
  * @packageDocumentation
  */
-export { type MotionEffect } from './Motion';
-export { default as Motion } from './Motion.vue';
+export { type MotionEffect } from './Motion'
+export { default as Motion } from './Motion.vue'

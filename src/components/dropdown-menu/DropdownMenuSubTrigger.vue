@@ -4,22 +4,22 @@
  * the Windows XP and Vista themes draw their own arrow in its place. `inset` lines it up with the
  * rows that have an icon or a check.
  */
-import { ChevronRight } from '@lucide/vue';
-import { reactiveOmit } from '@vueuse/core';
-import type { DropdownMenuSubTriggerProps } from 'reka-ui';
-import { DropdownMenuSubTrigger, useForwardProps } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { ChevronRight } from '@lucide/vue'
+import { reactiveOmit } from '@vueuse/core'
+import type { DropdownMenuSubTriggerProps } from 'reka-ui'
+import { DropdownMenuSubTrigger, useForwardProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { dropdownMenuSubTriggerClasses } from './DropdownMenuSubTrigger';
+import { cn } from '../../lib/utils'
+import { dropdownMenuSubTriggerClasses } from './DropdownMenuSubTrigger'
 
 const props = defineProps<
-  DropdownMenuSubTriggerProps & { class?: HTMLAttributes['class']; inset?: boolean }
->();
+  DropdownMenuSubTriggerProps & { class?: HTMLAttributes['class'], inset?: boolean }
+>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'inset');
+const delegatedProps = reactiveOmit(props, 'class', 'inset')
 
-const forwarded = useForwardProps(delegatedProps);
+const forwarded = useForwardProps(delegatedProps)
 </script>
 
 <template>
@@ -30,6 +30,9 @@ const forwarded = useForwardProps(delegatedProps);
     :class="cn(dropdownMenuSubTriggerClasses, props.class)"
   >
     <slot />
-    <ChevronRight data-slot="dropdown-menu-sub-arrow" class="ml-auto" />
+    <ChevronRight
+      data-slot="dropdown-menu-sub-arrow"
+      class="ml-auto"
+    />
   </DropdownMenuSubTrigger>
 </template>

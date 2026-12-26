@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the classes of a button inside the group, in sizes that fit the field's height. The
@@ -55,13 +55,13 @@ export const inputGroupButtonVariants = cva(
           p-0
 
           has-[>svg]:p-0
-        `,
-      },
+        `
+      }
     },
     defaultVariants: {
-      size: 'xs',
-    },
-  },
-);
+      size: 'xs'
+    }
+  }
+)
 
-export type InputGroupButtonVariants = VariantProps<typeof inputGroupButtonVariants>;
+export type InputGroupButtonVariants = VariantProps<typeof inputGroupButtonVariants>

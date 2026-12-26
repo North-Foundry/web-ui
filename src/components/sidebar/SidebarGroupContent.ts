@@ -5,4 +5,4 @@ export const sidebarGroupContentClasses = `
   w-full
 
   text-control
-`;
+`

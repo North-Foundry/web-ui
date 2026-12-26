@@ -5,4 +5,4 @@
  * @packageDocumentation
  */
 
-export { default as ChoiceCard } from './ChoiceCard.vue';
+export { default as ChoiceCard } from './ChoiceCard.vue'

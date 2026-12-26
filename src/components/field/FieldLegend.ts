@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the legend's classes: a heading for the whole set, or a quieter caption sized like a
@@ -15,13 +15,13 @@ export const fieldLegendVariants = cva(
     variants: {
       variant: {
         legend: 'text-base',
-        label: 'text-control',
-      },
+        label: 'text-control'
+      }
     },
     defaultVariants: {
-      variant: 'legend',
-    },
-  },
-);
+      variant: 'legend'
+    }
+  }
+)
 
-export type FieldLegendVariants = VariantProps<typeof fieldLegendVariants>;
+export type FieldLegendVariants = VariantProps<typeof fieldLegendVariants>

@@ -14,4 +14,4 @@ export const alertDescriptionClasses = `
   [&_a]:underline
   [&_a]:underline-offset-3
   [&_p:not(:last-child)]:mb-2
-`;
+`

@@ -4,5 +4,5 @@
  * @packageDocumentation
  */
 
-export { default as Numpad } from './Numpad.vue';
-export { type NumpadKey, type NumpadLabels, numpadClasses } from './Numpad';
+export { default as Numpad } from './Numpad.vue'
+export { type NumpadKey, type NumpadLabels, numpadClasses } from './Numpad'

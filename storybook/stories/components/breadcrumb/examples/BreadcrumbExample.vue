@@ -5,8 +5,8 @@ import {
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@north-foundry/web-ui';
+  BreadcrumbSeparator
+} from '@north-foundry/web-ui'
 </script>
 
 <template>

@@ -22,4 +22,4 @@ export const stepperTriggerClasses = `
   data-[orientation=vertical]:items-start
   data-[orientation=vertical]:gap-3
   data-[orientation=vertical]:text-start
-`;
+`

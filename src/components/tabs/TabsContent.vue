@@ -2,20 +2,20 @@
 /**
  * The panel of one tab, shown while that tab is active.
  */
-import { reactiveOmit } from '@vueuse/core';
-import type { TabsContentProps } from 'reka-ui';
-import { TabsContent } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { reactiveOmit } from '@vueuse/core'
+import type { TabsContentProps } from 'reka-ui'
+import { TabsContent } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { injectTabsSettings } from './Tabs';
-import { tabsContentVariants } from './TabsContent';
+import { cn } from '../../lib/utils'
+import { injectTabsSettings } from './Tabs'
+import { tabsContentVariants } from './TabsContent'
 
-const props = defineProps<TabsContentProps & { class?: HTMLAttributes['class'] }>();
+const props = defineProps<TabsContentProps & { class?: HTMLAttributes['class'] }>()
 
-const delegatedProps = reactiveOmit(props, 'class');
+const delegatedProps = reactiveOmit(props, 'class')
 
-const { variant } = injectTabsSettings();
+const { variant } = injectTabsSettings()
 </script>
 
 <template>

@@ -4,18 +4,18 @@
  * with `data-invalid="true"` or `data-disabled="true"` to colour or dim its text along with the
  * control's own state.
  */
-import type { HTMLAttributes } from 'vue';
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { type FieldVariants, fieldVariants } from './Field';
+import { cn } from '../../lib/utils'
+import { type FieldVariants, fieldVariants } from './Field'
 
 const props = withDefaults(
   defineProps<{
-    orientation?: FieldVariants['orientation'];
-    class?: HTMLAttributes['class'];
+    orientation?: FieldVariants['orientation'],
+    class?: HTMLAttributes['class']
   }>(),
-  { orientation: 'vertical' },
-);
+  { orientation: 'vertical' }
+)
 </script>
 
 <template>

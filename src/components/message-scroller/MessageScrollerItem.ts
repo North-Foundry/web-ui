@@ -7,4 +7,4 @@ export const messageScrollerItemClasses = `
 
   [contain-intrinsic-size:auto_10rem]
   [content-visibility:auto]
-`;
+`

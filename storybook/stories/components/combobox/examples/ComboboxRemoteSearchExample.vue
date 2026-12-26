@@ -1,26 +1,26 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref } from 'vue'
 
-import { Badge, Button, Combobox, Label } from '@north-foundry/web-ui';
+import { Badge, Button, Combobox, Label } from '@north-foundry/web-ui'
 
-import { createPeopleSearch, initials, type Person } from './data';
+import { createPeopleSearch, initials, type Person } from './data'
 
 const props = withDefaults(defineProps<{
-  latency?: number;
-  failureRate?: number;
-  debounce?: number;
-  minQueryLength?: number;
+  latency?: number,
+  failureRate?: number,
+  debounce?: number,
+  minQueryLength?: number
 }>(), {
   latency: 600,
   failureRate: 0,
   debounce: 250,
-  minQueryLength: 1,
-});
+  minQueryLength: 1
+})
 
-const value = ref<Person | null>(null);
-const log = ref({ sent: 0, aborted: 0, last: '' });
-const search = createPeopleSearch(() => props, log.value);
-const selected = computed(() => (value.value ? `${value.value.name} <${value.value.email}>` : 'null'));
+const value = ref<Person | null>(null)
+const log = ref({ sent: 0, aborted: 0, last: '' })
+const search = createPeopleSearch(() => props, log.value)
+const selected = computed(() => (value.value ? `${value.value.name} <${value.value.email}>` : 'null'))
 </script>
 
 <template>
@@ -60,7 +60,11 @@ const selected = computed(() => (value.value ? `${value.value.name} <${value.val
         <template #error="{ retry }">
           <span class="flex flex-col items-center gap-2">
             The directory is unavailable.
-            <Button size="sm" variant="outline" @click="retry">Try again</Button>
+            <Button
+              size="sm"
+              variant="outline"
+              @click="retry"
+            >Try again</Button>
           </span>
         </template>
       </Combobox>

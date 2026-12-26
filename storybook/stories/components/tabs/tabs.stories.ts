@@ -1,7 +1,7 @@
 /**
  * Stories for the shadcn-vue tabs.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
 import {
   Button,
@@ -11,13 +11,13 @@ import {
   Tabs,
   TabsContent,
   TabsList,
-  TabsTrigger,
-} from '@north-foundry/web-ui';
+  TabsTrigger
+} from '@north-foundry/web-ui'
 
 interface TabsStoryArgs {
-  variant?: 'box' | 'border' | 'lift';
-  disabled: boolean;
-  activationMode: 'automatic' | 'manual';
+  variant?: 'box' | 'border' | 'lift',
+  disabled: boolean,
+  activationMode: 'automatic' | 'manual'
 }
 
 /**
@@ -29,12 +29,12 @@ const meta = {
   args: {
     variant: undefined,
     disabled: false,
-    activationMode: 'automatic',
+    activationMode: 'automatic'
   },
   argTypes: {
     variant: { control: 'inline-radio', options: [undefined, 'box', 'border', 'lift'] },
     disabled: { control: 'boolean' },
-    activationMode: { control: 'inline-radio', options: ['automatic', 'manual'] },
+    activationMode: { control: 'inline-radio', options: ['automatic', 'manual'] }
   },
   /**
    * Puts the account and password forms in their own panels.
@@ -45,7 +45,7 @@ const meta = {
      * Exposes the controls to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div class="mx-auto grid min-h-96 w-full max-w-sm content-center p-6 sm:p-8">
@@ -92,18 +92,18 @@ const meta = {
           </TabsContent>
         </Tabs>
       </div>
-    `,
-  }),
-} satisfies Meta<TabsStoryArgs>;
+    `
+  })
+} satisfies Meta<TabsStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** Two forms in tabs, with a disabled tab and the activation mode as controls. */
 export const Playground: Story = {
-  parameters: { layout: 'fullscreen' },
-};
+  parameters: { layout: 'fullscreen' }
+}
 
 /**
  * A property sheet after the classic Display Properties dialog: five tabs over one panel, the way
@@ -120,8 +120,8 @@ export const PropertySheet: Story = {
      * Exposes the tab names to the template.
      */
     setup() {
-      const sheets = ['Themes', 'Desktop', 'Screen Saver', 'Appearance', 'Settings'];
-      return { sheets };
+      const sheets = ['Themes', 'Desktop', 'Screen Saver', 'Appearance', 'Settings']
+      return { sheets }
     },
     template: `
       <div class="flex min-h-dvh items-center justify-center p-4">
@@ -145,9 +145,9 @@ export const PropertySheet: Story = {
           </TabsContent>
         </Tabs>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** The three kinds of tabs on dark and paper; every theme draws all of them. */
 export const Variants: Story = {
@@ -161,7 +161,7 @@ export const Variants: Story = {
      * Exposes the kinds and the scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], variants: ['box', 'border', 'lift'] };
+      return { schemes: ['dark', 'paper'], variants: ['box', 'border', 'lift'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -186,9 +186,9 @@ export const Variants: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** Underlined tabs with fields right below them, as in a dialog, to judge the space under the line. */
 export const Fields: Story = {
@@ -202,7 +202,7 @@ export const Fields: Story = {
      * Exposes the controls to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div class="w-md max-w-full p-6 sm:p-8">
@@ -227,9 +227,9 @@ export const Fields: Story = {
           </TabsContent>
         </Tabs>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** The same tabs on dark and paper, in the kind that is the theme's own. */
 export const Overview: Story = {
@@ -243,7 +243,7 @@ export const Overview: Story = {
      * Exposes the scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -265,6 +265,6 @@ export const Overview: Story = {
           </Tabs>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

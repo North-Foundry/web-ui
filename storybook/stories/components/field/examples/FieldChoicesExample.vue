@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useId } from 'vue';
+import { useId } from 'vue'
 
 import {
   Checkbox,
@@ -10,15 +10,15 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet,
-  Switch,
-} from '@north-foundry/web-ui';
+  Switch
+} from '@north-foundry/web-ui'
 
-const id = useId();
+const id = useId()
 const topics = [
   { value: 'materials', label: 'New materials', checked: true },
   { value: 'finishes', label: 'Finishes and coatings', checked: true },
-  { value: 'events', label: 'Studio events', checked: false },
-];
+  { value: 'events', label: 'Studio events', checked: false }
+]
 </script>
 
 <template>
@@ -27,9 +27,21 @@ const topics = [
       <FieldLegend variant="label">Newsletter topics</FieldLegend>
       <FieldDescription>Pick what the monthly note covers.</FieldDescription>
       <FieldGroup data-slot="checkbox-group">
-        <Field v-for="topic in topics" :key="topic.value" orientation="horizontal">
-          <Checkbox :id="`${id}-${topic.value}`" :default-value="topic.checked" />
-          <FieldLabel :for="`${id}-${topic.value}`" class="font-normal">{{ topic.label }}</FieldLabel>
+        <Field
+          v-for="topic in topics"
+          :key="topic.value"
+          orientation="horizontal"
+        >
+          <Checkbox
+            :id="`${id}-${topic.value}`"
+            :default-value="topic.checked"
+          />
+          <FieldLabel
+            :for="`${id}-${topic.value}`"
+            class="font-normal"
+          >
+            {{ topic.label }}
+          </FieldLabel>
         </Field>
       </FieldGroup>
     </FieldSet>
@@ -42,7 +54,10 @@ const topics = [
             <FieldLabel :for="`${id}-proofs`">Proof ready</FieldLabel>
             <FieldDescription>An email when a proof is waiting for your approval.</FieldDescription>
           </FieldContent>
-          <Switch :id="`${id}-proofs`" :default-value="true" />
+          <Switch
+            :id="`${id}-proofs`"
+            :default-value="true"
+          />
         </Field>
         <Field orientation="horizontal">
           <Checkbox :id="`${id}-shipping`" />

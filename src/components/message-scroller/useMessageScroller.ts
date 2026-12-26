@@ -7,7 +7,7 @@
  * a comment on every function and the repository's quote and semicolon style.
  */
 
-import type { ComputedRef, InjectionKey, Ref, ShallowRef } from 'vue';
+import type { ComputedRef, InjectionKey, Ref, ShallowRef } from 'vue'
 import {
   computed,
   getCurrentScope,
@@ -16,77 +16,77 @@ import {
   onScopeDispose,
   provide,
   shallowRef,
-  watch,
-} from 'vue';
+  watch
+} from 'vue'
 
-export type MessageScrollerDefaultScrollPosition = 'start' | 'end' | 'last-anchor';
-export type MessageScrollerButtonDirection = 'start' | 'end';
-export type MessageScrollerScrollAlign = 'start' | 'center' | 'end' | 'nearest';
+export type MessageScrollerDefaultScrollPosition = 'start' | 'end' | 'last-anchor'
+export type MessageScrollerButtonDirection = 'start' | 'end'
+export type MessageScrollerScrollAlign = 'start' | 'center' | 'end' | 'nearest'
 
 export interface MessageScrollerScrollOptions {
-  align?: MessageScrollerScrollAlign;
-  behavior?: ScrollBehavior;
-  scrollMargin?: number;
+  align?: MessageScrollerScrollAlign,
+  behavior?: ScrollBehavior,
+  scrollMargin?: number
 }
 
 export interface MessageScrollerScrollable {
-  start: boolean;
-  end: boolean;
+  start: boolean,
+  end: boolean
 }
 
 export interface MessageScrollerVisibilityState {
-  currentAnchorId: string | null;
-  visibleMessageIds: string[];
+  currentAnchorId: string | null,
+  visibleMessageIds: string[]
 }
 
 export interface MessageScrollerProviderProps {
   /** Follows the newest content while the reader is at the bottom. */
-  autoScroll?: boolean;
+  autoScroll?: boolean,
   /** Where the scroller lands when its first messages render. */
-  defaultScrollPosition?: MessageScrollerDefaultScrollPosition;
+  defaultScrollPosition?: MessageScrollerDefaultScrollPosition,
   /** Distance in pixels within which an edge counts as reached. */
-  scrollEdgeThreshold?: number;
+  scrollEdgeThreshold?: number,
   /** Pixels of the previous message left visible above an anchored turn. */
-  scrollPreviousItemPeek?: number;
+  scrollPreviousItemPeek?: number,
   /** Extra offset in pixels applied when scrolling to a message. */
-  scrollMargin?: number;
+  scrollMargin?: number
 }
 
-const DEFAULT_SCROLL_EDGE_THRESHOLD = 8;
-const DEFAULT_SCROLL_PREVIOUS_ITEM_PEEK = 64;
-const DEFAULT_SCROLL_MARGIN = 0;
-const SCROLL_EPSILON = 0.5;
-const AUTOSCROLLING_TIMEOUT = 180;
+const DEFAULT_SCROLL_EDGE_THRESHOLD = 8
+const DEFAULT_SCROLL_PREVIOUS_ITEM_PEEK = 64
+const DEFAULT_SCROLL_MARGIN = 0
+const SCROLL_EPSILON = 0.5
+const AUTOSCROLLING_TIMEOUT = 180
 
 /**
  * Keys that scroll the focused viewport, treated as the reader taking over.
  */
-export const SCROLL_KEYS = new Set(['ArrowDown', 'ArrowUp', 'End', 'Home', 'PageDown', 'PageUp', ' ']);
+export const SCROLL_KEYS = new Set(['ArrowDown', 'ArrowUp', 'End', 'Home', 'PageDown', 'PageUp', ' '])
 
-const EMPTY_SCROLLABLE: MessageScrollerScrollable = { start: false, end: false };
-const EMPTY_VISIBLE_IDS: string[] = [];
+const EMPTY_SCROLLABLE: MessageScrollerScrollable = { start: false, end: false }
+const EMPTY_VISIBLE_IDS: string[] = []
 const EMPTY_VISIBILITY: MessageScrollerVisibilityState = {
   currentAnchorId: null,
-  visibleMessageIds: EMPTY_VISIBLE_IDS,
-};
+  visibleMessageIds: EMPTY_VISIBLE_IDS
+}
 
-type Mode = 'following-bottom' | 'free-scrolling' | 'anchored-to-message' | 'settling-jump';
+type Mode = 'following-bottom' | 'free-scrolling' | 'anchored-to-message' | 'settling-jump'
 
 interface PrependRestore {
-  element: HTMLElement;
-  viewportTop: number;
+  element: HTMLElement,
+  viewportTop: number
 }
 
 interface PendingScrollToMessage {
-  messageId: string;
-  options?: MessageScrollerScrollOptions;
+  messageId: string,
+  options?: MessageScrollerScrollOptions
 }
 
 /**
  * Compares two scrollable states field by field.
  */
 function scrollableEqual(a: MessageScrollerScrollable, b: MessageScrollerScrollable): boolean {
-  return a.start === b.start && a.end === b.end;
+  return a.start === b.start && a.end === b.end
 }
 
 /**
@@ -94,10 +94,10 @@ function scrollableEqual(a: MessageScrollerScrollable, b: MessageScrollerScrolla
  */
 function visibilityEqual(a: MessageScrollerVisibilityState, b: MessageScrollerVisibilityState): boolean {
   if (a.currentAnchorId !== b.currentAnchorId || a.visibleMessageIds.length !== b.visibleMessageIds.length) {
-    return false;
+    return false
   }
 
-  return a.visibleMessageIds.every((id, index) => id === b.visibleMessageIds[index]);
+  return a.visibleMessageIds.every((id, index) => id === b.visibleMessageIds[index])
 }
 
 /**
@@ -105,33 +105,33 @@ function visibilityEqual(a: MessageScrollerVisibilityState, b: MessageScrollerVi
  */
 function parseNumber(value: string | null | undefined): number {
   if (!value) {
-    return 0;
+    return 0
   }
 
-  const parsed = Number.parseFloat(value);
+  const parsed = Number.parseFloat(value)
 
-  return Number.isFinite(parsed) ? parsed : 0;
+  return Number.isFinite(parsed) ? parsed : 0
 }
 
 /**
  * Returns an element's block padding at the start and the end.
  */
-function getPadding(element: HTMLElement): { start: number; end: number } {
-  const style = window.getComputedStyle(element);
+function getPadding(element: HTMLElement): { start: number, end: number } {
+  const style = window.getComputedStyle(element)
 
   return {
     end: parseNumber(style.paddingBlockEnd || style.paddingBottom),
-    start: parseNumber(style.paddingBlockStart || style.paddingTop),
-  };
+    start: parseNumber(style.paddingBlockStart || style.paddingTop)
+  }
 }
 
 /**
  * Returns the padding of the content element that holds the spacer.
  */
-function getContentPadding(spacer: HTMLElement | null): { start: number; end: number } {
-  const parent = spacer?.parentElement;
+function getContentPadding(spacer: HTMLElement | null): { start: number, end: number } {
+  const parent = spacer?.parentElement
 
-  return parent ? getPadding(parent) : { end: 0, start: 0 };
+  return parent ? getPadding(parent) : { end: 0, start: 0 }
 }
 
 /**
@@ -139,13 +139,13 @@ function getContentPadding(spacer: HTMLElement | null): { start: number; end: nu
  */
 function getRowGap(element: HTMLElement | null): number {
   if (!element) {
-    return 0;
+    return 0
   }
 
-  const style = window.getComputedStyle(element);
-  const gap = style.rowGap === 'normal' ? style.gap : style.rowGap;
+  const style = window.getComputedStyle(element)
+  const gap = style.rowGap === 'normal' ? style.gap : style.rowGap
 
-  return parseNumber(gap);
+  return parseNumber(gap)
 }
 
 /**
@@ -153,25 +153,25 @@ function getRowGap(element: HTMLElement | null): number {
  */
 function getMessageChildren(content: HTMLElement, spacer: HTMLElement | null): HTMLElement[] {
   return Array.from(content.children).filter(
-    (child): child is HTMLElement => child instanceof HTMLElement && child !== spacer,
-  );
+    (child): child is HTMLElement => child instanceof HTMLElement && child !== spacer
+  )
 }
 
 /**
  * Returns an element's offset from the top of the scrollable content.
  */
 function getElementOffsetTop(element: HTMLElement, viewport: HTMLElement): number {
-  const elementRect = element.getBoundingClientRect();
-  const viewportRect = viewport.getBoundingClientRect();
+  const elementRect = element.getBoundingClientRect()
+  const viewportRect = viewport.getBoundingClientRect()
 
-  return elementRect.top - viewportRect.top + viewport.scrollTop;
+  return elementRect.top - viewportRect.top + viewport.scrollTop
 }
 
 /**
  * Returns an element's offset from the top of the visible viewport.
  */
 function getRelativeTop(element: HTMLElement, viewport: HTMLElement): number {
-  return element.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
+  return element.getBoundingClientRect().top - viewport.getBoundingClientRect().top
 }
 
 /**
@@ -180,31 +180,31 @@ function getRelativeTop(element: HTMLElement, viewport: HTMLElement): number {
 function measureContentHeight({
   content,
   spacer,
-  viewport,
+  viewport
 }: {
-  content: HTMLElement;
-  spacer: HTMLElement | null;
-  viewport: HTMLElement;
+  content: HTMLElement,
+  spacer: HTMLElement | null,
+  viewport: HTMLElement
 }): number {
-  const children = getMessageChildren(content, spacer);
-  const padding = getPadding(content);
-  const viewportRect = viewport.getBoundingClientRect();
-  const scrollTop = viewport.scrollTop;
-  let height = padding.start + padding.end;
+  const children = getMessageChildren(content, spacer)
+  const padding = getPadding(content)
+  const viewportRect = viewport.getBoundingClientRect()
+  const scrollTop = viewport.scrollTop
+  let height = padding.start + padding.end
 
   for (const child of children) {
-    const rect = child.getBoundingClientRect();
-    height = Math.max(height, rect.bottom - viewportRect.top + scrollTop + padding.end);
+    const rect = child.getBoundingClientRect()
+    height = Math.max(height, rect.bottom - viewportRect.top + scrollTop + padding.end)
   }
 
-  return height;
+  return height
 }
 
 /**
  * Returns the largest scroll offset the element allows.
  */
 function maxScrollTop(element: HTMLElement): number {
-  return Math.max(0, element.scrollHeight - element.clientHeight);
+  return Math.max(0, element.scrollHeight - element.clientHeight)
 }
 
 /**
@@ -214,16 +214,16 @@ function computeSpacerHeight({
   content,
   scrollTop,
   spacer,
-  viewport,
+  viewport
 }: {
-  content: HTMLElement;
-  scrollTop: number;
-  spacer: HTMLElement | null;
-  viewport: HTMLElement;
+  content: HTMLElement,
+  scrollTop: number,
+  spacer: HTMLElement | null,
+  viewport: HTMLElement
 }): number {
-  const contentHeight = measureContentHeight({ content, spacer, viewport });
+  const contentHeight = measureContentHeight({ content, spacer, viewport })
 
-  return scrollTop + viewport.clientHeight - contentHeight;
+  return scrollTop + viewport.clientHeight - contentHeight
 }
 
 /**
@@ -234,41 +234,41 @@ function computeScrollTopForElement({
   element,
   scrollMargin,
   spacer,
-  viewport,
+  viewport
 }: {
-  align: MessageScrollerScrollAlign;
-  element: HTMLElement;
-  scrollMargin: number;
-  spacer: HTMLElement | null;
-  viewport: HTMLElement;
+  align: MessageScrollerScrollAlign,
+  element: HTMLElement,
+  scrollMargin: number,
+  spacer: HTMLElement | null,
+  viewport: HTMLElement
 }): number {
-  const offsetTop = getElementOffsetTop(element, viewport);
-  const height = element.getBoundingClientRect().height;
-  const padding = getContentPadding(spacer);
+  const offsetTop = getElementOffsetTop(element, viewport)
+  const height = element.getBoundingClientRect().height
+  const padding = getContentPadding(spacer)
 
   if (align === 'center') {
-    const available = Math.max(0, viewport.clientHeight - padding.start - padding.end);
+    const available = Math.max(0, viewport.clientHeight - padding.start - padding.end)
 
-    return offsetTop - padding.start - (available - height) / 2 - scrollMargin;
+    return offsetTop - padding.start - (available - height) / 2 - scrollMargin
   }
   if (align === 'end') {
-    return offsetTop - viewport.clientHeight + height + padding.end + scrollMargin;
+    return offsetTop - viewport.clientHeight + height + padding.end + scrollMargin
   }
   if (align === 'nearest') {
-    const bottom = offsetTop + height;
-    const visibleTop = viewport.scrollTop + padding.start;
-    const visibleBottom = viewport.scrollTop + viewport.clientHeight - padding.end;
+    const bottom = offsetTop + height
+    const visibleTop = viewport.scrollTop + padding.start
+    const visibleBottom = viewport.scrollTop + viewport.clientHeight - padding.end
 
     if (offsetTop >= visibleTop && bottom <= visibleBottom) {
-      return viewport.scrollTop;
+      return viewport.scrollTop
     }
 
     return offsetTop < visibleTop
       ? offsetTop - padding.start - scrollMargin
-      : bottom - viewport.clientHeight + padding.end + scrollMargin;
+      : bottom - viewport.clientHeight + padding.end + scrollMargin
   }
 
-  return offsetTop - padding.start - scrollMargin;
+  return offsetTop - padding.start - scrollMargin
 }
 
 /**
@@ -278,23 +278,23 @@ function computeScrollable({
   content,
   scrollEdgeThreshold,
   spacer,
-  viewport,
+  viewport
 }: {
-  content: HTMLElement | null;
-  scrollEdgeThreshold: number;
-  spacer: HTMLElement | null;
-  viewport: HTMLElement | null;
+  content: HTMLElement | null,
+  scrollEdgeThreshold: number,
+  spacer: HTMLElement | null,
+  viewport: HTMLElement | null
 }): MessageScrollerScrollable {
   if (!viewport || !content) {
-    return EMPTY_SCROLLABLE;
+    return EMPTY_SCROLLABLE
   }
 
-  const contentHeight = measureContentHeight({ content, spacer, viewport });
+  const contentHeight = measureContentHeight({ content, spacer, viewport })
 
   return {
     start: viewport.scrollTop > scrollEdgeThreshold,
-    end: contentHeight - viewport.scrollTop - viewport.clientHeight > scrollEdgeThreshold,
-  };
+    end: contentHeight - viewport.scrollTop - viewport.clientHeight > scrollEdgeThreshold
+  }
 }
 
 /**
@@ -306,50 +306,50 @@ function computeVisibility({
   scrollPreviousItemPeek,
   spacer,
   viewport,
-  visibleMessageIds,
+  visibleMessageIds
 }: {
-  content: HTMLElement | null;
-  scrollMargin: number;
-  scrollPreviousItemPeek: number;
-  spacer: HTMLElement | null;
-  viewport: HTMLElement | null;
-  visibleMessageIds: Set<string>;
+  content: HTMLElement | null,
+  scrollMargin: number,
+  scrollPreviousItemPeek: number,
+  spacer: HTMLElement | null,
+  viewport: HTMLElement | null,
+  visibleMessageIds: Set<string>
 }): MessageScrollerVisibilityState {
   if (!content || !viewport) {
-    return EMPTY_VISIBILITY;
+    return EMPTY_VISIBILITY
   }
 
-  const viewportRect = viewport.getBoundingClientRect();
-  const anchorLine = viewportRect.top + scrollMargin + scrollPreviousItemPeek;
-  const noIntersectionObserver = typeof IntersectionObserver === 'undefined';
-  const visible: string[] = [];
-  let currentAnchorId: string | null = null;
+  const viewportRect = viewport.getBoundingClientRect()
+  const anchorLine = viewportRect.top + scrollMargin + scrollPreviousItemPeek
+  const noIntersectionObserver = typeof IntersectionObserver === 'undefined'
+  const visible: string[] = []
+  let currentAnchorId: string | null = null
 
   for (const child of getMessageChildren(content, spacer)) {
-    const messageId = child.dataset.messageId;
+    const messageId = child.dataset.messageId
 
     if (!messageId) {
-      continue;
+      continue
     }
 
-    const isAnchor = child.dataset.scrollAnchor === 'true';
-    const rect = isAnchor || noIntersectionObserver ? child.getBoundingClientRect() : null;
+    const isAnchor = child.dataset.scrollAnchor === 'true'
+    const rect = isAnchor || noIntersectionObserver ? child.getBoundingClientRect() : null
     const isVisible =
       noIntersectionObserver && rect
         ? rect.bottom > anchorLine && rect.top < viewportRect.bottom
-        : visibleMessageIds.has(messageId);
+        : visibleMessageIds.has(messageId)
 
     if (isVisible) {
-      visible.push(messageId);
+      visible.push(messageId)
     }
     if (isAnchor && rect && rect.top <= anchorLine + SCROLL_EPSILON) {
-      currentAnchorId = messageId;
+      currentAnchorId = messageId
     }
   }
 
   return visible.length === 0 && currentAnchorId === null
     ? EMPTY_VISIBILITY
-    : { currentAnchorId, visibleMessageIds: visible };
+    : { currentAnchorId, visibleMessageIds: visible }
 }
 
 /**
@@ -357,14 +357,14 @@ function computeVisibility({
  */
 function findFirstAnchorFrom(elements: HTMLElement[], startIndex: number): HTMLElement | null {
   for (let index = startIndex; index < elements.length; index++) {
-    const element = elements[index];
+    const element = elements[index]
 
     if (element?.dataset.scrollAnchor === 'true') {
-      return element;
+      return element
     }
   }
 
-  return null;
+  return null
 }
 
 /**
@@ -373,30 +373,30 @@ function findFirstAnchorFrom(elements: HTMLElement[], startIndex: number): HTMLE
 function findFirstUnhandledAnchor(elements: HTMLElement[], handled: WeakSet<HTMLElement>): HTMLElement | null {
   for (const element of elements) {
     if (element.dataset.scrollAnchor === 'true' && !handled.has(element)) {
-      return element;
+      return element
     }
   }
 
-  return null;
+  return null
 }
 
 /**
  * Tells whether more than one scroll anchor appears at or after an index.
  */
 function hasMultipleAnchorsFrom(elements: HTMLElement[], startIndex: number): boolean {
-  let count = 0;
+  let count = 0
 
   for (let index = startIndex; index < elements.length; index++) {
     if (elements[index]?.dataset.scrollAnchor === 'true') {
-      count += 1;
+      count += 1
 
       if (count > 1) {
-        return true;
+        return true
       }
     }
   }
 
-  return false;
+  return false
 }
 
 /**
@@ -404,14 +404,14 @@ function hasMultipleAnchorsFrom(elements: HTMLElement[], startIndex: number): bo
  */
 function findLastAnchor(elements: HTMLElement[]): HTMLElement | null {
   for (let index = elements.length - 1; index >= 0; index--) {
-    const element = elements[index];
+    const element = elements[index]
 
     if (element?.dataset.scrollAnchor === 'true') {
-      return element;
+      return element
     }
   }
 
-  return null;
+  return null
 }
 
 /**
@@ -420,57 +420,57 @@ function findLastAnchor(elements: HTMLElement[]): HTMLElement | null {
 function findFirstVisibleMessage({
   content,
   spacer,
-  viewport,
+  viewport
 }: {
-  content: HTMLElement;
-  spacer: HTMLElement | null;
-  viewport: HTMLElement;
+  content: HTMLElement,
+  spacer: HTMLElement | null,
+  viewport: HTMLElement
 }): HTMLElement | null {
-  const viewportRect = viewport.getBoundingClientRect();
+  const viewportRect = viewport.getBoundingClientRect()
 
   for (const child of getMessageChildren(content, spacer)) {
     if (!child.dataset.messageId) {
-      continue;
+      continue
     }
 
-    const rect = child.getBoundingClientRect();
+    const rect = child.getBoundingClientRect()
 
     if (rect.bottom > viewportRect.top && rect.top < viewportRect.bottom) {
-      return child;
+      return child
     }
   }
 
-  return null;
+  return null
 }
 
 export interface MessageScrollerContext {
-  autoscrolling: Readonly<ShallowRef<boolean>>;
-  scrollable: Readonly<ShallowRef<MessageScrollerScrollable>>;
-  scrollableAttr: ComputedRef<string | undefined>;
-  visibility: Readonly<ShallowRef<MessageScrollerVisibilityState>>;
-  acquireVisibility: () => void;
-  releaseVisibility: () => void;
-  handleContentChange: () => void;
-  handleResize: () => void;
-  scrollToEnd: (options?: { behavior?: ScrollBehavior }) => boolean;
-  scrollToMessage: (messageId: string, options?: MessageScrollerScrollOptions) => boolean;
-  scrollToStart: (options?: { behavior?: ScrollBehavior }) => boolean;
-  setContentElement: (element: HTMLElement | null) => void;
-  setSpacerElement: (element: HTMLElement | null) => void;
-  setViewportElement: (element: HTMLElement | null) => void;
-  setPreserveScrollOnPrepend: (value: boolean) => void;
-  syncAfterScroll: () => void;
-  userScrollIntent: () => void;
+  autoscrolling: Readonly<ShallowRef<boolean>>,
+  scrollable: Readonly<ShallowRef<MessageScrollerScrollable>>,
+  scrollableAttr: ComputedRef<string | undefined>,
+  visibility: Readonly<ShallowRef<MessageScrollerVisibilityState>>,
+  acquireVisibility: () => void,
+  releaseVisibility: () => void,
+  handleContentChange: () => void,
+  handleResize: () => void,
+  scrollToEnd: (options?: { behavior?: ScrollBehavior }) => boolean,
+  scrollToMessage: (messageId: string, options?: MessageScrollerScrollOptions) => boolean,
+  scrollToStart: (options?: { behavior?: ScrollBehavior }) => boolean,
+  setContentElement: (element: HTMLElement | null) => void,
+  setSpacerElement: (element: HTMLElement | null) => void,
+  setViewportElement: (element: HTMLElement | null) => void,
+  setPreserveScrollOnPrepend: (value: boolean) => void,
+  syncAfterScroll: () => void,
+  userScrollIntent: () => void
 }
 
 export type RegisterMessage = (
   messageId: string,
   element: HTMLElement | null,
-  previousElement: HTMLElement | null,
-) => void;
+  previousElement: HTMLElement | null
+) => void
 
-const CONTEXT_KEY: InjectionKey<MessageScrollerContext> = Symbol('MessageScrollerContext');
-const REGISTER_KEY: InjectionKey<RegisterMessage> = Symbol('MessageScrollerRegister');
+const CONTEXT_KEY: InjectionKey<MessageScrollerContext> = Symbol('MessageScrollerContext')
+const REGISTER_KEY: InjectionKey<RegisterMessage> = Symbol('MessageScrollerRegister')
 
 /**
  * Creates the scroll engine shared by the parts of one message scroller.
@@ -479,73 +479,74 @@ function createEngine(props: MessageScrollerProviderProps) {
   /**
    * Reads whether the scroller follows the live edge.
    */
-  const autoScroll = (): boolean => props.autoScroll ?? false;
+  const autoScroll = (): boolean => props.autoScroll ?? false
 
   /**
    * Reads where the scroller lands on its first messages.
    */
-  const defaultScrollPosition = (): MessageScrollerDefaultScrollPosition => props.defaultScrollPosition ?? 'end';
+  const defaultScrollPosition = (): MessageScrollerDefaultScrollPosition => props.defaultScrollPosition ?? 'end'
 
   /**
    * Reads the distance within which an edge counts as reached.
    */
-  const scrollEdgeThreshold = (): number => props.scrollEdgeThreshold ?? DEFAULT_SCROLL_EDGE_THRESHOLD;
+  const scrollEdgeThreshold = (): number => props.scrollEdgeThreshold ?? DEFAULT_SCROLL_EDGE_THRESHOLD
 
   /**
    * Reads how much of the previous message stays visible above an anchored turn.
    */
-  const scrollPreviousItemPeek = (): number => props.scrollPreviousItemPeek ?? DEFAULT_SCROLL_PREVIOUS_ITEM_PEEK;
+  const scrollPreviousItemPeek = (): number => props.scrollPreviousItemPeek ?? DEFAULT_SCROLL_PREVIOUS_ITEM_PEEK
 
   /**
    * Reads the extra offset applied when scrolling to a message.
    */
-  const scrollMargin = (): number => props.scrollMargin ?? DEFAULT_SCROLL_MARGIN;
+  const scrollMargin = (): number => props.scrollMargin ?? DEFAULT_SCROLL_MARGIN
 
-  let viewport: HTMLElement | null = null;
-  let content: HTMLElement | null = null;
-  let spacer: HTMLElement | null = null;
-  let spacerGap = 0;
-  let spacerHeight = 0;
-  let mode: Mode = autoScroll() ? 'following-bottom' : 'free-scrolling';
-  let streamingTurn: HTMLElement | null = null;
-  let firstItem: HTMLElement | null = null;
-  let itemCount = 0;
-  let lastScrollTop = 0;
-  let defaultScrollPositionApplied = false;
-  let preserveScrollOnPrepend = true;
-  let prependRestore: PrependRestore | null = null;
-  let pendingScrollToMessage: PendingScrollToMessage | null = null;
-  let stateFrame: number | null = null;
-  let visibilityFrame: number | null = null;
-  let pendingScrollFrame: number | null = null;
-  let autoscrollingTimeout: number | null = null;
-  let visibilityObserver: IntersectionObserver | null = null;
-  let visibilityConsumers = 0;
-  const messageElements = new Map<string, HTMLElement>();
-  const visibleMessageIds = new Set<string>();
-  const handledScrollAnchors = new WeakSet<HTMLElement>();
+  let viewport: HTMLElement | null = null
+  let content: HTMLElement | null = null
+  let spacer: HTMLElement | null = null
+  let spacerGap = 0
+  let spacerHeight = 0
+  let mode: Mode = autoScroll() ? 'following-bottom' : 'free-scrolling'
+  let streamingTurn: HTMLElement | null = null
+  let firstItem: HTMLElement | null = null
+  let itemCount = 0
+  let lastScrollTop = 0
+  let defaultScrollPositionApplied = false
+  let preserveScrollOnPrepend = true
+  let prependRestore: PrependRestore | null = null
+  let pendingScrollToMessage: PendingScrollToMessage | null = null
+  let stateFrame: number | null = null
+  let visibilityFrame: number | null = null
+  let pendingScrollFrame: number | null = null
+  let autoscrollingTimeout: number | null = null
+  let visibilityObserver: IntersectionObserver | null = null
+  let visibilityConsumers = 0
+  const messageElements = new Map<string, HTMLElement>()
+  const visibleMessageIds = new Set<string>()
+  const handledScrollAnchors = new WeakSet<HTMLElement>()
 
-  const autoscrolling = shallowRef(false);
-  const scrollable = shallowRef<MessageScrollerScrollable>(EMPTY_SCROLLABLE);
-  const visibility = shallowRef<MessageScrollerVisibilityState>(EMPTY_VISIBILITY);
+  const autoscrolling = shallowRef(false)
+  const scrollable = shallowRef<MessageScrollerScrollable>(EMPTY_SCROLLABLE)
+  const visibility = shallowRef<MessageScrollerVisibilityState>(EMPTY_VISIBILITY)
   const scrollableAttr = computed(() => {
-    const attr = [scrollable.value.start && 'start', scrollable.value.end && 'end'].filter(Boolean).join(' ');
+    const attr = [scrollable.value.start && 'start', scrollable.value.end && 'end'].filter(Boolean).join(' ')
 
-    return attr || undefined;
-  });
+    return attr || undefined
+  })
 
   /**
    * Switches between following the bottom and free scrolling from the latest scroll movement.
    */
   function updateModeFromScroll(next: MessageScrollerScrollable): void {
-    const scrollTop = viewport?.scrollTop ?? 0;
-    const scrolledUp = scrollTop < lastScrollTop - SCROLL_EPSILON;
-    lastScrollTop = scrollTop;
+    const scrollTop = viewport?.scrollTop ?? 0
+    const scrolledUp = scrollTop < lastScrollTop - SCROLL_EPSILON
+    lastScrollTop = scrollTop
 
     if (autoScroll() && !next.end && mode !== 'settling-jump' && mode !== 'anchored-to-message') {
-      mode = 'following-bottom';
-    } else if (mode === 'following-bottom' && next.end && scrolledUp && !autoscrolling.value) {
-      mode = 'free-scrolling';
+      mode = 'following-bottom'
+    }
+    else if (mode === 'following-bottom' && next.end && scrolledUp && !autoscrolling.value) {
+      mode = 'free-scrolling'
     }
   }
 
@@ -557,13 +558,13 @@ function createEngine(props: MessageScrollerProviderProps) {
       content,
       scrollEdgeThreshold: scrollEdgeThreshold(),
       spacer,
-      viewport,
-    });
-    updateModeFromScroll(measured);
-    const next = mode === 'following-bottom' ? { ...measured, end: false } : measured;
+      viewport
+    })
+    updateModeFromScroll(measured)
+    const next = mode === 'following-bottom' ? { ...measured, end: false } : measured
 
     if (!scrollableEqual(scrollable.value, next)) {
-      scrollable.value = next;
+      scrollable.value = next
     }
   }
 
@@ -573,9 +574,9 @@ function createEngine(props: MessageScrollerProviderProps) {
   function scheduleStateCommit(): void {
     if (stateFrame === null) {
       stateFrame = window.requestAnimationFrame(() => {
-        stateFrame = null;
-        commitScrollState();
-      });
+        stateFrame = null
+        commitScrollState()
+      })
     }
   }
 
@@ -584,11 +585,11 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function scheduleVisibilitySync(): void {
     if (visibilityConsumers === 0) {
-      return;
+      return
     }
     if (visibilityFrame === null) {
       visibilityFrame = window.requestAnimationFrame(() => {
-        visibilityFrame = null;
+        visibilityFrame = null
 
         if (visibilityConsumers > 0) {
           const next = computeVisibility({
@@ -597,14 +598,14 @@ function createEngine(props: MessageScrollerProviderProps) {
             scrollPreviousItemPeek: scrollPreviousItemPeek(),
             spacer,
             viewport,
-            visibleMessageIds,
-          });
+            visibleMessageIds
+          })
 
           if (!visibilityEqual(visibility.value, next)) {
-            visibility.value = next;
+            visibility.value = next
           }
         }
-      });
+      })
     }
   }
 
@@ -613,19 +614,19 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function setAutoscrolling(active: boolean): void {
     if (autoscrollingTimeout !== null) {
-      window.clearTimeout(autoscrollingTimeout);
-      autoscrollingTimeout = null;
+      window.clearTimeout(autoscrollingTimeout)
+      autoscrollingTimeout = null
     }
     if (autoscrolling.value !== active) {
-      autoscrolling.value = active;
-      commitScrollState();
+      autoscrolling.value = active
+      commitScrollState()
     }
     if (active) {
       autoscrollingTimeout = window.setTimeout(() => {
-        autoscrollingTimeout = null;
-        autoscrolling.value = false;
-        commitScrollState();
-      }, AUTOSCROLLING_TIMEOUT);
+        autoscrollingTimeout = null
+        autoscrolling.value = false
+        commitScrollState()
+      }, AUTOSCROLLING_TIMEOUT)
     }
   }
 
@@ -634,16 +635,16 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function setSpacerHeight(height: number): void {
     if (!spacer) {
-      return;
+      return
     }
 
-    const next = Math.max(0, Math.ceil(height));
+    const next = Math.max(0, Math.ceil(height))
 
     if (spacerHeight !== next) {
-      spacerHeight = next;
-      spacer.hidden = next === 0;
-      spacer.style.height = `${next}px`;
-      spacer.style.marginTop = next > 0 ? `${-spacerGap}px` : '';
+      spacerHeight = next
+      spacer.hidden = next === 0
+      spacer.style.height = `${next}px`
+      spacer.style.marginTop = next > 0 ? `${-spacerGap}px` : ''
     }
   }
 
@@ -654,27 +655,27 @@ function createEngine(props: MessageScrollerProviderProps) {
     top: number,
     {
       behavior = 'auto',
-      autoscrolling: isAutoscrolling = false,
-    }: { behavior?: ScrollBehavior; autoscrolling?: boolean } = {},
+      autoscrolling: isAutoscrolling = false
+    }: { behavior?: ScrollBehavior, autoscrolling?: boolean } = {}
   ): void {
     if (!viewport) {
-      return;
+      return
     }
 
-    const target = Math.max(0, top);
+    const target = Math.max(0, top)
 
     if (Math.abs(viewport.scrollTop - target) <= SCROLL_EPSILON) {
-      viewport.scrollTop = target;
-      commitScrollState();
+      viewport.scrollTop = target
+      commitScrollState()
 
-      return;
+      return
     }
     if (isAutoscrolling) {
-      setAutoscrolling(true);
+      setAutoscrolling(true)
     }
 
-    viewport.scrollTo({ top: target, behavior });
-    scheduleStateCommit();
+    viewport.scrollTo({ top: target, behavior })
+    scheduleStateCommit()
   }
 
   /**
@@ -682,16 +683,16 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function scrollToStart({ behavior = 'auto' }: { behavior?: ScrollBehavior } = {}): boolean {
     if (!viewport) {
-      return false;
+      return false
     }
 
-    setSpacerHeight(0);
-    streamingTurn = null;
-    mode = 'free-scrolling';
-    scrollTo(0, { behavior });
-    scheduleVisibilitySync();
+    setSpacerHeight(0)
+    streamingTurn = null
+    mode = 'free-scrolling'
+    scrollTo(0, { behavior })
+    scheduleVisibilitySync()
 
-    return true;
+    return true
   }
 
   /**
@@ -699,16 +700,16 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function scrollToEnd({ behavior = 'auto' }: { behavior?: ScrollBehavior } = {}): boolean {
     if (!viewport) {
-      return false;
+      return false
     }
 
-    setSpacerHeight(0);
-    streamingTurn = null;
-    mode = autoScroll() ? 'following-bottom' : 'free-scrolling';
-    scrollTo(maxScrollTop(viewport), { autoscrolling: true, behavior });
-    scheduleVisibilitySync();
+    setSpacerHeight(0)
+    streamingTurn = null
+    mode = autoScroll() ? 'following-bottom' : 'free-scrolling'
+    scrollTo(maxScrollTop(viewport), { autoscrolling: true, behavior })
+    scheduleVisibilitySync()
 
-    return true;
+    return true
   }
 
   /**
@@ -717,10 +718,10 @@ function createEngine(props: MessageScrollerProviderProps) {
   function scrollToElement(
     element: HTMLElement,
     { align = 'start', behavior = 'auto', scrollMargin: margin = scrollMargin() }: MessageScrollerScrollOptions = {},
-    { keepPreviousPeek = false }: { keepPreviousPeek?: boolean } = {},
+    { keepPreviousPeek = false }: { keepPreviousPeek?: boolean } = {}
   ): boolean {
     if (!content || !viewport || !content.contains(element)) {
-      return false;
+      return false
     }
 
     const targetScrollTop = computeScrollTopForElement({
@@ -728,16 +729,16 @@ function createEngine(props: MessageScrollerProviderProps) {
       element,
       scrollMargin: keepPreviousPeek ? margin + scrollPreviousItemPeek() : margin,
       spacer,
-      viewport,
-    });
-    setSpacerHeight(computeSpacerHeight({ content, scrollTop: targetScrollTop, spacer, viewport }));
-    prependRestore = { element, viewportTop: getRelativeTop(element, viewport) };
-    mode = keepPreviousPeek ? 'anchored-to-message' : 'settling-jump';
-    streamingTurn = keepPreviousPeek ? element : null;
-    scrollTo(targetScrollTop, { behavior });
-    scheduleVisibilitySync();
+      viewport
+    })
+    setSpacerHeight(computeSpacerHeight({ content, scrollTop: targetScrollTop, spacer, viewport }))
+    prependRestore = { element, viewportTop: getRelativeTop(element, viewport) }
+    mode = keepPreviousPeek ? 'anchored-to-message' : 'settling-jump'
+    streamingTurn = keepPreviousPeek ? element : null
+    scrollTo(targetScrollTop, { behavior })
+    scheduleVisibilitySync()
 
-    return true;
+    return true
   }
 
   /**
@@ -745,39 +746,39 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function reanchorToAnchoredMessage(): boolean {
     if (!streamingTurn || !streamingTurn.isConnected || mode !== 'anchored-to-message') {
-      return false;
+      return false
     }
 
-    return scrollToElement(streamingTurn, { align: 'start' }, { keepPreviousPeek: true });
+    return scrollToElement(streamingTurn, { align: 'start' }, { keepPreviousPeek: true })
   }
 
   /**
    * Scrolls to a registered message, or remembers the request until the message renders.
    */
   function scrollToMessage(messageId: string, options?: MessageScrollerScrollOptions): boolean {
-    const element = messageElements.get(messageId);
+    const element = messageElements.get(messageId)
 
     if (element) {
-      defaultScrollPositionApplied = true;
+      defaultScrollPositionApplied = true
 
       if (scrollToElement(element, options)) {
-        pendingScrollToMessage = null;
+        pendingScrollToMessage = null
 
-        return true;
+        return true
       }
 
-      pendingScrollToMessage = { messageId, options };
+      pendingScrollToMessage = { messageId, options }
 
-      return true;
+      return true
     }
     if (itemCount === 0) {
-      pendingScrollToMessage = { messageId, options };
-      defaultScrollPositionApplied = true;
+      pendingScrollToMessage = { messageId, options }
+      defaultScrollPositionApplied = true
 
-      return true;
+      return true
     }
 
-    return false;
+    return false
   }
 
   /**
@@ -785,19 +786,19 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function flushPendingScrollToMessage(): boolean {
     if (!pendingScrollToMessage) {
-      return false;
+      return false
     }
 
-    const element = messageElements.get(pendingScrollToMessage.messageId);
+    const element = messageElements.get(pendingScrollToMessage.messageId)
 
     if (!element || !scrollToElement(element, pendingScrollToMessage.options)) {
-      return false;
+      return false
     }
 
-    pendingScrollToMessage = null;
-    defaultScrollPositionApplied = true;
+    pendingScrollToMessage = null
+    defaultScrollPositionApplied = true
 
-    return true;
+    return true
   }
 
   /**
@@ -805,21 +806,21 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function applyPrependRestore(): boolean {
     if (!prependRestore || !viewport || !prependRestore.element.isConnected) {
-      return false;
+      return false
     }
 
-    const delta = getRelativeTop(prependRestore.element, viewport) - prependRestore.viewportTop;
+    const delta = getRelativeTop(prependRestore.element, viewport) - prependRestore.viewportTop
 
     if (Math.abs(delta) <= SCROLL_EPSILON) {
-      return false;
+      return false
     }
 
-    viewport.scrollTop += delta;
-    prependRestore.viewportTop = getRelativeTop(prependRestore.element, viewport);
-    scheduleStateCommit();
-    scheduleVisibilitySync();
+    viewport.scrollTop += delta
+    prependRestore.viewportTop = getRelativeTop(prependRestore.element, viewport)
+    scheduleStateCommit()
+    scheduleVisibilitySync()
 
-    return true;
+    return true
   }
 
   /**
@@ -827,13 +828,13 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function capturePrependAnchor(): void {
     if (!content || !viewport) {
-      prependRestore = null;
+      prependRestore = null
 
-      return;
+      return
     }
 
-    const element = findFirstVisibleMessage({ content, spacer, viewport });
-    prependRestore = element ? { element, viewportTop: getRelativeTop(element, viewport) } : null;
+    const element = findFirstVisibleMessage({ content, spacer, viewport })
+    prependRestore = element ? { element, viewportTop: getRelativeTop(element, viewport) } : null
   }
 
   /**
@@ -842,12 +843,12 @@ function createEngine(props: MessageScrollerProviderProps) {
   function schedulePrependFlush(): void {
     if (pendingScrollFrame === null) {
       pendingScrollFrame = window.requestAnimationFrame(() => {
-        pendingScrollFrame = null;
+        pendingScrollFrame = null
 
         if (flushPendingScrollToMessage()) {
-          capturePrependAnchor();
+          capturePrependAnchor()
         }
-      });
+      })
     }
   }
 
@@ -856,36 +857,38 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function applyDefaultScrollPosition(): boolean {
     if (defaultScrollPositionApplied || itemCount === 0) {
-      return false;
+      return false
     }
 
-    const position = defaultScrollPosition();
-    let applied = false;
+    const position = defaultScrollPosition()
+    let applied: boolean
 
     if (position === 'last-anchor') {
-      const lastAnchor = content && viewport ? findLastAnchor(getMessageChildren(content, spacer)) : null;
+      const lastAnchor = content && viewport ? findLastAnchor(getMessageChildren(content, spacer)) : null
 
       if (!content || !viewport || !lastAnchor) {
-        applied = scrollToEnd({ behavior: 'auto' });
-      } else {
-        const anchorOffset = getElementOffsetTop(lastAnchor, viewport);
-        const contentHeight = measureContentHeight({ content, spacer, viewport });
+        applied = scrollToEnd({ behavior: 'auto' })
+      }
+      else {
+        const anchorOffset = getElementOffsetTop(lastAnchor, viewport)
+        const contentHeight = measureContentHeight({ content, spacer, viewport })
         applied =
           contentHeight - anchorOffset <= viewport.clientHeight
             ? scrollToEnd({ behavior: 'auto' })
-            : scrollToElement(lastAnchor, { align: 'start' }, { keepPreviousPeek: true });
+            : scrollToElement(lastAnchor, { align: 'start' }, { keepPreviousPeek: true })
       }
-    } else {
-      applied = position === 'end' ? scrollToEnd({ behavior: 'auto' }) : scrollToStart({ behavior: 'auto' });
+    }
+    else {
+      applied = position === 'end' ? scrollToEnd({ behavior: 'auto' }) : scrollToStart({ behavior: 'auto' })
     }
 
     if (applied) {
-      defaultScrollPositionApplied = true;
+      defaultScrollPositionApplied = true
 
-      return true;
+      return true
     }
 
-    return false;
+    return false
   }
 
   /**
@@ -893,60 +896,61 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function applyContentChange(children: HTMLElement[], previousCount: number, previousFirst: HTMLElement | null): void {
     if (flushPendingScrollToMessage()) {
-      return;
+      return
     }
     if (previousCount === 0) {
       if (
         applyDefaultScrollPosition() ||
         (children.length > 0 && autoScroll() && scrollToEnd({ behavior: 'auto' }))
       ) {
-        return;
+        return
       }
 
-      commitScrollState();
-      scheduleVisibilitySync();
+      commitScrollState()
+      scheduleVisibilitySync()
 
-      return;
+      return
     }
 
-    const previousIndex = previousFirst ? children.indexOf(previousFirst) : -1;
+    const previousIndex = previousFirst ? children.indexOf(previousFirst) : -1
 
     if (preserveScrollOnPrepend && previousIndex > 0) {
-      applyPrependRestore();
+      applyPrependRestore()
 
-      return;
+      return
     }
     if (children.length > previousCount) {
-      const anchor = findFirstAnchorFrom(children, previousCount);
+      const anchor = findFirstAnchorFrom(children, previousCount)
 
       if (anchor) {
         if (autoScroll() && mode === 'following-bottom' && hasMultipleAnchorsFrom(children, previousCount)) {
-          scrollToEnd({ behavior: 'auto' });
+          scrollToEnd({ behavior: 'auto' })
 
-          return;
+          return
         }
 
-        scrollToElement(anchor, { align: 'start' }, { keepPreviousPeek: true });
-        handledScrollAnchors.add(anchor);
+        scrollToElement(anchor, { align: 'start' }, { keepPreviousPeek: true })
+        handledScrollAnchors.add(anchor)
 
-        return;
+        return
       }
     }
     if (children.length === previousCount) {
-      const anchor = findFirstUnhandledAnchor(children, handledScrollAnchors);
+      const anchor = findFirstUnhandledAnchor(children, handledScrollAnchors)
 
       if (anchor) {
-        scrollToElement(anchor, { align: 'start' }, { keepPreviousPeek: true });
-        handledScrollAnchors.add(anchor);
+        scrollToElement(anchor, { align: 'start' }, { keepPreviousPeek: true })
+        handledScrollAnchors.add(anchor)
 
-        return;
+        return
       }
     }
     if (mode === 'following-bottom' && autoScroll()) {
-      scrollToEnd({ behavior: 'auto' });
-    } else {
-      commitScrollState();
-      scheduleVisibilitySync();
+      scrollToEnd({ behavior: 'auto' })
+    }
+    else {
+      commitScrollState()
+      scheduleVisibilitySync()
     }
   }
 
@@ -955,17 +959,17 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function handleContentChange(): void {
     if (!content) {
-      return;
+      return
     }
 
-    const children = getMessageChildren(content, spacer);
-    const previousCount = itemCount;
-    const previousFirst = firstItem;
-    itemCount = children.length;
-    firstItem = children[0] ?? null;
+    const children = getMessageChildren(content, spacer)
+    const previousCount = itemCount
+    const previousFirst = firstItem
+    itemCount = children.length
+    firstItem = children[0] ?? null
 
-    applyContentChange(children, previousCount, previousFirst);
-    capturePrependAnchor();
+    applyContentChange(children, previousCount, previousFirst)
+    capturePrependAnchor()
   }
 
   /**
@@ -973,26 +977,26 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function handleResize(): void {
     if (mode === 'following-bottom' && autoScroll()) {
-      scrollToEnd({ behavior: 'auto' });
+      scrollToEnd({ behavior: 'auto' })
 
-      return;
+      return
     }
 
-    const previousSpacerHeight = spacerHeight;
+    const previousSpacerHeight = spacerHeight
 
     if (reanchorToAnchoredMessage()) {
       // The reply streaming below the anchor consumes the spacer as it grows. Once the spacer is
       // gone the reply fills the viewport and the reader is at the live edge, so auto-scroll takes
       // over. Requiring the >0 → 0 transition keeps a turn taller than the viewport in place.
       if (autoScroll() && previousSpacerHeight > 0 && spacerHeight === 0) {
-        scrollToEnd({ behavior: 'auto' });
+        scrollToEnd({ behavior: 'auto' })
       }
 
-      return;
+      return
     }
 
-    scheduleStateCommit();
-    scheduleVisibilitySync();
+    scheduleStateCommit()
+    scheduleVisibilitySync()
   }
 
   /**
@@ -1000,43 +1004,44 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function observeVisibility(): void {
     if (!viewport || visibilityConsumers === 0) {
-      return;
+      return
     }
     if (typeof IntersectionObserver === 'undefined') {
-      scheduleVisibilitySync();
+      scheduleVisibilitySync()
 
-      return;
+      return
     }
     if (!visibilityObserver) {
       visibilityObserver = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            const messageId = (entry.target as HTMLElement).dataset.messageId;
+            const messageId = (entry.target as HTMLElement).dataset.messageId
 
             if (!messageId) {
-              continue;
+              continue
             }
             if (entry.isIntersecting) {
-              visibleMessageIds.add(messageId);
-            } else {
-              visibleMessageIds.delete(messageId);
+              visibleMessageIds.add(messageId)
+            }
+            else {
+              visibleMessageIds.delete(messageId)
             }
           }
 
-          scheduleVisibilitySync();
+          scheduleVisibilitySync()
         },
         {
           root: viewport,
           rootMargin: `${-(scrollMargin() + scrollPreviousItemPeek())}px 0px 0px 0px`,
-          threshold: [0, 0.01, 0.5, 1],
-        },
-      );
+          threshold: [0, 0.01, 0.5, 1]
+        }
+      )
     }
 
     messageElements.forEach((element) => {
-      visibilityObserver?.observe(element);
-    });
-    scheduleVisibilitySync();
+      visibilityObserver?.observe(element)
+    })
+    scheduleVisibilitySync()
   }
 
   /**
@@ -1044,16 +1049,16 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function unobserveVisibility(): void {
     if (visibilityFrame !== null) {
-      window.cancelAnimationFrame(visibilityFrame);
-      visibilityFrame = null;
+      window.cancelAnimationFrame(visibilityFrame)
+      visibilityFrame = null
     }
 
-    visibilityObserver?.disconnect();
-    visibilityObserver = null;
-    visibleMessageIds.clear();
+    visibilityObserver?.disconnect()
+    visibilityObserver = null
+    visibleMessageIds.clear()
 
     if (!visibilityEqual(visibility.value, EMPTY_VISIBILITY)) {
-      visibility.value = EMPTY_VISIBILITY;
+      visibility.value = EMPTY_VISIBILITY
     }
   }
 
@@ -1061,10 +1066,10 @@ function createEngine(props: MessageScrollerProviderProps) {
    * Registers a visibility consumer, starting observation for the first one.
    */
   function acquireVisibility(): void {
-    visibilityConsumers += 1;
+    visibilityConsumers += 1
 
     if (visibilityConsumers === 1) {
-      observeVisibility();
+      observeVisibility()
     }
   }
 
@@ -1072,10 +1077,10 @@ function createEngine(props: MessageScrollerProviderProps) {
    * Unregisters a visibility consumer, stopping observation after the last one.
    */
   function releaseVisibility(): void {
-    visibilityConsumers -= 1;
+    visibilityConsumers -= 1
 
     if (visibilityConsumers === 0) {
-      unobserveVisibility();
+      unobserveVisibility()
     }
   }
 
@@ -1084,31 +1089,31 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   const registerMessage: RegisterMessage = (messageId, element, previousElement) => {
     if (element) {
-      messageElements.set(messageId, element);
-      visibilityObserver?.observe(element);
-      scheduleVisibilitySync();
+      messageElements.set(messageId, element)
+      visibilityObserver?.observe(element)
+      scheduleVisibilitySync()
 
       if (pendingScrollToMessage?.messageId === messageId) {
-        schedulePrependFlush();
+        schedulePrependFlush()
       }
 
-      return;
+      return
     }
     if (previousElement && messageElements.get(messageId) === previousElement) {
-      messageElements.delete(messageId);
-      visibleMessageIds.delete(messageId);
-      visibilityObserver?.unobserve(previousElement);
-      scheduleVisibilitySync();
+      messageElements.delete(messageId)
+      visibleMessageIds.delete(messageId)
+      visibilityObserver?.unobserve(previousElement)
+      scheduleVisibilitySync()
     }
-  };
+  }
 
   /**
    * Hands scrolling back to the reader when they wheel, swipe or use the keyboard.
    */
   function userScrollIntent(): void {
     if (mode === 'following-bottom' || mode === 'anchored-to-message' || mode === 'settling-jump') {
-      streamingTurn = null;
-      mode = 'free-scrolling';
+      streamingTurn = null
+      mode = 'free-scrolling'
     }
   }
 
@@ -1116,10 +1121,10 @@ function createEngine(props: MessageScrollerProviderProps) {
    * Attaches the viewport and starts any visibility observation requested before it mounted.
    */
   function setViewportElement(element: HTMLElement | null): void {
-    viewport = element;
+    viewport = element
 
     if (element) {
-      observeVisibility();
+      observeVisibility()
     }
   }
 
@@ -1127,31 +1132,31 @@ function createEngine(props: MessageScrollerProviderProps) {
    * Attaches the element that holds the messages.
    */
   function setContentElement(element: HTMLElement | null): void {
-    content = element;
+    content = element
   }
 
   /**
    * Attaches the spacer and reads the gap it must compensate for.
    */
   function setSpacerElement(element: HTMLElement | null): void {
-    spacer = element;
-    spacerGap = getRowGap(element?.parentElement ?? null);
+    spacer = element
+    spacerGap = getRowGap(element?.parentElement ?? null)
   }
 
   /**
    * Turns the preservation of the reading position on prepend on or off.
    */
   function setPreserveScrollOnPrepend(value: boolean): void {
-    preserveScrollOnPrepend = value;
+    preserveScrollOnPrepend = value
   }
 
   /**
    * Refreshes the scroll state, the visibility and the prepend reference after a scroll.
    */
   function syncAfterScroll(): void {
-    commitScrollState();
-    scheduleVisibilitySync();
-    capturePrependAnchor();
+    commitScrollState()
+    scheduleVisibilitySync()
+    capturePrependAnchor()
   }
 
   /**
@@ -1159,12 +1164,12 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function onAutoScrollChange(): void {
     if (autoScroll() && mode === 'following-bottom' && itemCount > 0) {
-      scrollToEnd({ behavior: 'auto' });
+      scrollToEnd({ behavior: 'auto' })
 
-      return;
+      return
     }
 
-    commitScrollState();
+    commitScrollState()
   }
 
   /**
@@ -1172,24 +1177,24 @@ function createEngine(props: MessageScrollerProviderProps) {
    */
   function destroy(): void {
     if (stateFrame !== null) {
-      window.cancelAnimationFrame(stateFrame);
-      stateFrame = null;
+      window.cancelAnimationFrame(stateFrame)
+      stateFrame = null
     }
     if (visibilityFrame !== null) {
-      window.cancelAnimationFrame(visibilityFrame);
-      visibilityFrame = null;
+      window.cancelAnimationFrame(visibilityFrame)
+      visibilityFrame = null
     }
     if (autoscrollingTimeout !== null) {
-      window.clearTimeout(autoscrollingTimeout);
-      autoscrollingTimeout = null;
+      window.clearTimeout(autoscrollingTimeout)
+      autoscrollingTimeout = null
     }
     if (pendingScrollFrame !== null) {
-      window.cancelAnimationFrame(pendingScrollFrame);
-      pendingScrollFrame = null;
+      window.cancelAnimationFrame(pendingScrollFrame)
+      pendingScrollFrame = null
     }
 
-    visibilityObserver?.disconnect();
-    visibilityObserver = null;
+    visibilityObserver?.disconnect()
+    visibilityObserver = null
   }
 
   const context: MessageScrollerContext = {
@@ -1209,91 +1214,91 @@ function createEngine(props: MessageScrollerProviderProps) {
     setViewportElement,
     setPreserveScrollOnPrepend,
     syncAfterScroll,
-    userScrollIntent,
-  };
+    userScrollIntent
+  }
 
-  return { context, registerMessage, applyDefaultScrollPosition, onAutoScrollChange, destroy };
+  return { context, registerMessage, applyDefaultScrollPosition, onAutoScrollChange, destroy }
 }
 
 /**
  * Creates the engine for a scroller and provides it to the parts rendered inside.
  */
 export function provideMessageScroller(props: MessageScrollerProviderProps) {
-  const engine = createEngine(props);
-  provide(CONTEXT_KEY, engine.context);
-  provide(REGISTER_KEY, engine.registerMessage);
+  const engine = createEngine(props)
+  provide(CONTEXT_KEY, engine.context)
+  provide(REGISTER_KEY, engine.registerMessage)
 
   watch(
     () => props.autoScroll ?? false,
-    () => engine.onAutoScrollChange(),
-  );
+    () => engine.onAutoScrollChange()
+  )
 
   onMounted(() => {
-    engine.applyDefaultScrollPosition();
+    engine.applyDefaultScrollPosition()
     // The viewport attaches in its own onMounted, after the content ran its first change without
     // it. Sync again now that every element is wired up.
-    engine.context.syncAfterScroll();
-  });
+    engine.context.syncAfterScroll()
+  })
 
-  onScopeDispose(() => engine.destroy());
+  onScopeDispose(() => engine.destroy())
 
-  return engine;
+  return engine
 }
 
 /**
  * Returns the engine of the enclosing scroller, failing outside one.
  */
 export function useMessageScrollerContext(): MessageScrollerContext {
-  const context = inject(CONTEXT_KEY, null);
+  const context = inject(CONTEXT_KEY, null)
 
   if (!context) {
-    throw new Error('useMessageScroller must be used within a MessageScroller.');
+    throw new Error('useMessageScroller must be used within a MessageScroller.')
   }
 
-  return context;
+  return context
 }
 
 /**
  * Returns the message registry of the enclosing scroller, failing outside one.
  */
 export function useMessageScrollerRegister(): RegisterMessage {
-  const register = inject(REGISTER_KEY, null);
+  const register = inject(REGISTER_KEY, null)
 
   if (!register) {
-    throw new Error('MessageScrollerItem must be used within a MessageScroller.');
+    throw new Error('MessageScrollerItem must be used within a MessageScroller.')
   }
 
-  return register;
+  return register
 }
 
 /**
  * Exposes the scroll commands of the enclosing scroller.
  */
 export function useMessageScroller() {
-  const { scrollToEnd, scrollToMessage, scrollToStart } = useMessageScrollerContext();
+  const { scrollToEnd, scrollToMessage, scrollToStart } = useMessageScrollerContext()
 
-  return { scrollToEnd, scrollToMessage, scrollToStart };
+  return { scrollToEnd, scrollToMessage, scrollToStart }
 }
 
 /**
  * Exposes whether the enclosing scroller can still scroll towards each edge.
  */
 export function useMessageScrollerScrollable(): Ref<MessageScrollerScrollable> {
-  const { scrollable } = useMessageScrollerContext();
+  const { scrollable } = useMessageScrollerContext()
 
-  return computed(() => scrollable.value);
+  return computed(() => scrollable.value)
 }
 
 /**
  * Exposes the visible messages and the current anchor, observing them while the caller lives.
  */
 export function useMessageScrollerVisibility(): Ref<MessageScrollerVisibilityState> {
-  const { acquireVisibility, releaseVisibility, visibility } = useMessageScrollerContext();
-  acquireVisibility();
+  const { acquireVisibility, releaseVisibility, visibility } = useMessageScrollerContext()
+  acquireVisibility()
 
   if (getCurrentScope()) {
-    onScopeDispose(releaseVisibility);
+    onScopeDispose(releaseVisibility)
   }
 
-  return computed(() => visibility.value);
+  return computed(() => visibility.value)
 }

@@ -4,19 +4,19 @@
  * readers when it appears and any other waits its turn; pass `role` to choose. The variant is also
  * on `data-variant`, where the themes find it.
  */
-import type { HTMLAttributes } from 'vue';
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { type AlertVariants, alertVariants } from './Alert';
+import { cn } from '../../lib/utils'
+import { type AlertVariants, alertVariants } from './Alert'
 
 interface Props {
-  variant?: AlertVariants['variant'];
-  class?: HTMLAttributes['class'];
+  variant?: AlertVariants['variant'],
+  class?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  variant: 'default',
-});
+  variant: 'default'
+})
 </script>
 
 <template>

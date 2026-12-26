@@ -4,34 +4,34 @@
  * screen. The label is its last `<span>`; `tooltip` repeats it beside the icon rail, which has no
  * room for it.
  */
-import type { PrimitiveProps } from 'reka-ui';
-import { Primitive } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import type { PrimitiveProps } from 'reka-ui'
+import { Primitive } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip';
-import { type SidebarMenuButtonVariants, sidebarMenuButtonVariants } from './SidebarMenuButton';
-import { useSidebar } from './SidebarProvider';
+import { cn } from '../../lib/utils'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip'
+import { type SidebarMenuButtonVariants, sidebarMenuButtonVariants } from './SidebarMenuButton'
+import { useSidebar } from './SidebarProvider'
 
 interface Props extends PrimitiveProps {
-  variant?: SidebarMenuButtonVariants['variant'];
-  size?: SidebarMenuButtonVariants['size'];
-  isActive?: boolean;
-  tooltip?: string;
-  class?: HTMLAttributes['class'];
+  variant?: SidebarMenuButtonVariants['variant'],
+  size?: SidebarMenuButtonVariants['size'],
+  isActive?: boolean,
+  tooltip?: string,
+  class?: HTMLAttributes['class']
 }
 
 defineOptions({
-  inheritAttrs: false,
-});
+  inheritAttrs: false
+})
 
 const props = withDefaults(defineProps<Props>(), {
   as: 'button',
   variant: 'default',
-  size: 'default',
-});
+  size: 'default'
+})
 
-const { isMobile, state } = useSidebar();
+const { isMobile, state } = useSidebar()
 </script>
 
 <template>
@@ -50,6 +50,11 @@ const { isMobile, state } = useSidebar();
         <slot />
       </Primitive>
     </TooltipTrigger>
-    <TooltipContent side="right" align="center">{{ tooltip }}</TooltipContent>
+    <TooltipContent
+      side="right"
+      align="center"
+    >
+      {{ tooltip }}
+    </TooltipContent>
   </Tooltip>
 </template>

@@ -18,7 +18,7 @@ export type MotionEffect =
   | 'dither-start'
   | 'dither-end'
   | 'tube-near'
-  | 'tube-far';
+  | 'tube-far'
 
 /**
  * What every movement shares: how long it takes, and the edge a face turns around, which stays the
@@ -40,7 +40,7 @@ const moving = `
   data-[motion^=turn]:ease-in-out
   rtl:data-[motion=turn-end]:origin-[100%_var(--view-stack-origin,50%)]
   rtl:data-[motion=turn-start]:origin-[0_var(--view-stack-origin,50%)]
-`;
+`
 
 /**
  * Classes of the element while it moves; `styles/motion.css` holds the masks of the `dither` effects
@@ -75,5 +75,5 @@ export const motionClasses = {
     rtl:data-[motion=turn-end]:translate-x-[calc(-100%-var(--motion-gap,0px))]
     rtl:data-[motion=turn-start]:transform-[perspective(75rem)_rotateY(90deg)]
     rtl:data-[motion=turn-start]:translate-x-[calc(100%+var(--motion-gap,0px))]
-  `,
-};
+  `
+}

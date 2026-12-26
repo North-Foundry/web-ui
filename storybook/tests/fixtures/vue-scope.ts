@@ -1,1 +1,1 @@
-export { effectScope } from 'vue';
+export { effectScope } from 'vue'

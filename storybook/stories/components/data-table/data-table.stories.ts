@@ -3,8 +3,8 @@
  * several, pages cut in the browser and by a backend, rows that open in a narrow place, presenters
  * that draw the cells and headings of a column, and the table's messages in two languages.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { computed, ref } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { computed, ref } from 'vue'
 
 import {
   Badge,
@@ -19,8 +19,8 @@ import {
   type SortState,
   TableCell,
   TableRow,
-  TableRowHeader,
-} from '@north-foundry/web-ui';
+  TableRowHeader
+} from '@north-foundry/web-ui'
 
 import {
   columns,
@@ -29,22 +29,22 @@ import {
   loadInvoicePage,
   loadInvoices,
   manyInvoices,
-  money,
-} from './invoices';
-import { createTranslate, type Language } from './messages';
+  money
+} from './invoices'
+import { createTranslate, type Language } from './messages'
 
-const components = { Badge, Button, DataTable, TableCell, TableRow, TableRowHeader };
+const components = { Badge, Button, DataTable, TableCell, TableRow, TableRowHeader }
 
 /**
  * The badge that goes with each status, beside its words.
  */
-const variants = { Paid: 'secondary', Due: 'outline', Late: 'destructive' };
+const variants = { Paid: 'secondary', Due: 'outline', Late: 'destructive' }
 
 /**
  * Adds up the amounts of some invoices.
  */
 function sum(items: readonly Invoice[]): number {
-  return items.reduce((total, invoice) => total + invoice.amount, 0);
+  return items.reduce((total, invoice) => total + invoice.amount, 0)
 }
 
 /**
@@ -52,23 +52,23 @@ function sum(items: readonly Invoice[]): number {
  * sort and the presenters' helpers to a story's template.
  */
 function setup() {
-  provideUiI18n({ translate: createTranslate(() => 'en') });
+  provideUiI18n({ translate: createTranslate(() => 'en') })
 
-  const sort = ref<SortState>({ customer: 'asc' });
-  const none = ref<SortState>({});
-  const several = ref<SortState>({ customer: 'asc', amount: 'desc' });
-  const attempts = ref(0);
+  const sort = ref<SortState>({ customer: 'asc' })
+  const none = ref<SortState>({})
+  const several = ref<SortState>({ customer: 'asc', amount: 'desc' })
+  const attempts = ref(0)
 
   /**
    * Fails the first time with a message code, so the story can show the error in its own words and
    * the way out of it.
    */
   async function loadOnRetry(...query: Parameters<typeof loadInvoices>) {
-    attempts.value += 1;
+    attempts.value += 1
     if (attempts.value === 1) {
-      throw new MessageError('invoices.asleep', { seconds: 3 });
+      throw new MessageError('invoices.asleep', { seconds: 3 })
     }
-    return loadInvoices(...query);
+    return loadInvoices(...query)
   }
 
   return {
@@ -82,8 +82,8 @@ function setup() {
     several,
     sort,
     sum,
-    variants,
-  };
+    variants
+  }
 }
 
 /**
@@ -94,7 +94,7 @@ const presenters = `
     <Badge :variant="variants[value]">{{ value }}</Badge>
   </template>
   <template #cell-amount="{ value }">{{ money(value) }}</template>
-`;
+`
 
 /**
  * A foot with the total.
@@ -106,16 +106,16 @@ const footer = `
       <TableCell numeric>{{ money(sum(items)) }}</TableCell>
     </TableRow>
   </template>
-`;
+`
 
 const meta = {
   title: 'Components/DataTable',
-  parameters: { controls: { disable: true } },
-} satisfies Meta;
+  parameters: { controls: { disable: true } }
+} satisfies Meta
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /**
  * Rows given to the table, which sorts them itself.
@@ -134,9 +134,9 @@ export const ClientSort: Story = {
           caption="Invoices, December 2026"
         >${presenters}${footer}</DataTable>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * Rows fetched by a function, which gets the whole sort and answers in its order. Shift with a click
@@ -150,18 +150,18 @@ export const ServerSort: Story = {
      * that the backend received.
      */
     setup() {
-      const received = ref<SortState>({});
+      const received = ref<SortState>({})
       const load: DataTableLoad<Invoice> = (query, context) => {
-        received.value = query.sort;
-        return loadInvoices(query, context);
-      };
+        received.value = query.sort
+        return loadInvoices(query, context)
+      }
 
       return {
         ...setup(),
         load,
         received,
-        columnSort: ref<SortState>({ customer: 'asc', status: 'desc' }),
-      };
+        columnSort: ref<SortState>({ customer: 'asc', status: 'desc' })
+      }
     },
     template: `
       <div class="flex w-180 max-w-[calc(100vw-2rem)] flex-col gap-6">
@@ -175,9 +175,9 @@ export const ServerSort: Story = {
         >${presenters}</DataTable>
         <pre class="font-mono wrap-anywhere whitespace-pre-wrap rounded bg-code p-3 text-caption text-code-foreground">load({ sort: {{ JSON.stringify(received, null, 2) }} })</pre>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * Several columns at once: Shift with a click or Enter adds a column to the sort.
@@ -197,9 +197,9 @@ export const MultiSort: Story = {
           caption="By customer, then by amount"
         >${presenters}</DataTable>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * Pages cut by the table from the rows it was given.
@@ -211,7 +211,7 @@ export const ClientPages: Story = {
      * Starts from the first ten invoices.
      */
     setup() {
-      return { ...setup(), manyInvoices, page: ref<PageState>({ number: 1, size: 10 }) };
+      return { ...setup(), manyInvoices, page: ref<PageState>({ number: 1, size: 10 }) }
     },
     template: `
       <div class="w-180 max-w-[calc(100vw-2rem)]">
@@ -226,9 +226,9 @@ export const ClientPages: Story = {
           aria-label="Invoices"
         >${presenters}</DataTable>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * Pages cut by the backend. Every change of page, of page size or of sort calls the function again
@@ -241,15 +241,15 @@ export const ServerPages: Story = {
      * Counts the calls and keeps the last query.
      */
     setup() {
-      const calls = ref(0);
-      const received = ref<DataTableQuery>();
+      const calls = ref(0)
+      const received = ref<DataTableQuery>()
       const load: DataTableLoad<Invoice> = (query, context) => {
-        calls.value += 1;
-        received.value = query;
-        return loadInvoicePage(query, context);
-      };
+        calls.value += 1
+        received.value = query
+        return loadInvoicePage(query, context)
+      }
 
-      return { ...setup(), calls, load, page: ref<PageState>({ number: 1, size: 5 }), received };
+      return { ...setup(), calls, load, page: ref<PageState>({ number: 1, size: 5 }), received }
     },
     template: `
       <div class="flex w-180 max-w-[calc(100vw-2rem)] flex-col gap-6">
@@ -268,9 +268,9 @@ export const ServerPages: Story = {
 page: {{ JSON.stringify(received?.page) }}
 sort: {{ JSON.stringify(received?.sort) }}</pre>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * A backend that does not count its rows and only says whether a page follows.
@@ -283,12 +283,12 @@ export const OpenEndedPages: Story = {
      */
     setup() {
       const load: DataTableLoad<Invoice> = async (query, context) => {
-        const { items, total } = await loadInvoicePage(query, context);
-        const { number, size } = query.page!;
-        return { items, hasNext: number * size < total };
-      };
+        const { items, total } = await loadInvoicePage(query, context)
+        const { number, size } = query.page!
+        return { items, hasNext: number * size < total }
+      }
 
-      return { ...setup(), load, page: ref<PageState>({ number: 1, size: 20 }) };
+      return { ...setup(), load, page: ref<PageState>({ number: 1, size: 20 }) }
     },
     template: `
       <div class="w-180 max-w-[calc(100vw-2rem)]">
@@ -301,9 +301,9 @@ export const OpenEndedPages: Story = {
           aria-label="Invoices"
         >${presenters}</DataTable>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * The table in a narrow place, such as a phone: a row keeps two columns and its plus lists the
@@ -320,8 +320,8 @@ export const Compact: Story = {
         ...setup(),
         expanded: ref<readonly PropertyKey[]>(['NF-102']),
         manyInvoices,
-        page: ref<PageState>({ number: 1, size: 5 }),
-      };
+        page: ref<PageState>({ number: 1, size: 5 })
+      }
     },
     template: `
       <div class="flex w-90 max-w-[calc(100vw-2rem)] flex-col gap-12">
@@ -354,9 +354,9 @@ export const Compact: Story = {
           </template>
         </DataTable>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * Presenters: a slot per column draws its cells, and another one its heading.
@@ -392,9 +392,9 @@ export const Presenters: Story = {
           </template>
         </DataTable>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * A backend that fails once: the message comes with a way to try again.
@@ -413,9 +413,9 @@ export const LoadError: Story = {
           aria-label="Invoices"
         >${presenters}</DataTable>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * The table's messages in two languages. The table only knows codes, such as `dataTable.empty`; the
@@ -429,17 +429,17 @@ export const Translation: Story = {
      * use.
      */
     setup() {
-      const language = ref<Language>('it');
-      const locale = computed(() => (language.value === 'it' ? 'it-IT' : 'en-GB'));
-      const translate = createTranslate(() => language.value);
-      provideUiI18n({ translate, locale });
+      const language = ref<Language>('it')
+      const locale = computed(() => (language.value === 'it' ? 'it-IT' : 'en-GB'))
+      const translate = createTranslate(() => language.value)
+      provideUiI18n({ translate, locale })
 
       const translated = defineColumns(
         columns.map((column) => ({
           ...column,
-          header: () => translate(`invoices.${column.id}`, {}),
-        })),
-      );
+          header: () => translate(`invoices.${column.id}`, {})
+        }))
+      )
 
       return {
         columns: translated,
@@ -449,8 +449,8 @@ export const Translation: Story = {
         money,
         sort: ref<SortState>({ due: 'asc' }),
         translate,
-        variants,
-      };
+        variants
+      }
     },
     template: `
       <div class="flex w-180 max-w-[calc(100vw-2rem)] flex-col gap-8" :lang="language">
@@ -480,9 +480,9 @@ export const Translation: Story = {
           :aria-label="translate('invoices.caption', {})"
         />
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * A sorted table and an empty one, on both schemes.
@@ -512,6 +512,6 @@ export const Overview: Story = {
           <DataTable :columns="columns" :items="[]" item-key="id" caption="Invoices, January 2027" />
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

@@ -2,9 +2,9 @@
  * Stories for the stepper: a checkout, the setup of a workspace, a parcel on its way, and an invoice
  * written one step at a time in a dialog.
  */
-import { House, PackageCheck, ReceiptText, Truck } from '@lucide/vue';
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { computed, nextTick, ref, watch } from 'vue';
+import { House, PackageCheck, ReceiptText, Truck } from '@lucide/vue'
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { computed, nextTick, ref, watch } from 'vue'
 
 import {
   Button,
@@ -26,12 +26,12 @@ import {
   type StepperMessageCode,
   StepperSeparator,
   StepperTitle,
-  StepperTrigger,
-} from '@north-foundry/web-ui';
+  StepperTrigger
+} from '@north-foundry/web-ui'
 
 interface StepperStoryArgs {
-  orientation: 'horizontal' | 'vertical';
-  linear: boolean;
+  orientation: 'horizontal' | 'vertical',
+  linear: boolean
 }
 
 const components = {
@@ -52,8 +52,8 @@ const components = {
   StepperItem,
   StepperSeparator,
   StepperTitle,
-  StepperTrigger,
-};
+  StepperTrigger
+}
 
 /**
  * The words of the stepper, as an application would keep them.
@@ -61,30 +61,30 @@ const components = {
 const messages: Record<StepperMessageCode, string> = {
   'stepper.label': 'Progress',
   'stepper.position': 'Step {step} of {total}',
-  'stepper.completed': 'completed',
-};
+  'stepper.completed': 'completed'
+}
 
 const checkout = [
   { title: 'Address', description: 'Where it goes' },
   { title: 'Payment', description: 'How you pay' },
-  { title: 'Review', description: 'Check the order' },
-];
+  { title: 'Review', description: 'Check the order' }
+]
 
 const workspace = [
   { title: 'Name your workspace', description: 'North Foundry, at north-foundry.example.' },
   { title: 'Invite your team', description: 'They get an email with a link that lasts a week.' },
   { title: 'Connect your bank', description: 'Payments are matched to invoices every night.' },
-  { title: 'Go live', description: 'Opens once the bank has confirmed the account.', disabled: true },
-];
+  { title: 'Go live', description: 'Opens once the bank has confirmed the account.', disabled: true }
+]
 
 const parcel = [
   { title: 'Ordered', description: 'Mon, 09:12', icon: ReceiptText },
   { title: 'Packed', description: 'Mon, 16:40', icon: PackageCheck },
   { title: 'On its way', description: 'Since today', icon: Truck },
-  { title: 'Delivered', description: 'By Thursday', icon: House },
-];
+  { title: 'Delivered', description: 'By Thursday', icon: House }
+]
 
-const invoice = [{ title: 'Customer' }, { title: 'Work' }, { title: 'Send' }];
+const invoice = [{ title: 'Customer' }, { title: 'Work' }, { title: 'Send' }]
 
 /**
  * Gives the stepper its words and holds the steps of the stories.
@@ -93,9 +93,9 @@ function setup() {
   provideUiI18n({
     translate: (code, params) =>
       (messages as Record<string, string>)[code]?.replace(/\{(\w+)\}/g, (_, name: string) =>
-        String(params[name]),
-      ) ?? code,
-  });
+        String(params[name])
+      ) ?? code
+  })
   return {
     checkout,
     workspace,
@@ -103,8 +103,8 @@ function setup() {
     checkoutStep: ref(2),
     workspaceStep: ref(2),
     parcelStep: ref(3),
-    schemes: ['dark', 'paper'],
-  };
+    schemes: ['dark', 'paper']
+  }
 }
 
 /**
@@ -128,7 +128,7 @@ function stepsOf(list: string, mark = '<StepperIndicator />'): string {
       </StepperTrigger>
       <StepperSeparator />
     </StepperItem>
-  `;
+  `
 }
 
 /**
@@ -139,17 +139,17 @@ function centred(template: string, width = 'max-w-140'): string {
     <div class="flex min-h-dvh items-center justify-center p-4 sm:p-8">
       <div class="w-full ${width}">${template}</div>
     </div>
-  `;
+  `
 }
 
 const parcelStepper = `
   <Stepper v-model="parcelStep" aria-label="Delivery">
     ${stepsOf(
       'parcel',
-      '<StepperIndicator><component :is="item.icon" aria-hidden="true" /></StepperIndicator>',
+      '<StepperIndicator><component :is="item.icon" aria-hidden="true" /></StepperIndicator>'
     )}
   </Stepper>
-`;
+`
 
 const workspaceStepper = `
   <Stepper
@@ -164,7 +164,7 @@ const workspaceStepper = `
       <Button variant="ghost" :disabled="isFirstStep" @click="prevStep()">Back</Button>
     </div>
   </Stepper>
-`;
+`
 
 const meta = {
   title: 'Components/Stepper',
@@ -172,13 +172,13 @@ const meta = {
   args: { orientation: 'horizontal', linear: true },
   argTypes: {
     orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
-    linear: { control: 'boolean' },
-  },
-} satisfies Meta<StepperStoryArgs>;
+    linear: { control: 'boolean' }
+  }
+} satisfies Meta<StepperStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /**
  * A checkout at its second step, with the direction and the order as controls.
@@ -191,30 +191,30 @@ export const Playground: Story = {
      * Exposes the controls and the steps to the template.
      */
     setup() {
-      return { args, ...setup() };
+      return { args, ...setup() }
     },
     template: centred(`
       <Stepper v-model="checkoutStep" :orientation="args.orientation" :linear="args.linear">
         ${stepsOf('checkout')}
       </Stepper>
-    `),
-  }),
-};
+    `)
+  })
+}
 
 /**
  * The setup of a workspace in a column, which leaves room for longer descriptions. The buttons use
  * the functions of the root's slot, and the last step cannot be chosen yet.
  */
 export const Vertical: Story = {
-  render: () => ({ components, setup, template: centred(workspaceStepper, 'max-w-96') }),
-};
+  render: () => ({ components, setup, template: centred(workspaceStepper, 'max-w-96') })
+}
 
 /**
  * A parcel on its way, with an icon in each mark through the slot of the indicator.
  */
 export const Icons: Story = {
-  render: () => ({ components, setup, template: centred(parcelStepper, 'max-w-160') }),
-};
+  render: () => ({ components, setup, template: centred(parcelStepper, 'max-w-160') })
+}
 
 /**
  * An invoice written in a dialog. A step is checked before the next one opens, and the focus goes to
@@ -227,53 +227,53 @@ export const InDialog: Story = {
      * Holds the invoice and moves between its steps.
      */
     setup() {
-      const shared = setup();
-      const isOpen = ref(true);
-      const step = ref(1);
-      const fields = ref<HTMLElement>();
+      const shared = setup()
+      const isOpen = ref(true)
+      const step = ref(1)
+      const fields = ref<HTMLElement>()
       const draft = ref({
         customer: 'Alder & Finch',
         email: 'accounts@alder-finch.example',
         work: 'Shop front lettering',
-        amount: '1280',
-      });
-      const sentTo = ref('');
+        amount: '1280'
+      })
+      const sentTo = ref('')
       const total = computed(() =>
         new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(
-          Number(draft.value.amount) || 0,
-        ),
-      );
+          Number(draft.value.amount) || 0
+        )
+      )
 
       /**
        * Puts the focus on the first field of the step, or on its summary.
        */
       function focusStep(): void {
-        fields.value?.querySelector<HTMLElement>('input, [tabindex]')?.focus();
+        fields.value?.querySelector<HTMLElement>('input, [tabindex]')?.focus()
       }
 
       watch(step, async () => {
-        await nextTick();
-        focusStep();
-      });
+        await nextTick()
+        focusStep()
+      })
 
       /**
        * Opens the next step, or sends the invoice from the last one.
        */
       function advance(): void {
         if (step.value < invoice.length) {
-          step.value += 1;
-          return;
+          step.value += 1
+          return
         }
-        sentTo.value = draft.value.customer;
-        isOpen.value = false;
+        sentTo.value = draft.value.customer
+        isOpen.value = false
       }
 
       /**
        * Starts again from the first step each time the dialog opens.
        */
       function restart(): void {
-        step.value = 1;
-        sentTo.value = '';
+        step.value = 1
+        sentTo.value = ''
       }
 
       return {
@@ -287,8 +287,8 @@ export const InDialog: Story = {
         total,
         focusStep,
         advance,
-        restart,
-      };
+        restart
+      }
     },
     template: `
       <div class="flex min-h-dvh flex-col items-center justify-center gap-4 p-4">
@@ -366,9 +366,9 @@ export const InDialog: Story = {
           <template v-if="sentTo">Invoice sent to {{ sentTo }}.</template>
         </p>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * A parcel and the setup of a workspace, on both schemes.
@@ -398,6 +398,6 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

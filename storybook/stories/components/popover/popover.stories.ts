@@ -4,7 +4,7 @@
  * The panel is teleported to `body`, so these stories also check that it keeps the scheme of the
  * band its trigger sits in.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
 import {
   Button,
@@ -12,15 +12,15 @@ import {
   Label,
   Popover,
   PopoverContent,
-  PopoverTrigger,
-} from '@north-foundry/web-ui';
+  PopoverTrigger
+} from '@north-foundry/web-ui'
 
 interface PopoverStoryArgs {
-  side: 'top' | 'right' | 'bottom' | 'left';
-  align: 'start' | 'center' | 'end';
+  side: 'top' | 'right' | 'bottom' | 'left',
+  align: 'start' | 'center' | 'end'
 }
 
-const components = { Button, Input, Label, Popover, PopoverContent, PopoverTrigger };
+const components = { Button, Input, Label, Popover, PopoverContent, PopoverTrigger }
 
 /**
  * The panel's content: a heading, a line of help and a small form for a frame's size.
@@ -42,7 +42,7 @@ const dimensions = `
       </div>
     </div>
   </div>
-`;
+`
 
 /**
  * One button opening a popover, its placement as controls, on the scheme picked in the
@@ -52,11 +52,11 @@ const meta = {
   title: 'Components/Popover',
   args: {
     side: 'bottom',
-    align: 'center',
+    align: 'center'
   },
   argTypes: {
     side: { control: 'inline-radio', options: ['top', 'right', 'bottom', 'left'] },
-    align: { control: 'inline-radio', options: ['start', 'center', 'end'] },
+    align: { control: 'inline-radio', options: ['start', 'center', 'end'] }
   },
   /**
    * Centres the button so the panel has room on every side.
@@ -67,7 +67,7 @@ const meta = {
      * Exposes the controls and the fields' id prefix to the template.
      */
     setup() {
-      return { args, id: 'playground' };
+      return { args, id: 'playground' }
     },
     template: `
       <div class="grid min-h-112 place-items-center p-12">
@@ -78,16 +78,16 @@ const meta = {
           <PopoverContent :side="args.side" :align="args.align">${dimensions}</PopoverContent>
         </Popover>
       </div>
-    `,
-  }),
-} satisfies Meta<PopoverStoryArgs>;
+    `
+  })
+} satisfies Meta<PopoverStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One popover with its placement as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** An open popover on dark and on paper. */
 export const Overview: Story = {
@@ -101,7 +101,7 @@ export const Overview: Story = {
      * Exposes the scheme names to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -122,6 +122,6 @@ export const Overview: Story = {
           </Popover>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

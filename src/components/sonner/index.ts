@@ -4,6 +4,6 @@
  *
  * @packageDocumentation
  */
-export { default as Toaster } from './Sonner.vue';
-export { toast } from 'vue-sonner';
-export type { ExternalToast, ToasterProps } from 'vue-sonner';
+export { default as Toaster } from './Sonner.vue'
+export { toast } from 'vue-sonner'
+export type { ExternalToast, ToasterProps } from 'vue-sonner'

@@ -25,25 +25,25 @@ import {
   Minus,
   Plus,
   TriangleAlert,
-  X,
-} from '@lucide/vue';
-import { useResizeObserver } from '@vueuse/core';
-import { SelectTrigger } from 'reka-ui';
-import { computed, type HTMLAttributes, onMounted, ref, shallowRef, useId, useTemplateRef, watch } from 'vue';
+  X
+} from '@lucide/vue'
+import { useResizeObserver } from '@vueuse/core'
+import { SelectTrigger } from 'reka-ui'
+import { computed, type HTMLAttributes, onMounted, ref, shallowRef, useId, useTemplateRef, watch } from 'vue'
 
-import { MessageError, type Translate, useUiI18n } from '../../lib/i18n';
-import { cn } from '../../lib/utils';
-import { Button } from '../button';
-import { Checkbox } from '../checkbox';
+import { MessageError, type Translate, useUiI18n } from '../../lib/i18n'
+import { cn } from '../../lib/utils'
+import { Button } from '../button'
+import { Checkbox } from '../checkbox'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '../dropdown-menu';
-import { Pagination } from '../pagination';
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel } from '../select';
-import { Spinner } from '../spinner';
+  DropdownMenuTrigger
+} from '../dropdown-menu'
+import { Pagination } from '../pagination'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel } from '../select'
+import { Spinner } from '../spinner'
 import {
   Table,
   TableBody,
@@ -54,22 +54,22 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  TableRowHeader,
-} from '../table';
-import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip';
-import { useDataTableBulk } from './composables/useDataTableBulk';
-import { provideDataTableFilters } from './composables/useDataTableFilters';
-import { useDataTableRows } from './composables/useDataTableRows';
-import { useDataTableSelection } from './composables/useDataTableSelection';
+  TableRowHeader
+} from '../table'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip'
+import { useDataTableBulk } from './composables/useDataTableBulk'
+import { provideDataTableFilters } from './composables/useDataTableFilters'
+import { useDataTableRows } from './composables/useDataTableRows'
+import { useDataTableSelection } from './composables/useDataTableSelection'
 import type {
   DataTableBulkAction,
   DataTableBulkBarScope,
-  DataTableBulkScope,
-} from './core/bulk';
-import { splitColumns } from './core/compact';
-import { type FilterState, readFilters } from './core/filter';
-import { formatValue } from './core/format';
-import type { DataTableMessageCode, DataTableMessages } from './core/messages';
+  DataTableBulkScope
+} from './core/bulk'
+import { splitColumns } from './core/compact'
+import { type FilterState, readFilters } from './core/filter'
+import { formatValue } from './core/format'
+import type { DataTableMessageCode, DataTableMessages } from './core/messages'
 import {
   type DataTableAccessor,
   type DataTableCellScope,
@@ -89,11 +89,11 @@ import {
   readColumn,
   readHeader,
   type SortDirection,
-  type SortState,
-} from './core/model';
-import { resizePage } from './core/page';
-import { slide } from './core/slide';
-import { completeSort, nextSort, readSort } from './core/sort';
+  type SortState
+} from './core/model'
+import { resizePage } from './core/page'
+import { slide } from './core/slide'
+import { completeSort, nextSort, readSort } from './core/sort'
 import {
   dataTableBulkActionClasses,
   dataTableBulkActionsClasses,
@@ -121,180 +121,180 @@ import {
   dataTableToggleCellClasses,
   dataTableToggleClasses,
   dataTableToggleIconClasses,
-  dataTableToolbarClasses,
-} from './DataTable';
-import DataTableBulkButton from './DataTableBulkButton.vue';
-import DataTableFilterControl from './DataTableFilterControl.vue';
-import DataTableFilterMenu from './DataTableFilterMenu.vue';
-import DataTableSearch from './DataTableSearch.vue';
-import DataTableValue from './DataTableValue.vue';
+  dataTableToolbarClasses
+} from './DataTable'
+import DataTableBulkButton from './DataTableBulkButton.vue'
+import DataTableFilterControl from './DataTableFilterControl.vue'
+import DataTableFilterMenu from './DataTableFilterMenu.vue'
+import DataTableSearch from './DataTableSearch.vue'
+import DataTableValue from './DataTableValue.vue'
 
-defineOptions({ inheritAttrs: false });
+defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<{
-  columns: readonly DataTableColumn<T>[];
+  columns: readonly DataTableColumn<T>[],
   /**
    * The rows. Ignored when there is a `load`.
    */
-  items?: readonly T[];
+  items?: readonly T[],
   /**
    * Fetches the rows; called on mount, on `refresh()` and, in `server` mode, whenever the
    * sort, a filter, the search or the page changes.
    */
-  load?: DataTableLoad<T>;
+  load?: DataTableLoad<T>,
   /**
    * What tells one item from another.
    */
-  itemKey: DataTableAccessor<T, PropertyKey>;
+  itemKey: DataTableAccessor<T, PropertyKey>,
   /**
    * Who filters, sorts and cuts the pages; `client` for `items` and `server` for `load` when left out.
    */
-  mode?: DataTableMode;
+  mode?: DataTableMode,
   /**
    * How many rows there are on all pages, for a host that fetches `items` a page at a time.
    */
-  total?: number;
+  total?: number,
   /**
    * The page sizes to choose from; no choice when left out.
    */
-  pageSizes?: readonly number[];
+  pageSizes?: readonly number[],
   /**
    * Lets Shift add a column to the sort instead of replacing it.
    */
-  multiSort?: boolean;
+  multiSort?: boolean,
   /**
    * Leaves no way back to an unsorted table once it is sorted.
    */
-  requiredSort?: boolean;
+  requiredSort?: boolean,
   /**
    * Where the filters are: behind one button that counts those in use (`menu`), or behind an icon in
    * each heading (`heading`).
    */
-  filterDisplay?: DataTableFilterDisplay;
+  filterDisplay?: DataTableFilterDisplay,
   /**
    * Adds a search over every column, above the table.
    */
-  searchable?: boolean;
+  searchable?: boolean,
   /**
    * Marks the table as busy while the host fetches `items` itself.
    */
-  loading?: boolean;
-  caption?: string;
+  loading?: boolean,
+  caption?: string,
   /**
    * The width in pixels, of the table and not of the screen, under which it becomes compact: a row
    * keeps its `visible` columns and opens to show the others. `Infinity` keeps it compact; left out,
    * it never is.
    */
-  compactBelow?: number;
+  compactBelow?: number,
   /**
    * What can be done to the selected rows. With at least one, every row has a checkbox.
    */
-  bulkActions?: readonly DataTableBulkAction[];
+  bulkActions?: readonly DataTableBulkAction[],
   /**
    * Shows the checkboxes even without actions; a function also says which rows can be selected.
    */
-  selectable?: boolean | ((item: T) => boolean);
+  selectable?: boolean | ((item: T) => boolean),
   /**
    * The language that text is sorted, and dates are written, in; the provided one when left out.
    */
-  locale?: string;
+  locale?: string,
   /**
    * Writes the table's messages from their codes; the provided translator when left out.
    */
-  translate?: Translate;
-  class?: HTMLAttributes['class'];
-}>(), { filterDisplay: 'menu' });
+  translate?: Translate,
+  class?: HTMLAttributes['class']
+}>(), { filterDisplay: 'menu' })
 
 /**
  * A direction for each column, by `id`. A click gives back every sortable column, with `null` for
  * those that do not sort.
  */
-const sort = defineModel<SortState>('sort', { default: () => ({}) });
+const sort = defineModel<SortState>('sort', { default: () => ({}) })
 
 /**
  * A value for each column to filter by, by `id`. The table only keeps those that filter.
  */
-const filters = defineModel<FilterState>('filters', { default: () => ({}) });
+const filters = defineModel<FilterState>('filters', { default: () => ({}) })
 
 /**
  * The text searched for in every column, from the field above the table.
  */
-const search = defineModel<string>('search', { default: '' });
+const search = defineModel<string>('search', { default: '' })
 
 /**
  * The page to show. Without it the table has no pages and shows every row.
  */
-const page = defineModel<PageState>('page');
+const page = defineModel<PageState>('page')
 
 /**
  * The keys of the rows opened in a compact table. A change of page closes them.
  */
-const expanded = defineModel<readonly PropertyKey[]>('expanded', { default: () => [] });
+const expanded = defineModel<readonly PropertyKey[]>('expanded', { default: () => [] })
 
 /**
  * The keys of the selected rows, on any page. The table never takes out the key of a row that is
  * gone: an action that deletes rows calls `clear`.
  */
-const selected = defineModel<readonly PropertyKey[]>('selected', { default: () => [] });
+const selected = defineModel<readonly PropertyKey[]>('selected', { default: () => [] })
 
 const slots = defineSlots<{
   /**
    * Presenter of a column's cells.
    */
-  [name: `cell-${string}`]: ((scope: DataTableCellScope<T>) => unknown) | undefined;
+  [name: `cell-${string}`]: ((scope: DataTableCellScope<T>) => unknown) | undefined,
   /**
    * Presenter of a column's heading, inside its button when the column sorts.
    */
-  [name: `head-${string}`]: ((scope: DataTableHeadScope<T>) => unknown) | undefined;
+  [name: `head-${string}`]: ((scope: DataTableHeadScope<T>) => unknown) | undefined,
   /**
    * Presenter of the button of an action.
    */
-  [name: `bulk-${string}`]: ((scope: DataTableBulkScope) => unknown) | undefined;
+  [name: `bulk-${string}`]: ((scope: DataTableBulkScope) => unknown) | undefined,
   /**
    * Presenter of the whole bar while rows are selected.
    */
-  bulk?: (scope: DataTableBulkBarScope) => unknown;
+  bulk?: (scope: DataTableBulkBarScope) => unknown,
   /**
    * Presenter of the control of a column's filter.
    */
-  [name: `filter-${string}`]: ((scope: DataTableFilterScope<T>) => unknown) | undefined;
+  [name: `filter-${string}`]: ((scope: DataTableFilterScope<T>) => unknown) | undefined,
   /**
    * Rows of the foot, such as totals.
    */
-  footer?: (scope: DataTableFooterScope<T>) => unknown;
+  footer?: (scope: DataTableFooterScope<T>) => unknown,
   /**
    * Presenter of what an opened row of a compact table shows, instead of its `details` columns.
    */
-  details?: (scope: DataTableDetailsScope<T>) => unknown;
+  details?: (scope: DataTableDetailsScope<T>) => unknown,
   /**
    * Shown while the first rows are on their way.
    */
-  loading?: () => unknown;
+  loading?: () => unknown,
   /**
    * Shown when there are no rows.
    */
-  empty?: (scope: DataTableEmptyScope) => unknown;
+  empty?: (scope: DataTableEmptyScope) => unknown,
   /**
    * Shown when `load` failed.
    */
-  error?: (scope: { error: unknown; retry: () => void }) => unknown;
+  error?: (scope: { error: unknown, retry: () => void }) => unknown,
   /**
    * Presenter of the bar under a table with pages.
    */
-  pagination?: (scope: DataTablePaginationScope) => unknown;
-}>();
+  pagination?: (scope: DataTablePaginationScope) => unknown
+}>()
 
-const root = useTemplateRef<HTMLDivElement>('root');
-const bulkBar = useTemplateRef<HTMLDivElement>('bulkBar');
-const hintId = useId();
-const sizeId = useId();
-const rangeId = useId();
-const detailsId = useId();
+const root = useTemplateRef<HTMLDivElement>('root')
+const bulkBar = useTemplateRef<HTMLDivElement>('bulkBar')
+const hintId = useId()
+const sizeId = useId()
+const rangeId = useId()
+const detailsId = useId()
 const { translate, locale } = useUiI18n({
   translate: () => props.translate,
-  locale: () => props.locale,
-});
-const mode = computed(() => props.mode ?? (props.load ? 'server' : 'client'));
+  locale: () => props.locale
+})
+const mode = computed(() => props.mode ?? (props.load ? 'server' : 'client'))
 
 const {
   rows,
@@ -305,7 +305,7 @@ const {
   shownPage,
   pageCount,
   total,
-  hasNext,
+  hasNext
 } = useDataTableRows<T>({
   items: () => props.items,
   load: () => props.load,
@@ -316,29 +316,29 @@ const {
   page: () => page.value,
   total: () => props.total,
   mode: () => mode.value,
-  locale: () => locale.value,
-});
+  locale: () => locale.value
+})
 
-const busy = computed(() => props.loading || status.value === 'loading');
+const busy = computed(() => props.loading || status.value === 'loading')
 
 onMounted(() => {
   if (props.load) {
-    void refresh();
+    void refresh()
   }
-});
+})
 
 /**
  * The columns that sort, the most important first.
  */
-const rules = computed(() => readSort(sort.value));
+const rules = computed(() => readSort(sort.value))
 
 /**
  * The columns with what their headings need to know about the sort.
  */
 const headings = computed(() =>
   props.columns.map((column) => {
-    const position = rules.value.findIndex((rule) => rule.column === column.id);
-    const direction = rules.value[position]?.direction;
+    const position = rules.value.findIndex((rule) => rule.column === column.id)
+    const direction = rules.value[position]?.direction
     return {
       column,
       header: readHeader(column),
@@ -347,97 +347,97 @@ const headings = computed(() =>
       /**
        * Only one heading at a time may carry `aria-sort`; the others say it in words.
        */
-      ariaSort: position === 0 && direction ? (`${direction}ending` as const) : undefined,
-    };
-  }),
-);
+      ariaSort: position === 0 && direction ? (`${direction}ending` as const) : undefined
+    }
+  })
+)
 
 /**
  * The table's width, unknown until it is on a page. A hidden table keeps the last one, so it does
  * not change shape when it comes back.
  */
-const width = ref<number>();
+const width = ref<number>()
 useResizeObserver(root, ([entry]) => {
   if (entry && entry.contentRect.width > 0) {
-    width.value = entry.contentRect.width;
+    width.value = entry.contentRect.width
   }
-});
+})
 
 const compact = computed(() => {
-  const limit = props.compactBelow;
+  const limit = props.compactBelow
   if (limit === undefined) {
-    return false;
+    return false
   }
-  return limit === Infinity || (width.value !== undefined && width.value < limit);
-});
+  return limit === Infinity || (width.value !== undefined && width.value < limit)
+})
 
 /**
  * The columns in the rows and those in their details; all in the rows unless compact.
  */
 const shownColumns = computed(() =>
-  compact.value ? splitColumns(props.columns) : { visible: props.columns, details: [] },
-);
+  compact.value ? splitColumns(props.columns) : { visible: props.columns, details: [] }
+)
 const shownHeadings = computed(() =>
-  headings.value.filter(({ column }) => shownColumns.value.visible.includes(column)),
-);
+  headings.value.filter(({ column }) => shownColumns.value.visible.includes(column))
+)
 
 /**
  * Whether rows open: something waits in their details, or a presenter draws them.
  */
 const hasDetails = computed(
-  () => compact.value && (shownColumns.value.details.length > 0 || !!slots.details),
-);
+  () => compact.value && (shownColumns.value.details.length > 0 || !!slots.details)
+)
 
 /**
  * How many cells a row has.
  */
 const span = computed(
   () =>
-    shownColumns.value.visible.length + Number(hasDetails.value) + Number(hasSelection.value),
-);
+    shownColumns.value.visible.length + Number(hasDetails.value) + Number(hasSelection.value)
+)
 
-const hasSelection = computed(() => !!props.selectable || !!props.bulkActions?.length);
+const hasSelection = computed(() => !!props.selectable || !!props.bulkActions?.length)
 
 const toggleCellClasses = computed(() =>
-  cn(dataTableToggleCellClasses, hasSelection.value && dataTableToggleAfterSelectClasses),
-);
+  cn(dataTableToggleCellClasses, hasSelection.value && dataTableToggleAfterSelectClasses)
+)
 
 const {
   pageState,
   isSelected,
   toggle: toggleSelected,
   togglePage,
-  clear: clearSelection,
+  clear: clearSelection
 } = useDataTableSelection({
   selected,
-  keys: () => rows.value.filter(isSelectable).map(rowKey),
-});
+  keys: () => rows.value.filter(isSelectable).map(rowKey)
+})
 
 const {
   scopes: bulkScopes,
   busy: isBulkBusy,
-  error: bulkError,
+  error: bulkError
 } = useDataTableBulk({
   actions: () => props.bulkActions ?? [],
   selected,
   table: () => table,
-  isHeld: () => isHeld.value,
-});
+  isHeld: () => isHeld.value
+})
 
 /**
  * Whether the bar shows: there is something selected to act on.
  */
-const hasBulkBar = computed(() => hasSelection.value && selected.value.length > 0);
+const hasBulkBar = computed(() => hasSelection.value && selected.value.length > 0)
 
 /**
  * Whether the host said that it is at work on the table.
  */
-const isHeld = ref(false);
+const isHeld = ref(false)
 
 /**
  * Whether anything is changing the rows: a load, an action or the host.
  */
-const isWorking = computed(() => busy.value || isBulkBusy.value);
+const isWorking = computed(() => busy.value || isBulkBusy.value)
 
 /**
  * What a template ref and the actions get to work the table with.
@@ -446,40 +446,40 @@ const table: DataTableExposed = {
   refresh,
   clearSelection,
   get busy() {
-    return isWorking.value;
+    return isWorking.value
   },
   set busy(value) {
-    isHeld.value = value;
-  },
-};
+    isHeld.value = value
+  }
+}
 
 /**
  * The columns of the sort menu. A compact table needs it when a column that sorts has no heading to
  * press, or when several can sort, which takes a Shift key that phones do not have.
  */
 const menuHeadings = computed(() => {
-  const sortable = headings.value.filter(({ column }) => column.sortable);
-  const isReachable = sortable.every(({ column }) => shownColumns.value.visible.includes(column));
-  return compact.value && (props.multiSort || !isReachable) ? sortable : [];
-});
+  const sortable = headings.value.filter(({ column }) => column.sortable)
+  const isReachable = sortable.every(({ column }) => shownColumns.value.visible.includes(column))
+  return compact.value && (props.multiSort || !isReachable) ? sortable : []
+})
 
 /**
  * What the button of the sort menu says: the first column of the sort and how many follow it.
  */
 const sortedBy = computed(() => {
-  const first = headings.value.find(({ position }) => position === 1);
+  const first = headings.value.find(({ position }) => position === 1)
   if (!first) {
-    return '';
+    return ''
   }
-  const others = rules.value.length - 1;
-  return others > 0 ? `${first.header} +${others}` : first.header;
-});
+  const others = rules.value.length - 1
+  return others > 0 ? `${first.header} +${others}` : first.header
+})
 
-const announcement = ref('');
+const announcement = ref('')
 /**
  * Writes what to announce next, once the rows it is about are there.
  */
-const pending = shallowRef<() => string>();
+const pending = shallowRef<() => string>()
 
 /**
  * Writes one of the table's messages, checking that it gets the parameters it needs.
@@ -490,7 +490,7 @@ function say<TCode extends DataTableMessageCode>(
     ? []
     : [params: DataTableMessages[TCode]]
 ): string {
-  return translate(code, { ...params });
+  return translate(code, { ...params })
 }
 
 /**
@@ -498,12 +498,12 @@ function say<TCode extends DataTableMessageCode>(
  */
 function describeError(
   reason: unknown,
-  fallback: 'dataTable.error' | 'dataTable.bulkError' = 'dataTable.error',
+  fallback: 'dataTable.error' | 'dataTable.bulkError' = 'dataTable.error'
 ): string {
   if (reason instanceof MessageError) {
-    return translate(reason.code, reason.params);
+    return translate(reason.code, reason.params)
   }
-  return say(fallback);
+  return say(fallback)
 }
 
 /**
@@ -512,28 +512,28 @@ function describeError(
  */
 function sortIcon(direction: SortDirection | undefined) {
   if (!direction) {
-    return ArrowUpDown;
+    return ArrowUpDown
   }
-  return direction === 'asc' ? ArrowUpNarrowWide : ArrowDownWideNarrow;
+  return direction === 'asc' ? ArrowUpNarrowWide : ArrowDownWideNarrow
 }
 
 /**
  * Says how a table with a given sort is sorted.
  */
 function describeSort(state: SortState): string {
-  const active = readSort(state);
+  const active = readSort(state)
   if (active.length === 0) {
-    return say('dataTable.unsorted');
+    return say('dataTable.unsorted')
   }
   const columns = active.map((rule) => {
-    const found = props.columns.find(({ id }) => id === rule.column);
-    const column = found ? readHeader(found) : rule.column;
+    const found = props.columns.find(({ id }) => id === rule.column)
+    const column = found ? readHeader(found) : rule.column
     return rule.direction === 'asc'
       ? say('dataTable.sortedAscending', { column })
-      : say('dataTable.sortedDescending', { column });
-  });
-  const list = new Intl.ListFormat(locale.value, { type: 'unit' });
-  return say('dataTable.sorted', { columns: list.format(columns) });
+      : say('dataTable.sortedDescending', { column })
+  })
+  const list = new Intl.ListFormat(locale.value, { type: 'unit' })
+  return say('dataTable.sorted', { columns: list.format(columns) })
 }
 
 /**
@@ -543,43 +543,43 @@ function describeSort(state: SortState): string {
 function toggleSort(column: DataTableColumn<T>, additive: boolean): void {
   const clicked = nextSort(sort.value, column, {
     additive: additive && props.multiSort,
-    required: props.requiredSort,
-  });
-  const next = completeSort(clicked, props.columns);
-  sort.value = next;
+    required: props.requiredSort
+  })
+  const next = completeSort(clicked, props.columns)
+  sort.value = next
   if (page.value) {
-    page.value = { ...page.value, number: 1 };
+    page.value = { ...page.value, number: 1 }
   }
-  pending.value = () => describeSort(next);
+  pending.value = () => describeSort(next)
 }
 
 /**
  * The filters that do something, and how many there are.
  */
-const activeFilters = computed(() => readFilters(filters.value));
-const activeCount = computed(() => Object.keys(activeFilters.value).length);
+const activeFilters = computed(() => readFilters(filters.value))
+const activeCount = computed(() => Object.keys(activeFilters.value).length)
 
 /**
  * Whether the filters or the search hold rows back.
  */
-const isFiltered = computed(() => activeCount.value > 0 || search.value.trim() !== '');
+const isFiltered = computed(() => activeCount.value > 0 || search.value.trim() !== '')
 
 /**
  * The columns that can be filtered.
  */
-const filterHeadings = computed(() => headings.value.filter(({ column }) => column.filter));
+const filterHeadings = computed(() => headings.value.filter(({ column }) => column.filter))
 
 const hasFilterBar = computed(
   () =>
     props.searchable ||
-    (!compact.value && props.filterDisplay === 'menu' && filterHeadings.value.length > 0),
-);
+    (!compact.value && props.filterDisplay === 'menu' && filterHeadings.value.length > 0)
+)
 
 /**
  * Whether a column's heading carries its filter. Those of a compact table are all in one panel.
  */
 function hasHeadingFilter(column: DataTableColumn<T>): boolean {
-  return !compact.value && props.filterDisplay === 'heading' && !!column.filter;
+  return !compact.value && props.filterDisplay === 'heading' && !!column.filter
 }
 
 /**
@@ -587,30 +587,30 @@ function hasHeadingFilter(column: DataTableColumn<T>): boolean {
  */
 function describeMatches(): string {
   if (rows.value.length === 0) {
-    return say('dataTable.noMatches');
+    return say('dataTable.noMatches')
   }
-  const isWhole = !askedPage.value;
-  const count = total.value ?? (isWhole ? rows.value.length : undefined);
-  return count === undefined ? describeRange() : say('dataTable.filtered', { count });
+  const isWhole = !askedPage.value
+  const count = total.value ?? (isWhole ? rows.value.length : undefined)
+  return count === undefined ? describeRange() : say('dataTable.filtered', { count })
 }
 
 /**
  * Replaces the filters, the search or both, and goes back to the first page, in one request.
  */
 function applyFilters(next: FilterState, text = search.value): void {
-  filters.value = readFilters(next);
-  search.value = text;
+  filters.value = readFilters(next)
+  search.value = text
   if (page.value) {
-    page.value = { ...page.value, number: 1 };
+    page.value = { ...page.value, number: 1 }
   }
-  pending.value = describeMatches;
+  pending.value = describeMatches
 }
 
 /**
  * Filters by a column, or stops when the value is empty.
  */
 function setFilter(column: string, value: unknown): void {
-  applyFilters({ ...filters.value, [column]: value });
+  applyFilters({ ...filters.value, [column]: value })
 }
 
 /**
@@ -619,23 +619,23 @@ function setFilter(column: string, value: unknown): void {
  */
 function clearFilters(text = search.value): void {
   if (root.value?.contains(document.activeElement)) {
-    focusTable();
+    focusTable()
   }
-  applyFilters({}, text);
+  applyFilters({}, text)
 }
 
 /**
  * Moves the focus to the table, when what had it goes away.
  */
 function focusTable(): void {
-  root.value?.focus({ preventScroll: true });
+  root.value?.focus({ preventScroll: true })
 }
 
 /**
  * Takes away the filters and the search, for a table that they left empty.
  */
 function clearAll(): void {
-  clearFilters('');
+  clearFilters('')
 }
 
 provideDataTableFilters({
@@ -648,58 +648,58 @@ provideDataTableFilters({
   presenter: (column) => slots[`filter-${column}`],
   setFilter,
   setSearch: (text) => applyFilters(filters.value, text),
-  clearFilters: () => clearFilters(),
-});
+  clearFilters: () => clearFilters()
+})
 
 /**
  * The rows shown, as their places among all of them; `undefined` when there are none.
  */
 const range = computed(() => {
   if (!shownPage.value || rows.value.length === 0) {
-    return undefined;
+    return undefined
   }
-  const before = (shownPage.value.number - 1) * shownPage.value.size;
-  return { from: before + 1, to: before + rows.value.length };
-});
+  const before = (shownPage.value.number - 1) * shownPage.value.size
+  return { from: before + 1, to: before + rows.value.length }
+})
 
 /**
  * Says which rows are shown, or nothing when there are none.
  */
 function describeRange(): string {
   if (!range.value) {
-    return '';
+    return ''
   }
   return total.value === undefined
     ? say('dataTable.pageRangeOpen', range.value)
-    : say('dataTable.pageRange', { ...range.value, total: total.value });
+    : say('dataTable.pageRange', { ...range.value, total: total.value })
 }
 
 /**
  * Whether to show the bar: not before the first answer, nor when there is nothing to page.
  */
 const hasPagination = computed(
-  () => !!askedPage.value && !!shownPage.value && total.value !== 0,
-);
+  () => !!askedPage.value && !!shownPage.value && total.value !== 0
+)
 
 /**
  * The sizes to choose from, with the current one even when the host did not list it.
  */
 const sizes = computed(() => {
-  const all = new Set(props.pageSizes);
+  const all = new Set(props.pageSizes)
   if (askedPage.value) {
-    all.add(askedPage.value.size);
+    all.add(askedPage.value.size)
   }
-  return [...all].sort((a, b) => a - b);
-});
+  return [...all].sort((a, b) => a - b)
+})
 
 /**
  * Goes to a page, within those known to exist.
  */
 function setPage(number: number): void {
   if (askedPage.value) {
-    const last = pageCount.value ?? Infinity;
-    page.value = { ...askedPage.value, number: Math.min(Math.max(1, number), last) };
-    pending.value = describeRange;
+    const last = pageCount.value ?? Infinity
+    page.value = { ...askedPage.value, number: Math.min(Math.max(1, number), last) }
+    pending.value = describeRange
   }
 }
 
@@ -708,8 +708,8 @@ function setPage(number: number): void {
  */
 function setSize(size: number): void {
   if (askedPage.value && size !== askedPage.value.size) {
-    page.value = resizePage(askedPage.value, size);
-    pending.value = describeRange;
+    page.value = resizePage(askedPage.value, size)
+    pending.value = describeRange
   }
 }
 
@@ -725,11 +725,11 @@ watch(
     askedPage.value.number > (pageCount.value ?? Infinity),
   (isPast) => {
     if (isPast) {
-      setPage(pageCount.value!);
+      setPage(pageCount.value!)
     }
   },
-  { immediate: true },
-);
+  { immediate: true }
+)
 
 /**
  * Speaks once the rows are in their new order, not while they are still on their way.
@@ -738,38 +738,38 @@ watch(
   [pending, busy],
   () => {
     if (pending.value && !busy.value) {
-      announcement.value = status.value === 'error' ? '' : pending.value();
-      pending.value = undefined;
+      announcement.value = status.value === 'error' ? '' : pending.value()
+      pending.value = undefined
     }
   },
-  { flush: 'post' },
-);
+  { flush: 'post' }
+)
 
 /**
  * Tells a row from the others.
  */
 function rowKey(item: T): PropertyKey {
   if (typeof props.itemKey === 'function') {
-    return props.itemKey(item);
+    return props.itemKey(item)
   }
-  return item[props.itemKey] as PropertyKey;
+  return item[props.itemKey] as PropertyKey
 }
 
 /**
  * Whether a row of a compact table shows its details.
  */
 function isOpen(item: T): boolean {
-  return hasDetails.value && expanded.value.includes(rowKey(item));
+  return hasDetails.value && expanded.value.includes(rowKey(item))
 }
 
 /**
  * Opens a row, or closes it, leaving the others as they are.
  */
 function toggleRow(item: T): void {
-  const key = rowKey(item);
+  const key = rowKey(item)
   expanded.value = expanded.value.includes(key)
     ? expanded.value.filter((other) => other !== key)
-    : [...expanded.value, key];
+    : [...expanded.value, key]
 }
 
 /**
@@ -777,23 +777,23 @@ function toggleRow(item: T): void {
  * is the box inside its only cell.
  */
 function slideDetails(row: Element, towards: 'open' | 'shut', done: () => void): void {
-  slide(row.querySelector<HTMLElement>(':scope > td > div')!, towards, done);
+  slide(row.querySelector<HTMLElement>(':scope > td > div')!, towards, done)
 }
 
 /**
  * Names a row by the value of its `rowHeader` column, or of the first one.
  */
 function describeRow(item: T): string {
-  const column = props.columns.find(({ rowHeader }) => rowHeader) ?? props.columns[0];
-  const value = column && readColumn(item, column);
-  return isEmptyValue(value) ? say('dataTable.noValue') : formatValue(value, locale.value);
+  const column = props.columns.find(({ rowHeader }) => rowHeader) ?? props.columns[0]
+  const value = column && readColumn(item, column)
+  return isEmptyValue(value) ? say('dataTable.noValue') : formatValue(value, locale.value)
 }
 
 /**
  * Whether a row can be selected.
  */
 function isSelectable(item: T): boolean {
-  return typeof props.selectable !== 'function' || props.selectable(item);
+  return typeof props.selectable !== 'function' || props.selectable(item)
 }
 
 /**
@@ -801,9 +801,9 @@ function isSelectable(item: T): boolean {
  * checkbox, which cannot tell whether Shift was down.
  */
 function pressSelectCell(item: T, event: MouseEvent): void {
-  event.stopPropagation();
+  event.stopPropagation()
   if (isSelectable(item) && !isBulkBusy.value) {
-    toggleSelected(rowKey(item), event.shiftKey);
+    toggleSelected(rowKey(item), event.shiftKey)
   }
 }
 
@@ -811,9 +811,9 @@ function pressSelectCell(item: T, event: MouseEvent): void {
  * Selects the page from anywhere in the cell of its checkbox.
  */
 function pressSelectPage(event: MouseEvent): void {
-  event.stopPropagation();
+  event.stopPropagation()
   if (!isBulkBusy.value) {
-    togglePage();
+    togglePage()
   }
 }
 
@@ -825,12 +825,12 @@ watch(
   () => selected.value.length,
   (count) => {
     if (count === 0 && bulkBar.value?.contains(document.activeElement)) {
-      root.value?.focus({ preventScroll: true });
+      root.value?.focus({ preventScroll: true })
     }
     announcement.value =
-      count === 0 ? say('dataTable.unselected') : say('dataTable.selected', { count });
-  },
-);
+      count === 0 ? say('dataTable.unselected') : say('dataTable.selected', { count })
+  }
+)
 
 /**
  * Closes the rows of the page left behind.
@@ -839,10 +839,10 @@ watch(
   () => [askedPage.value?.number, askedPage.value?.size].join(),
   () => {
     if (expanded.value.length > 0) {
-      expanded.value = [];
+      expanded.value = []
     }
-  },
-);
+  }
+)
 
 /**
  * Loads again after an error. The control that asked for it goes away with the message, so focus
@@ -850,16 +850,21 @@ watch(
  */
 function retry(): void {
   if (root.value?.contains(document.activeElement)) {
-    root.value.focus({ preventScroll: true });
+    root.value.focus({ preventScroll: true })
   }
-  void refresh();
+  void refresh()
 }
 
-defineExpose<DataTableExposed>(table);
+defineExpose<DataTableExposed>(table)
 </script>
 
 <template>
-  <div ref="root" data-slot="data-table" tabindex="-1" class="w-full outline-none">
+  <div
+    ref="root"
+    data-slot="data-table"
+    tabindex="-1"
+    class="w-full outline-none"
+  >
     <div
       v-if="hasSelection || menuHeadings.length > 0 || (compact && filterHeadings.length > 0)"
       ref="bulkBar"
@@ -904,29 +909,61 @@ defineExpose<DataTableExposed>(table);
           :aria-busy="isBulkBusy || undefined"
           :class="dataTableBulkActionsClasses"
         >
-          <template v-for="{ component, scope } in bulkScopes" :key="scope.id">
-            <slot :name="`bulk-${scope.id}`" v-bind="scope">
-              <component :is="component" v-if="component" v-bind="scope" />
-              <DataTableBulkButton v-else v-bind="scope" :busy-label="say('dataTable.loading')" />
+          <template
+            v-for="{ component, scope } in bulkScopes"
+            :key="scope.id"
+          >
+            <slot
+              :name="`bulk-${scope.id}`"
+              v-bind="scope"
+            >
+              <component
+                :is="component"
+                v-if="component"
+                v-bind="scope"
+              />
+              <DataTableBulkButton
+                v-else
+                v-bind="scope"
+                :busy-label="say('dataTable.loading')"
+              />
             </slot>
           </template>
         </div>
-        <p v-if="bulkError !== undefined" role="alert" :class="dataTableBulkErrorClasses">
+        <p
+          v-if="bulkError !== undefined"
+          role="alert"
+          :class="dataTableBulkErrorClasses"
+        >
           <TriangleAlert aria-hidden="true" />
           {{ describeError(bulkError, 'dataTable.bulkError') }}
         </p>
       </slot>
-      <div v-else class="ms-auto flex gap-1">
+      <div
+        v-else
+        class="ms-auto flex gap-1"
+      >
         <DataTableFilterMenu
           v-if="compact && filterHeadings.length > 0"
           in-toolbar
         />
         <DropdownMenu v-if="menuHeadings.length > 0">
           <DropdownMenuTrigger as-child>
-            <Button type="button" variant="ghost" size="sm" data-slot="button">
-              <component :is="sortIcon(rules[0]?.direction)" aria-hidden="true" />
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              data-slot="button"
+            >
+              <component
+                :is="sortIcon(rules[0]?.direction)"
+                aria-hidden="true"
+              />
               {{ say('dataTable.sort') }}
-              <span v-if="sortedBy" :class="dataTableSortedByClasses">{{ sortedBy }}</span>
+              <span
+                v-if="sortedBy"
+                :class="dataTableSortedByClasses"
+              >{{ sortedBy }}</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -972,9 +1009,16 @@ defineExpose<DataTableExposed>(table);
       :class="dataTableFilterBarClasses"
     >
       <DataTableFilterMenu v-if="!compact && props.filterDisplay === 'menu'" />
-      <DataTableSearch v-if="props.searchable" class="ms-auto" />
+      <DataTableSearch
+        v-if="props.searchable"
+        class="ms-auto"
+      />
     </div>
-    <Table v-bind="$attrs" :aria-busy="isWorking || undefined" :class="props.class">
+    <Table
+      v-bind="$attrs"
+      :aria-busy="isWorking || undefined"
+      :class="props.class"
+    >
       <TableCaption v-if="props.caption">{{ props.caption }}</TableCaption>
       <TableHeader>
         <TableRow class="group/headings">
@@ -989,7 +1033,10 @@ defineExpose<DataTableExposed>(table);
               :aria-label="say('dataTable.selectPage')"
             />
           </TableHead>
-          <TableHead v-if="hasDetails" :class="toggleCellClasses">
+          <TableHead
+            v-if="hasDetails"
+            :class="toggleCellClasses"
+          >
             <span class="sr-only">{{ say('dataTable.details') }}</span>
           </TableHead>
           <TableHead
@@ -1027,7 +1074,10 @@ defineExpose<DataTableExposed>(table);
                   :class="direction ? dataTableSortActiveClasses : dataTableSortIdleClasses"
                 />
                 <template v-if="direction && rules.length > 1">
-                  <span aria-hidden="true" :class="dataTableSortPositionClasses">{{ position }}</span>
+                  <span
+                    aria-hidden="true"
+                    :class="dataTableSortPositionClasses"
+                  >{{ position }}</span>
                   <span class="sr-only">
                     {{
                       direction === 'asc'
@@ -1046,24 +1096,45 @@ defineExpose<DataTableExposed>(table);
               >
                 {{ header }}
               </slot>
-              <DataTableFilterControl v-if="hasHeadingFilter(column)" :column="column.id" />
+              <DataTableFilterControl
+                v-if="hasHeadingFilter(column)"
+                :column="column.id"
+              />
             </div>
           </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody :class="isWorking && rows.length > 0 ? 'opacity-60' : undefined">
-        <TableEmpty v-if="status === 'error'" :colspan="span">
+        <TableEmpty
+          v-if="status === 'error'"
+          :colspan="span"
+        >
           <div role="alert">
-            <slot name="error" :error="error" :retry="retry">
+            <slot
+              name="error"
+              :error="error"
+              :retry="retry"
+            >
               <p>{{ describeError(error) }}</p>
-              <Button variant="outline" size="sm" class="mt-3 text-foreground" @click="retry">
+              <Button
+                variant="outline"
+                size="sm"
+                class="mt-3 text-foreground"
+                @click="retry"
+              >
                 {{ say('dataTable.retry') }}
               </Button>
             </slot>
           </div>
         </TableEmpty>
-        <TableEmpty v-else-if="rows.length === 0" :colspan="span">
-          <slot v-if="busy" name="loading">
+        <TableEmpty
+          v-else-if="rows.length === 0"
+          :colspan="span"
+        >
+          <slot
+            v-if="busy"
+            name="loading"
+          >
             <Spinner :label="say('dataTable.loading')" />
           </slot>
           <slot
@@ -1074,7 +1145,12 @@ defineExpose<DataTableExposed>(table);
           >
             <template v-if="isFiltered">
               <p>{{ say('dataTable.noMatches') }}</p>
-              <Button variant="outline" size="sm" class="mt-3 text-foreground" @click="clearAll">
+              <Button
+                variant="outline"
+                size="sm"
+                class="mt-3 text-foreground"
+                @click="clearAll"
+              >
                 {{ say('dataTable.clearFilters') }}
               </Button>
             </template>
@@ -1082,7 +1158,10 @@ defineExpose<DataTableExposed>(table);
           </slot>
         </TableEmpty>
         <template v-else>
-          <template v-for="(item, index) in rows" :key="rowKey(item)">
+          <template
+            v-for="(item, index) in rows"
+            :key="rowKey(item)"
+          >
             <TableRow
               :data-state="hasSelection && isSelected(rowKey(item)) ? 'selected' : undefined"
               :class="dataTableRowClasses"
@@ -1099,7 +1178,10 @@ defineExpose<DataTableExposed>(table);
                   :aria-label="say('dataTable.selectRow', { row: describeRow(item) })"
                 />
               </TableCell>
-              <TableCell v-if="hasDetails" :class="toggleCellClasses">
+              <TableCell
+                v-if="hasDetails"
+                :class="toggleCellClasses"
+              >
                 <Button
                   type="button"
                   variant="ghost"
@@ -1152,9 +1234,17 @@ defineExpose<DataTableExposed>(table);
                 :data-state="hasSelection && isSelected(rowKey(item)) ? 'selected' : undefined"
                 :class="dataTableDetailsRowClasses"
               >
-                <TableCell :colspan="span" class="h-0 p-0">
+                <TableCell
+                  :colspan="span"
+                  class="h-0 p-0"
+                >
                   <div>
-                    <slot name="details" :item="item" :columns="shownColumns.details" :index="index">
+                    <slot
+                      name="details"
+                      :item="item"
+                      :columns="shownColumns.details"
+                      :index="index"
+                    >
                       <dl
                         :class="
                           cn(
@@ -1195,7 +1285,12 @@ defineExpose<DataTableExposed>(table);
         </template>
       </TableBody>
       <TableFooter v-if="slots.footer && rows.length > 0">
-        <slot name="footer" :items="rows" :compact="compact" :span="span" />
+        <slot
+          name="footer"
+          :items="rows"
+          :compact="compact"
+          :span="span"
+        />
       </TableFooter>
     </Table>
     <slot
@@ -1209,16 +1304,30 @@ defineExpose<DataTableExposed>(table);
       :set-page="setPage"
       :set-size="setSize"
     >
-      <div data-slot="data-table-pagination" :class="dataTablePaginationClasses">
+      <div
+        data-slot="data-table-pagination"
+        :class="dataTablePaginationClasses"
+      >
         <Select
           v-if="props.pageSizes"
           :model-value="askedPage.size"
           @update:model-value="setSize(Number($event))"
         >
-          <SelectTrigger as-child :aria-labelledby="`${rangeId} ${sizeId}`">
-            <Button type="button" variant="ghost" size="sm" :class="dataTableRangeClasses">
+          <SelectTrigger
+            as-child
+            :aria-labelledby="`${rangeId} ${sizeId}`"
+          >
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              :class="dataTableRangeClasses"
+            >
               <span :id="rangeId">{{ describeRange() }}</span>
-              <span :id="sizeId" class="sr-only">
+              <span
+                :id="sizeId"
+                class="sr-only"
+              >
                 {{ say('dataTable.pageSize') }} {{ askedPage.size }}
               </span>
               <ChevronDown aria-hidden="true" />
@@ -1227,11 +1336,22 @@ defineExpose<DataTableExposed>(table);
           <SelectContent :class="dataTablePageSizeListClasses">
             <SelectGroup>
               <SelectLabel>{{ say('dataTable.pageSize') }}</SelectLabel>
-              <SelectItem v-for="size in sizes" :key="size" :value="size">{{ size }}</SelectItem>
+              <SelectItem
+                v-for="size in sizes"
+                :key="size"
+                :value="size"
+              >
+                {{ size }}
+              </SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
-        <p v-else class="whitespace-nowrap">{{ describeRange() }}</p>
+        <p
+          v-else
+          class="whitespace-nowrap"
+        >
+          {{ describeRange() }}
+        </p>
         <Pagination
           class="ms-auto"
           :page="askedPage.number"
@@ -1243,7 +1363,19 @@ defineExpose<DataTableExposed>(table);
         />
       </div>
     </slot>
-    <p v-if="props.multiSort" :id="hintId" hidden>{{ say('dataTable.multiSortHint') }}</p>
-    <p data-slot="data-table-announcement" role="status" class="sr-only">{{ announcement }}</p>
+    <p
+      v-if="props.multiSort"
+      :id="hintId"
+      hidden
+    >
+      {{ say('dataTable.multiSortHint') }}
+    </p>
+    <p
+      data-slot="data-table-announcement"
+      role="status"
+      class="sr-only"
+    >
+      {{ announcement }}
+    </p>
   </div>
 </template>

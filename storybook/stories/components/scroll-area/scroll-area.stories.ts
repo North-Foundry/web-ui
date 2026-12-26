@@ -1,28 +1,28 @@
 /**
  * Stories for the shadcn-vue scroll area.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-import { ScrollArea, ScrollBar } from '@north-foundry/web-ui';
+import { ScrollArea, ScrollBar } from '@north-foundry/web-ui'
 
 /**
  * Fifty release tags, enough to overflow a short list.
  */
-const tags = Array.from({ length: 50 }, (_, index) => `v1.2.0-beta.${50 - index}`);
+const tags = Array.from({ length: 50 }, (_, index) => `v1.2.0-beta.${50 - index}`)
 
 /**
  * Swatches named after the palette, wide enough together to overflow a narrow strip.
  */
-const swatches = ['Graphite', 'Steel', 'Cobalt', 'Paper', 'Copper', 'Brass', 'Titanium', 'Walnut'];
+const swatches = ['Graphite', 'Steel', 'Cobalt', 'Paper', 'Copper', 'Brass', 'Titanium', 'Walnut']
 
 const meta = {
   title: 'Components/ScrollArea',
-  component: ScrollArea,
-} satisfies Meta<typeof ScrollArea>;
+  component: ScrollArea
+} satisfies Meta<typeof ScrollArea>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** A list of tags that scrolls vertically, and a strip of swatches that scrolls sideways. */
 export const Overview: Story = {
@@ -36,7 +36,7 @@ export const Overview: Story = {
      * Exposes the scheme names and the sample content to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], tags, swatches };
+      return { schemes: ['dark', 'paper'], tags, swatches }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -67,6 +67,6 @@ export const Overview: Story = {
           </ScrollArea>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

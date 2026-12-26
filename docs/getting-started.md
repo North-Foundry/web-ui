@@ -13,7 +13,7 @@ It ships as JavaScript modules, for a bundler such as Vite. Set up
 
 ```vue
 <script setup lang="ts">
-import { Button } from '@north-foundry/web-ui';
+import { Button } from '@north-foundry/web-ui'
 </script>
 
 <template>
@@ -76,12 +76,12 @@ To let people choose, `@north-foundry/web-ui/themes` lists the themes with their
 schemes. Each one but the default has a `load` that brings its stylesheet when it is picked:
 
 ```ts
-import { accentFor, themeFor } from '@north-foundry/web-ui/themes';
+import { accentFor, themeFor } from '@north-foundry/web-ui/themes'
 
-const theme = themeFor('new-york');
-await theme.load?.();
-document.documentElement.dataset.theme = theme.value;
-document.documentElement.dataset.accent = accentFor(theme, 'stone')?.value ?? '';
+const theme = themeFor('new-york')
+await theme.load?.()
+document.documentElement.dataset.theme = theme.value
+document.documentElement.dataset.accent = accentFor(theme, 'stone')?.value ?? ''
 ```
 
 ### Choose the themes and their order
@@ -94,23 +94,23 @@ import {
   defineThemes,
   northFoundryTheme,
   sandpostTheme,
-  windows98Theme,
-} from '@north-foundry/web-ui/themes';
+  windows98Theme
+} from '@north-foundry/web-ui/themes'
 
 export const { themes, themeFor } = defineThemes([
   sandpostTheme,
   northFoundryTheme,
-  windows98Theme,
-]);
+  windows98Theme
+])
 ```
 
 The themes it does not import stay out of its build, stylesheets and fonts included. To offer them
 all with one on top, put it before the whole list: a theme that is there twice keeps its first place.
 
 ```ts
-import { defineThemes, sandpostTheme, themes as everyTheme } from '@north-foundry/web-ui/themes';
+import { defineThemes, sandpostTheme, themes as everyTheme } from '@north-foundry/web-ui/themes'
 
-export const { themes, themeFor } = defineThemes([sandpostTheme, ...everyTheme]);
+export const { themes, themeFor } = defineThemes([sandpostTheme, ...everyTheme])
 ```
 
 A default other than North Foundry has a stylesheet too, so await its `load` before the first paint.

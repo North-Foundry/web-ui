@@ -4,24 +4,24 @@
  * Every story can be judged on both colour schemes, because the same component has to read on
  * the dark ground and on paper bands.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ArrowRight, Plus } from '@lucide/vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ArrowRight, Plus } from '@lucide/vue'
 
-import { Button, type ButtonVariants, Icon } from '@north-foundry/web-ui';
+import { Button, type ButtonVariants, Icon } from '@north-foundry/web-ui'
 
-type Variant = NonNullable<ButtonVariants['variant']>;
-type Size = NonNullable<ButtonVariants['size']>;
+type Variant = NonNullable<ButtonVariants['variant']>
+type Size = NonNullable<ButtonVariants['size']>
 
 interface ButtonStoryArgs {
-  variant: Variant;
-  size: Size;
-  label: string;
-  disabled: boolean;
+  variant: Variant,
+  size: Size,
+  label: string,
+  disabled: boolean
 }
 
-const variants: Variant[] = ['default', 'secondary', 'outline', 'ghost', 'destructive', 'success', 'link'];
-const textSizes: Size[] = ['xs', 'sm', 'default', 'lg'];
-const iconSizes: Size[] = ['icon-xs', 'icon-sm', 'icon', 'icon-lg'];
+const variants: Variant[] = ['default', 'secondary', 'outline', 'ghost', 'destructive', 'success', 'link']
+const textSizes: Size[] = ['xs', 'sm', 'default', 'lg']
+const iconSizes: Size[] = ['icon-xs', 'icon-sm', 'icon', 'icon-lg']
 
 /**
  * A single button with every prop as a control, on the scheme picked in the Backgrounds toolbar.
@@ -32,13 +32,13 @@ const meta = {
     variant: 'default',
     size: 'default',
     label: 'Start a project',
-    disabled: false,
+    disabled: false
   },
   argTypes: {
     variant: { control: 'select', options: variants },
     size: { control: 'select', options: [...textSizes, ...iconSizes] },
     label: { control: 'text' },
-    disabled: { control: 'boolean' },
+    disabled: { control: 'boolean' }
   },
   /**
    * Centres the button on the canvas; icon sizes get the plus icon instead of the label.
@@ -49,7 +49,7 @@ const meta = {
      * Exposes the story args and the plus glyph to the template.
      */
     setup() {
-      return { args, Plus };
+      return { args, Plus }
     },
     template: `
       <div class="grid min-h-48 place-items-center p-12">
@@ -63,16 +63,16 @@ const meta = {
           <template v-else>{{ args.label }}</template>
         </Button>
       </div>
-    `,
-  }),
-} satisfies Meta<ButtonStoryArgs>;
+    `
+  })
+} satisfies Meta<ButtonStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** The default button, with every prop as a control. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /**
  * Every variant at every size, with icons, disabled and as a link, on the dark scheme and on
@@ -89,7 +89,7 @@ export const Overview: Story = {
      * Exposes the variant and size lists and the glyphs to the template.
      */
     setup() {
-      return { variants, textSizes, iconSizes, ArrowRight, Plus, schemes: ['dark', 'paper'] };
+      return { variants, textSizes, iconSizes, ArrowRight, Plus, schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid md:grid-cols-2">
@@ -134,6 +134,6 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

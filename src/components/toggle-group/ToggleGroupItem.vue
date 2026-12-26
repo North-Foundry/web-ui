@@ -3,21 +3,21 @@
  * One button of a toggle group, down while its value is chosen. Themes draw it as their outline
  * push button, which is why it carries that variant.
  */
-import { reactiveOmit } from '@vueuse/core';
-import type { ToggleGroupItemProps } from 'reka-ui';
-import { ToggleGroupItem, useForwardProps } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { reactiveOmit } from '@vueuse/core'
+import type { ToggleGroupItemProps } from 'reka-ui'
+import { ToggleGroupItem, useForwardProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { injectToggleGroupSettings } from './ToggleGroup';
-import { toggleGroupItemVariants } from './ToggleGroupItem';
+import { cn } from '../../lib/utils'
+import { injectToggleGroupSettings } from './ToggleGroup'
+import { toggleGroupItemVariants } from './ToggleGroupItem'
 
-const props = defineProps<ToggleGroupItemProps & { class?: HTMLAttributes['class'] }>();
+const props = defineProps<ToggleGroupItemProps & { class?: HTMLAttributes['class'] }>()
 
-const delegatedProps = reactiveOmit(props, 'class');
-const forwardedProps = useForwardProps(delegatedProps);
+const delegatedProps = reactiveOmit(props, 'class')
+const forwardedProps = useForwardProps(delegatedProps)
 
-const { size } = injectToggleGroupSettings();
+const { size } = injectToggleGroupSettings()
 </script>
 
 <template>

@@ -17,4 +17,4 @@ export const stepperSeparatorClasses = `
   data-[orientation=vertical]:bottom-1
   data-[orientation=vertical]:w-0.5
   data-[state=completed]:bg-primary
-`;
+`

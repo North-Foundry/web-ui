@@ -9,4 +9,4 @@ export const emptyHeaderClasses = `
   w-full
   max-w-sm
   min-w-0
-`;
+`

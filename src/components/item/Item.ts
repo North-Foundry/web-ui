@@ -8,18 +8,18 @@
  * to a page; `sm` for the entries of a list; `xs` for long, dense lists, where the description
  * follows the title on one line.
  */
-import { type VariantProps, cva } from 'class-variance-authority';
-import { createContext } from 'reka-ui';
+import { type VariantProps, cva } from 'class-variance-authority'
+import { createContext } from 'reka-ui'
 
 /** What a group tells the items inside it. */
 interface ItemGroupContext {
   /** Whether the items stand in a list, and so are announced as its entries. */
-  list: boolean;
+  list: boolean,
   /** Whether the items touch and share the line between them. */
-  joined: boolean;
+  joined: boolean
 }
 
-export const [injectItemGroup, provideItemGroup] = createContext<ItemGroupContext>('ItemGroup');
+export const [injectItemGroup, provideItemGroup] = createContext<ItemGroupContext>('ItemGroup')
 
 /**
  * Returns the item's variant and size classes.
@@ -52,20 +52,20 @@ export const itemVariants = cva(
       variant: {
         default: 'border-transparent',
         outline: 'border-border',
-        muted: 'border-transparent bg-muted',
+        muted: 'border-transparent bg-muted'
       },
       size: {
         default: 'gap-3 px-4 py-3',
         sm: 'gap-3 px-3 py-2',
-        xs: 'gap-2 px-2 py-1',
-      },
+        xs: 'gap-2 px-2 py-1'
+      }
     },
     defaultVariants: {
       variant: 'default',
-      size: 'default',
-    },
-  },
-);
+      size: 'default'
+    }
+  }
+)
 
 /**
  * Classes of an item in a joined group. Neighbours overlap by their border, so one line runs between
@@ -87,6 +87,6 @@ export const joinedItemClasses = `
   [[data-slot=item-group]>:last-child>&]:rounded-b
   not-focus-visible:data-[variant=default]:[[data-slot=item-group]>&:first-child]:border-t-transparent
   not-focus-visible:data-[variant=default]:[[data-slot=item-group]>:first-child>&]:border-t-transparent
-`;
+`
 
-export type ItemVariants = VariantProps<typeof itemVariants>;
+export type ItemVariants = VariantProps<typeof itemVariants>

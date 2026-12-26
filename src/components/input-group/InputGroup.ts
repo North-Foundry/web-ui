@@ -47,4 +47,4 @@ export const inputGroupClasses = `
 
   dark:bg-input/30
   dark:has-[[data-slot=input-group-control][aria-invalid=true]]:ring-destructive/40
-`;
+`

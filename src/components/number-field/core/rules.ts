@@ -4,25 +4,25 @@
  *
  * @packageDocumentation
  */
-import type { NumberNotation } from './text';
+import type { NumberNotation } from './text'
 
 /** What a number field allows. */
 export interface NumberRules {
-  max?: number;
-  min?: number;
-  step?: number;
+  max?: number,
+  min?: number,
+  step?: number
 }
 
 /** The rule a number breaks. */
-export type NumberFault = 'max' | 'min' | 'step';
+export type NumberFault = 'max' | 'min' | 'step'
 
 /**
  * Returns how many steps a number is from the first one, whole within rounding error.
  */
 function stepsTo(value: number, step: number, min = 0): number {
-  const steps = (value - min) / step;
-  const whole = Math.round(steps);
-  return Math.abs(steps - whole) < 1e-6 ? whole : steps;
+  const steps = (value - min) / step
+  const whole = Math.round(steps)
+  return Math.abs(steps - whole) < 1e-6 ? whole : steps
 }
 
 /**
@@ -30,11 +30,11 @@ function stepsTo(value: number, step: number, min = 0): number {
  * could only lead to a number the field would change.
  */
 export function hasWholeSteps({ min = 0, step }: NumberRules, notation: NumberNotation): boolean {
-  const scale = notation.percent ? 100 : 1;
+  const scale = notation.percent ? 100 : 1
   return (
     step !== undefined &&
     [min, step].every((value) => Number.isInteger(Number((value * scale).toPrecision(12))))
-  );
+  )
 }
 
 /**
@@ -42,18 +42,18 @@ export function hasWholeSteps({ min = 0, step }: NumberRules, notation: NumberNo
  */
 export function faultOf(
   value: number | undefined,
-  { min, max, step }: NumberRules,
+  { min, max, step }: NumberRules
 ): NumberFault | undefined {
   if (value === undefined) {
-    return undefined;
+    return undefined
   }
   if (max !== undefined && value > max) {
-    return 'max';
+    return 'max'
   }
   if (min !== undefined && value < min) {
-    return 'min';
+    return 'min'
   }
-  return step && !Number.isInteger(stepsTo(value, step, min)) ? 'step' : undefined;
+  return step && !Number.isInteger(stepsTo(value, step, min)) ? 'step' : undefined
 }
 
 /**
@@ -63,21 +63,21 @@ export function faultOf(
  */
 export function limitPassed(
   value: number | undefined,
-  { min, max }: NumberRules,
+  { min, max }: NumberRules
 ): 'max' | 'min' | undefined {
   if (value === undefined) {
-    return undefined;
+    return undefined
   }
-  const isNegative = value < 0;
-  const size = Math.abs(value);
-  const limit = isNegative ? min : max;
-  const other = isNegative ? max : min;
-  const isInside = limit === undefined || size <= (isNegative ? -limit : limit);
-  const fitsOtherSign = other !== undefined && size <= (isNegative ? other : -other);
+  const isNegative = value < 0
+  const size = Math.abs(value)
+  const limit = isNegative ? min : max
+  const other = isNegative ? max : min
+  const isInside = limit === undefined || size <= (isNegative ? -limit : limit)
+  const fitsOtherSign = other !== undefined && size <= (isNegative ? other : -other)
   if (isInside || fitsOtherSign) {
-    return undefined;
+    return undefined
   }
-  return isNegative ? 'min' : 'max';
+  return isNegative ? 'min' : 'max'
 }
 
 /**
@@ -88,21 +88,21 @@ export function stepFrom(
   value: number | undefined,
   direction: 1 | -1,
   { min, max, step }: NumberRules,
-  size: number,
+  size: number
 ): number {
-  const low = min ?? -Infinity;
-  const high = max ?? Infinity;
+  const low = min ?? -Infinity
+  const high = max ?? Infinity
   if (value === undefined) {
-    return Math.min(Math.max(0, low), high);
+    return Math.min(Math.max(0, low), high)
   }
-  let next = value + direction * size;
+  let next = value + direction * size
   if (step) {
-    const steps = stepsTo(value, step, min);
-    next = (min ?? 0) + (direction > 0 ? Math.floor(steps) + 1 : Math.ceil(steps) - 1) * step;
+    const steps = stepsTo(value, step, min)
+    next = (min ?? 0) + (direction > 0 ? Math.floor(steps) + 1 : Math.ceil(steps) - 1) * step
   }
-  const inside = Number(next.toPrecision(12));
+  const inside = Number(next.toPrecision(12))
   if (inside > high) {
-    return value > high ? high : value;
+    return value > high ? high : value
   }
-  return inside < low ? (value < low ? low : value) : inside;
+  return inside < low ? (value < low ? low : value) : inside
 }

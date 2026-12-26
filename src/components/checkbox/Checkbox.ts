@@ -39,7 +39,7 @@ export const checkboxClasses = `
   dark:data-[state=unchecked]:bg-input/30
   dark:data-[state=unchecked]:hover:bg-input/50
   dark:aria-invalid:ring-destructive/40
-`;
+`
 
 /**
  * Centers either the default check or minus mark, or a consumer's custom indicator.
@@ -53,4 +53,4 @@ export const checkboxIndicatorClasses = `
 
   [&_svg]:pointer-events-none
   [&_svg]:shrink-0
-`;
+`

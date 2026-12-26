@@ -2,25 +2,25 @@
 /**
  * Scrolls a list that is taller than the screen up while the pointer rests on it.
  */
-import { ChevronUp } from '@lucide/vue';
-import { reactiveOmit } from '@vueuse/core';
-import type { SelectScrollUpButtonProps } from 'reka-ui';
-import { SelectScrollUpButton, useForwardProps } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import { ChevronUp } from '@lucide/vue'
+import { reactiveOmit } from '@vueuse/core'
+import type { SelectScrollUpButtonProps } from 'reka-ui'
+import { SelectScrollUpButton, useForwardProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { selectScrollUpButtonClasses } from './SelectScrollUpButton';
-import { useSelectScroll } from './useSelectScroll';
+import { cn } from '../../lib/utils'
+import { selectScrollUpButtonClasses } from './SelectScrollUpButton'
+import { useSelectScroll } from './useSelectScroll'
 
 const props = defineProps<SelectScrollUpButtonProps & {
-  class?: HTMLAttributes['class'];
-  scrollSpeedFactor?: number;
-}>();
+  class?: HTMLAttributes['class'],
+  scrollSpeedFactor?: number
+}>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'scrollSpeedFactor');
+const delegatedProps = reactiveOmit(props, 'class', 'scrollSpeedFactor')
 
-const forwardedProps = useForwardProps(delegatedProps);
-const { start, stop } = useSelectScroll(-1, () => props.scrollSpeedFactor);
+const forwardedProps = useForwardProps(delegatedProps)
+const { start, stop } = useSelectScroll(-1, () => props.scrollSpeedFactor)
 </script>
 
 <template>

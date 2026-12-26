@@ -2,8 +2,8 @@
  * Stories for the numeric keypad: opening from a number field, beside it with a button of its own,
  * and on its own as a grid of keys.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref } from 'vue'
 
 import {
   Badge,
@@ -18,19 +18,19 @@ import {
   type NumberFieldNumpadLabels,
   NumberFieldNumpadTrigger,
   Numpad,
-  type NumpadKey,
-} from '@north-foundry/web-ui';
+  type NumpadKey
+} from '@north-foundry/web-ui'
 
 interface NumpadStoryArgs {
-  min?: number;
-  max?: number;
-  step: number;
-  format: 'plain' | 'currency' | 'percent' | 'unit';
-  openOn: 'press' | 'button';
-  modal: boolean;
-  replaceOnType: boolean;
-  scrollable: boolean;
-  disabled: boolean;
+  min?: number,
+  max?: number,
+  step: number,
+  format: 'plain' | 'currency' | 'percent' | 'unit',
+  openOn: 'press' | 'button',
+  modal: boolean,
+  replaceOnType: boolean,
+  scrollable: boolean,
+  disabled: boolean
 }
 
 const components = {
@@ -43,16 +43,16 @@ const components = {
   NumberFieldInput,
   NumberFieldNumpad,
   NumberFieldNumpadTrigger,
-  Numpad,
-};
+  Numpad
+}
 
 /** The `Intl.NumberFormat` options each format control picks. */
 const formats: Record<NumpadStoryArgs['format'], Intl.NumberFormatOptions> = {
   plain: {},
   currency: { style: 'currency', currency: 'EUR' },
   percent: { style: 'percent' },
-  unit: { style: 'unit', unit: 'kilogram' },
-};
+  unit: { style: 'unit', unit: 'kilogram' }
+}
 
 /** The numpad's texts in Italian. */
 const italian: Partial<NumberFieldNumpadLabels> = {
@@ -72,8 +72,8 @@ const italian: Partial<NumberFieldNumpadLabels> = {
   pad: 'Tastierino numerico',
   range: (min, max) => `Da ${min} a ${max}`,
   sign: 'Cambia segno',
-  step: (value) => `A passi di ${value}`,
-};
+  step: (value) => `A passi di ${value}`
+}
 
 /**
  * One number field with a numpad, whose range, step, format and behaviour are controls.
@@ -89,7 +89,7 @@ const meta = {
     modal: false,
     replaceOnType: true,
     scrollable: false,
-    disabled: false,
+    disabled: false
   },
   argTypes: {
     min: { control: 'number' },
@@ -100,7 +100,7 @@ const meta = {
     modal: { control: 'boolean' },
     replaceOnType: { control: 'boolean' },
     scrollable: { control: 'boolean' },
-    disabled: { control: 'boolean' },
+    disabled: { control: 'boolean' }
   },
   /**
    * The field under a label, with the button beside it where that is what opens the numpad.
@@ -111,8 +111,8 @@ const meta = {
      * Exposes the controls, the formats and the value to the template.
      */
     setup() {
-      const value = ref<number | null>(12.5);
-      return { args, formats, value };
+      const value = ref<number | null>(12.5)
+      return { args, formats, value }
     },
     template: `
       <div class="flex flex-col items-start gap-2 p-6">
@@ -145,27 +145,27 @@ const meta = {
         </NumberField>
         <p class="text-sm text-muted-foreground">Value: {{ value ?? 'empty' }}</p>
       </div>
-    `,
-  }),
-} satisfies Meta<NumpadStoryArgs>;
+    `
+  })
+} satisfies Meta<NumpadStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** A price from 0 to 500 in steps of 0.50, with everything else as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** The numpad opens from a button beside the field, which keeps the device's own keyboard. */
-export const FromButton: Story = { args: { openOn: 'button' } };
+export const FromButton: Story = { args: { openOn: 'button' } }
 
 /** The numpad opens in a dialog, with the number repeated over larger keys. */
-export const InDialog: Story = { args: { modal: true } };
+export const InDialog: Story = { args: { modal: true } }
 
 /** Digits are added to the number already there instead of replacing it. */
 export const KeepsNumber: Story = {
-  args: { replaceOnType: false, format: 'plain', step: 0.1, max: 9999 },
-};
+  args: { replaceOnType: false, format: 'plain', step: 0.1, max: 9999 }
+}
 
 /**
  * The page says why OK did not take a number, such as 3 or 90.3: in the panel, through the `error`
@@ -185,12 +185,12 @@ export const Errors: Story = {
       const hints = {
         max: 'We cannot take this much.',
         min: 'Please give a little more.',
-        step: 'We have no coins under 50 cents.',
-      };
-      const error = ref<NumberFieldNumpadError>();
-      const first = ref<number | null>(12.5);
-      const second = ref<number | null>(12.5);
-      return { error, first, format: formats.currency, hints, second };
+        step: 'We have no coins under 50 cents.'
+      }
+      const error = ref<NumberFieldNumpadError>()
+      const first = ref<number | null>(12.5)
+      const second = ref<number | null>(12.5)
+      return { error, first, format: formats.currency, hints, second }
     },
     template: `
       <div class="flex flex-wrap gap-10 p-6">
@@ -241,9 +241,9 @@ export const Errors: Story = {
           <NumberFieldNumpad @error="error = $event" />
         </NumberField>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** The same field in Italian, with the texts handed over in `labels`. */
 export const Italian: Story = {
@@ -257,9 +257,9 @@ export const Italian: Story = {
      * Exposes the texts, the format and the value to the template.
      */
     setup() {
-      const value = ref<number | null>(21.5);
-      const format: Intl.NumberFormatOptions = { style: 'unit', unit: 'celsius' };
-      return { format, italian, value };
+      const value = ref<number | null>(21.5)
+      const format: Intl.NumberFormatOptions = { style: 'unit', unit: 'celsius' }
+      return { format, italian, value }
     },
     template: `
       <NumberField
@@ -280,9 +280,9 @@ export const Italian: Story = {
         </NumberFieldContent>
         <NumberFieldNumpad :labels="italian" />
       </NumberField>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** The keys on their own, always in sight, writing in a text the page keeps. */
 export const Standalone: Story = {
@@ -296,32 +296,32 @@ export const Standalone: Story = {
      * Keeps the number and changes it as the keys ask.
      */
     setup() {
-      const quantity = ref('1');
+      const quantity = ref('1')
 
       /**
        * Applies a key to the quantity.
        */
       function press(key: NumpadKey): void {
-        const count = Number(quantity.value);
+        const count = Number(quantity.value)
         const changes: Partial<Record<NumpadKey, string>> = {
           backspace: quantity.value.slice(0, -1) || '0',
           clear: '0',
           decrease: String(Math.max(count - 1, 0)),
-          increase: String(count + 1),
-        };
-        quantity.value = changes[key] ?? String(Number(quantity.value + key));
+          increase: String(count + 1)
+        }
+        quantity.value = changes[key] ?? String(Number(quantity.value + key))
       }
 
-      return { press, quantity };
+      return { press, quantity }
     },
     template: `
       <div class="flex w-56 flex-col gap-2 p-6">
         <output class="text-right text-title tabular-nums">{{ quantity }}</output>
         <Numpad @press="press" />
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** An open field and every arrangement of the last row, on dark and on paper. */
 export const Overview: Story = {
@@ -335,7 +335,7 @@ export const Overview: Story = {
      * Exposes the scheme names and the format to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], format: formats.currency };
+      return { schemes: ['dark', 'paper'], format: formats.currency }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -372,6 +372,6 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

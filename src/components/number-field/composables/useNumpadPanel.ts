@@ -1,31 +1,31 @@
-import { useEventListener } from '@vueuse/core';
-import { injectNumberFieldRootContext } from 'reka-ui';
-import type { Ref } from 'vue';
-import { computed, nextTick, ref, watch } from 'vue';
+import { useEventListener } from '@vueuse/core'
+import { injectNumberFieldRootContext } from 'reka-ui'
+import type { Ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 
-import { injectNumberFieldSettings } from '../NumberField';
-import type { NumberFieldNumpadError, NumberFieldNumpadLabels } from '../NumberFieldNumpad';
-import type { Announcement } from './useAnnouncement';
-import type { NumberEdit } from './useNumberEdit';
-import type { NumberFieldRules } from './useNumberRules';
+import { injectNumberFieldSettings } from '../NumberField'
+import type { NumberFieldNumpadError, NumberFieldNumpadLabels } from '../NumberFieldNumpad'
+import type { Announcement } from './useAnnouncement'
+import type { NumberEdit } from './useNumberEdit'
+import type { NumberFieldRules } from './useNumberRules'
 
 /** The panel of a numpad, as `useNumpadPanel` opens and closes it. */
-export type NumpadPanel = ReturnType<typeof useNumpadPanel>;
+export type NumpadPanel = ReturnType<typeof useNumpadPanel>
 
 /** What the panel works with: the number, the panel's own state and its parts on the page. */
 export interface NumpadPanelOptions {
-  announce: Announcement['announce'];
-  edit: NumberEdit;
+  announce: Announcement['announce'],
+  edit: NumberEdit,
   /** Moves the focus to the keys. */
-  focusKeys: () => void;
-  labels: Readonly<Ref<NumberFieldNumpadLabels>>;
-  modal: () => boolean;
-  open: Ref<boolean>;
+  focusKeys: () => void,
+  labels: Readonly<Ref<NumberFieldNumpadLabels>>,
+  modal: () => boolean,
+  open: Ref<boolean>,
   /** What holds the panel's content, a child of the surface it opens in. */
-  panel: Readonly<Ref<HTMLElement | null>>;
+  panel: Readonly<Ref<HTMLElement | null>>,
   /** The number over the keys, where the field is out of reach. */
-  readout: Readonly<Ref<HTMLInputElement | null>>;
-  rules: NumberFieldRules;
+  readout: Readonly<Ref<HTMLInputElement | null>>,
+  rules: NumberFieldRules
 }
 
 /**
@@ -41,47 +41,47 @@ export function useNumpadPanel({
   open,
   panel,
   readout,
-  rules: { describe, fault, range },
+  rules: { describe, fault, range }
 }: NumpadPanelOptions) {
-  const field = injectNumberFieldRootContext();
-  const { props: settings, stepsOnly } = injectNumberFieldSettings();
-  const { input } = edit;
+  const field = injectNumberFieldRootContext()
+  const { props: settings, stepsOnly } = injectNumberFieldSettings()
+  const { input } = edit
 
   /** Whether a number that breaks a rule has been confirmed, which is when it is an error. */
-  const attempted = ref(false);
+  const attempted = ref(false)
   /** The field's own name, which the dialog takes for its title. */
-  const fieldName = ref('');
+  const fieldName = ref('')
 
   /** Why the number was not taken, until it is put right. */
   const error = computed<NumberFieldNumpadError | undefined>(() =>
     open.value && attempted.value && fault.value
       ? { message: describe(fault.value), rule: fault.value }
-      : undefined,
-  );
+      : undefined
+  )
 
   /** The number to go back to. */
-  let initial: { text: string; value: number | undefined } = { text: '', value: undefined };
+  let initial: { text: string, value: number | undefined } = { text: '', value: undefined }
   /** Whether the number was already taken or put back when the panel closes. */
-  let settled = false;
+  let settled = false
   /** Whether the focus goes into the panel as it opens. */
-  let entering = false;
+  let entering = false
   /** Where the focus goes as the panel closes. */
-  let returnTo: HTMLElement | undefined;
+  let returnTo: HTMLElement | undefined
 
   /**
    * Returns the name of the field: its label's text, the one given to it or the pad's.
    */
   function nameField(): string {
-    const element = input.value;
-    const name = element?.labels?.[0]?.textContent?.trim() || element?.getAttribute('aria-label');
-    return name || labels.value.pad;
+    const element = input.value
+    const name = element?.labels?.[0]?.textContent?.trim() || element?.getAttribute('aria-label')
+    return name || labels.value.pad
   }
 
   /**
    * Tells whether an element is on the surface the numpad opened in.
    */
   function isInside(element: EventTarget | null): boolean {
-    return panel.value?.parentElement?.contains(element as Node | null) ?? false;
+    return panel.value?.parentElement?.contains(element as Node | null) ?? false
   }
 
   /**
@@ -89,11 +89,11 @@ export function useNumpadPanel({
    */
   function show(enter: boolean, opener?: HTMLElement): void {
     if (settings.disabled || settings.readonly || stepsOnly.value || !input.value) {
-      return;
+      return
     }
-    entering = enter;
-    returnTo = opener;
-    open.value = true;
+    entering = enter
+    returnTo = opener
+    open.value = true
   }
 
   /**
@@ -101,9 +101,10 @@ export function useNumpadPanel({
    */
   function toggle(opener: HTMLElement): void {
     if (open.value) {
-      open.value = false;
-    } else {
-      show(true, opener);
+      open.value = false
+    }
+    else {
+      show(true, opener)
     }
   }
 
@@ -111,10 +112,10 @@ export function useNumpadPanel({
    * Closes the panel, giving the focus back to what opened it.
    */
   function close(): void {
-    returnTo ??= input.value;
-    settled = true;
-    void announce('');
-    open.value = false;
+    returnTo ??= input.value
+    settled = true
+    void announce('')
+    open.value = false
   }
 
   /**
@@ -122,34 +123,34 @@ export function useNumpadPanel({
    */
   function confirm(): void {
     if (fault.value) {
-      attempted.value = true;
-      void announce(describe(fault.value));
-      return;
+      attempted.value = true
+      void announce(describe(fault.value))
+      return
     }
-    field.applyInputValue(input.value?.value ?? '');
-    close();
+    field.applyInputValue(input.value?.value ?? '')
+    close()
   }
 
   /**
    * Puts back the number there was and closes.
    */
   function cancel(): void {
-    const { text, value } = initial;
-    field.modelValue.value = value;
-    edit.write({ text, start: text.length, end: text.length });
-    close();
+    const { text, value } = initial
+    field.modelValue.value = value
+    edit.write({ text, start: text.length, end: text.length })
+    close()
   }
 
   /**
    * Takes the number as the field does when it is left, and says so if the field corrected it.
    */
   async function settle(): Promise<void> {
-    const typed = edit.value.value;
-    const isFaulty = fault.value !== undefined;
-    field.applyInputValue(input.value?.value ?? '');
-    await nextTick();
+    const typed = edit.value.value
+    const isFaulty = fault.value !== undefined
+    field.applyInputValue(input.value?.value ?? '')
+    await nextTick()
     if (isFaulty && typed !== field.modelValue.value) {
-      void announce(labels.value.corrected(field.textValue.value));
+      void announce(labels.value.corrected(field.textValue.value))
     }
   }
 
@@ -157,21 +158,21 @@ export function useNumpadPanel({
    * Gets the panel ready for the number in the field.
    */
   function start(): void {
-    settled = false;
-    attempted.value = false;
-    fieldName.value = nameField();
-    initial = { text: input.value?.value ?? '', value: field.modelValue.value };
-    edit.placeCaret();
-    void announce([labels.value.opened, range.value].filter(Boolean).join('. '));
+    settled = false
+    attempted.value = false
+    fieldName.value = nameField()
+    initial = { text: input.value?.value ?? '', value: field.modelValue.value }
+    edit.placeCaret()
+    void announce([labels.value.opened, range.value].filter(Boolean).join('. '))
   }
 
   /**
    * Keeps the panel open while the pointer or the focus is on a part of the field.
    */
   function onInteractOutside(event: Event): void {
-    const root = input.value?.closest('[data-slot="number-field"]');
+    const root = input.value?.closest('[data-slot="number-field"]')
     if (root?.contains(event.target as Node)) {
-      event.preventDefault();
+      event.preventDefault()
     }
   }
 
@@ -180,11 +181,12 @@ export function useNumpadPanel({
    * by a pointer it stays in the field or, where that is covered, goes to the number over the keys.
    */
   function onOpenAutoFocus(event: Event): void {
-    event.preventDefault();
+    event.preventDefault()
     if (entering) {
-      focusKeys();
-    } else {
-      readout.value?.focus({ preventScroll: true });
+      focusKeys()
+    }
+    else {
+      readout.value?.focus({ preventScroll: true })
     }
   }
 
@@ -192,41 +194,44 @@ export function useNumpadPanel({
    * Gives the focus back, unless it has already moved elsewhere.
    */
   function onCloseAutoFocus(event: Event): void {
-    event.preventDefault();
-    returnTo?.focus({ preventScroll: true });
+    event.preventDefault()
+    returnTo?.focus({ preventScroll: true })
   }
 
   watch(
     open,
     (isOpen) => {
       if (isOpen) {
-        start();
-      } else if (!settled && modal()) {
-        cancel();
-      } else if (!settled) {
+        start()
+      }
+      else if (!settled && modal()) {
+        cancel()
+      }
+      else if (!settled) {
         /* Closed from outside, the focus stays where the user has put it. */
-        returnTo = isInside(document.activeElement) ? input.value : undefined;
-        void settle();
+        returnTo = isInside(document.activeElement) ? input.value : undefined
+        void settle()
       }
     },
-    { flush: 'sync' },
-  );
+    { flush: 'sync' }
+  )
 
   watch(
     () => field.textValue.value,
     async () => {
-      await nextTick();
+      await nextTick()
       if (open.value) {
-        edit.placeCaret();
-      } else {
-        edit.sync();
+        edit.placeCaret()
       }
-    },
-  );
+      else {
+        edit.sync()
+      }
+    }
+  )
 
   useEventListener(input, 'input', () => {
-    attempted.value = false;
-  });
+    attempted.value = false
+  })
 
   return {
     cancel,
@@ -238,6 +243,6 @@ export function useNumpadPanel({
     onInteractOutside,
     onOpenAutoFocus,
     show,
-    toggle,
-  };
+    toggle
+  }
 }

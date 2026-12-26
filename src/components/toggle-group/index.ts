@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 
-export { type ToggleGroupVariants } from './ToggleGroup';
-export { default as ToggleGroup } from './ToggleGroup.vue';
-export { toggleGroupItemVariants } from './ToggleGroupItem';
-export { default as ToggleGroupItem } from './ToggleGroupItem.vue';
+export { type ToggleGroupVariants } from './ToggleGroup'
+export { default as ToggleGroup } from './ToggleGroup.vue'
+export { toggleGroupItemVariants } from './ToggleGroupItem'
+export { default as ToggleGroupItem } from './ToggleGroupItem.vue'

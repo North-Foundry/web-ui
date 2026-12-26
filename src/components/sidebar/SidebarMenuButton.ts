@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns the variant classes of a row's main button. On the icon rail it shrinks to a square, padded
@@ -58,7 +58,7 @@ export const sidebarMenuButtonVariants = cva(
           shadow-[0_0_0_1px_var(--sidebar-border)]
 
           hover:shadow-[0_0_0_1px_var(--sidebar-accent)]
-        `,
+        `
       },
       size: {
         default: 'h-control text-control',
@@ -67,14 +67,14 @@ export const sidebarMenuButtonVariants = cva(
          * Two lines of text and a picture, so it is as tall as its content needs in every theme. The
          * icon rail keeps the picture, which fills the square.
          */
-        lg: 'h-12 text-control group-data-[collapsible=icon]:p-0!',
-      },
+        lg: 'h-12 text-control group-data-[collapsible=icon]:p-0!'
+      }
     },
     defaultVariants: {
       variant: 'default',
-      size: 'default',
-    },
-  },
-);
+      size: 'default'
+    }
+  }
+)
 
-export type SidebarMenuButtonVariants = VariantProps<typeof sidebarMenuButtonVariants>;
+export type SidebarMenuButtonVariants = VariantProps<typeof sidebarMenuButtonVariants>

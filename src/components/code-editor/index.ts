@@ -6,5 +6,5 @@
  * @packageDocumentation
  */
 
-export { default as CodeEditor } from './CodeEditor.vue';
-export { type CodeEditorCursor } from './CodeEditor';
+export { default as CodeEditor } from './CodeEditor.vue'
+export { type CodeEditorCursor } from './CodeEditor'

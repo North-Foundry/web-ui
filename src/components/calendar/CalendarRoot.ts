@@ -22,7 +22,7 @@ export const calendarRootClasses = `
   data-[interaction=move]:**:cursor-grabbing
   data-[interaction=resize]:**:cursor-ns-resize
   data-[interaction=select]:**:cursor-cell
-`;
+`
 
 /**
  * Classes of the `notice` line under the toolbar.
@@ -46,4 +46,4 @@ export const calendarNoticeClasses = `
   text-muted-foreground
 
   @max-2xl/calendar:px-3
-`;
+`

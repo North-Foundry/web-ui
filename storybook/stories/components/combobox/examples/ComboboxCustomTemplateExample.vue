@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref } from 'vue'
 
-import { Combobox } from '@north-foundry/web-ui';
+import { Combobox } from '@north-foundry/web-ui'
 
-import { countries, type Country } from './data';
+import { countries, type Country } from './data'
 
-const value = ref<Country | null>(countries.find((country) => country.code === 'IT') ?? null);
+const value = ref<Country | null>(countries.find((country) => country.code === 'IT') ?? null)
 
 /**
  * Matches a query against the name, the ISO code and the dialling code.
  */
 function matchCountry(country: Country, query: string): boolean {
-  const term = query.toLowerCase();
-  return [country.name, country.code, country.dial].some((field) => field.toLowerCase().includes(term));
+  const term = query.toLowerCase()
+  return [country.name, country.code, country.dial].some((field) => field.toLowerCase().includes(term))
 }
 </script>
 
@@ -40,8 +40,14 @@ function matchCountry(country: Country, query: string): boolean {
             {{ selected ? 'Current · ' : '' }}{{ option.region }}
           </span>
         </span>
-        <span v-if="highlighted && !selected" class="font-mono text-xs text-muted-foreground">Enter ↵</span>
-        <span v-else class="font-mono text-xs text-muted-foreground">{{ option.dial }}</span>
+        <span
+          v-if="highlighted && !selected"
+          class="font-mono text-xs text-muted-foreground"
+        >Enter ↵</span>
+        <span
+          v-else
+          class="font-mono text-xs text-muted-foreground"
+        >{{ option.dial }}</span>
       </template>
     </Combobox>
   </div>

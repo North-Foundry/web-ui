@@ -1,4 +1,4 @@
-import { cva } from 'class-variance-authority';
+import { cva } from 'class-variance-authority'
 
 /**
  * Returns the row's classes for a kind of tabs: a muted tray that hugs its tabs, at the control
@@ -46,11 +46,11 @@ export const tabsListVariants = cva(
           w-full
           -mb-px
           px-2
-        `,
-      },
+        `
+      }
     },
     defaultVariants: {
-      variant: 'box',
-    },
-  },
-);
+      variant: 'box'
+    }
+  }
+)

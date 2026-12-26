@@ -6,64 +6,64 @@
  * Nothing is clipped: around a `slide` effect, the element's container hides what passes its edge.
  * With reduced motion the element is in its place at once, by the rule in `elements.css`.
  */
-import { type MotionEffect, motionClasses } from './Motion';
-import { useHalfway } from './useHalfway';
+import { type MotionEffect, motionClasses } from './Motion'
+import { useHalfway } from './useHalfway'
 
 const props = withDefaults(
   defineProps<{
     /** Where the element comes from. */
-    enter?: MotionEffect;
+    enter?: MotionEffect,
     /** Where the element goes to. */
-    leave?: MotionEffect;
+    leave?: MotionEffect,
     /** Whether it also moves when it is there from the start. */
-    appear?: boolean;
+    appear?: boolean
   }>(),
-  { enter: 'slide-end', leave: 'slide-end' },
-);
+  { enter: 'slide-end', leave: 'slide-end' }
+)
 
 const emit = defineEmits<{
   /** The element starts to move, in or out. */
-  start: [element: Element];
+  start: [element: Element],
   /** The element is in its place, or gone, or its movement was interrupted. */
-  end: [element: Element];
-}>();
+  end: [element: Element]
+}>()
 
-defineSlots<{ default?: () => unknown }>();
+defineSlots<{ default?: () => unknown }>()
 
-const { leave, resume, release } = useHalfway();
+const { leave: markLeaving, resume, release } = useHalfway()
 
 /**
  * Marks an element that enters, which may be one that was still leaving.
  */
 function startEntering(element: Element): void {
-  element.setAttribute('data-motion', props.enter);
-  resume(element, props.enter);
-  emit('start', element);
+  element.setAttribute('data-motion', props.enter)
+  resume(element, props.enter)
+  emit('start', element)
 }
 
 /**
  * Marks an element that leaves with the effect in use now.
  */
 function startLeaving(element: Element): void {
-  element.setAttribute('data-motion', props.leave);
-  leave(element);
-  emit('start', element);
+  element.setAttribute('data-motion', props.leave)
+  markLeaving(element)
+  emit('start', element)
 }
 
 /**
  * Clears the mark of an element that no longer moves.
  */
 function end(element: Element): void {
-  element.removeAttribute('data-motion');
-  emit('end', element);
+  element.removeAttribute('data-motion')
+  emit('end', element)
 }
 
 /**
  * Forgets an element that has left, or that stays after all.
  */
 function endLeaving(element: Element): void {
-  leave(null);
-  end(element);
+  markLeaving(null)
+  end(element)
 }
 </script>
 

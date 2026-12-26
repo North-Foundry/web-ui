@@ -7,4 +7,4 @@ export const dropdownMenuAccountClasses = `
   gap-3
 
   py-2
-`;
+`

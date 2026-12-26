@@ -13,4 +13,4 @@ export const stepperTitleClasses = `
 
   group-data-[state=inactive]/stepper-item:text-muted-foreground
   group-data-[orientation=vertical]/stepper-item:pt-1.5
-`;
+`

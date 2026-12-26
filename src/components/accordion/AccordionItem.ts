@@ -3,4 +3,4 @@ export const accordionItemClasses = `
   border-b
   border-border
   last:border-b-0
-`;
+`

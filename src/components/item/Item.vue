@@ -4,26 +4,26 @@
  * becomes the item. Inside an `ItemGroup` a plain item is an entry of the list; wrap a link or a
  * button in an element with `role="listitem"` there, so that it keeps its own role.
  */
-import type { PrimitiveProps } from 'reka-ui';
-import { Primitive } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import type { PrimitiveProps } from 'reka-ui'
+import { Primitive } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { type ItemVariants, injectItemGroup, itemVariants, joinedItemClasses } from './Item';
+import { cn } from '../../lib/utils'
+import { type ItemVariants, injectItemGroup, itemVariants, joinedItemClasses } from './Item'
 
 interface Props extends PrimitiveProps {
-  variant?: ItemVariants['variant'];
-  size?: ItemVariants['size'];
-  class?: HTMLAttributes['class'];
+  variant?: ItemVariants['variant'],
+  size?: ItemVariants['size'],
+  class?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<Props>(), {
   as: 'div',
   variant: 'default',
-  size: 'default',
-});
+  size: 'default'
+})
 
-const group = injectItemGroup(null);
+const group = injectItemGroup(null)
 </script>
 
 <template>

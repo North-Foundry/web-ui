@@ -11,7 +11,7 @@ export {
   northLetters,
   northLigature,
   northNeedle,
-  stencil,
-} from './geometric';
-export { lockup, typeMonogram, typeNorth } from './typography';
-export type { SplitMark } from './typography';
+  stencil
+} from './geometric'
+export { lockup, typeMonogram, typeNorth } from './typography'
+export type { SplitMark } from './typography'

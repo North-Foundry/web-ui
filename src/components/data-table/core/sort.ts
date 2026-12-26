@@ -4,8 +4,8 @@ import {
   readColumn,
   type SortDirection,
   type SortRule,
-  type SortState,
-} from './model';
+  type SortState
+} from './model'
 
 /**
  * How a click changes the sort.
@@ -14,19 +14,19 @@ interface SortStep {
   /**
    * Keeps the other columns' directions, so this one only settles their ties.
    */
-  additive?: boolean;
+  additive?: boolean,
   /**
    * Never leaves the table without a sort.
    */
-  required?: boolean;
+  required?: boolean
 }
 
 /**
  * The direction a column takes on the first click.
  */
 function firstDirection<T>(column: DataTableColumn<T>): SortDirection {
-  const { sortable } = column;
-  return (typeof sortable === 'object' && sortable.first) || 'asc';
+  const { sortable } = column
+  return (typeof sortable === 'object' && sortable.first) || 'asc'
 }
 
 /**
@@ -35,15 +35,15 @@ function firstDirection<T>(column: DataTableColumn<T>): SortDirection {
  */
 export function readSort(sort: SortState): SortRule[] {
   return Object.entries(sort).flatMap(([column, direction]) =>
-    direction ? [{ column, direction }] : [],
-  );
+    direction ? [{ column, direction }] : []
+  )
 }
 
 /**
  * Turns a list of rules back into a sort, in the same order.
  */
 function writeSort(rules: readonly SortRule[]): SortState {
-  return Object.fromEntries(rules.map(({ column, direction }) => [column, direction]));
+  return Object.fromEntries(rules.map(({ column, direction }) => [column, direction]))
 }
 
 /**
@@ -52,11 +52,11 @@ function writeSort(rules: readonly SortRule[]): SortState {
  */
 export function completeSort<T>(
   sort: SortState,
-  columns: readonly DataTableColumn<T>[],
+  columns: readonly DataTableColumn<T>[]
 ): SortState {
-  const active = writeSort(readSort(sort));
-  const idle = columns.filter(({ id, sortable }) => sortable && !active[id]);
-  return { ...active, ...Object.fromEntries(idle.map(({ id }) => [id, null])) };
+  const active = writeSort(readSort(sort))
+  const idle = columns.filter(({ id, sortable }) => sortable && !active[id])
+  return { ...active, ...Object.fromEntries(idle.map(({ id }) => [id, null])) }
 }
 
 /**
@@ -66,39 +66,39 @@ export function completeSort<T>(
 export function nextSort<T>(
   sort: SortState,
   column: DataTableColumn<T>,
-  { additive = false, required = false }: SortStep = {},
+  { additive = false, required = false }: SortStep = {}
 ): SortState {
-  const rules = readSort(sort);
-  const first = firstDirection(column);
-  const current = rules.find((rule) => rule.column === column.id);
-  const others = additive ? rules.filter((rule) => rule.column !== column.id) : [];
+  const rules = readSort(sort)
+  const first = firstDirection(column)
+  const current = rules.find((rule) => rule.column === column.id)
+  const others = additive ? rules.filter((rule) => rule.column !== column.id) : []
 
   if (!current) {
-    return writeSort([...others, { column: column.id, direction: first }]);
+    return writeSort([...others, { column: column.id, direction: first }])
   }
 
-  const isLast = current.direction !== first;
+  const isLast = current.direction !== first
   if (isLast && !(required && others.length === 0)) {
-    return writeSort(others);
+    return writeSort(others)
   }
 
-  const direction = current.direction === 'asc' ? 'desc' : 'asc';
-  const next = { column: column.id, direction } as const;
+  const direction = current.direction === 'asc' ? 'desc' : 'asc'
+  const next = { column: column.id, direction } as const
   return writeSort(
-    additive ? rules.map((rule) => (rule.column === column.id ? next : rule)) : [next],
-  );
+    additive ? rules.map((rule) => (rule.column === column.id ? next : rule)) : [next]
+  )
 }
 
 /**
  * Compares two values in ascending order: dates and figures by size, the rest as text.
  */
 function compareValues(a: unknown, b: unknown, collator: Intl.Collator): number {
-  const [left, right] = [a, b].map((value) => (value instanceof Date ? value.getTime() : value));
-  const comparable = ['number', 'bigint', 'boolean'];
+  const [left, right] = [a, b].map((value) => (value instanceof Date ? value.getTime() : value))
+  const comparable = ['number', 'bigint', 'boolean']
   if (comparable.includes(typeof left) && comparable.includes(typeof right)) {
-    return Number(left! > right!) - Number(left! < right!);
+    return Number(left! > right!) - Number(left! < right!)
   }
-  return collator.compare(String(left), String(right));
+  return collator.compare(String(left), String(right))
 }
 
 /**
@@ -109,40 +109,41 @@ export function sortItems<T>(
   items: readonly T[],
   sort: SortState,
   columns: readonly DataTableColumn<T>[],
-  locale?: string,
+  locale?: string
 ): readonly T[] {
   const steps = readSort(sort).flatMap((rule) => {
-    const column = columns.find((candidate) => candidate.id === rule.column);
-    return column ? [{ column, sign: rule.direction === 'asc' ? 1 : -1 }] : [];
-  });
+    const column = columns.find((candidate) => candidate.id === rule.column)
+    return column ? [{ column, sign: rule.direction === 'asc' ? 1 : -1 }] : []
+  })
   if (steps.length === 0) {
-    return items;
+    return items
   }
 
-  const collator = new Intl.Collator(locale, { numeric: true });
+  const collator = new Intl.Collator(locale, { numeric: true })
   const rows = items.map((item) => ({
     item,
-    values: steps.map(({ column }) => readColumn(item, column)),
-  }));
+    values: steps.map(({ column }) => readColumn(item, column))
+  }))
 
   rows.sort((a, b) => {
     for (const [index, { column, sign }] of steps.entries()) {
-      const left = a.values[index];
-      const right = b.values[index];
-      const gaps = Number(isEmptyValue(left)) - Number(isEmptyValue(right));
+      const left = a.values[index]
+      const right = b.values[index]
+      const gaps = Number(isEmptyValue(left)) - Number(isEmptyValue(right))
       if (gaps !== 0) {
-        return gaps;
-      } else if (isEmptyValue(left)) {
-        continue;
+        return gaps
+      }
+      else if (isEmptyValue(left)) {
+        continue
       }
 
-      const compare = typeof column.sortable === 'object' ? column.sortable.compare : undefined;
-      const order = compare ? compare(a.item, b.item) : compareValues(left, right, collator);
+      const compare = typeof column.sortable === 'object' ? column.sortable.compare : undefined
+      const order = compare ? compare(a.item, b.item) : compareValues(left, right, collator)
       if (order !== 0) {
-        return order * sign;
+        return order * sign
       }
     }
-    return 0;
-  });
-  return rows.map(({ item }) => item);
+    return 0
+  })
+  return rows.map(({ item }) => item)
 }

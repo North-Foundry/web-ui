@@ -37,4 +37,4 @@ export const sidebarMenuSubButtonClasses = `
   [&>span:last-child]:truncate
   [&>svg]:size-4
   [&>svg]:shrink-0
-`;
+`

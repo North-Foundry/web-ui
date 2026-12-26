@@ -31,4 +31,4 @@ export const dropdownMenuSubTriggerClasses = `
   [&_svg:not([class*='size-'])]:size-4
   [&_svg:not([class*='text-'])]:text-muted-foreground
   data-highlighted:[&_svg:not([class*='text-'])]:text-current
-`;
+`

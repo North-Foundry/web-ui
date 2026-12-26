@@ -13,7 +13,7 @@ export const alertDialogOverlayClasses = `
   data-[state=open]:fade-in-0
   data-[state=closed]:animate-out
   data-[state=closed]:fade-out-0
-`;
+`
 
 /**
  * Classes of the dialog panel, centred in the viewport. Two departures from the registry: it is a
@@ -52,4 +52,4 @@ export const alertDialogContentClasses = `
   data-[state=closed]:animate-out
   data-[state=closed]:fade-out-0
   data-[state=closed]:zoom-out-95
-`;
+`

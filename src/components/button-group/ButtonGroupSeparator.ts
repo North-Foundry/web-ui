@@ -10,4 +10,4 @@ export const buttonGroupSeparatorClasses = `
   data-[orientation=vertical]:w-px
 
   bg-input
-`;
+`

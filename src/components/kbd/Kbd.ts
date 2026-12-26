@@ -38,4 +38,4 @@ export const kbdClasses = `
   in-data-[slot=tooltip-content]:border-background/25
   in-data-[slot=tooltip-content]:bg-background/15
   in-data-[slot=tooltip-content]:text-background
-`;
+`

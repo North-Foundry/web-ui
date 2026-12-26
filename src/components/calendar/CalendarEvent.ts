@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Returns an entry's classes for its presentation, appearance and state. The entry's colour comes
@@ -97,11 +97,11 @@ export const calendarEventVariants = cva(
           before:shrink-0
           before:rounded-full
           before:bg-(--calendar-event-color)
-        `,
+        `
       },
       appearance: {
         filled: '',
-        soft: '',
+        soft: ''
       },
       compact: {
         true: `
@@ -111,15 +111,15 @@ export const calendarEventVariants = cva(
 
           py-0
         `,
-        false: '',
+        false: ''
       },
       continuesBefore: {
         true: 'ms-0 rounded-s-none',
-        false: '',
+        false: ''
       },
       continuesAfter: {
         true: 'me-0 rounded-e-none',
-        false: '',
+        false: ''
       },
       draft: {
         true: `
@@ -136,12 +136,12 @@ export const calendarEventVariants = cva(
           -outline-offset-1
           outline-signal
         `,
-        false: '',
+        false: ''
       },
       dragging: {
         true: 'z-5 shadow-float',
-        false: '',
-      },
+        false: ''
+      }
     },
     compoundVariants: [
       {
@@ -160,8 +160,8 @@ export const calendarEventVariants = cva(
 
           hover:bg-(--calendar-event-color)/35
           hover:brightness-100
-        `,
-      },
+        `
+      }
     ],
     defaultVariants: {
       variant: 'month',
@@ -170,12 +170,12 @@ export const calendarEventVariants = cva(
       continuesBefore: false,
       continuesAfter: false,
       draft: false,
-      dragging: false,
-    },
-  },
-);
+      dragging: false
+    }
+  }
+)
 
-export type CalendarEventVariants = VariantProps<typeof calendarEventVariants>;
+export type CalendarEventVariants = VariantProps<typeof calendarEventVariants>
 
 /**
  * Returns the classes of an entry's title.
@@ -194,15 +194,15 @@ export const calendarEventTitleVariants = cva(
         month: '',
         bar: '',
         timed: 'font-semibold',
-        agenda: '',
+        agenda: ''
       },
       compact: {
         true: 'max-w-full shrink-0',
-        false: '',
-      },
-    },
-  },
-);
+        false: ''
+      }
+    }
+  }
+)
 
 /**
  * Returns the classes of an entry's time label.
@@ -233,15 +233,15 @@ export const calendarEventClockVariants = cva(
 
           opacity-85
         `,
-        agenda: '',
+        agenda: ''
       },
       compact: {
         true: 'min-w-0 shrink',
-        false: '',
-      },
-    },
-  },
-);
+        false: ''
+      }
+    }
+  }
+)
 
 /**
  * Classes of the agenda entry's two-line body.
@@ -251,7 +251,7 @@ export const calendarEventBodyClasses = `
   gap-px
 
   min-w-0
-`;
+`
 
 /**
  * Classes of the agenda entry's time and location line.
@@ -262,7 +262,7 @@ export const calendarEventMetaClasses = `
   text-xs
   text-muted-foreground
   tabular-nums
-`;
+`
 
 /**
  * Returns the classes of the handle that changes an entry's end.
@@ -287,7 +287,7 @@ export const calendarEventResizeVariants = cva('absolute z-1', {
 
         cursor-ns-resize
       `,
-      agenda: 'hidden',
-    },
-  },
-});
+      agenda: 'hidden'
+    }
+  }
+})

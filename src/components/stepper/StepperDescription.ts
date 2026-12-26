@@ -9,4 +9,4 @@ export const stepperDescriptionClasses = `
   text-xs
   text-muted-foreground
   wrap-break-word
-`;
+`

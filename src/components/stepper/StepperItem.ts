@@ -16,4 +16,4 @@ export const stepperItemClasses = `
   data-[orientation=vertical]:has-[~[data-slot=stepper-item]]:pb-6
 
   not-[:has(~[data-slot=stepper-item])]:*:data-[slot=stepper-separator]:hidden
-`;
+`

@@ -34,7 +34,7 @@ export const resizableHandleClasses = `
   data-[orientation=vertical]:after:w-full
   data-[orientation=vertical]:after:translate-x-0
   data-[orientation=vertical]:after:-translate-y-1/2
-`;
+`
 
 /**
  * The grip drawn in the middle of the line, turned on its side between stacked panels. It takes the
@@ -58,4 +58,4 @@ export const resizableGripClasses = `
   text-foreground
 
   group-data-[orientation=vertical]/resizable-handle:rotate-90
-`;
+`

@@ -9,4 +9,4 @@ export const viewStackItemClasses = `
 
   origin-[50%_var(--view-stack-origin,50%)]
   outline-none
-`;
+`

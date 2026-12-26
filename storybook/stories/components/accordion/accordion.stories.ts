@@ -5,7 +5,7 @@
  * Each theme draws it after a list of its own, from Explorer's task groups to the phone's expander,
  * so the overview is the page to compare them.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
 import {
   Accordion,
@@ -13,13 +13,13 @@ import {
   AccordionItem,
   AccordionTrigger,
   Checkbox,
-  Label,
-} from '@north-foundry/web-ui';
+  Label
+} from '@north-foundry/web-ui'
 
 interface AccordionStoryArgs {
-  type: 'single' | 'multiple';
-  collapsible: boolean;
-  disabled: boolean;
+  type: 'single' | 'multiple',
+  collapsible: boolean,
+  disabled: boolean
 }
 
 const components = {
@@ -28,27 +28,27 @@ const components = {
   AccordionItem,
   AccordionTrigger,
   Checkbox,
-  Label,
-};
+  Label
+}
 
 /** The questions and their answers. */
 const questions = [
   {
     value: 'shipping',
     title: 'When will my prints ship?',
-    text: 'Orders leave the studio within three working days. You get a tracking link by email.',
+    text: 'Orders leave the studio within three working days. You get a tracking link by email.'
   },
   {
     value: 'returns',
     title: 'Can I send something back?',
-    text: 'Yes, within thirty days, as long as the print is unframed and in its tube.',
+    text: 'Yes, within thirty days, as long as the print is unframed and in its tube.'
   },
   {
     value: 'paper',
     title: 'Which paper do you use, and does it last as long as the inks printed on it?',
-    text: 'A cotton paper of 310 grams, free of acid. Kept out of the sun, both outlive us.',
-  },
-];
+    text: 'A cotton paper of 310 grams, free of acid. Kept out of the sun, both outlive us.'
+  }
+]
 
 /** The questions as items of an accordion. */
 const items = `
@@ -56,7 +56,7 @@ const items = `
     <AccordionTrigger>{{ item.title }}</AccordionTrigger>
     <AccordionContent>{{ item.text }}</AccordionContent>
   </AccordionItem>
-`;
+`
 
 /** Settings: two sections open together, with controls inside, and one that cannot be opened. */
 const settings = `
@@ -83,7 +83,7 @@ const settings = `
       <AccordionContent>Not connected.</AccordionContent>
     </AccordionItem>
   </Accordion>
-`;
+`
 
 /**
  * One accordion, whose way of opening is set from the controls.
@@ -101,7 +101,7 @@ const meta = {
      * Exposes the controls' values and the questions to the template.
      */
     setup() {
-      return { args, questions };
+      return { args, questions }
     },
     template: `
       <div class="w-96 max-w-full">
@@ -113,16 +113,16 @@ const meta = {
           ${items}
         </Accordion>
       </div>
-    `,
-  }),
-} satisfies Meta<AccordionStoryArgs>;
+    `
+  })
+} satisfies Meta<AccordionStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** Three questions, the first one open. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** Questions that open one at a time and settings that open together, on both schemes. */
 export const Overview: Story = {
@@ -136,7 +136,7 @@ export const Overview: Story = {
      * Exposes the questions and the schemes to the template.
      */
     setup() {
-      return { questions, schemes: ['dark', 'paper'] };
+      return { questions, schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">
@@ -153,6 +153,6 @@ export const Overview: Story = {
           <div class="max-w-md">${settings}</div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

@@ -10,21 +10,21 @@
  * the panel is open with `v-model:open`. Other attributes, such as an `id` or a label, go to the
  * field.
  */
-import type { DateValue } from '@internationalized/date';
-import { getLocalTimeZone } from '@internationalized/date';
-import { CalendarDays, ChevronDown } from '@lucide/vue';
-import type { CalendarRootProps } from 'reka-ui';
-import { PopoverTrigger, useDateFormatter, useLocale } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
-import { computed, toRef } from 'vue';
+import type { DateValue } from '@internationalized/date'
+import { getLocalTimeZone } from '@internationalized/date'
+import { CalendarDays, ChevronDown } from '@lucide/vue'
+import type { CalendarRootProps } from 'reka-ui'
+import { PopoverTrigger, useDateFormatter, useLocale } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
+import { computed, toRef } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { Popover, PopoverContent } from '../popover';
-import { selectTriggerClasses } from '../select/SelectTrigger';
-import { datePickerTriggerClasses } from './DatePicker';
-import DatePickerCalendar from './DatePickerCalendar.vue';
+import { cn } from '../../lib/utils'
+import { Popover, PopoverContent } from '../popover'
+import { selectTriggerClasses } from '../select/SelectTrigger'
+import { datePickerTriggerClasses } from './DatePicker'
+import DatePickerCalendar from './DatePickerCalendar.vue'
 
-defineOptions({ inheritAttrs: false });
+defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<
@@ -32,39 +32,39 @@ const props = withDefaults(
       CalendarRootProps,
       'locale' | 'minValue' | 'maxValue' | 'isDateUnavailable' | 'isDateDisabled' | 'weekStartsOn'
     > & {
-      class?: HTMLAttributes['class'];
-      disabled?: boolean;
-      placeholder?: string;
-      size?: 'sm' | 'default';
-      todayLabel?: string;
+      class?: HTMLAttributes['class'],
+      disabled?: boolean,
+      placeholder?: string,
+      size?: 'sm' | 'default',
+      todayLabel?: string
     }
   >(),
   {
     placeholder: 'Pick a date',
     size: 'default',
-    todayLabel: 'Today',
-  },
-);
+    todayLabel: 'Today'
+  }
+)
 
-const model = defineModel<DateValue | undefined>();
+const model = defineModel<DateValue | undefined>()
 
-const open = defineModel<boolean>('open', { default: false });
-const locale = useLocale(toRef(props, 'locale'));
-const formatter = useDateFormatter(locale.value);
+const open = defineModel<boolean>('open', { default: false })
+const locale = useLocale(toRef(props, 'locale'))
+const formatter = useDateFormatter(locale.value)
 
 /** The chosen date in the locale's medium style, or nothing while none is chosen. */
 const label = computed(() =>
   model.value
     ? formatter.custom(model.value.toDate(getLocalTimeZone()), { dateStyle: 'medium' })
-    : undefined,
-);
+    : undefined
+)
 
 /**
  * Takes the day picked in the calendar and closes the panel.
  */
 function pick(value: DateValue | undefined): void {
-  model.value = value;
-  open.value = false;
+  model.value = value
+  open.value = false
 }
 </script>
 
@@ -79,10 +79,17 @@ function pick(value: DateValue | undefined): void {
       :class="cn(selectTriggerClasses, datePickerTriggerClasses, props.class)"
     >
       <CalendarDays data-slot="date-picker-icon" />
-      <span data-slot="date-picker-value" class="flex-1 truncate">{{ label ?? placeholder }}</span>
+      <span
+        data-slot="date-picker-value"
+        class="flex-1 truncate"
+      >{{ label ?? placeholder }}</span>
       <ChevronDown class="size-4 opacity-50" />
     </PopoverTrigger>
-    <PopoverContent data-slot="date-picker-content" align="start" class="w-auto p-0">
+    <PopoverContent
+      data-slot="date-picker-content"
+      align="start"
+      class="w-auto p-0"
+    >
       <DatePickerCalendar
         :model-value="model"
         :locale="locale"

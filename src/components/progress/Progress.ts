@@ -11,7 +11,7 @@ export const progressClasses = `
   rounded-full
 
   bg-primary/20
-`;
+`
 
 /**
  * The filled part. It spans the whole track and slides left by what is still to do, read from the
@@ -32,16 +32,16 @@ export const progressIndicatorClasses = `
   data-[state=indeterminate]:animate-progress-indeterminate
   motion-reduce:transition-none
   motion-reduce:animate-none
-`;
+`
 
 /**
  * How full the bar is, as a CSS percentage of `max`, or the whole track when the value is unknown.
  */
 export function progressValue(value: number | null | undefined, max = 100): string {
   if (value === null || value === undefined || max <= 0) {
-    return '100%';
+    return '100%'
   }
-  return `${Math.min(Math.max(value / max, 0), 1) * 100}%`;
+  return `${Math.min(Math.max(value / max, 0), 1) * 100}%`
 }
 
 /**
@@ -49,7 +49,7 @@ export function progressValue(value: number | null | undefined, max = 100): stri
  * stopped by an error. Only themes that colour the bar for it show the difference; every theme
  * reads it out through the bar's accessible value text.
  */
-export type ProgressStatus = 'normal' | 'paused' | 'error';
+export type ProgressStatus = 'normal' | 'paused' | 'error'
 
 /**
  * The accessible value text of a paused or failed bar, such as "Paused, 40%", or `undefined` while
@@ -58,14 +58,14 @@ export type ProgressStatus = 'normal' | 'paused' | 'error';
 export function progressStatusText(
   status: ProgressStatus,
   value: number | null | undefined,
-  max = 100,
+  max = 100
 ): string | undefined {
   if (status === 'normal') {
-    return undefined;
+    return undefined
   }
-  const word = status === 'paused' ? 'Paused' : 'Error';
+  const word = status === 'paused' ? 'Paused' : 'Error'
   if (value === null || value === undefined || max <= 0) {
-    return word;
+    return word
   }
-  return `${word}, ${Math.round(Math.min(Math.max(value / max, 0), 1) * 100)}%`;
+  return `${word}, ${Math.round(Math.min(Math.max(value / max, 0), 1) * 100)}%`
 }

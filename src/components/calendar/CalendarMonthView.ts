@@ -1,4 +1,4 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority'
 
 /**
  * Classes of the month grid: a weekday header row above one row per week. The component sets
@@ -10,7 +10,7 @@ export const calendarMonthViewClasses = `
   grid-rows-[--spacing(8)_repeat(var(--calendar-month-weeks),minmax(--spacing(26),1fr))]
 
   min-h-full
-`;
+`
 
 /**
  * Classes of the weekday header row and of each week row.
@@ -29,11 +29,11 @@ export const calendarMonthRowVariants = cva(
 
           not-last:border-b
           not-last:border-rule
-        `,
-      },
-    },
-  },
-);
+        `
+      }
+    }
+  }
+)
 
 /**
  * Classes of a weekday name in the header row.
@@ -50,7 +50,7 @@ export const calendarMonthWeekdayClasses = `
 
   @max-2xl/calendar:px-0.5
   @max-2xl/calendar:text-center
-`;
+`
 
 /**
  * Returns the classes of a date cell, which spans every row of its week.
@@ -68,10 +68,10 @@ export const calendarMonthCellVariants = cva(
   `,
   {
     variants: {
-      today: { true: 'bg-signal/7', false: '' },
-    },
-  },
-);
+      today: { true: 'bg-signal/7', false: '' }
+    }
+  }
+)
 
 /**
  * Classes of the top of a date cell: the date and the `day-cell` slot.
@@ -88,7 +88,7 @@ export const calendarMonthCellHeadClasses = `
   @max-2xl/calendar:justify-center
   @max-2xl/calendar:px-0
   @max-2xl/calendar:pt-1
-`;
+`
 
 /**
  * Returns the classes of a cell's date button.
@@ -126,13 +126,13 @@ export const calendarMonthDateVariants = cva(
           hover:bg-signal
           hover:text-card
         `,
-        false: '',
-      },
-    },
-  },
-);
+        false: ''
+      }
+    }
+  }
+)
 
-export type CalendarMonthDateVariants = VariantProps<typeof calendarMonthDateVariants>;
+export type CalendarMonthDateVariants = VariantProps<typeof calendarMonthDateVariants>
 
 /**
  * Classes of a date's "+n more" control.
@@ -158,4 +158,4 @@ export const calendarMonthOverflowClasses = `
   hover:text-foreground
 
   @max-2xl/calendar:ms-0.75
-`;
+`

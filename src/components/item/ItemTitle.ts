@@ -9,4 +9,4 @@ export const itemTitleClasses = `
   group-data-[size=xs]/item:shrink-0
   group-data-[size=xs]/item:truncate
   group-data-[size=xs]/item:not-last:max-w-2/3
-`;
+`

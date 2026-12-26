@@ -3,11 +3,11 @@
  */
 export interface ThemeAccent {
   /** Its `data-accent` value. */
-  value: string;
+  value: string,
   /** Its name in a menu. */
-  name: string;
+  name: string,
   /** The colour scheme it is drawn in, for a theme whose accents decide it. */
-  scheme?: 'light' | 'dark';
+  scheme?: 'light' | 'dark'
 }
 
 /**
@@ -16,17 +16,17 @@ export interface ThemeAccent {
  */
 export interface Theme {
   /** Its `data-theme` value. */
-  value: string;
+  value: string,
   /** Its name in a menu. */
-  name: string;
+  name: string,
   /** The accents it offers, its default first. */
-  accents?: readonly ThemeAccent[];
+  accents?: readonly ThemeAccent[],
   /** False when the `dark` and `paper` classes change nothing. */
-  schemes?: false;
+  schemes?: false,
   /** The colour scheme it is always drawn in, whatever the class. */
-  scheme?: 'light' | 'dark';
+  scheme?: 'light' | 'dark',
   /** Loads its stylesheet. The default theme has none: it is part of `base.css`. */
-  load?: () => Promise<unknown>;
+  load?: () => Promise<unknown>
 }
 
 /**
@@ -34,7 +34,7 @@ export interface Theme {
  * one, and nothing when it has no accents.
  */
 export function accentFor(theme: Theme, picked: unknown): ThemeAccent | undefined {
-  return theme.accents?.find(({ value }) => value === picked) ?? theme.accents?.[0];
+  return theme.accents?.find(({ value }) => value === picked) ?? theme.accents?.[0]
 }
 
 /**
@@ -43,17 +43,17 @@ export function accentFor(theme: Theme, picked: unknown): ThemeAccent | undefine
 export function drawnScheme(
   theme: Theme,
   accent: ThemeAccent | undefined,
-  requested: 'light' | 'dark',
+  requested: 'light' | 'dark'
 ): 'light' | 'dark' {
-  return accent?.scheme ?? theme.scheme ?? requested;
+  return accent?.scheme ?? theme.scheme ?? requested
 }
 
 /** The themes an application offers, as `defineThemes` returns them. */
 export interface ThemeList {
   /** The themes in the order of the application's menu, its default first. */
-  themes: readonly Theme[];
+  themes: readonly Theme[],
   /** Finds one of them by its `data-theme` value; an unknown one gives the default. */
-  themeFor: (value: unknown) => Theme;
+  themeFor: (value: unknown) => Theme
 }
 
 /**
@@ -63,11 +63,11 @@ export interface ThemeList {
  */
 export function defineThemes(list: readonly [Theme, ...Theme[]]): ThemeList {
   const themes = list.filter((theme, index) => {
-    return list.findIndex(({ value }) => value === theme.value) === index;
-  });
+    return list.findIndex(({ value }) => value === theme.value) === index
+  })
 
   return {
     themes,
-    themeFor: (value) => themes.find((theme) => theme.value === value) ?? themes[0]!,
-  };
+    themeFor: (value) => themes.find((theme) => theme.value === value) ?? themes[0]!
+  }
 }

@@ -1,7 +1,7 @@
 /**
  * The shadcn-vue scroll area's root: positions the scroll bars over the viewport's edges.
  */
-export const scrollAreaClasses = 'relative';
+export const scrollAreaClasses = 'relative'
 
 /**
  * The viewport: the scrolling region, rounded like its root and ringed while focused from the
@@ -19,7 +19,7 @@ export const scrollAreaViewportClasses = `
   focus-visible:ring-3
   focus-visible:ring-ring/50
   focus-visible:outline-1
-`;
+`
 
 /**
  * A drawn scroll bar: a thin rail along the viewport's edge, kept clear of it by a transparent
@@ -33,7 +33,7 @@ export const scrollBarClasses = `
   p-px
 
   transition-colors
-`;
+`
 
 /**
  * The rail's size and border for each orientation.
@@ -53,13 +53,13 @@ export const scrollBarOrientationClasses = {
 
     border-t
     border-t-transparent
-  `,
-} as const;
+  `
+} as const
 
 /**
  * Which way a scroll bar runs.
  */
-export type ScrollBarOrientation = keyof typeof scrollBarOrientationClasses;
+export type ScrollBarOrientation = keyof typeof scrollBarOrientationClasses
 
 /**
  * The thumb: a pill in the border colour that fills the rail's width.
@@ -71,4 +71,4 @@ export const scrollAreaThumbClasses = `
   rounded-full
 
   bg-border
-`;
+`

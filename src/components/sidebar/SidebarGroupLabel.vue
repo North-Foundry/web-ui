@@ -2,20 +2,20 @@
 /**
  * The name of a group. The icon rail folds it away.
  */
-import type { PrimitiveProps } from 'reka-ui';
-import { Primitive } from 'reka-ui';
-import type { HTMLAttributes } from 'vue';
+import type { PrimitiveProps } from 'reka-ui'
+import { Primitive } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { sidebarGroupLabelClasses } from './SidebarGroupLabel';
+import { cn } from '../../lib/utils'
+import { sidebarGroupLabelClasses } from './SidebarGroupLabel'
 
 interface Props extends PrimitiveProps {
-  class?: HTMLAttributes['class'];
+  class?: HTMLAttributes['class']
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  as: 'div',
-});
+  as: 'div'
+})
 </script>
 
 <template>

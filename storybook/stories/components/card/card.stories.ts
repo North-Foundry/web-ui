@@ -1,8 +1,8 @@
 /**
  * Stories for the shadcn-vue card on the North Foundry theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { Copy, Inbox, Plus } from '@lucide/vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { Copy, Inbox, Plus } from '@lucide/vue'
 
 import {
   Badge,
@@ -29,43 +29,43 @@ import {
   TableCell,
   TableHead,
   TableHeader,
-  TableRow,
-} from '@north-foundry/web-ui';
+  TableRow
+} from '@north-foundry/web-ui'
 
-type Size = NonNullable<CardVariants['size']>;
+type Size = NonNullable<CardVariants['size']>
 
 interface CardStoryArgs {
-  size: Size;
-  title: string;
-  description: string;
-  action: boolean;
-  footer: boolean;
+  size: Size,
+  title: string,
+  description: string,
+  action: boolean,
+  footer: boolean
 }
 
-const sizes: Size[] = ['default', 'sm', 'lg'];
+const sizes: Size[] = ['default', 'sm', 'lg']
 
-const parts = { Badge, Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle };
-const fields = { Field, FieldDescription, FieldGroup, FieldLabel, Input };
-const rows = { Item, ItemContent, ItemMedia, ItemTitle, Table, TableBody, TableCell, TableHead, TableHeader, TableRow };
+const parts = { Badge, Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
+const fields = { Field, FieldDescription, FieldGroup, FieldLabel, Input }
+const rows = { Item, ItemContent, ItemMedia, ItemTitle, Table, TableBody, TableCell, TableHead, TableHeader, TableRow }
 
 /** Where each size belongs. */
 const uses: Record<Size, string> = {
   default: 'a section of a page',
   sm: 'a narrow column',
-  lg: 'a page to itself',
-};
+  lg: 'a page to itself'
+}
 
 const scopes = [
   { name: 'Support', count: 128, current: true },
   { name: 'Billing', count: 42, current: false },
-  { name: 'Newsletters', count: 9, current: false },
-];
+  { name: 'Newsletters', count: 9, current: false }
+]
 
 const deliveries = [
   { recipient: 'anna@example.com', status: 'Delivered', variant: 'secondary', sent: '10:42' },
   { recipient: 'team@example.org', status: 'Failed', variant: 'destructive', sent: '10:38' },
-  { recipient: 'billing@example.net', status: 'Delivered', variant: 'secondary', sent: '09:15' },
-];
+  { recipient: 'billing@example.net', status: 'Delivered', variant: 'secondary', sent: '09:15' }
+]
 
 /**
  * A single card with every story control, on the scheme picked in the Backgrounds toolbar.
@@ -77,14 +77,14 @@ const meta = {
     title: 'SMTP server',
     description: 'Point your applications here to capture their mail.',
     action: true,
-    footer: true,
+    footer: true
   },
   argTypes: {
     size: { control: 'select', options: sizes },
     title: { control: 'text' },
     description: { control: 'text' },
     action: { control: 'boolean' },
-    footer: { control: 'boolean' },
+    footer: { control: 'boolean' }
   },
   /**
    * Shows the card at the width of a page's column.
@@ -95,7 +95,7 @@ const meta = {
      * Exposes the story args to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div class="w-140 max-w-full p-6">
@@ -112,16 +112,16 @@ const meta = {
           </CardFooter>
         </Card>
       </div>
-    `,
-  }),
-} satisfies Meta<CardStoryArgs>;
+    `
+  })
+} satisfies Meta<CardStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One card, with size, text, action and footer controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /**
  * A settings page made of cards: a list in a narrow column, details, a form with its buttons and a
@@ -138,7 +138,7 @@ export const Overview: Story = {
      * Exposes the examples to the template.
      */
     setup() {
-      return { schemes: ['paper', 'dark'], scopes, deliveries };
+      return { schemes: ['paper', 'dark'], scopes, deliveries }
     },
     template: `
       <div>
@@ -240,9 +240,9 @@ export const Overview: Story = {
           </div>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * The same card in each size, on the scheme picked in the Backgrounds toolbar.
@@ -258,7 +258,7 @@ export const Sizes: Story = {
      * Exposes the examples to the template.
      */
     setup() {
-      return { sizes, uses };
+      return { sizes, uses }
     },
     template: `
       <div class="grid items-start gap-6 p-6 md:p-10 lg:grid-cols-3">
@@ -278,9 +278,9 @@ export const Sizes: Story = {
           </Card>
         </div>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * The `lg` card with a page to itself: a sign-in form, on the scheme picked in the Backgrounds
@@ -315,6 +315,6 @@ export const SignIn: Story = {
           <CardFooter><Button type="submit" class="w-full">Sign in</Button></CardFooter>
         </Card>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

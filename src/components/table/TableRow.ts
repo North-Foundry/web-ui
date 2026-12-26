@@ -11,4 +11,4 @@ export const tableRowClasses = `
 
   data-[state=selected]:bg-signal-soft
   in-data-[slot=table-body]:data-[state=selected]:hover:bg-signal-soft
-`;
+`

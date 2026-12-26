@@ -13,4 +13,4 @@ export const cardFooterClasses = `
   rounded-b-[calc(var(--radius-md)-1px)]
   border-t
   border-border
-`;
+`

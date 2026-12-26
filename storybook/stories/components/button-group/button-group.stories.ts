@@ -4,7 +4,7 @@
  * Themes draw their buttons in very different ways, so the overview is the page to compare how
  * each of them joins the pieces.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import {
   Archive,
   ArrowLeft,
@@ -15,8 +15,8 @@ import {
   Minus,
   Plus,
   Search,
-  Trash,
-} from '@lucide/vue';
+  Trash
+} from '@lucide/vue'
 
 import {
   Button,
@@ -34,13 +34,13 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@north-foundry/web-ui';
+  SelectValue
+} from '@north-foundry/web-ui'
 
 interface ButtonGroupStoryArgs {
-  orientation: 'horizontal' | 'vertical';
-  variant: 'default' | 'destructive' | 'outline' | 'secondary';
-  size: 'sm' | 'default' | 'lg';
+  orientation: 'horizontal' | 'vertical',
+  variant: 'default' | 'destructive' | 'outline' | 'secondary',
+  size: 'sm' | 'default' | 'lg'
 }
 
 const components = {
@@ -69,8 +69,8 @@ const components = {
   SelectItem,
   SelectTrigger,
   SelectValue,
-  Trash,
-};
+  Trash
+}
 
 /** A mail toolbar: a group of groups, the last one ending in a menu. */
 const toolbar = `
@@ -97,7 +97,7 @@ const toolbar = `
       </DropdownMenu>
     </ButtonGroup>
   </ButtonGroup>
-`;
+`
 
 /** Split buttons: an action and the menu of its alternatives, with a separator between them. */
 const split = `
@@ -122,7 +122,7 @@ const split = `
       </DropdownMenu>
     </ButtonGroup>
   </div>
-`;
+`
 
 /** Fields joined to buttons, to a select and to text. */
 const fields = `
@@ -158,7 +158,7 @@ const fields = `
       <Button variant="outline" disabled>Send</Button>
     </ButtonGroup>
   </div>
-`;
+`
 
 /** The three sizes, with a disabled button in the middle of each. */
 const sizes = `
@@ -169,7 +169,7 @@ const sizes = `
       <Button variant="outline" :size="size">Month</Button>
     </ButtonGroup>
   </div>
-`;
+`
 
 /** Columns of buttons, one of them split by a separator. */
 const vertical = `
@@ -186,7 +186,7 @@ const vertical = `
       <Button variant="secondary"><Trash />Delete</Button>
     </ButtonGroup>
   </div>
-`;
+`
 
 /**
  * Three buttons, with their orientation, variant and size as controls.
@@ -196,15 +196,15 @@ const meta = {
   args: {
     orientation: 'horizontal',
     variant: 'outline',
-    size: 'default',
+    size: 'default'
   },
   argTypes: {
     orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
     variant: {
       control: 'inline-radio',
-      options: ['default', 'destructive', 'outline', 'secondary'],
+      options: ['default', 'destructive', 'outline', 'secondary']
     },
-    size: { control: 'inline-radio', options: ['sm', 'default', 'lg'] },
+    size: { control: 'inline-radio', options: ['sm', 'default', 'lg'] }
   },
   /**
    * Renders one group from the controls.
@@ -215,7 +215,7 @@ const meta = {
      * Exposes the controls to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <ButtonGroup :orientation="args.orientation" aria-label="Period">
@@ -223,13 +223,13 @@ const meta = {
         <Button :variant="args.variant" :size="args.size">Week</Button>
         <Button :variant="args.variant" :size="args.size">Month</Button>
       </ButtonGroup>
-    `,
-  }),
-} satisfies Meta<ButtonGroupStoryArgs>;
+    `
+  })
+} satisfies Meta<ButtonGroupStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /**
  * Builds a story around one of the compositions above.
@@ -246,27 +246,27 @@ function composition(template: string): Story {
        * Exposes the fields' id prefix to the template.
        */
       setup() {
-        return { id: 'button-group' };
+        return { id: 'button-group' }
       },
-      template: `<div class="p-6">${template}</div>`,
-    }),
-  };
+      template: `<div class="p-6">${template}</div>`
+    })
+  }
 }
 
 /** One group with its orientation, variant and size as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** Groups inside a group, spaced apart, as in a toolbar. */
-export const Toolbar: Story = composition(toolbar);
+export const Toolbar: Story = composition(toolbar)
 
 /** An action joined to a menu of its alternatives. */
-export const Split: Story = composition(split);
+export const Split: Story = composition(split)
 
 /** Inputs, selects and text joined to each other and to buttons. */
-export const Fields: Story = composition(fields);
+export const Fields: Story = composition(fields)
 
 /** Groups that run down the page. */
-export const Vertical: Story = composition(vertical);
+export const Vertical: Story = composition(vertical)
 
 /**
  * Every composition on the dark and paper schemes side by side.
@@ -282,7 +282,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] };
+      return { schemes: ['dark', 'paper'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -300,6 +300,6 @@ export const Overview: Story = {
           ${vertical}
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

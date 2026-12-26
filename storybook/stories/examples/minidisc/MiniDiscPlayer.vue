@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Pause, Play, Repeat, SkipBack, SkipForward, Square } from '@lucide/vue';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { Pause, Play, Repeat, SkipBack, SkipForward, Square } from '@lucide/vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 import {
   Badge,
@@ -18,12 +18,12 @@ import {
   Tabs,
   TabsContent,
   TabsList,
-  TabsTrigger,
-} from '@north-foundry/web-ui';
+  TabsTrigger
+} from '@north-foundry/web-ui'
 
 interface Track {
-  title: string;
-  seconds: number;
+  title: string,
+  seconds: number
 }
 
 const tracks: Track[] = [
@@ -33,41 +33,41 @@ const tracks: Track[] = [
   { title: 'Long Play Mono', seconds: 198 },
   { title: 'Minidisc Summer', seconds: 263 },
   { title: 'Backlight', seconds: 176 },
-  { title: 'Night Express', seconds: 229 },
-];
+  { title: 'Night Express', seconds: 229 }
+]
 
-const current = ref(2);
-const elapsed = ref(74);
-const playing = ref(true);
-const volume = ref([18]);
-const shuffle = ref(false);
-const repeatAll = ref(true);
-const bassBoost = ref(true);
-const hold = ref(false);
-const mode = ref('sp');
-let timer: ReturnType<typeof setInterval> | undefined;
+const current = ref(2)
+const elapsed = ref(74)
+const playing = ref(true)
+const volume = ref([18])
+const shuffle = ref(false)
+const repeatAll = ref(true)
+const bassBoost = ref(true)
+const hold = ref(false)
+const mode = ref('sp')
+let timer: ReturnType<typeof setInterval> | undefined
 
 /**
  * Formats a number of seconds as minutes and seconds, as the display shows them.
  */
 function clock(seconds: number): string {
-  const minutes = Math.floor(seconds / 60);
-  return `${String(minutes).padStart(2, ' ')}:${String(seconds % 60).padStart(2, '0')}`;
+  const minutes = Math.floor(seconds / 60)
+  return `${String(minutes).padStart(2, ' ')}:${String(seconds % 60).padStart(2, '0')}`
 }
 
-const track = computed(() => tracks[current.value]);
-const remaining = computed(() => track.value.seconds - elapsed.value);
-const position = computed(() => Math.round((elapsed.value / track.value.seconds) * 100));
+const track = computed(() => tracks[current.value])
+const remaining = computed(() => track.value.seconds - elapsed.value)
+const position = computed(() => Math.round((elapsed.value / track.value.seconds) * 100))
 const totalMinutes = computed(() =>
-  Math.round(tracks.reduce((sum, item) => sum + item.seconds, 0) / 60),
-);
+  Math.round(tracks.reduce((sum, item) => sum + item.seconds, 0) / 60)
+)
 
 /**
  * Moves to another track and starts it from its beginning.
  */
 function jump(step: number): void {
-  current.value = (current.value + step + tracks.length) % tracks.length;
-  elapsed.value = 0;
+  current.value = (current.value + step + tracks.length) % tracks.length
+  elapsed.value = 0
 }
 
 /**
@@ -75,22 +75,23 @@ function jump(step: number): void {
  */
 function tick(): void {
   if (!playing.value) {
-    return;
+    return
   }
   if (elapsed.value + 1 >= track.value.seconds) {
-    jump(1);
-  } else {
-    elapsed.value += 1;
+    jump(1)
+  }
+  else {
+    elapsed.value += 1
   }
 }
 
 onMounted(() => {
-  timer = setInterval(tick, 1000);
-});
+  timer = setInterval(tick, 1000)
+})
 
 onBeforeUnmount(() => {
-  clearInterval(timer);
-});
+  clearInterval(timer)
+})
 </script>
 
 <template>
@@ -120,7 +121,10 @@ onBeforeUnmount(() => {
         </div>
       </header>
 
-      <div data-lcd class="grid gap-2 px-3 py-2.5 sm:grid-cols-[1fr_auto] sm:items-end">
+      <div
+        data-lcd
+        class="grid gap-2 px-3 py-2.5 sm:grid-cols-[1fr_auto] sm:items-end"
+      >
         <div class="flex min-w-0 flex-col gap-1">
           <div class="flex items-center gap-3 text-sm">
             <span>TRACK {{ String(current + 1).padStart(2, '0') }}/{{ tracks.length }}</span>
@@ -128,7 +132,11 @@ onBeforeUnmount(() => {
             <span v-if="bassBoost">BASS</span>
           </div>
           <p class="truncate text-lg">{{ track.title }}</p>
-          <Progress :model-value="position" aria-label="Track position" class="mt-1" />
+          <Progress
+            :model-value="position"
+            aria-label="Track position"
+            class="mt-1"
+          />
         </div>
         <div class="flex items-end gap-3 sm:flex-col sm:items-end sm:gap-0">
           <span
@@ -138,14 +146,22 @@ onBeforeUnmount(() => {
             role="timer"
             :aria-label="`Elapsed ${clock(elapsed)}`"
           >{{ clock(elapsed) }}</span>
-          <span data-segment data-ghost="-88:88" class="text-xl" aria-hidden="true"
-            >-{{ clock(remaining) }}</span
-          >
+          <span
+            data-segment
+            data-ghost="-88:88"
+            class="text-xl"
+            aria-hidden="true"
+          >-{{ clock(remaining) }}</span>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <Button size="icon" variant="outline" aria-label="Previous track" @click="jump(-1)">
+        <Button
+          size="icon"
+          variant="outline"
+          aria-label="Previous track"
+          @click="jump(-1)"
+        >
           <SkipBack />
         </Button>
         <Button
@@ -164,7 +180,12 @@ onBeforeUnmount(() => {
         >
           <Square />
         </Button>
-        <Button size="icon" variant="outline" aria-label="Next track" @click="jump(1)">
+        <Button
+          size="icon"
+          variant="outline"
+          aria-label="Next track"
+          @click="jump(1)"
+        >
           <SkipForward />
         </Button>
         <Button
@@ -178,10 +199,18 @@ onBeforeUnmount(() => {
         </Button>
         <div class="ml-auto flex min-w-48 flex-1 items-center gap-3 sm:flex-none">
           <Label id="volume-label">Vol</Label>
-          <Slider v-model="volume" :max="30" aria-labelledby="volume-label" class="w-40" />
-          <span data-segment data-ghost="88" class="text-lg" aria-hidden="true"
-            >{{ String(volume[0]).padStart(2, ' ') }}</span
-          >
+          <Slider
+            v-model="volume"
+            :max="30"
+            aria-labelledby="volume-label"
+            class="w-40"
+          />
+          <span
+            data-segment
+            data-ghost="88"
+            class="text-lg"
+            aria-hidden="true"
+          >{{ String(volume[0]).padStart(2, ' ') }}</span>
         </div>
       </div>
 
@@ -193,8 +222,15 @@ onBeforeUnmount(() => {
         </TabsList>
 
         <TabsContent value="tracks">
-          <ol data-lcd class="max-h-48 overflow-y-auto py-1 text-base" aria-label="Track list">
-            <li v-for="(item, index) in tracks" :key="item.title">
+          <ol
+            data-lcd
+            class="max-h-48 overflow-y-auto py-1 text-base"
+            aria-label="Track list"
+          >
+            <li
+              v-for="(item, index) in tracks"
+              :key="item.title"
+            >
               <button
                 type="button"
                 class="flex w-full items-center gap-3 px-3 py-0.5 text-left"
@@ -209,27 +245,45 @@ onBeforeUnmount(() => {
           </ol>
         </TabsContent>
 
-        <TabsContent value="sound" class="grid gap-3 sm:grid-cols-2">
+        <TabsContent
+          value="sound"
+          class="grid gap-3 sm:grid-cols-2"
+        >
           <div class="flex items-center gap-2">
-            <Checkbox id="shuffle" v-model="shuffle" />
+            <Checkbox
+              id="shuffle"
+              v-model="shuffle"
+            />
             <Label for="shuffle">Shuffle</Label>
           </div>
           <div class="flex items-center gap-2">
-            <Checkbox id="repeat" v-model="repeatAll" />
+            <Checkbox
+              id="repeat"
+              v-model="repeatAll"
+            />
             <Label for="repeat">Repeat all</Label>
           </div>
           <div class="flex items-center gap-2">
-            <Switch id="bass" v-model="bassBoost" />
+            <Switch
+              id="bass"
+              v-model="bassBoost"
+            />
             <Label for="bass">Mega bass</Label>
           </div>
           <div class="flex items-center gap-2">
-            <Switch id="hold" v-model="hold" />
+            <Switch
+              id="hold"
+              v-model="hold"
+            />
             <Label for="hold">Hold</Label>
           </div>
           <div class="flex items-center gap-3 sm:col-span-2">
             <Label id="mode-label">Record mode</Label>
             <Select v-model="mode">
-              <SelectTrigger class="w-48" aria-labelledby="mode-label">
+              <SelectTrigger
+                class="w-48"
+                aria-labelledby="mode-label"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -242,12 +296,21 @@ onBeforeUnmount(() => {
           </div>
         </TabsContent>
 
-        <TabsContent value="disc" class="grid gap-3">
+        <TabsContent
+          value="disc"
+          class="grid gap-3"
+        >
           <div class="flex items-center justify-between gap-3">
             <Label>Disc space</Label>
-            <span data-lcd class="px-2 text-sm">{{ totalMinutes }} / 80 MIN</span>
+            <span
+              data-lcd
+              class="px-2 text-sm"
+            >{{ totalMinutes }} / 80 MIN</span>
           </div>
-          <Progress :model-value="Math.round((totalMinutes / 80) * 100)" aria-label="Disc used" />
+          <Progress
+            :model-value="Math.round((totalMinutes / 80) * 100)"
+            aria-label="Disc used"
+          />
           <div class="flex items-center justify-between gap-3">
             <Label>Battery</Label>
             <Progress

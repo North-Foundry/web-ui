@@ -9,7 +9,7 @@ export const fieldSeparatorClasses = `
   -my-2
 
   text-control
-`;
+`
 
 /**
  * Classes of the separator's rule, drawn across its middle.
@@ -22,7 +22,7 @@ export const fieldSeparatorLineClasses = `
   h-px
 
   bg-border
-`;
+`
 
 /**
  * Classes of the separator's optional caption, which sits on the rule and masks it with the
@@ -39,4 +39,4 @@ export const fieldSeparatorContentClasses = `
   bg-background
 
   text-muted-foreground
-`;
+`

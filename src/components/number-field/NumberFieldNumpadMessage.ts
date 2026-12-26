@@ -14,17 +14,17 @@ export const numberFieldNumpadMessageClasses = {
     motion-reduce:transition-none
   `,
   opened: 'grid-rows-[1fr]',
-  closed: 'grid-rows-[0fr] opacity-0',
-};
+  closed: 'grid-rows-[0fr] opacity-0'
+}
 
 /** Where the error stands: over the keys, or under the number repeated there. */
-export type NumberFieldNumpadMessagePlacement = 'over' | 'under';
+export type NumberFieldNumpadMessagePlacement = 'over' | 'under'
 
 /** Classes of the space to what the error stands by, less the panel's own gap. */
 export const numberFieldNumpadMessagePlacements: Record<
   NumberFieldNumpadMessagePlacement,
-  { root: string; content: string }
+  { root: string, content: string }
 > = {
   over: { root: '-mb-2', content: 'pb-2' },
-  under: { root: '', content: 'pt-3' },
-};
+  under: { root: '', content: 'pt-3' }
+}

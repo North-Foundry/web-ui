@@ -3,19 +3,19 @@
  *
  * Badges use a 2px radius to stay quieter than 4px controls such as buttons.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { Check } from '@lucide/vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { Check } from '@lucide/vue'
 
-import { Badge, type BadgeVariants, Button, Icon } from '@north-foundry/web-ui';
+import { Badge, type BadgeVariants, Button, Icon } from '@north-foundry/web-ui'
 
-type Variant = NonNullable<BadgeVariants['variant']>;
+type Variant = NonNullable<BadgeVariants['variant']>
 
 interface BadgeStoryArgs {
-  variant: Variant;
-  label: string;
+  variant: Variant,
+  label: string
 }
 
-const variants: Variant[] = ['default', 'secondary', 'destructive', 'success', 'outline'];
+const variants: Variant[] = ['default', 'secondary', 'destructive', 'success', 'outline']
 
 /**
  * A single badge with every story control, on the scheme picked in the Backgrounds toolbar.
@@ -24,11 +24,11 @@ const meta = {
   title: 'Components/Badge',
   args: {
     variant: 'default',
-    label: 'New',
+    label: 'New'
   },
   argTypes: {
     variant: { control: 'select', options: variants },
-    label: { control: 'text' },
+    label: { control: 'text' }
   },
   /**
    * Centres the badge on the canvas.
@@ -39,22 +39,22 @@ const meta = {
      * Exposes the story args to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div class="grid min-h-48 place-items-center p-12">
         <Badge :variant="args.variant">{{ args.label }}</Badge>
       </div>
-    `,
-  }),
-} satisfies Meta<BadgeStoryArgs>;
+    `
+  })
+} satisfies Meta<BadgeStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** The default badge, with variant and label controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /**
  * All badge variants, including icon, numeric, invalid and link examples, on both schemes.
@@ -70,7 +70,7 @@ export const Overview: Story = {
      * Exposes the variant list, the check glyph and schemes to the template.
      */
     setup() {
-      return { variants, Check, schemes: ['dark', 'paper'] };
+      return { variants, Check, schemes: ['dark', 'paper'] }
     },
     template: `
       <div>
@@ -106,9 +106,9 @@ export const Overview: Story = {
           </section>
         </div>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * Shows the 2px badge radius beside common class overrides, including the 4px control radius.
@@ -130,9 +130,9 @@ export const Rounding: Story = {
           { label: 'rounded-none', className: 'rounded-none' },
           { label: 'default · 2px', className: '' },
           { label: 'rounded · 4px', className: 'rounded' },
-          { label: 'rounded-full', className: 'rounded-full' },
-        ],
-      };
+          { label: 'rounded-full', className: 'rounded-full' }
+        ]
+      }
     },
     template: `
       <div>
@@ -162,6 +162,6 @@ export const Rounding: Story = {
           </section>
         </div>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

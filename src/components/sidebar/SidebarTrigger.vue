@@ -3,24 +3,24 @@
  * A button that opens and collapses the sidebar, or its drawer on a small screen. It is the theme's
  * own ghost button, and its icon can be replaced through the slot.
  */
-import { PanelLeft } from '@lucide/vue';
-import type { HTMLAttributes } from 'vue';
+import { PanelLeft } from '@lucide/vue'
+import type { HTMLAttributes } from 'vue'
 
-import { Button } from '../button';
-import { useSidebar } from './SidebarProvider';
+import { Button } from '../button'
+import { useSidebar } from './SidebarProvider'
 
 const props = withDefaults(
   defineProps<{
     /**
      * The button's accessible name.
      */
-    label?: string;
-    class?: HTMLAttributes['class'];
+    label?: string,
+    class?: HTMLAttributes['class']
   }>(),
-  { label: 'Toggle sidebar' },
-);
+  { label: 'Toggle sidebar' }
+)
 
-const { toggleSidebar } = useSidebar();
+const { toggleSidebar } = useSidebar()
 </script>
 
 <template>

@@ -36,4 +36,4 @@ export const messageScrollerButtonClasses = `
   data-[direction=start]:data-[active=false]:-translate-y-full
 
   data-[direction=start]:[&_svg]:rotate-180
-`;
+`

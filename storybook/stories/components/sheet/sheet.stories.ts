@@ -2,8 +2,8 @@
  * Stories for the sheet, a dialog docked to a side of the screen, which each theme draws as one of
  * its windows: the details of a delivery to read, and a short form with its buttons at the foot.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ref } from 'vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ref } from 'vue'
 
 import {
   Badge,
@@ -23,13 +23,13 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-  Textarea,
-} from '@north-foundry/web-ui';
+  Textarea
+} from '@north-foundry/web-ui'
 
 interface SheetStoryArgs {
-  side: SheetContentVariants['side'];
-  size: SheetContentVariants['size'];
-  showCloseButton: boolean;
+  side: SheetContentVariants['side'],
+  size: SheetContentVariants['size'],
+  showCloseButton: boolean
 }
 
 const components = {
@@ -49,8 +49,8 @@ const components = {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-  Textarea,
-};
+  Textarea
+}
 
 /**
  * What a delivery's details list.
@@ -59,8 +59,8 @@ const facts = [
   { term: 'From', value: 'billing@example.com' },
   { term: 'To', value: 'ada@example.com' },
   { term: 'Server', value: 'smtp.example.com:587' },
-  { term: 'Created', value: '24 Dec, 09:12' },
-];
+  { term: 'Created', value: '24 Dec, 09:12' }
+]
 
 /**
  * The delivery's attempts, enough of them to run past the foot of the screen.
@@ -69,8 +69,8 @@ const attempts = Array.from({ length: 8 }, (_, index) => ({
   number: 8 - index,
   time: `09:${String(40 - index * 4).padStart(2, '0')}`,
   delivered: index === 0,
-  reply: index === 0 ? '250 2.0.0 Ok: queued as 4F1B2' : '451 4.7.1 Try again later',
-}));
+  reply: index === 0 ? '250 2.0.0 Ok: queued as 4F1B2' : '451 4.7.1 Try again later'
+}))
 
 /**
  * A delivery to read: nothing to press but the close button.
@@ -102,7 +102,7 @@ const delivery = `
       </li>
     </ol>
   </SheetBody>
-`;
+`
 
 /**
  * A short form with its buttons at the foot of the sheet.
@@ -136,7 +136,7 @@ const form = `
       <Button>Save changes</Button>
     </SheetClose>
   </SheetFooter>
-`;
+`
 
 /**
  * One sheet with its side, width and close button as controls, on the scheme picked in the
@@ -148,7 +148,7 @@ const meta = {
   argTypes: {
     side: { control: 'inline-radio', options: ['right', 'left'] },
     size: { control: 'inline-radio', options: ['sm', 'default', 'lg'] },
-    showCloseButton: { control: 'boolean' },
+    showCloseButton: { control: 'boolean' }
   },
   /**
    * Centres the trigger on the canvas.
@@ -159,7 +159,7 @@ const meta = {
      * Exposes the story args and the client's name to the template.
      */
     setup() {
-      return { args, name: ref('Harbour Press') };
+      return { args, name: ref('Harbour Press') }
     },
     template: `
       <div class="grid min-h-96 place-items-center p-12">
@@ -176,16 +176,16 @@ const meta = {
           </SheetContent>
         </Sheet>
       </div>
-    `,
-  }),
-} satisfies Meta<SheetStoryArgs>;
+    `
+  })
+} satisfies Meta<SheetStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** One sheet, with its side, width and close button as controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /** Details to read beside the page, open at once. They scroll while the title stays in view. */
 export const Details: Story = {
@@ -199,7 +199,7 @@ export const Details: Story = {
      * Exposes the open state and the delivery to the template.
      */
     setup() {
-      return { open: ref(true), facts, attempts };
+      return { open: ref(true), facts, attempts }
     },
     template: `
       <div class="grid min-h-96 place-items-center p-12">
@@ -208,9 +208,9 @@ export const Details: Story = {
           <SheetContent>${delivery}</SheetContent>
         </Sheet>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /** A short form, open at once from the left, with its buttons at the foot of the screen. */
 export const Form: Story = {
@@ -224,7 +224,7 @@ export const Form: Story = {
      * Exposes the open state and the client's name to the template.
      */
     setup() {
-      return { open: ref(true), name: ref('Harbour Press') };
+      return { open: ref(true), name: ref('Harbour Press') }
     },
     template: `
       <div class="grid min-h-96 place-items-center p-12">
@@ -233,6 +233,6 @@ export const Form: Story = {
           <SheetContent side="left" size="sm">${form}</SheetContent>
         </Sheet>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}

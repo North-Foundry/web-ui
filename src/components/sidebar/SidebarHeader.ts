@@ -7,4 +7,4 @@ export const sidebarHeaderClasses = `
   gap-2
 
   p-2
-`;
+`

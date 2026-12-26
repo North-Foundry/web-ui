@@ -2,12 +2,12 @@
 /**
  * A line between two groups, indented like their rows.
  */
-import type { HTMLAttributes } from 'vue';
+import type { HTMLAttributes } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { Separator } from '../separator';
+import { cn } from '../../lib/utils'
+import { Separator } from '../separator'
 
-const props = defineProps<{ class?: HTMLAttributes['class'] }>();
+const props = defineProps<{ class?: HTMLAttributes['class'] }>()
 </script>
 
 <template>

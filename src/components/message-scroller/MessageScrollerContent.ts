@@ -8,4 +8,4 @@ export const messageScrollerContentClasses = `
 
   h-max
   min-h-full
-`;
+`

@@ -7,21 +7,21 @@
  * The initials sit on a tint of the text colour around them, so the circle stands out on any
  * surface, a highlighted row included.
  */
-import { AvatarFallback, AvatarImage, AvatarRoot } from 'reka-ui';
-import { type HTMLAttributes, computed } from 'vue';
+import { AvatarFallback, AvatarImage, AvatarRoot } from 'reka-ui'
+import { type HTMLAttributes, computed } from 'vue'
 
-import { cn } from '../../lib/utils';
-import { type AvatarVariants, avatarVariants, initialsOf } from './Avatar';
+import { cn } from '../../lib/utils'
+import { type AvatarVariants, avatarVariants, initialsOf } from './Avatar'
 
 const props = defineProps<{
-  name: string;
-  src?: string | null;
-  size?: AvatarVariants['size'];
-  labelled?: boolean;
-  class?: HTMLAttributes['class'];
-}>();
+  name: string,
+  src?: string | null,
+  size?: AvatarVariants['size'],
+  labelled?: boolean,
+  class?: HTMLAttributes['class']
+}>()
 
-const initials = computed(() => initialsOf(props.name));
+const initials = computed(() => initialsOf(props.name))
 </script>
 
 <template>
@@ -32,7 +32,12 @@ const initials = computed(() => initialsOf(props.name));
     :aria-hidden="labelled ? undefined : 'true'"
     :class="cn(avatarVariants({ size }), props.class)"
   >
-    <AvatarImage v-if="src" :src="src" alt="" class="aspect-square size-full object-cover" />
+    <AvatarImage
+      v-if="src"
+      :src="src"
+      alt=""
+      class="aspect-square size-full object-cover"
+    />
     <AvatarFallback class="flex size-full items-center justify-center bg-current/15 font-medium">
       {{ initials }}
     </AvatarFallback>

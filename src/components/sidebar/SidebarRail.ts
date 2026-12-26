@@ -33,4 +33,4 @@ export const sidebarRailClasses = `
   group-data-[collapsible=offcanvas]:hover:bg-sidebar
   group-data-[side=left]:group-data-[collapsible=offcanvas]:-right-2
   group-data-[side=right]:group-data-[collapsible=offcanvas]:-left-2
-`;
+`

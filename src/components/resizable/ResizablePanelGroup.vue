@@ -4,17 +4,21 @@
  * each and the next. It fills its container, which sets its size. With `auto-save-id` the browser
  * remembers the sizes.
  */
-import type { SplitterGroupEmits, SplitterGroupProps } from 'reka-ui';
-import { SplitterGroup, useForwardPropsEmits } from 'reka-ui';
+import type { SplitterGroupEmits, SplitterGroupProps } from 'reka-ui'
+import { SplitterGroup, useForwardPropsEmits } from 'reka-ui'
 
-const props = defineProps<SplitterGroupProps>();
-const emits = defineEmits<SplitterGroupEmits>();
+const props = defineProps<SplitterGroupProps>()
+const emits = defineEmits<SplitterGroupEmits>()
 
-const forwarded = useForwardPropsEmits(props, emits);
+const forwarded = useForwardPropsEmits(props, emits)
 </script>
 
 <template>
-  <SplitterGroup v-slot="slotProps" data-slot="resizable-panel-group" v-bind="forwarded">
+  <SplitterGroup
+    v-slot="slotProps"
+    data-slot="resizable-panel-group"
+    v-bind="forwarded"
+  >
     <slot v-bind="slotProps" />
   </SplitterGroup>
 </template>

@@ -1,8 +1,8 @@
 /**
  * Stories for the shadcn-vue item on the North Foundry theme.
  */
-import type { Meta, StoryObj } from '@storybook/vue3-vite';
-import { ChevronRight, Download, FileText, FolderSearch, Pencil, Trash2 } from '@lucide/vue';
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { ChevronRight, Download, FileText, FolderSearch, Pencil, Trash2 } from '@lucide/vue'
 
 import {
   Button,
@@ -14,27 +14,27 @@ import {
   ItemMedia,
   ItemTitle,
   type ItemMediaVariants,
-  type ItemVariants,
-} from '@north-foundry/web-ui';
+  type ItemVariants
+} from '@north-foundry/web-ui'
 
-type Variant = NonNullable<ItemVariants['variant']>;
-type Size = NonNullable<ItemVariants['size']>;
-type Media = NonNullable<ItemMediaVariants['variant']>;
+type Variant = NonNullable<ItemVariants['variant']>
+type Size = NonNullable<ItemVariants['size']>
+type Media = NonNullable<ItemMediaVariants['variant']>
 
 interface ItemStoryArgs {
-  variant: Variant;
-  size: Size;
-  media: Exclude<Media, 'image'>;
-  title: string;
-  description: string;
-  action: boolean;
+  variant: Variant,
+  size: Size,
+  media: Exclude<Media, 'image'>,
+  title: string,
+  description: string,
+  action: boolean
 }
 
-const variants: Variant[] = ['default', 'outline', 'muted'];
-const sizes: Size[] = ['default', 'sm', 'xs'];
+const variants: Variant[] = ['default', 'outline', 'muted']
+const sizes: Size[] = ['default', 'sm', 'xs']
 
-const parts = { Button, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle };
-const icons = { ChevronRight, Download, FileText, FolderSearch, Pencil, Trash2 };
+const parts = { Button, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle }
+const icons = { ChevronRight, Download, FileText, FolderSearch, Pencil, Trash2 }
 
 /**
  * A single item with every story control, on the scheme picked in the Backgrounds toolbar.
@@ -47,7 +47,7 @@ const meta = {
     media: 'icon',
     title: 'daily-usage.csv',
     description: 'text/csv · 66 B',
-    action: true,
+    action: true
   },
   argTypes: {
     variant: { control: 'select', options: variants },
@@ -55,7 +55,7 @@ const meta = {
     media: { control: 'select', options: ['default', 'icon'] },
     title: { control: 'text' },
     description: { control: 'text' },
-    action: { control: 'boolean' },
+    action: { control: 'boolean' }
   },
   /**
    * Shows the item at a comfortable reading width.
@@ -66,7 +66,7 @@ const meta = {
      * Exposes the story args to the template.
      */
     setup() {
-      return { args };
+      return { args }
     },
     template: `
       <div class="w-120 max-w-full p-6">
@@ -81,16 +81,16 @@ const meta = {
           </ItemActions>
         </Item>
       </div>
-    `,
-  }),
-} satisfies Meta<ItemStoryArgs>;
+    `
+  })
+} satisfies Meta<ItemStoryArgs>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 /** The outlined item, with variant, size, media, text and action controls. */
-export const Playground: Story = {};
+export const Playground: Story = {}
 
 /**
  * What each size is for: an item on its own, the entries of a list and a dense list.
@@ -110,9 +110,9 @@ export const Sizes: Story = {
         { name: 'INBOX', filter: 'All mail you can read' },
         { name: 'Invoices', filter: 'from:billing@northstar.dev' },
         { name: 'Deployments', filter: 'subject:deployment from:ci@northstar.dev' },
-        { name: 'Newsletters', filter: 'list:weekly' },
-      ];
-      return { schemes: ['dark', 'paper'], sizes, folders };
+        { name: 'Newsletters', filter: 'list:weekly' }
+      ]
+      return { schemes: ['dark', 'paper'], sizes, folders }
     },
     template: `
       <div class="grid md:grid-cols-2">
@@ -172,9 +172,9 @@ export const Sizes: Story = {
           </ItemGroup>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * A list with a gap between its items, and joined: outlined items form one box, default ones keep
@@ -195,14 +195,14 @@ export const Groups: Story = {
         kinds: [
           { title: 'Separate', joined: false, variant: 'outline' },
           { title: 'Joined, outline', joined: true, variant: 'outline' },
-          { title: 'Joined, default', joined: true, variant: 'default' },
+          { title: 'Joined, default', joined: true, variant: 'default' }
         ],
         rows: [
           { title: 'Invoice INV-042', detail: 'Delivered · 1 attempt' },
           { title: 'Staging deployment', detail: 'Failed · 4 attempts' },
-          { title: 'Weekly report', detail: 'Pending' },
-        ],
-      };
+          { title: 'Weekly report', detail: 'Pending' }
+        ]
+      }
     },
     template: `
       <div class="grid gap-8 p-12 lg:grid-cols-3">
@@ -221,9 +221,9 @@ export const Groups: Story = {
           </ItemGroup>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
 
 /**
  * Every variant, size and kind of media, alone, in lists and as links, on both schemes.
@@ -239,7 +239,7 @@ export const Overview: Story = {
      * Exposes the schemes and variants to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], variants };
+      return { schemes: ['dark', 'paper'], variants }
     },
     template: `
       <div class="grid md:grid-cols-2">
@@ -315,6 +315,6 @@ export const Overview: Story = {
           </Item>
         </section>
       </div>
-    `,
-  }),
-};
+    `
+  })
+}
