@@ -21,8 +21,9 @@
 
 /* The primitives that only this theme reads. Those it shares with others are in `primitives.css`. */
 [data-theme='aqua'] {
-  /* Aqua: the light that gathers at the foot of the gel. */
-  --nf-aqua-200: #a8ecff;
+  /* Aqua: the light that gathers at the foot of the gel, and the haze over its waist. */
+  --nf-aqua-200: #b5f5ff;
+  --nf-aqua-350: #8fbcec;
 
   /* Type: the Mac's own faces. Where Lucida Grande is missing, the bundled Istok Web stands in. */
   --nf-font-lucida-grande:
@@ -50,20 +51,21 @@
   --font-family-serif: var(--nf-font-palatino);
   --font-family-hand: var(--nf-font-marker-felt);
 
-  /* The blue gel: a pale sheen, a deep waist and a bright foot. The same on either ground. */
+  /* The blue gel: a hazy upper half that ends at the waist, then blue brightening to the foot. The same on either ground. */
   --gel-blue: linear-gradient(
     180deg,
-    var(--nf-blue-200),
-    var(--nf-aero-350) 46%,
-    var(--nf-azure-500) 54%,
-    var(--nf-aero-350) 74%,
+    var(--nf-graphite-25),
+    var(--nf-blue-200) 8%,
+    var(--nf-aqua-350) 46%,
+    color-mix(in oklab, var(--nf-azure-500) 50%, var(--nf-aero-350)) 50%,
+    var(--nf-aero-350) 64%,
     var(--nf-aqua-200)
   );
   --gel-blue-across: linear-gradient(
     90deg,
     var(--nf-blue-200),
-    var(--nf-aero-350) 40%,
-    var(--nf-azure-500) 54%,
+    var(--nf-aqua-350) 40%,
+    var(--nf-azure-500) 50%,
     var(--nf-aero-350) 74%,
     var(--nf-aqua-200)
   );
@@ -75,7 +77,7 @@
     var(--nf-azure-500) 74%,
     var(--nf-aero-350)
   );
-  --gel-blue-edge: var(--nf-blue-750);
+  --gel-blue-edge: var(--nf-blue-800);
 
   /* The same gel in red and in green, for what destroys and what succeeded. */
   --gel-red: linear-gradient(
@@ -232,11 +234,14 @@
   --gel-edge: var(--nf-ash-500);
   --gel-foreground: var(--nf-graphite-50);
   --gel-shadow: 0 1px 2px color-mix(in oklab, var(--nf-black) 60%, transparent);
+  --gel-shade: color-mix(in oklab, var(--nf-black) 45%, transparent);
 
   --pinstripe: repeating-linear-gradient(
     180deg,
-    transparent 0 2px,
-    color-mix(in srgb, var(--nf-black) 16%, transparent) 2px 4px
+    color-mix(in srgb, var(--nf-black) 18%, transparent) 0 1px,
+    color-mix(in srgb, var(--nf-black) 9%, transparent) 1px 2px,
+    transparent 2px 3px,
+    color-mix(in srgb, var(--nf-black) 9%, transparent) 3px 4px
   );
 
   --window-body: var(--nf-ash-850);
@@ -248,6 +253,7 @@
 
   --field: var(--nf-graphite-950);
   --field-edge: var(--nf-ash-500);
+  --field-edge-lit: var(--nf-ash-600);
   --field-shade: inset 0 1px 2px color-mix(in oklab, var(--nf-black) 70%, transparent);
 
   --groove: linear-gradient(180deg, var(--nf-black), var(--nf-ash-750));
@@ -271,13 +277,13 @@
   color-scheme: light;
 
   /* Surfaces and text. */
-  --background: var(--nf-ash-50);
+  --background: var(--nf-white);
   --foreground: var(--nf-graphite-950);
 
-  --card: var(--nf-graphite-25);
+  --card: var(--nf-white);
   --card-foreground: var(--nf-graphite-950);
 
-  --popover: var(--nf-graphite-25);
+  --popover: var(--nf-white);
   --popover-foreground: var(--nf-graphite-950);
 
   --muted: var(--nf-ash-100);
@@ -349,11 +355,12 @@
   /* Chrome: clear gel and grey stripes. */
   --gel: linear-gradient(
     180deg,
-    var(--nf-graphite-25),
-    var(--nf-ash-50) 46%,
-    var(--nf-ash-150) 54%,
-    var(--nf-ash-50) 80%,
-    var(--nf-graphite-25)
+    var(--nf-white),
+    var(--nf-ash-50) 14%,
+    var(--nf-ash-100) 46%,
+    var(--nf-ash-150) 50%,
+    var(--nf-ash-100) 60%,
+    var(--nf-white) 88%
   );
   --gel-pressed: linear-gradient(
     180deg,
@@ -365,23 +372,27 @@
   --gel-edge: var(--nf-ash-500);
   --gel-foreground: var(--nf-graphite-950);
   --gel-shadow: 0 1px 2px color-mix(in oklab, var(--nf-black) 28%, transparent);
+  --gel-shade: color-mix(in oklab, var(--nf-black) 22%, transparent);
 
   --pinstripe: repeating-linear-gradient(
     180deg,
-    transparent 0 2px,
-    color-mix(in srgb, var(--nf-ash-200) 32%, transparent) 2px 4px
+    color-mix(in srgb, var(--nf-black) 9%, transparent) 0 1px,
+    color-mix(in srgb, var(--nf-black) 6%, transparent) 1px 2px,
+    transparent 2px 3px,
+    color-mix(in srgb, var(--nf-black) 6%, transparent) 3px 4px
   );
 
-  --window-body: var(--nf-ash-50);
+  --window-body: var(--nf-white);
   --window-edge: var(--nf-ash-300);
-  --window-title: linear-gradient(180deg, var(--nf-graphite-25), var(--nf-ash-100) 50%, var(--nf-ash-150));
-  --window-title-edge: var(--nf-ash-300);
+  --window-title: linear-gradient(180deg, var(--nf-white) 50%, var(--nf-ash-50));
+  --window-title-edge: var(--nf-ash-500);
 
   --panel-edge: var(--nf-ash-300);
 
-  --field: var(--nf-graphite-25);
+  --field: var(--nf-white);
   --field-edge: var(--nf-ash-500);
-  --field-shade: inset 0 1px 2px color-mix(in oklab, var(--nf-black) 25%, transparent);
+  --field-edge-lit: var(--nf-ash-300);
+  --field-shade: inset 0 1px 1px color-mix(in oklab, var(--nf-black) 18%, transparent);
 
   --groove: linear-gradient(180deg, var(--nf-ash-200), var(--nf-graphite-25));
   --groove-edge: var(--nf-ash-500);
@@ -406,6 +417,10 @@
 /* Built from the tokens above, so it is set again wherever a scheme changes them. */
 [data-theme='aqua'],
 [data-theme='aqua'] :is(.dark, .paper) {
+  /* Glass: the round ends of a capsule fall into shade. */
+  --gel-glass:
+    inset 5px 0 4px -4px var(--gel-shade), inset -5px 0 4px -4px var(--gel-shade), var(--gel-shadow);
+
   /* Focus: a crisp blue line, for contrast, inside Aqua's soft halo. */
   --focus-halo:
     0 0 0 1px var(--ring), 0 0 0 4px color-mix(in oklab, var(--ring) 45%, transparent);

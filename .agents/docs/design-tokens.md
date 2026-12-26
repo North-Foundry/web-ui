@@ -118,7 +118,8 @@ follows an empty line unless it opens the block.
   families. The Pocket 89 theme uses only its own three families of four steps, one per accent:
   `pea`, `pewter` and `lagoon`. A console's screen shows four tones and no more, so it reuses no
   other primitive colour, and no other theme reads them.
-  The Aqua theme adds the single `aqua-200`, the glow at the foot of the gel, and reuses ash, azure,
+  The Aqua theme adds `aqua-200`, the glow at the foot of the gel, and `aqua-350`, the haze above
+  its waist, and reuses ash, azure,
   aero, blue, ember, green and graphite steps; `ash` and `azure-500` are shared with Windows 8.1.
   The Platinum theme adds `lavender`, the accent of Mac OS 9's controls, whose two middle steps are
   with the theme samples, and reuses ash, graphite, green, red, ember and amber steps.
@@ -281,7 +282,7 @@ follows an empty line unless it opens the block.
   is an invention. The shapes are in `themes/divisumma-chrome.css`. It shares the XP control scale
   and is set in National Park and Red Hat Mono, bundled in `styles/fonts/divisumma/`.
 - `themes/aqua.css` follows the Aqua of the first Mac OS X, in North Foundry's own drawing: capsules of
-  gel, pinstripes on windows and menus, a blue cap on pop-up menus, a centred title bar with its red
+  gel, soft pinstripes on white windows and menus, capsule search fields, a blue cap on pop-up menus, a centred title bar with its red
   button at the left. The dark scheme, which Mac OS X never had, puts the same gel over graphite. Its
   chrome tokens (`--gel*`, `--highlight`, `--pinstripe`, `--window-*`, `--panel-edge`, `--field*`,
   `--focus-halo`, `--groove*`, `--list*`, `--scrollbar-*`, `--tooltip*`, `--wheel`) exist only in that

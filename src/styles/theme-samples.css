@@ -133,7 +133,7 @@
 }
 
 [data-theme-sample='aqua'] {
-  --sample-ground: light-dark(var(--nf-ash-50), var(--nf-silver-900));
+  --sample-ground: light-dark(var(--nf-white), var(--nf-silver-900));
   --sample-ink: light-dark(var(--nf-blue-700), var(--nf-aero-350));
 }
 
