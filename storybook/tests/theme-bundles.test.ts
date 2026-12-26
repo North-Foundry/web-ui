@@ -13,6 +13,18 @@ const sharedWith: Record<string, string[]> = {
   'windows-vista': ['windows-7'],
 };
 
+/** Older stacks that name no bundled family yet. A new theme bundles its fonts: never add to these. */
+const unbundledStacks = new Set([
+  '--nf-font-cambria',
+  '--nf-font-comic',
+  '--nf-font-consolas',
+  '--nf-font-helvetica',
+  '--nf-font-marker-felt',
+  '--nf-font-new-york',
+  '--nf-font-palatino',
+  '--nf-font-segoe-print',
+]);
+
 /** Reads a stylesheet with its relative imports inlined, dropping comments and package imports. */
 function readStylesheet(file: string): string {
   const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -80,6 +92,17 @@ test('the base brings every font face the default theme sets text in', () => {
 
 test('no stylesheet loads anything from a remote server', () => {
   assert.doesNotMatch(complete, /(?:url\(\s*|@import\s+)['"]?(?:https?:)?\/\//);
+});
+
+test('every font stack a theme chooses names a bundled family', () => {
+  const chosen = collect(complete, /--font-family-[\w-]+:\s*var\((--nf-font-[\w-]+)\)/g);
+  const without = [...chosen].filter((stack) => {
+    const families = new RegExp(`${stack}:\\s*([^;]+);`).exec(complete)![1]!.split(',');
+
+    return !families.some((family) => everything.faces.has(family.trim().replaceAll("'", '')));
+  });
+
+  assert.deepEqual(without.sort(), [...unbundledStacks].sort());
 });
 
 describe.each(themes)('the %s theme on its own', (theme) => {

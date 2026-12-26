@@ -43,3 +43,18 @@ Every time you add, move or remove a variable in `src/styles/`, check that:
 Then run `yarn test`: the `theme-primitives`, `theme-bundles` and
 `theme-catalog` tests check points 2 to 4 for primitives and that each theme
 works on its own. Change the stylesheets to satisfy them, never the tests.
+
+## Adding or changing a theme's fonts
+
+A theme must bring its fonts: never leave its look to what a system has installed.
+
+1. Download the font files and commit them in `src/styles/fonts/<theme>/`, with their `LICENSE` and a
+   stylesheet per family. Never link a remote font service.
+2. Use only fonts whose licence allows redistribution, such as the SIL Open Font License. Check the
+   licence before downloading.
+3. When the original face cannot be redistributed, find a free one close to it and bundle that. The
+   stack may name the original, but a bundled family must be in it too.
+4. Credit the font in `THIRD_PARTY_NOTICES.md` and import it in `fonts.css` and in the theme's bundle.
+
+The `theme-bundles` test fails for a stack without a bundled family. Its list of older stacks that
+still lack one may only get shorter: never add to it.

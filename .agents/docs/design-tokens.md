@@ -312,8 +312,11 @@ follows an empty line unless it opens the block.
   in their folder.
 - A theme's own font files live in `styles/fonts/<theme>/` with their licence and are declared in
   `styles/fonts.css`, which `tokens.css` imports first. `core.css` imports the default theme's.
-- No font is loaded from a remote service, by the package, Storybook or an application. A family that
-  is not bundled is named only as a face the system may have, with a fallback after it.
+- Every font stack a theme chooses names at least one bundled family, whose files are downloaded and
+  committed with a licence that allows redistribution. A family that is not bundled, such as a
+  proprietary original, is named only as a face the system may have, beside the bundled one that
+  stands in for it. The `theme-bundles` test checks it and lists the older stacks still without one.
+- No font is loaded from a remote service, by the package, Storybook or an application.
 - Storybook switches theme from the toolbar's Theme menu and, for a theme that has accents, accent
   from the Accent menu beside it. Both menus read the theme catalog.
 
