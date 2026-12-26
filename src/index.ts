@@ -80,3 +80,4 @@ export * from './components/sonner';
 export * from './components/toggle-group';
 export * from './components/tooltip';
 export * from './components/tree-view';
+export * from './components/view-stack';

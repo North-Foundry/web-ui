@@ -19,6 +19,7 @@
 /* vue-sonner's toasts, under the utilities so the Toaster's classes and the chrome restyle them. */
 @import 'vue-sonner/style.css' layer(components);
 @import './elements.css';
+@import './motion.css';
 @import './utilities.css';
 @import './button-group.css';
 @import './sidebar.css';
