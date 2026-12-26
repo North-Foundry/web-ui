@@ -849,6 +849,16 @@
   }
 }
 
+@keyframes platinum-barber-pole {
+  from {
+    translate: -28px 0;
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
 /* The spinner is the busy pointer: a ball in black and white quarters, turning. */
 [data-theme='platinum'] [data-slot='spinner'] {
   border: 1px solid var(--edge);
