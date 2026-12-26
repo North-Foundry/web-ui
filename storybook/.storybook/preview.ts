@@ -56,20 +56,25 @@ const withAccent: Decorator = (story, context) => {
   return story();
 };
 
-/** What each theme follows, beside its name in the toolbar. */
-const origins: Record<string, string> = {
-  nova: 'after shadcn-vue',
-  'pocket-89': '4 tones',
-  system: 'after system.css',
-  platinum: '1997',
-  aqua: '2001',
-  'windows-98': 'after 98.css',
-  'windows-xp': 'after XP.css',
-  'windows-vista': 'after 7.css',
-  'windows-7': 'after 7.css',
-  'windows-8-1': 'after Aero2',
-  'windows-phone': 'Metro',
+/**
+ * The group of each theme and the year of what it follows, beside its name in the toolbar, whose
+ * menu has no headings. The themes after a device show the year alone. The order is the catalog's.
+ */
+const groups: Record<string, string> = {
+  'north-foundry': 'Modern',
+  nova: 'Modern',
+  system: 'Apple 1984',
+  platinum: 'Apple 1997',
+  aqua: 'Apple 2001',
+  'windows-98': 'MS 1998',
+  'windows-xp': 'MS 2001',
+  'windows-vista': 'MS 2007',
+  'windows-7': 'MS 2009',
+  'windows-phone': 'MS 2012',
+  'windows-8-1': 'MS 2013',
   kitt: '1982',
+  'pocket-89': '1989',
+  minidisc: '1997',
 };
 
 /** Global settings shared by every story: marks are small, so they read better centred. */
@@ -81,7 +86,7 @@ const preview: Preview = {
       toolbar: {
         title: 'Theme',
         icon: 'paintbrush',
-        items: themes.map(({ value, name }) => ({ value, title: name, right: origins[value] })),
+        items: themes.map(({ value, name }) => ({ value, title: name, right: groups[value] })),
         dynamicTitle: true,
       },
     },
