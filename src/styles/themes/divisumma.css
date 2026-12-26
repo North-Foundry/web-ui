@@ -1,0 +1,373 @@
+/*
+ * Divisumma theme — the pocket calculator that Mario Bellini drew for Olivetti in 1973: one skin of
+ * yellow rubber from which round keys swell, a window over a roll of printed paper, a silver plate, a
+ * red lamp, and a ribbed slider that uncovers orange once it is on.
+ *
+ * Active on any element with `data-theme="divisumma"`, usually `<html>`. It defines the same
+ * semantic contract as `north-foundry.css`, in the same two colour schemes:
+ *
+ * - dark, a night variant the machine never had, ochre keys on dark umber, on the themed element and
+ *   on any `.dark` element inside it;
+ * - paper, yellow and beige rubber around a sheet of the roll, on any `.paper` element inside it or
+ *   on the themed element itself.
+ *
+ * Besides the shared contract it adds chrome tokens (`--shell*`, `--key*`, `--face*`, `--edge*`,
+ * `--pale*`, `--pad*`, `--chosen*`, `--slide*`, `--plate`, `--lamp`, `--window-body`, `--panel`, `--strip`,
+ * `--field*`, `--focus-halo`, `--trough`, `--list`, `--caption-font`) that only
+ * `divisumma-chrome.css` reads. Its tokens only refer to primitives.
+ *
+ * Yellow is the main key, the title of a window and the number pad; plain keys are the beige that
+ * the rubber of some machines has faded to, and the work itself stays on paper.
+ *
+ * Every shape is North Foundry's own drawing in CSS; nothing is copied from Olivetti's artwork.
+ */
+
+/* The primitives that only this theme reads. Those it shares with others are in `primitives.css`. */
+[data-theme='divisumma'] {
+  /* Maize: the yellow plastic by day, from its lit top to its shaded side. */
+  --nf-maize-200: #f6dc92;
+  --nf-maize-300: #edc052;
+  --nf-maize-700: #a87710;
+  --nf-maize-850: #7a5405;
+
+  /* Mustard: the deeper ochre of the number pad, and of every key at night. */
+  --nf-mustard-300: #f0bb58;
+  --nf-mustard-400: #e2a336;
+  --nf-mustard-700: #a56d16;
+  --nf-mustard-850: #6b440b;
+
+  /* Gum: the faded beige of the keys' skin, and its brown at night. */
+  --nf-gum-200: #ebc9a6;
+  --nf-gum-300: #dcb48c;
+  --nf-gum-500: #a87f58;
+  --nf-gum-700: #6f5843;
+  --nf-gum-800: #5a4634;
+  --nf-gum-900: #2c2118;
+
+  /* Receipt: the paper roll and the light around it. */
+  --nf-receipt-50: #faf8f1;
+  --nf-receipt-100: #f2efe6;
+  --nf-receipt-300: #d3cbb9;
+  --nf-receipt-500: #857860;
+
+  /* Umber: the print on the paper, and the dark behind the window. */
+  --nf-umber-300: #bdaf99;
+  --nf-umber-400: #a39580;
+  --nf-umber-500: #6b5d48;
+  --nf-umber-600: #51452f;
+  --nf-umber-800: #2d261d;
+  --nf-umber-950: #1a1209;
+
+  /* Coral: what the slider uncovers once it is on. */
+  --nf-coral-500: #ff6a35;
+
+  /* Silver: the plate that carries the name. */
+  --nf-silver-100: #f3f3f0;
+  --nf-silver-400: #bdbdb9;
+
+  /* Type: the even, round-ended letters of the keys in National Park, and the print in Red Hat
+     Mono, both bundled. */
+  --nf-font-national-park: 'National Park', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --nf-font-red-hat-mono: 'Red Hat Mono', Menlo, Consolas, monospace;
+
+  /* The machine lies on a table and casts a soft shadow. */
+  --nf-shadow-float-divisumma: 0 16px 30px -10px rgb(0 0 0 / 0.42), 0 2px 5px rgb(0 0 0 / 0.16);
+}
+
+/* Shared by both schemes. */
+[data-theme='divisumma'] {
+  --radius: 0.625rem;
+
+  /* Control scale: the compact one, with the text of a desktop application. */
+  --control-size-xs: var(--nf-control-xp-xs);
+  --control-size-sm: var(--nf-control-xp-sm);
+  --control-size: var(--nf-control-xp-md);
+  --control-size-lg: var(--nf-control-xp-lg);
+  --control-text: var(--nf-text-caption);
+  --control-leading: var(--nf-leading-xp);
+
+  --control-text-touch: var(--nf-text-caption);
+  --control-leading-touch: var(--nf-leading-xp);
+
+  --font-family-sans: var(--nf-font-national-park);
+  --font-family-mono: var(--nf-font-red-hat-mono);
+  --font-family-serif: var(--nf-font-red-hat-mono);
+  --font-family-hand: var(--nf-font-red-hat-mono);
+  --caption-font: var(--nf-font-red-hat-mono);
+
+  /* Ink on the rubber, which is pale in either scheme. */
+  --key-ink: var(--nf-umber-950);
+
+  /* What is chosen, and the main action, is a yellow key. */
+  --chosen: var(--key-yellow);
+  --chosen-foreground: var(--key-ink);
+
+  /* The slider: ribbed plastic over a slot, black while off and orange once on. */
+  --slide-off: var(--nf-umber-950);
+  --slide-on: var(--nf-coral-500);
+  --slide-ribs: repeating-linear-gradient(90deg, var(--shell-light) 0 2px, var(--shell-shade) 2px 4px);
+
+  /* The silver plate, and the red lamp beside it. */
+  --plate: linear-gradient(
+    90deg,
+    var(--nf-silver-400),
+    var(--nf-silver-100) 40%,
+    var(--nf-silver-400)
+  );
+  --lamp: radial-gradient(
+    circle at 35% 30%,
+    var(--nf-red-400),
+    var(--nf-red-700) 55%,
+    var(--nf-red-800)
+  );
+}
+
+/* Dark scheme. */
+[data-theme='divisumma'],
+[data-theme='divisumma'].dark,
+[data-theme='divisumma'] .dark {
+  color-scheme: dark;
+
+  /* Surfaces and text. */
+  --background: var(--nf-umber-900);
+  --foreground: var(--nf-receipt-100);
+
+  --card: var(--nf-umber-800);
+  --card-foreground: var(--nf-receipt-100);
+
+  --popover: var(--nf-umber-800);
+  --popover-foreground: var(--nf-receipt-100);
+
+  --muted: var(--nf-umber-800);
+  --muted-foreground: var(--nf-umber-300);
+
+  --faint-foreground: var(--nf-umber-400);
+
+  /* Actions. */
+  --primary: var(--nf-mustard-500);
+  --primary-foreground: var(--nf-umber-950);
+
+  --secondary: var(--nf-gum-800);
+  --secondary-foreground: var(--nf-receipt-100);
+
+  --accent: var(--nf-mustard-500);
+  --accent-foreground: var(--nf-umber-950);
+
+  --success: var(--nf-green-450);
+  --success-foreground: var(--nf-umber-950);
+
+  --warning: var(--nf-amber-400);
+
+  --destructive: var(--nf-red-400);
+  --destructive-foreground: var(--nf-umber-950);
+
+  /* Lines and focus. */
+  --border: var(--nf-umber-600);
+  --input: var(--nf-umber-500);
+  --ring: var(--nf-blue-500);
+
+  --rule: var(--nf-umber-600);
+  --rule-strong: var(--nf-umber-300);
+
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-blue-500);
+  --syntax-operator: var(--nf-red-400);
+  --syntax-keyword: var(--nf-violet-400);
+  --syntax-string: var(--nf-green-450);
+  --syntax-number: var(--nf-amber-400);
+
+  /* Editorial. */
+  --signal: var(--nf-mustard-300);
+  --signal-soft: color-mix(in oklab, var(--nf-mustard-500) 22%, transparent);
+
+  --link: var(--nf-mustard-300);
+  --link-decoration: color-mix(in oklab, var(--nf-mustard-300) 70%, transparent);
+
+  --selection: var(--nf-mustard-300);
+  --selection-foreground: var(--nf-umber-950);
+
+  --annotation: var(--nf-mustard-300);
+  --float-shadow: var(--nf-shadow-float-divisumma);
+
+  --scrim: color-mix(in oklab, var(--nf-umber-950) 70%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nf-umber-800);
+  --tone-ink-2: var(--nf-umber-600);
+  --tone-ink-3: var(--nf-umber-500);
+  --tone-ink-4: var(--nf-umber-300);
+  --tone-ink-5: var(--nf-receipt-100);
+
+  --tone-signal-1: color-mix(in oklab, var(--nf-mustard-850) 60%, var(--nf-umber-950));
+  --tone-signal-2: var(--nf-mustard-850);
+  --tone-signal-3: var(--nf-mustard-700);
+  --tone-signal-4: var(--nf-mustard-500);
+  --tone-signal-5: var(--nf-mustard-300);
+
+  /* Chrome: ochre keys, and brown ones beside them. */
+  --shell-light: var(--nf-mustard-300);
+  --shell: var(--nf-mustard-500);
+  --shell-shade: var(--nf-mustard-850);
+
+  --face-light: var(--nf-gum-700);
+  --face: var(--nf-gum-800);
+  --face-shade: var(--nf-gum-900);
+  --face-foreground: var(--nf-receipt-100);
+
+  --pale: var(--nf-umber-800);
+  --edge: var(--nf-umber-500);
+  --edge-soft: var(--nf-umber-600);
+
+  --pad-light: var(--nf-mustard-300);
+  --pad: var(--nf-mustard-500);
+  --pad-shade: var(--nf-mustard-850);
+
+  --window-body: var(--nf-umber-800);
+  --panel: var(--nf-umber-800);
+  --strip: var(--nf-gum-900);
+
+  --field: var(--nf-umber-950);
+  --field-line: var(--nf-umber-400);
+
+  --trough: var(--nf-umber-950);
+
+  --list: var(--nf-umber-800);
+}
+
+/* Paper scheme: printed paper, with yellow keys and beige ones. */
+[data-theme='divisumma'].paper,
+[data-theme='divisumma'] .paper {
+  color-scheme: light;
+
+  /* Surfaces and text. */
+  --background: var(--nf-receipt-200);
+  --foreground: var(--nf-umber-900);
+
+  --card: var(--nf-receipt-50);
+  --card-foreground: var(--nf-umber-900);
+
+  --popover: var(--nf-receipt-50);
+  --popover-foreground: var(--nf-umber-900);
+
+  --muted: var(--nf-receipt-100);
+  --muted-foreground: var(--nf-umber-600);
+
+  --faint-foreground: var(--nf-umber-500);
+
+  /* Actions. */
+  --primary: var(--nf-maize-400);
+  --primary-foreground: var(--nf-umber-950);
+
+  --secondary: var(--nf-receipt-100);
+  --secondary-foreground: var(--nf-umber-900);
+
+  --accent: var(--nf-maize-300);
+  --accent-foreground: var(--nf-umber-950);
+
+  --success: var(--nf-green-650);
+  --success-foreground: var(--nf-white);
+
+  --warning: var(--nf-ochre-750);
+
+  --destructive: var(--nf-red-700);
+  --destructive-foreground: var(--nf-white);
+
+  /* Lines and focus. */
+  --border: var(--nf-receipt-300);
+  --input: var(--nf-receipt-500);
+  --ring: var(--nf-blue-700);
+
+  --rule: var(--nf-receipt-300);
+  --rule-strong: var(--nf-receipt-500);
+
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-blue-750);
+  --syntax-operator: var(--nf-red-700);
+  --syntax-keyword: var(--nf-violet-700);
+  --syntax-string: var(--nf-green-650);
+  --syntax-number: var(--nf-orange-800);
+
+  /* Editorial. */
+  --signal: var(--nf-maize-850);
+  --signal-soft: color-mix(in oklab, var(--nf-maize-400) 24%, transparent);
+
+  --link: var(--nf-maize-850);
+  --link-decoration: color-mix(in oklab, var(--nf-maize-850) 70%, transparent);
+
+  --selection: var(--nf-maize-200);
+  --selection-foreground: var(--nf-umber-950);
+
+  --annotation: var(--nf-maize-850);
+  --float-shadow: var(--nf-shadow-float-divisumma);
+
+  --scrim: color-mix(in oklab, var(--nf-umber-950) 42%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nf-receipt-100);
+  --tone-ink-2: var(--nf-receipt-300);
+  --tone-ink-3: var(--nf-receipt-500);
+  --tone-ink-4: var(--nf-umber-500);
+  --tone-ink-5: var(--nf-umber-900);
+
+  --tone-signal-1: color-mix(in oklab, var(--nf-maize-200) 50%, var(--nf-receipt-50));
+  --tone-signal-2: var(--nf-maize-200);
+  --tone-signal-3: var(--nf-maize-300);
+  --tone-signal-4: var(--nf-maize-400);
+  --tone-signal-5: var(--nf-maize-700);
+
+  /* Chrome: yellow keys, and beige ones beside them. */
+  --shell-light: var(--nf-maize-300);
+  --shell: var(--nf-maize-400);
+  --shell-shade: var(--nf-maize-700);
+
+  --face-light: var(--nf-gum-200);
+  --face: var(--nf-gum-300);
+  --face-shade: var(--nf-gum-500);
+  --face-foreground: var(--nf-umber-950);
+
+  --pale: var(--nf-receipt-200);
+  --edge: var(--nf-receipt-500);
+  --edge-soft: var(--nf-receipt-300);
+
+  --pad-light: var(--nf-mustard-300);
+  --pad: var(--nf-mustard-400);
+  --pad-shade: var(--nf-mustard-700);
+
+  --window-body: var(--nf-receipt-50);
+  --panel: var(--nf-receipt-50);
+  --strip: var(--nf-gum-300);
+
+  --field: var(--nf-receipt-100);
+  --field-line: var(--nf-receipt-500);
+
+  --trough: var(--nf-receipt-300);
+
+  --list: var(--nf-receipt-50);
+}
+
+/* Built from the tokens above, so they are set again wherever a scheme changes them. */
+[data-theme='divisumma'],
+[data-theme='divisumma'] :is(.dark, .paper) {
+  /* A key swells from the skin: lit from above, with the rubber drawn up around its rim. */
+  --key-yellow: radial-gradient(120% 130% at 50% 10%, var(--shell-light), var(--shell) 62%);
+  --key-yellow-rim: color-mix(in srgb, var(--shell) 72%, var(--shell-shade));
+  --key-plain: radial-gradient(120% 130% at 50% 10%, var(--face-light), var(--face) 62%);
+  --key-plain-rim: color-mix(in srgb, var(--face) 72%, var(--face-shade));
+  --key-shadow:
+    inset 0 1px 1px color-mix(in srgb, var(--nf-white) 38%, transparent),
+    0 2px 3px color-mix(in srgb, var(--nf-umber-950) 28%, transparent);
+  --key-pressed: inset 0 2px 5px color-mix(in srgb, var(--nf-umber-950) 45%, transparent);
+
+  /* The shell seen from the front, lit along its rounded top. */
+  --shell-front: linear-gradient(var(--shell-light), var(--shell) 45%);
+
+  /* The skin of the number pad, curving away at its sides. */
+  --pad-front: linear-gradient(
+    100deg,
+    var(--pad-light),
+    var(--pad) 16% 84%,
+    color-mix(in srgb, var(--pad) 70%, var(--pad-shade))
+  );
+
+  --focus-halo: 0 0 0 2px var(--window-body), 0 0 0 4px var(--ring);
+}

@@ -117,6 +117,9 @@ follows an empty line unless it opens the block.
   with the theme samples, and reuses ash, graphite, green, red, ember and amber steps.
   The Valentine theme adds `valentine`, the red of the case, `sheet`, typing paper, and `rubber`, the
   warm black of the keys, and reuses amber, blue, green, red, ochre, orange and violet steps.
+  The Divisumma theme adds `maize` and `mustard`, its yellow by day and the ochre of its number pad,
+  `gum`, the beige rubber of the plain keys, `receipt` and `umber`, its paper and its print, `coral`
+  and `silver`, and reuses blue, green, red, ochre, orange, violet and amber steps.
   The Nova theme uses its own `nova-*` families, Tailwind CSS's seven greys with its red, green and
   amber, kept at Tailwind's values even where another family has a step close by.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
@@ -241,6 +244,14 @@ follows an empty line unless it opens the block.
   case around the work. `destructive` is told by its ink. The dark scheme is an invention. The shapes
   are in `themes/valentine-chrome.css`. It shares the XP control scale and is set in Sora and Courier
   Prime, bundled in `styles/fonts/valentine/`.
+- `themes/divisumma.css` follows the Olivetti Divisumma 18 calculator of 1973, in North Foundry's own
+  drawing after photographs: capsule keys that swell from a rubber skin, a yellow shell with a red
+  lamp and a silver plate over dialogs, a ribbed slider that uncovers orange for switches, and toasts
+  torn from the paper roll. The `default` button is the yellow key and plain ones are beige; the
+  number pad is one ochre skin in either scheme. The keys' letters are dark, not white as on most of
+  the machine's, for contrast. The dark scheme is an invention. The shapes are in
+  `themes/divisumma-chrome.css`. It shares the XP control scale and is set in National Park and Red Hat Mono,
+  bundled in `styles/fonts/divisumma/`.
 - `themes/aqua.css` follows the Aqua of the first Mac OS X, in North Foundry's own drawing: capsules of
   gel, pinstripes on windows and menus, a blue cap on pop-up menus, a centred title bar with its red
   button at the left. The dark scheme, which Mac OS X never had, puts the same gel over graphite. Its

@@ -58,7 +58,7 @@ const withAccent: Decorator = (story, context) => {
 
 /**
  * The group of each theme and the year of what it follows, beside its name in the toolbar, whose
- * menu has no headings. The themes after a device show the year alone. The order is the catalog's.
+ * menu has no headings. The devices without a family show the year alone. The order is the catalog's.
  */
 const groups: Record<string, string> = {
   'north-foundry': 'Modern',
@@ -73,6 +73,7 @@ const groups: Record<string, string> = {
   'windows-phone': 'MS 2012',
   'windows-8-1': 'MS 2013',
   valentine: 'Olivetti 1969',
+  divisumma: 'Olivetti 1973',
   kitt: '1982',
   'pocket-89': '1989',
   minidisc: '1997',

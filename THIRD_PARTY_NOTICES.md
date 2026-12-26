@@ -24,7 +24,10 @@ in CSS too, after the look of Mac OS 8 and 9, and contains no third-party code, 
 bundle the Gudea, Istok Web and Fira Mono fonts, credited below, and name Charcoal, Lucida Grande,
 Geneva and Monaco only as fonts a system may already have. The Valentine theme is North Foundry's
 own drawing after photographs of the Olivetti Valentine typewriter and contains no third-party
-artwork or logo; it bundles the Sora and Courier Prime fonts, credited below.
+artwork or logo; it bundles the Sora and Courier Prime fonts, credited below. The
+Divisumma theme is North Foundry's own drawing after photographs of the Olivetti Divisumma 18
+calculator and contains no third-party artwork or logo; it bundles the National Park and Red Hat Mono fonts,
+credited below.
 
 Paths below are those of the repository: in the npm package, `src/styles/` is `dist/styles/`.
 
@@ -350,6 +353,18 @@ SOFTWARE.
   code. Two weights of each, Latin and Latin Extended, are bundled in
   `src/styles/fonts/valentine/`, renamed and otherwise unmodified.
 - Licence: SIL Open Font License 1.1, in `src/styles/fonts/valentine/LICENSE`.
+
+## National Park and Red Hat Mono
+
+- Authors: The National Park Project Authors (National Park); The Red Hat Project Authors (Red Hat
+  Mono).
+- Projects: [National Park](https://github.com/benhoepner/National-Park) and
+  [Red Hat Mono](https://github.com/RedHatOfficial/RedHatFont), in the subsets that
+  [Fontsource](https://fontsource.org) 6.0.0 distributes.
+- Used in: the Divisumma theme, National Park for keys and labels, Red Hat Mono for fields, notices
+  and code. Two weights of each, Latin and Latin Extended, are bundled in
+  `src/styles/fonts/divisumma/`, renamed and otherwise unmodified.
+- Licence: SIL Open Font License 1.1, in `src/styles/fonts/divisumma/LICENSE`.
 
 ## Istok Web and Fira Mono
 

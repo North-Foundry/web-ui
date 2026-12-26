@@ -1,0 +1,8 @@
+/*
+ * The Divisumma theme on its own: its fonts, tokens and chrome. Import it after `base.css` and set
+ * `data-theme="divisumma"` on `<html>`.
+ */
+@import '../fonts/divisumma/national-park.css';
+@import '../fonts/divisumma/red-hat-mono.css';
+@import '../themes/divisumma.css';
+@import '../themes/divisumma-chrome.css';

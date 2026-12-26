@@ -73,6 +73,11 @@ export const themes: readonly Theme[] = [
     load: () => import('@north-foundry/web-ui/themes/valentine.css'),
   },
   {
+    value: 'divisumma',
+    name: 'Divisumma 18',
+    load: () => import('@north-foundry/web-ui/themes/divisumma.css'),
+  },
+  {
     value: 'kitt',
     name: 'KITT',
     scheme: 'dark',

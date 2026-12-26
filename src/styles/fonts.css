@@ -40,6 +40,10 @@
  * Courier Prime by Quote-Unquote Apps (both SIL Open Font License 1.1, see
  * `fonts/valentine/LICENSE`), in the Latin subsets.
  *
+ * The Divisumma theme's keys and labels are in National Park by the National Park Project Authors,
+ * and what it prints in Red Hat Mono by the Red Hat Project Authors (both SIL Open Font License 1.1, see
+ * `fonts/divisumma/LICENSE`), in the Latin subsets.
+ *
  * Each family has its own stylesheet beside its files, so a theme imported on its own brings only
  * the faces it uses. A browser downloads a face only when a page uses it.
  */
@@ -56,6 +60,8 @@
 @import './fonts/platinum/gudea.css';
 @import './fonts/valentine/sora.css';
 @import './fonts/valentine/courier-prime.css';
+@import './fonts/divisumma/national-park.css';
+@import './fonts/divisumma/red-hat-mono.css';
 @import './fonts/aqua/istok-web.css';
 @import './fonts/aqua/fira-mono.css';
 @import './fonts/minidisc/nf-segment.css';
