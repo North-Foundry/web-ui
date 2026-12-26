@@ -57,13 +57,14 @@ const withAccent: Decorator = (story, context) => {
 };
 
 /**
- * The group of each theme and the year of what it follows, beside its name in the toolbar, whose
- * menu has no headings. The devices without a family show the year alone. The order is the catalog's.
+ * The group of each theme, where NF is North Foundry, and the year of what it follows, beside its name
+ * in the toolbar, whose menu has no headings. The devices without a family show the year alone. The
+ * order is the catalog's.
  */
 const groups: Record<string, string> = {
-  'north-foundry': 'Modern',
-  sandpost: 'Modern',
-  'new-york': 'Modern',
+  'north-foundry': 'NF',
+  sandpost: 'NF',
+  'new-york': 'NF',
   system: 'Apple 1984',
   platinum: 'Apple 1997',
   aqua: 'Apple 2001',
