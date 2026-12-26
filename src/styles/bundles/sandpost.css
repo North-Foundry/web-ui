@@ -1,0 +1,7 @@
+/*
+ * The Sandpost theme on its own: its title font, tokens and chrome. Import it after `base.css`, which
+ * brings its other fonts, and set `data-theme="sandpost"` on `<html>`.
+ */
+@import '../fonts/sandpost/redaction-35.css';
+@import '../themes/sandpost.css';
+@import '../themes/sandpost-chrome.css';

@@ -7,7 +7,7 @@
  *
  * Primitives, semantic tokens, the Tailwind bridge and every theme's chrome. It has to come after
  * `tailwindcss` so the theme's utilities are part of the same build. Set `data-theme` on `<html>`
- * to switch theme: `new-york`, `windows-xp`, `windows-vista`, `windows-7`, `windows-8-1`,
+ * to switch theme: `sandpost`, `new-york`, `windows-xp`, `windows-vista`, `windows-7`, `windows-8-1`,
  * `windows-98`, `system`, `platinum`, `aqua`, `windows-phone`, `valentine`, `divisumma`,
  * `teletext`, `ident`, `minidisc`, `kitt` or `pocket-89`. A theme with accents takes one from
  * `data-accent` on the same element: New York has `neutral` (the default), `stone`, `zinc`,
@@ -26,6 +26,7 @@
 @import './sidebar.css';
 @import './sheet.css';
 @import './themes/north-foundry-chrome.css';
+@import './themes/sandpost-chrome.css';
 @import './themes/new-york-chrome.css';
 @import './hourglass.css';
 @import './themes/windows-xp-chrome.css';

@@ -128,6 +128,8 @@ follows an empty line unless it opens the block.
   medium fixes them; its blue is `luna-700` and its yellow is with the theme samples.
   The Ident theme adds the `ident-*` singles: the faded colours of the film, what lies in the dark of
   the screen, the sheet, inks and lines of the poster, and the red and blue guns of the tube.
+  The Sandpost theme uses its own `sandpost-*` families: `dune` for its paper, `dusk` for its night,
+  `mist` for secondary text, `gold` and `sky`; its cobalt is `blue-750`.
   The New York theme uses its own `new-york-*` families, Tailwind CSS's seven greys with its red,
   green and amber, kept at Tailwind's values even where another family has a step close by.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
@@ -172,6 +174,18 @@ follows an empty line unless it opens the block.
   sidebar and the tree's lines.
   Each of its selectors starts with `:root:not([data-theme])`. It is unlayered like every chrome, so
   it leaves alone what a caller sets with a class, such as a dialog's width.
+- `themes/sandpost.css` is the look of the Sandpost application, after its icon. Blue is what one can
+  do and gold is where one is: gold is too pale for text on paper, so `--signal` stays blue and
+  `--current-mark` is the gold of the current row, tab and menu item. An application may read it with
+  a fallback, `var(--current-mark, var(--primary))`, for a mark of its own. Its chrome tokens
+  (`--key-*`, `--field-*`, `--cast`, `--stripe-blue`) are read only by `themes/sandpost-chrome.css`,
+  which cuts corners in one square step with `corner-shape: notch` (rounded as little where a browser
+  lacks it) and gives buttons a darker foot, fields a shaded top and dialogs an airmail edge. The
+  dialogs, sidebar and tree lines repeat `themes/north-foundry-chrome.css`, whose rules reach only the
+  default theme: change both. Titles use `font-redaction`, a class that only this theme gives a face;
+  its `@font-face` draws it at 130%, so a title keeps the size it has elsewhere. Waiting is
+  sand: the spinner is an hourglass and grains fall through skeletons; with reduced motion the glass
+  stands half run and the grains stay still.
 - `themes/new-york.css` follows the New York style of shadcn/ui, in the seven accents that are its
   base colours: `neutral` (the default), `stone`, `zinc`, `mauve`, `olive`, `mist` and `taupe`. Each accent
   sets only one ramp, `--new-york-50` to `--new-york-950`, and both schemes write the whole

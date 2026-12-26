@@ -62,6 +62,7 @@ const withAccent: Decorator = (story, context) => {
  */
 const groups: Record<string, string> = {
   'north-foundry': 'Modern',
+  sandpost: 'Modern',
   'new-york': 'Modern',
   system: 'Apple 1984',
   platinum: 'Apple 1997',

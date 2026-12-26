@@ -1,0 +1,293 @@
+/*
+ * Sandpost theme — the look of Sandpost, North Foundry's mail catcher, after its icon: a cobalt
+ * envelope that crumbles into gold sand. A calm interface on warm paper or on a blue night, where
+ * blue is what one can do and gold is where one is.
+ *
+ * Active under `[data-theme='sandpost']`, usually on `<html>`. It writes the contract of
+ * `north-foundry.css` in both schemes. Every selector carries the theme's attribute, and the blocks
+ * match `.dark` and `.paper` elements too, so each one outranks its North Foundry counterpart and the
+ * scheme classes nest as they do there. Its tokens only refer to primitives.
+ */
+
+/*
+ * The primitives that only this theme reads. Those it shares with others are in `primitives.css`, and
+ * those its sample in a theme menu shows in `theme-samples.css`.
+ */
+[data-theme='sandpost'] {
+  /* Dune: warm whites and sandy greys, for the grounds, lines and quiet parts of the paper scheme. */
+  --nf-sandpost-dune-50: #f8f5ef;
+  --nf-sandpost-dune-100: #f2eee5;
+  --nf-sandpost-dune-200: #e8e2d6;
+  --nf-sandpost-dune-300: #d3cbbb;
+  --nf-sandpost-dune-500: #978f7e;
+
+  /* Dusk: the blue night of the dark scheme, and in 850 the ink of the paper one. */
+  --nf-sandpost-dusk-950: #0c111d;
+  --nf-sandpost-dusk-875: #161d2d;
+  --nf-sandpost-dusk-850: #14203a;
+  --nf-sandpost-dusk-825: #182033;
+  --nf-sandpost-dusk-800: #1b2438;
+  --nf-sandpost-dusk-750: #232d43;
+  --nf-sandpost-dusk-700: #2c364b;
+  --nf-sandpost-dusk-600: #404b62;
+
+  /* Mist: secondary text, 250 and 350 at night, 500 and 600 on paper; 50 is the ivory of night text. */
+  --nf-sandpost-mist-50: #f3efe6;
+  --nf-sandpost-mist-250: #b1b3ba;
+  --nf-sandpost-mist-350: #979ba7;
+  --nf-sandpost-mist-450: #858a97;
+  --nf-sandpost-mist-500: #6b6f7b;
+  --nf-sandpost-mist-600: #5c6170;
+
+  /* Gold: where one is. The pale steps fill on paper, 850 and 900 at night, and the others mark. */
+  --nf-sandpost-gold-100: #fbf0d3;
+  --nf-sandpost-gold-200: #fae7b8;
+  --nf-sandpost-gold-300: #fadb8a;
+  --nf-sandpost-gold-400: #f2bf54;
+  --nf-sandpost-gold-500: #e0a336;
+  --nf-sandpost-gold-700: #b57d21;
+  --nf-sandpost-gold-850: #38321f;
+  --nf-sandpost-gold-900: #2b2b2d;
+
+  /* Sky: links at night. */
+  --nf-sandpost-sky-300: #a9cdfb;
+
+  /* Type: Redaction 35, bundled, for titles alone. */
+  --nf-font-redaction: 'Redaction 35', Newsreader, Georgia, serif;
+
+  /* Corners are single steps of 1, 2.5 and 3 pixels: small parts, controls and windows. */
+  --nf-radius-sandpost-sm: 0.0625rem;
+  --nf-radius-sandpost-md: 0.15625rem;
+  --nf-radius-sandpost-lg: 0.1875rem;
+}
+
+/* Shared by both schemes. */
+[data-theme='sandpost'] {
+  --radius: var(--nf-radius-sandpost-md);
+
+  /* Control scale: the default one. */
+  --control-size-xs: var(--nf-control-xs);
+  --control-size-sm: var(--nf-control-sm);
+  --control-size: var(--nf-control-md);
+  --control-size-lg: var(--nf-control-lg);
+  --control-text: var(--nf-text-control);
+  --control-leading: var(--nf-leading-control);
+  --control-text-touch: var(--nf-text-control-touch);
+  --control-leading-touch: var(--nf-leading-control-touch);
+
+  /* North Foundry's faces, with Redaction for titles, which `font-redaction` sets in this theme only. */
+  --font-family-sans: var(--nf-font-sans);
+  --font-family-mono: var(--nf-font-mono);
+  --font-family-serif: var(--nf-font-serif);
+  --font-family-hand: var(--nf-font-hand);
+  --font-family-redaction: var(--nf-font-redaction);
+
+  /* Code: the night on either ground, with gold for keywords and sky for the rest. */
+  --code-background: var(--nf-sandpost-dusk-900);
+  --code-foreground: var(--nf-sandpost-mist-50);
+  --code-border: var(--nf-sandpost-dusk-700);
+  --code-comment: var(--nf-sandpost-mist-350);
+  --code-keyword: var(--nf-sandpost-gold-400);
+  --code-string: var(--nf-cyan-300);
+  --code-constant: var(--nf-sandpost-sky-300);
+  --code-function: var(--nf-sandpost-mist-50);
+  --code-parameter: var(--nf-sandpost-mist-250);
+  --code-punctuation: var(--nf-sandpost-mist-250);
+}
+
+/* Dark scheme. */
+[data-theme='sandpost'],
+[data-theme='sandpost'].dark,
+[data-theme='sandpost'] .dark {
+  color-scheme: dark;
+
+  /* Surfaces and text. */
+  --background: var(--nf-sandpost-dusk-900);
+  --foreground: var(--nf-sandpost-mist-50);
+
+  --card: var(--nf-sandpost-dusk-825);
+  --card-foreground: var(--nf-sandpost-mist-50);
+
+  --popover: var(--nf-sandpost-dusk-800);
+  --popover-foreground: var(--nf-sandpost-mist-50);
+
+  --muted: var(--nf-sandpost-dusk-875);
+  --muted-foreground: var(--nf-sandpost-mist-250);
+
+  --faint-foreground: var(--nf-sandpost-mist-350);
+
+  /* Actions are blue; the accent, a wash of gold, is for what is chosen or under the pointer. */
+  --primary: var(--nf-sandpost-sky-400);
+  --primary-foreground: var(--nf-sandpost-dusk-900);
+
+  --secondary: var(--nf-sandpost-dusk-750);
+  --secondary-foreground: var(--nf-sandpost-mist-50);
+
+  --accent: var(--nf-sandpost-gold-900);
+  --accent-foreground: var(--nf-sandpost-mist-50);
+
+  --success: var(--nf-green-450);
+  --success-foreground: var(--nf-sandpost-dusk-900);
+
+  --warning: var(--nf-amber-400);
+
+  --destructive: var(--nf-red-400);
+  --destructive-foreground: var(--nf-sandpost-dusk-900);
+
+  /* Lines and focus. */
+  --border: var(--nf-sandpost-dusk-700);
+  --input: var(--nf-sandpost-dusk-600);
+  --ring: var(--nf-sandpost-sky-400);
+
+  --rule: var(--nf-sandpost-dusk-700);
+  --rule-strong: var(--nf-sandpost-mist-450);
+
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-aero-350);
+  --syntax-operator: var(--nf-red-400);
+  --syntax-keyword: var(--nf-violet-400);
+  --syntax-string: var(--nf-green-450);
+  --syntax-number: var(--nf-amber-400);
+
+  /* Editorial: the signal can be text, for which gold is too pale on paper, so it is blue. */
+  --signal: var(--nf-sandpost-sky-400);
+  --signal-soft: color-mix(in oklab, var(--nf-sandpost-sky-400) 14%, transparent);
+
+  --link: var(--nf-sandpost-sky-300);
+  --link-decoration: color-mix(in oklab, var(--nf-sandpost-sky-400) 70%, transparent);
+
+  --selection: var(--nf-sandpost-gold-400);
+  --selection-foreground: var(--nf-sandpost-dusk-900);
+
+  --annotation: var(--nf-sandpost-mist-250);
+  --float-shadow: var(--nf-shadow-float-dark);
+
+  --scrim: color-mix(in oklab, var(--nf-sandpost-dusk-950) 80%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nf-sandpost-dusk-700);
+  --tone-ink-2: var(--nf-sandpost-dusk-600);
+  --tone-ink-3: var(--nf-sandpost-mist-450);
+  --tone-ink-4: var(--nf-sandpost-mist-250);
+  --tone-ink-5: var(--nf-sandpost-mist-50);
+
+  --tone-signal-1: var(--nf-navy-700);
+  --tone-signal-2: var(--nf-navy-500);
+  --tone-signal-3: var(--nf-blue-600);
+  --tone-signal-4: var(--nf-blue-400);
+  --tone-signal-5: var(--nf-blue-200);
+
+  /* Sidebar: the current row is gold. */
+  --sidebar: var(--nf-sandpost-dusk-950);
+  --sidebar-accent: var(--nf-sandpost-dusk-800);
+  --sidebar-active: var(--nf-sandpost-gold-850);
+
+  /* Gold marks where one is: beside the current row and under the current tab. */
+  --current-mark: var(--nf-sandpost-gold-400);
+
+  /* Chrome, read only by `sandpost-chrome.css`. */
+  --key-face: var(--nf-sandpost-dusk-750);
+  --key-edge: var(--nf-sandpost-dusk-950);
+  --field-face: var(--nf-sandpost-dusk-950);
+  --field-shade: var(--nf-black);
+  --cast: 4px 4px 0 var(--nf-sandpost-dusk-950);
+  --stripe-blue: var(--nf-blue-600);
+}
+
+/* Paper scheme. */
+[data-theme='sandpost'].paper,
+[data-theme='sandpost'] .paper {
+  color-scheme: light;
+
+  /* Surfaces and text. */
+  --background: var(--nf-sandpost-dune-25);
+  --foreground: var(--nf-sandpost-dusk-850);
+
+  --card: var(--nf-white);
+  --card-foreground: var(--nf-sandpost-dusk-850);
+
+  --popover: var(--nf-white);
+  --popover-foreground: var(--nf-sandpost-dusk-850);
+
+  --muted: var(--nf-sandpost-dune-50);
+  --muted-foreground: var(--nf-sandpost-mist-600);
+
+  --faint-foreground: var(--nf-sandpost-mist-500);
+
+  /* Actions are blue; the accent, a wash of gold, is for what is chosen or under the pointer. */
+  --primary: var(--nf-blue-750);
+  --primary-foreground: var(--nf-white);
+
+  --secondary: var(--nf-sandpost-dune-100);
+  --secondary-foreground: var(--nf-sandpost-dusk-850);
+
+  --accent: var(--nf-sandpost-gold-100);
+  --accent-foreground: var(--nf-sandpost-dusk-850);
+
+  --success: var(--nf-green-650);
+  --success-foreground: var(--nf-white);
+
+  --warning: var(--nf-ochre-750);
+
+  --destructive: var(--nf-red-600);
+  --destructive-foreground: var(--nf-white);
+
+  /* Lines and focus. */
+  --border: var(--nf-sandpost-dune-200);
+  --input: var(--nf-sandpost-dune-300);
+  --ring: var(--nf-blue-750);
+
+  --rule: var(--nf-sandpost-dune-200);
+  --rule-strong: var(--nf-sandpost-dune-500);
+
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-blue-750);
+  --syntax-operator: var(--nf-red-600);
+  --syntax-keyword: var(--nf-violet-700);
+  --syntax-string: var(--nf-green-650);
+  --syntax-number: var(--nf-ochre-750);
+
+  /* Editorial: the signal can be text, for which gold is too pale on paper, so it is blue. */
+  --signal: var(--nf-blue-750);
+  --signal-soft: color-mix(in oklab, var(--nf-blue-750) 12%, transparent);
+
+  --link: var(--nf-blue-750);
+  --link-decoration: color-mix(in oklab, var(--nf-blue-750) 70%, transparent);
+
+  --selection: var(--nf-sandpost-gold-300);
+  --selection-foreground: var(--nf-sandpost-dusk-850);
+
+  --annotation: var(--nf-sandpost-mist-600);
+  --float-shadow: var(--nf-shadow-float-light);
+
+  --scrim: color-mix(in oklab, var(--nf-sandpost-dusk-950) 45%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nf-sandpost-dune-200);
+  --tone-ink-2: var(--nf-sandpost-dune-300);
+  --tone-ink-3: var(--nf-sandpost-dune-500);
+  --tone-ink-4: var(--nf-sandpost-mist-600);
+  --tone-ink-5: var(--nf-sandpost-dusk-850);
+
+  --tone-signal-1: var(--nf-blue-200);
+  --tone-signal-2: var(--nf-blue-400);
+  --tone-signal-3: var(--nf-blue-600);
+  --tone-signal-4: var(--nf-blue-700);
+  --tone-signal-5: var(--nf-blue-800);
+
+  /* Sidebar: the current row is gold. */
+  --sidebar: var(--nf-sandpost-dune-50);
+  --sidebar-accent: var(--nf-sandpost-dune-100);
+  --sidebar-active: var(--nf-sandpost-gold-200);
+
+  /* Gold marks where one is: beside the current row and under the current tab. */
+  --current-mark: var(--nf-sandpost-gold-500);
+
+  /* Chrome, read only by `sandpost-chrome.css`. */
+  --key-face: var(--nf-white);
+  --key-edge: var(--nf-sandpost-dune-300);
+  --field-face: var(--nf-white);
+  --field-shade: var(--nf-sandpost-dune-100);
+  --cast: 4px 4px 0 color-mix(in oklab, var(--nf-sandpost-dusk-850) 16%, transparent);
+  --stripe-blue: var(--nf-blue-750);
+}

@@ -1,0 +1,810 @@
+/*
+ * Sandpost theme chrome, drawn after the pixels of its icon. Corners are cut in one square step;
+ * buttons are keys with a darker foot, which goes when they are pressed; fields are wells, shaded at
+ * the top; menus and windows cast a hard shadow; and a window carries the stripes of an airmail
+ * envelope along its top. Gold marks where one is: the current row, the current tab, the item under
+ * the pointer. The shape of the dialogs, the sidebar and the tree's lines are North Foundry's own.
+ *
+ * Applies only inside `[data-theme='sandpost']` and finds components by their `data-slot` (and, for
+ * buttons and badges, `data-variant`). The rules are deliberately outside any cascade layer: they must
+ * win over the components' Tailwind utilities.
+ */
+
+/* Corners: one square step. Browsers without `corner-shape` round them by as little. */
+[data-theme='sandpost']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot='toggle-group-item'],
+    [data-slot='badge'],
+    [data-slot='kbd'],
+    [data-slot='checkbox'],
+    [data-slot='switch'],
+    [data-slot='switch-thumb'],
+    [data-slot='card'],
+    [data-slot='alert'],
+    [data-slot='menubar'],
+    [data-slot='alert-dialog-content'],
+    [data-slot='dialog-content'],
+    [data-slot='dialog-close-button'],
+    [data-slot='tooltip-content'],
+    [data-slot='tabs-list'],
+    [data-slot='tabs-trigger'],
+    [data-slot='button-group-text'],
+    [data-slot='tree-view-item'],
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='select-trigger'],
+    [data-slot='native-select'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger'],
+    [data-slot='input-group'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='menubar-content'],
+    [data-slot='menubar-sub-content'],
+    [data-slot='select-content'],
+    [data-slot='combobox-content'],
+    [data-slot='popover-content'],
+    [data-slot='date-picker-content'],
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'],
+    [data-slot='context-menu-item'],
+    [data-slot='context-menu-sub-trigger'],
+    [data-slot='context-menu-checkbox-item'],
+    [data-slot='context-menu-radio-item'],
+    [data-slot='menubar-item'],
+    [data-slot='menubar-sub-trigger'],
+    [data-slot='menubar-checkbox-item'],
+    [data-slot='menubar-radio-item'],
+    [data-slot='select-item'],
+    [data-slot='combobox-item']
+  ),
+[data-theme='sandpost'] [data-slot$='-trigger'][data-variant],
+[data-theme='sandpost'] :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button'], [data-sidebar='menu-action']) {
+  corner-shape: notch;
+}
+
+/*
+ * Buttons: `--key` is the face and `--foot` the darker line under it. Pressed, the foot goes and the
+ * key sinks by as much as one pixel. The focus ring stands off the key, in one solid line.
+ */
+[data-theme='sandpost']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant],
+    [data-slot='toggle-group-item']
+  ):not([data-variant='ghost'], [data-variant='link']) {
+  --key: var(--primary);
+  --foot: color-mix(in oklab, var(--key) 68%, var(--nf-black));
+
+  background-color: var(--key);
+  box-shadow: inset 0 -2px 0 var(--foot);
+  transition: none;
+
+  &:hover {
+    background-color: color-mix(in oklab, var(--key) 90%, var(--nf-white));
+  }
+
+  &:active,
+  &[data-state='on'] {
+    box-shadow: inset 0 2px 0 var(--foot);
+  }
+
+  &:active {
+    translate: 0 1px;
+  }
+
+  &:focus-visible {
+    box-shadow:
+      inset 0 -2px 0 var(--foot),
+      0 0 0 2px var(--background),
+      0 0 0 4px var(--ring);
+  }
+
+  &[data-variant='success'] {
+    --key: var(--success);
+  }
+
+  &[data-variant='destructive'] {
+    --key: var(--destructive);
+  }
+
+  &[data-variant='secondary'] {
+    --key: var(--nf-sandpost-gold-400);
+    --foot: var(--nf-sandpost-gold-700);
+
+    color: var(--nf-sandpost-dusk-850);
+  }
+
+  &:is([data-variant='outline'], [data-slot='toggle-group-item']) {
+    --key: var(--key-face);
+    --foot: var(--key-edge);
+
+    /* Whole, since joined keys overlap by an edge rather than leave one out. */
+    border: 1px solid var(--input);
+
+    &:hover,
+    &[data-state='open'] {
+      background-color: var(--accent);
+      color: var(--accent-foreground);
+    }
+
+    /* A chosen item keeps its gold under the pointer. */
+    &[data-state='on'],
+    &[data-state='on']:hover {
+      background-color: var(--sidebar-active);
+    }
+  }
+}
+
+[data-theme='sandpost']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant],
+    [data-slot='toggle-group-item']
+  ):is([data-variant='ghost'], [data-variant='link']) {
+  transition: none;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+}
+
+/* A chosen item stays down, on gold. */
+[data-theme='sandpost'] [data-slot='toggle-group-item'][data-variant][data-state='on'],
+[data-theme='sandpost'] [data-slot='toggle-group-item'][data-state='on'] {
+  --foot: var(--current-mark);
+
+  background-color: var(--sidebar-active);
+  color: var(--accent-foreground);
+}
+
+/* Fields: wells with a shaded top. The focus is one solid line, without a halo. */
+[data-theme='sandpost']
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='select-trigger'],
+    [data-slot='native-select'],
+    [data-slot='combobox-trigger'],
+    [data-slot='date-picker-trigger'],
+    [data-slot='input-group']
+  ) {
+  background-color: var(--field-face);
+  box-shadow: inset 0 2px 0 var(--field-shade);
+  transition: none;
+
+  &:hover:not(:disabled, [data-disabled], [aria-invalid='true']) {
+    border-color: var(--rule-strong);
+  }
+
+  &:is(:focus-visible, [data-state='open']),
+  &:has(> [data-slot='input-group-control']:focus-visible) {
+    border-color: var(--ring);
+    box-shadow:
+      inset 0 2px 0 var(--field-shade),
+      0 0 0 2px var(--ring);
+  }
+
+  &[aria-invalid='true']:focus-visible {
+    border-color: var(--destructive);
+    box-shadow: 0 0 0 2px var(--destructive);
+  }
+}
+
+/* What sits inside a group leaves the well to it. */
+[data-theme='sandpost'] [data-slot='input-group'] :is(
+    [data-slot='input-group-control'],
+    [data-slot='input'],
+    [data-slot='textarea']
+  ) {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+[data-theme='sandpost'] :is([data-slot='button-group'], [data-slot='toggle-group']) {
+  --button-group-overlap: 1px;
+  --joined-focus: 0 0 0 2px var(--ring);
+}
+
+/* The focus drawn around a whole joined number field follows the steps of its corners. */
+[data-theme='sandpost']
+  [data-slot='number-field'][data-variant='joined']
+  > [data-slot='button-group']::after {
+  corner-shape: notch;
+}
+
+[data-theme='sandpost'] [data-slot='button-group-text'] {
+  border-color: var(--input);
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+}
+
+[data-theme='sandpost'] [data-slot='checkbox'] {
+  border-color: var(--rule-strong);
+  border-radius: var(--nf-radius-sandpost-sm);
+  box-shadow: none;
+
+  &:is([data-state='checked'], [data-state='indeterminate']) {
+    border-color: var(--primary);
+  }
+
+  &:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 0 4px var(--ring);
+  }
+}
+
+/* The switch is a slot with a square key in it. */
+[data-theme='sandpost'] [data-slot='switch'] {
+  border-radius: var(--nf-radius-sandpost-md);
+  box-shadow: none;
+
+  &[data-state='unchecked'] {
+    background-color: var(--rule-strong);
+  }
+
+  &:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 0 4px var(--ring);
+  }
+}
+
+[data-theme='sandpost'] [data-slot='switch-thumb'] {
+  border-radius: var(--nf-radius-sandpost-sm);
+  box-shadow: none;
+}
+
+/* Menus and lists: a plain sheet with a hard shadow. */
+[data-theme='sandpost']
+  :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='context-menu-content'],
+    [data-slot='context-menu-sub-content'],
+    [data-slot='menubar-content'],
+    [data-slot='menubar-sub-content'],
+    [data-slot='select-content'],
+    [data-slot='combobox-content'],
+    [data-slot='popover-content'],
+    [data-slot='date-picker-content']
+  ) {
+  border-color: var(--rule-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--cast);
+}
+
+/* Gold follows the pointer and the arrow keys through a menu. */
+[data-theme='sandpost']
+  :is(
+    [data-slot='dropdown-menu-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='dropdown-menu-checkbox-item'],
+    [data-slot='dropdown-menu-radio-item'],
+    [data-slot='context-menu-item'],
+    [data-slot='context-menu-sub-trigger'],
+    [data-slot='context-menu-checkbox-item'],
+    [data-slot='context-menu-radio-item'],
+    [data-slot='menubar-item'],
+    [data-slot='menubar-sub-trigger'],
+    [data-slot='menubar-checkbox-item'],
+    [data-slot='menubar-radio-item'],
+    [data-slot='select-item'],
+    [data-slot='combobox-item']
+  ):is(
+    :focus,
+    [data-highlighted],
+    [data-state='open']
+  ):not([data-variant='destructive']) {
+  background: linear-gradient(var(--current-mark) 0 0) left / 3px 100% no-repeat var(--accent);
+  color: var(--accent-foreground);
+
+  &:dir(rtl) {
+    background-position: right;
+  }
+}
+
+[data-theme='sandpost']
+  :is([data-slot='select-item'], [data-slot='combobox-item'])[data-state='checked'] {
+  font-weight: var(--nf-weight-semibold);
+
+  & svg {
+    color: var(--primary);
+  }
+}
+
+/* The name of a group of items is set like that of a group in the sidebar. */
+[data-theme='sandpost']
+  :is(
+    [data-slot='dropdown-menu-label'],
+    [data-slot='context-menu-label'],
+    [data-slot='menubar-label'],
+    [data-slot='select-label']
+  ):not(:has(*)) {
+  color: var(--faint-foreground);
+  font-family: var(--font-family-mono);
+  font-size: var(--nf-text-micro);
+  font-weight: 400;
+}
+
+[data-theme='sandpost'] [data-slot='menubar'] {
+  border-color: var(--input);
+  background-color: var(--key-face);
+  box-shadow: none;
+}
+
+/* Windows: an airmail envelope, with its stripes along the top edge. */
+[data-theme='sandpost'] :is(
+    [data-slot='alert-dialog-content'],
+    [data-slot='dialog-content']
+  ) {
+  padding-block-start: 1.875rem;
+  border-color: var(--rule-strong);
+  border-radius: var(--nf-radius-sandpost-lg);
+  box-shadow:
+    var(--cast),
+    var(--float-shadow);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: var(--nf-radius-sandpost-lg);
+    height: 5px;
+    background: repeating-linear-gradient(
+      115deg,
+      var(--stripe-blue) 0 16px,
+      transparent 16px 24px,
+      var(--nf-sandpost-gold-400) 24px 40px,
+      transparent 40px 48px
+    );
+    pointer-events: none;
+  }
+
+  &[data-side]::before {
+    inset-inline: 0;
+  }
+}
+
+/*
+ * Waiting is sand. The spinner is an hourglass on a grid of sixteen: the glass in the colour of the
+ * text, and the sand in gold from a strip of twelve drawings that run while it falls. The last one is
+ * the first upside down, so turning the glass over starts it again without a jump.
+ */
+[data-theme='sandpost'] [data-slot='spinner'] {
+  --sand: var(--current-mark);
+
+  position: relative;
+  animation: sandpost-turn 2.4s ease-in-out infinite;
+
+  & > svg {
+    display: none;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &::before {
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1h-12zM2 1h12v1h-12zM3 2h1v1h-1zM12 2h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1zM3 4h1v1h-1zM12 4h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM3 13h1v1h-1zM12 13h1v1h-1zM2 14h12v1h-12zM2 15h12v1h-12z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+
+  &::after {
+    background: var(--sand);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 16' shape-rendering='crispEdges'%3E%3Cpath d='M4 2h8v1h-8zM4 3h8v1h-8zM4 4h8v1h-8zM5 5h6v1h-6zM6 6h4v1h-4zM20 2h2v1h-2zM25 2h3v1h-3zM20 3h8v1h-8zM20 4h8v1h-8zM21 5h6v1h-6zM22 6h4v1h-4zM23 7h1v1h-1zM24 9h1v1h-1zM23 11h1v1h-1zM23 13h3v1h-3zM36 2h1v1h-1zM43 2h1v1h-1zM36 3h8v1h-8zM36 4h8v1h-8zM37 5h6v1h-6zM38 6h4v1h-4zM39 8h1v1h-1zM40 10h1v1h-1zM39 12h2v1h-2zM38 13h4v1h-4zM59 2h1v1h-1zM52 3h3v1h-3zM57 3h3v1h-3zM52 4h8v1h-8zM53 5h6v1h-6zM54 6h4v1h-4zM55 7h1v1h-1zM56 9h1v1h-1zM55 11h1v1h-1zM55 12h3v1h-3zM53 13h6v1h-6zM68 3h2v1h-2zM74 3h2v1h-2zM68 4h8v1h-8zM69 5h6v1h-6zM70 6h4v1h-4zM71 8h1v1h-1zM72 10h1v1h-1zM70 12h4v1h-4zM68 13h8v1h-8zM84 3h1v1h-1zM91 3h1v1h-1zM84 4h3v1h-3zM88 4h4v1h-4zM85 5h6v1h-6zM86 6h4v1h-4zM87 7h1v1h-1zM88 9h1v1h-1zM87 11h2v1h-2zM86 12h5v1h-5zM84 13h8v1h-8zM100 4h2v1h-2zM105 4h3v1h-3zM101 5h6v1h-6zM102 6h4v1h-4zM103 8h1v1h-1zM104 10h1v1h-1zM102 11h4v1h-4zM101 12h7v1h-7zM100 13h8v1h-8zM116 4h1v1h-1zM123 4h1v1h-1zM117 5h6v1h-6zM118 6h4v1h-4zM119 7h1v1h-1zM120 9h1v1h-1zM119 10h2v1h-2zM118 11h4v1h-4zM116 12h8v1h-8zM116 13h8v1h-8zM139 4h1v1h-1zM133 5h2v1h-2zM137 5h2v1h-2zM134 6h4v1h-4zM135 8h1v1h-1zM135 10h3v1h-3zM133 11h6v1h-6zM132 12h8v1h-8zM132 13h8v1h-8zM149 5h1v1h-1zM154 5h1v1h-1zM150 6h4v1h-4zM151 7h1v1h-1zM152 9h1v1h-1zM150 10h4v1h-4zM148 11h8v1h-8zM148 12h8v1h-8zM148 13h8v1h-8zM166 6h1v1h-1zM168 6h2v1h-2zM167 8h1v1h-1zM167 9h2v1h-2zM166 10h5v1h-5zM164 11h8v1h-8zM164 12h8v1h-8zM164 13h8v1h-8zM182 9h4v1h-4zM181 10h6v1h-6zM180 11h8v1h-8zM180 12h8v1h-8zM180 13h8v1h-8z'/%3E%3C/svg%3E") 0 0 / 1200% 100% no-repeat;
+    animation: sandpost-fall 2.4s infinite;
+  }
+}
+
+/* Gold sand does not show on a gold key. */
+[data-theme='sandpost'] [data-variant='secondary'] [data-slot='spinner'] {
+  --sand: currentColor;
+}
+
+@keyframes sandpost-fall {
+  0% {
+    mask-position: 0 0;
+    animation-timing-function: steps(12, jump-none);
+  }
+
+  80%,
+  100% {
+    mask-position: 100% 0;
+  }
+}
+
+@keyframes sandpost-turn {
+  0%,
+  82% {
+    rotate: 0deg;
+  }
+
+  100% {
+    rotate: 180deg;
+  }
+}
+
+/* What is still to come is a pale shape that grains of sand fall through. */
+[data-theme='sandpost'] [data-slot='skeleton'] {
+  position: relative;
+  overflow: hidden;
+  corner-shape: notch;
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+  animation: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -24px 0 0;
+    background: color-mix(in oklab, var(--current-mark) 55%, transparent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' shape-rendering='crispEdges'%3E%3Cpath d='M4 2h2v2h-2zM14 12h2v2h-2zM22 6h2v2h-2zM30 18h2v2h-2zM38 0h2v2h-2zM44 14h2v2h-2zM10 20h2v2h-2z'/%3E%3C/svg%3E") 0 0 / 48px 24px;
+    animation: sandpost-drift 1.2s steps(12) infinite;
+  }
+}
+
+@keyframes sandpost-drift {
+  to {
+    translate: 0 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='sandpost'] [data-slot='spinner'],
+  [data-theme='sandpost'] [data-slot='spinner']::after,
+  [data-theme='sandpost'] [data-slot='skeleton']::before {
+    animation: none;
+  }
+
+  /* The glass stands half run. */
+  [data-theme='sandpost'] [data-slot='spinner']::after {
+    mask-position: 45.4545% 0;
+  }
+}
+
+/* Labels, keys and panels. */
+[data-theme='sandpost'] [data-slot='badge'] {
+  border-radius: var(--nf-radius-sandpost-sm);
+}
+
+[data-theme='sandpost'] [data-slot='kbd'] {
+  border-color: var(--input);
+  background-color: var(--key-face);
+  box-shadow: inset 0 -2px 0 var(--key-edge);
+}
+
+[data-theme='sandpost'] :is(
+    [data-slot='card'],
+    [data-slot='alert']
+  ) {
+  border-radius: var(--nf-radius-sandpost-lg);
+  box-shadow: none;
+}
+
+[data-theme='sandpost'] [data-slot='separator'] {
+  background-color: var(--border);
+}
+
+[data-theme='sandpost'] [data-slot='accordion-trigger']:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+/* Tabs: keys in a tray, or folders whose open one has a gold edge. */
+[data-theme='sandpost'] [data-slot='tabs-list'][data-variant='box'] {
+  background-color: var(--secondary);
+
+  & [data-slot='tabs-trigger'][data-state='active'] {
+    background-color: var(--key-face);
+    box-shadow: inset 0 -2px 0 var(--current-mark);
+  }
+}
+
+[data-theme='sandpost']
+  [data-slot='tabs-list'][data-variant='lift']
+  [data-slot='tabs-trigger'][data-state='active'] {
+  box-shadow: inset 0 2px 0 var(--current-mark);
+}
+
+/*
+ * Dialogs: a quiet panel whose margin looks the same on all four sides. The space above the title is
+ * measured to its capitals rather than to its line, which is why the header moves up a little.
+ */
+[data-theme='sandpost'] :is([data-slot='alert-dialog-content'], [data-slot='dialog-content']) {
+  &:not([data-side]) {
+    --tw-enter-scale: 0.98;
+    --tw-exit-scale: 0.98;
+  }
+
+  /* Without a body that scrolls, a dialog taller than the screen scrolls as a whole. */
+  &:not([data-side], :has([data-slot='dialog-body'])) {
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* The parts sit a little further apart than the fields inside them. */
+[data-theme='sandpost'] :is([data-slot='alert-dialog-header'], [data-slot='dialog-header']) {
+  margin-block: -0.375rem 0.25rem;
+  text-align: start;
+}
+
+/* The buttons sit on a quiet band across the foot of the panel, set off by a rule. */
+[data-theme='sandpost'] :is([data-slot='alert-dialog-footer'], [data-slot='dialog-footer']) {
+  margin: 0.5rem -1.5rem -1.5rem;
+  padding: 1rem 1.5rem;
+  border-block-start: 1px solid var(--border);
+  border-end-start-radius: calc(var(--nf-radius-sandpost-lg) - 1px);
+  border-end-end-radius: calc(var(--nf-radius-sandpost-lg) - 1px);
+  corner-shape: notch;
+  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+}
+
+/* A card's foot is the same band. */
+[data-theme='sandpost'] [data-slot='card-footer'] {
+  background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+}
+
+[data-theme='sandpost'] :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
+  font-family: var(--font-family-redaction);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+}
+
+[data-theme='sandpost']
+  :is([data-slot='alert-dialog-description'], [data-slot='dialog-description']) {
+  line-height: 1.5;
+}
+
+/* The close button is centred on the title, as far from the top as from the side. */
+[data-theme='sandpost'] [data-slot='dialog-close-button'] {
+  top: 1.375rem;
+  right: 1rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+  opacity: 1;
+  transition: none;
+
+  &:hover {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+[data-theme='sandpost']
+  [data-slot='dialog-content']:has([data-slot='dialog-close-button'])
+  [data-slot='dialog-title'] {
+  padding-inline-end: 2rem;
+}
+
+/*
+ * The body spans the panel, so its scroll bar runs along the edge. Like the website's bar, the
+ * header gains a rule once the content scrolls under it, a light one: it is the body's top edge, so
+ * it stays put. At the other end the content runs under the footer's band; without a footer it fades
+ * out at the panel's edge, and at rest the fade lies in the empty padding.
+ */
+[data-theme='sandpost'] [data-slot='dialog-body'] {
+  margin: calc(-0.25rem - 1px) -1.5rem -1.5rem;
+  padding: 0.25rem 1.5rem 1.5rem;
+  border-block-start: 1px solid transparent;
+  mask-image: linear-gradient(black calc(100% - 1rem), transparent);
+  scrollbar-color: var(--rule) transparent;
+  scrollbar-width: thin;
+  transition: border-color 300ms;
+
+  &:has(+ [data-slot='dialog-footer']) {
+    mask-image: none;
+  }
+
+  &[data-scrolled] {
+    border-block-start-color: color-mix(in oklab, var(--rule) 50%, transparent);
+  }
+
+  /* Underlined tabs bring a line of their own, which the content scrolls right up to. */
+  [data-slot='tabs-list'][data-variant='border'] + & {
+    margin-block-start: -1rem;
+    padding-block-start: 1rem;
+    border-block-start: 0;
+  }
+}
+
+/*
+ * On a screen as low as a phone on its side, the title and the buttons would leave the body too
+ * little room, so the dialog scrolls as a whole.
+ */
+@media (height < 30rem) {
+  [data-theme='sandpost'] [data-slot='dialog-content'] {
+    overflow-y: auto;
+  }
+
+  [data-theme='sandpost'] [data-slot='dialog-body'] {
+    flex-shrink: 0;
+    overflow-y: visible;
+    mask-image: none;
+  }
+}
+
+/*
+ * Sidebar: a quiet index of the application. Section names are set like the editorial labels, rows
+ * at rest step back, and only the current one is filled, with its icon in the signal colour.
+ */
+[data-theme='sandpost'] [data-sidebar='group-label'] {
+  color: var(--faint-foreground);
+  font-family: var(--font-family-mono);
+  font-size: var(--nf-text-micro);
+  font-weight: 400;
+  letter-spacing: var(--nf-tracking-label);
+  text-transform: uppercase;
+}
+
+[data-theme='sandpost'] [data-sidebar='group-action']:not(:hover) {
+  color: var(--faint-foreground);
+}
+
+[data-theme='sandpost']
+  :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):not(
+    :hover,
+    :active,
+    [data-active],
+    [data-size='lg']
+  ) {
+  color: var(--muted-foreground);
+}
+
+[data-theme='sandpost'] [data-sidebar='menu-button'] > svg {
+  color: var(--faint-foreground);
+}
+
+[data-theme='sandpost'] [data-sidebar='menu-button']:hover > svg {
+  color: inherit;
+}
+
+[data-theme='sandpost'] [data-sidebar='menu-button'][data-active] > svg {
+  color: var(--primary);
+}
+
+[data-theme='sandpost'] [data-sidebar='menu-badge'] {
+  padding-inline-end: 0.375rem;
+  font-family: var(--font-family-mono);
+  font-weight: 400;
+}
+
+[data-theme='sandpost']
+  [data-sidebar='menu-button']:not(:hover, [data-active])
+  ~ [data-sidebar='menu-badge'] {
+  --sidebar-foreground: var(--faint-foreground);
+}
+
+[data-theme='sandpost'] [data-sidebar='menu-button'][data-active] {
+  position: relative;
+  overflow: hidden;
+  background: var(--sidebar-active);
+}
+
+/*
+ * The mark runs the whole height of the current row, which cuts it to its own corners, and crumbles
+ * at the foot in grains of one pixel: a hint of the icon, no more. The grains are placed from the bottom.
+ */
+[data-theme='sandpost'] [data-sidebar='menu-button'][data-active]::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background:
+    linear-gradient(var(--current-mark) 0 0) 0 0 / 3px calc(100% - 11px) no-repeat,
+    linear-gradient(var(--current-mark) 0 0) left 0px bottom 10px / 1px 1px no-repeat,
+    linear-gradient(var(--current-mark) 0 0) left 2px bottom 10px / 1px 1px no-repeat,
+    linear-gradient(var(--current-mark) 0 0) left 1px bottom 9px / 1px 1px no-repeat,
+    linear-gradient(var(--current-mark) 0 0) left 0px bottom 8px / 1px 1px no-repeat,
+    linear-gradient(var(--current-mark) 0 0) left 2px bottom 7px / 1px 1px no-repeat,
+    linear-gradient(var(--current-mark) 0 0) left 1px bottom 6px / 1px 1px no-repeat,
+    linear-gradient(var(--current-mark) 0 0) left 0px bottom 5px / 1px 1px no-repeat,
+    linear-gradient(var(--current-mark) 0 0) left 2px bottom 4px / 1px 1px no-repeat,
+    linear-gradient(var(--current-mark) 0 0) left 1px bottom 2px / 1px 1px no-repeat,
+    linear-gradient(var(--current-mark) 0 0) left 2px bottom 1px / 1px 1px no-repeat;
+  pointer-events: none;
+
+  &:dir(rtl) {
+    scale: -1 1;
+  }
+}
+
+/* The current nested row lights its piece of the line it hangs from instead of filling. */
+[data-theme='sandpost'] [data-sidebar='menu-sub-button'][data-active]:not(:hover) {
+  background: none;
+}
+
+[data-theme='sandpost']
+  [data-sidebar='menu-sub-item']:has(> [data-active])::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.375rem;
+  inset-inline-start: calc(-0.625rem - 1px);
+  width: 1px;
+  background: var(--current-mark);
+}
+
+/*
+ * Trees: a thin line drops from an open branch and turns in to each of its children. The pieces
+ * bridge the gaps between rows and columns, and stop just short of the chevron or the content.
+ */
+[data-theme='sandpost'] :is([data-slot='tree-view-guide'], [data-slot='tree-view-toggle']) {
+  --tree-line: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline-start: calc(50% - 0.5px);
+    pointer-events: none;
+  }
+}
+
+/* An ancestor's line runs through the row, as does the row's own while siblings follow. */
+[data-theme='sandpost'] [data-slot='tree-view-guide']:is([data-guide='line'], [data-guide='tee'])::before {
+  content: '';
+  inset-block: 0 -1px;
+  width: 1px;
+  background: var(--tree-line);
+}
+
+/* The turn towards the row: past the empty toggle column on a leaf, up to the chevron on a branch. */
+[data-theme='sandpost'] [data-slot='tree-view-guide']:is([data-guide='tee'], [data-guide='elbow'])::after {
+  content: '';
+  inset-block: 0 50%;
+  width: 2.125rem;
+  border-block-end: 1px solid var(--tree-line);
+}
+
+[data-theme='sandpost'] [data-slot='tree-view-guide'][data-guide='elbow']::after {
+  border-inline-start: 1px solid var(--tree-line);
+  border-end-start-radius: var(--radius);
+}
+
+[data-theme='sandpost'] [data-slot='tree-view-guide']:has(+ [data-branch])::after {
+  width: 0.875rem;
+}
+
+/* An open branch starts the line under its chevron. */
+[data-theme='sandpost'] [data-expanded] > [data-slot='tree-view-toggle'][data-lines]::before {
+  content: '';
+  inset-block: calc(50% + 0.5rem) -1px;
+  width: 1px;
+  background: var(--tree-line);
+}
+
+/* Focus is the theme's own ring, over the dotted line that themes with a chrome share. */
+[data-theme='sandpost']
+  [data-sidebar='sidebar']
+  :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--sidebar-ring);
+}
+
+/* The line under the current tab says where one is. */
+[data-theme='sandpost']
+  [data-slot='tabs-list'][data-variant='border']
+  [data-slot='tabs-trigger'][data-state='active'] {
+  border-bottom-color: var(--current-mark);
+}

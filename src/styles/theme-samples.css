@@ -16,6 +16,11 @@
  * menu shows them before the theme is loaded.
  */
 :root {
+  /* Sandpost: its warm page and its night, with the sky blue of its actions at night. */
+  --nf-sandpost-dune-25: #fefdfb;
+  --nf-sandpost-dusk-900: #101624;
+  --nf-sandpost-sky-400: #8cbcf8;
+
   /* Sand: the ground of Windows XP. */
   --nf-sand-100: #ece9d8;
 
@@ -75,6 +80,11 @@
 [data-theme-sample='north-foundry'] {
   --sample-ground: light-dark(var(--nf-graphite-50), var(--nf-graphite-950));
   --sample-ink: light-dark(var(--nf-blue-750), var(--nf-blue-350));
+}
+
+[data-theme-sample='sandpost'] {
+  --sample-ground: light-dark(var(--nf-sandpost-dune-25), var(--nf-sandpost-dusk-900));
+  --sample-ink: light-dark(var(--nf-blue-750), var(--nf-sandpost-sky-400));
 }
 
 [data-theme-sample='new-york'] {

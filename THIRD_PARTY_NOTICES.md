@@ -7,6 +7,8 @@ licence requires; the fonts the System theme bundles are under Creative Commons 
 credited in its section. The Windows Phone theme is North Foundry's own recreation, drawn after
 Windows Phone 8's published theme resources, and contains no third-party code or artwork; it names
 Segoe WP and Segoe UI only as fonts a system may already have and bundles Selawik, credited below. The
+Sandpost theme is North Foundry's own design, after the icon of its Sandpost application, and
+contains no third-party code or artwork; it bundles the Redaction 35 font, credited below. The
 New York theme follows shadcn-vue's style and bundles Geist and Geist Mono, credited below too. The
 MiniDisc theme is North
 Foundry's own design, after the industrial design of portable MiniDisc recorders; its seven-segment
@@ -404,6 +406,15 @@ SOFTWARE.
   weights of each, Latin and Latin Extended, are bundled in `src/styles/fonts/ident/`, renamed and
   otherwise unmodified.
 - Licence: SIL Open Font License 1.1, in `src/styles/fonts/ident/LICENSE`.
+
+## Redaction
+
+- Author: The Redaction Project Authors.
+- Project: [Redaction](https://github.com/jeremymickel/Redaction), the 35 cut, in the subsets that
+  [Fontsource](https://fontsource.org) distributes.
+- Used in: the Sandpost theme's titles. The Bold weight, Latin and Latin Extended, is bundled in
+  `src/styles/fonts/sandpost/`, renamed and otherwise unmodified.
+- Licence: SIL Open Font License 1.1, in `src/styles/fonts/sandpost/LICENSE`.
 
 ## Barlow Semi Condensed
 

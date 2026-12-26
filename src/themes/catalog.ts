@@ -9,6 +9,11 @@ import type { Theme } from './theme';
 export const themes: readonly Theme[] = [
   { value: 'north-foundry', name: 'North Foundry' },
   {
+    value: 'sandpost',
+    name: 'Sandpost',
+    load: () => import('@north-foundry/web-ui/themes/sandpost.css'),
+  },
+  {
     value: 'new-york',
     name: 'New York',
     accents: [
