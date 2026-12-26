@@ -84,5 +84,36 @@ document.documentElement.dataset.theme = theme.value;
 document.documentElement.dataset.accent = accentFor(theme, 'stone')?.value ?? '';
 ```
 
+### Choose the themes and their order
+
+An application decides which themes it offers. `defineThemes` takes them in the order of its menu,
+and the first is the default, also for a stored choice that is no longer offered:
+
+```ts
+import {
+  defineThemes,
+  northFoundryTheme,
+  sandpostTheme,
+  windows98Theme,
+} from '@north-foundry/web-ui/themes';
+
+export const { themes, themeFor } = defineThemes([
+  sandpostTheme,
+  northFoundryTheme,
+  windows98Theme,
+]);
+```
+
+The themes it does not import stay out of its build, stylesheets and fonts included. To offer them
+all with one on top, put it before the whole list: a theme that is there twice keeps its first place.
+
+```ts
+import { defineThemes, sandpostTheme, themes as everyTheme } from '@north-foundry/web-ui/themes';
+
+export const { themes, themeFor } = defineThemes([sandpostTheme, ...everyTheme]);
+```
+
+A default other than North Foundry has a stylesheet too, so await its `load` before the first paint.
+
 An element with `data-theme-sample="new-york"` has that theme's colours in `--sample-ground` and
 `--sample-ink`, before its stylesheet is loaded; `data-accent-sample` adds `--sample-accent`.

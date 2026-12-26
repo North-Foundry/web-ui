@@ -1,9 +1,21 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { accentFor, drawnScheme, themeFor, themes } from '@north-foundry/web-ui/themes';
+import {
+  type Theme,
+  accentFor,
+  defineThemes,
+  drawnScheme,
+  kittTheme,
+  northFoundryTheme,
+  sandpostTheme,
+  themeFor,
+  themes as packageThemes,
+} from '@north-foundry/web-ui/themes';
+import { build } from 'vite';
 import { describe, test } from 'vitest';
 
+const themes: readonly Theme[] = packageThemes;
 const styles = fileURLToPath(new URL('../../src/styles/', import.meta.url));
 const samples = readRules('theme-samples.css');
 const catalog = readFileSync(`${styles}../themes/catalog.ts`, 'utf8');
@@ -83,6 +95,61 @@ test('an unknown theme or accent gives the default', () => {
   assert.equal(accentFor(themeFor('new-york'), 'carbon')?.value, 'neutral');
   assert.equal(accentFor(themeFor('new-york'), 'mist')?.value, 'mist');
   assert.equal(accentFor(themeFor('kitt'), 'mist'), undefined);
+});
+
+test('an application chooses its themes, their order and its default', () => {
+  const own = defineThemes([sandpostTheme, kittTheme, northFoundryTheme]);
+
+  assert.deepEqual(own.themes.map(({ value }) => value), ['sandpost', 'kitt', 'north-foundry']);
+  assert.equal(own.themeFor('kitt'), kittTheme);
+  assert.equal(own.themeFor('windows-98'), sandpostTheme);
+  assert.equal(own.themeFor(undefined), sandpostTheme);
+});
+
+test('a theme put on top of the whole list is not there twice', () => {
+  const own = defineThemes([sandpostTheme, ...packageThemes]).themes;
+
+  assert.equal(own.length, themes.length);
+  assert.deepEqual(own.slice(0, 2), [sandpostTheme, northFoundryTheme]);
+  assert.deepEqual(own.slice(1), themes.filter((theme) => theme !== sandpostTheme));
+});
+
+/** Bundles an application's module and gives the theme stylesheets its build still refers to. */
+async function bundledThemes(source: string): Promise<string[]> {
+  const result = await build({
+    configFile: false,
+    logLevel: 'silent',
+    plugins: [
+      {
+        name: 'application',
+        resolveId: (id) => (id.endsWith('application') ? '\0application' : undefined),
+        load: (id) => (id === '\0application' ? source : undefined),
+      },
+    ],
+    resolve: { alias: { catalog: fileURLToPath(new URL('../../src/themes/index.ts', import.meta.url)) } },
+    build: {
+      write: false,
+      minify: false,
+      rolldownOptions: { input: 'application', external: /\.css$/, preserveEntrySignatures: 'strict' },
+    },
+  });
+  const output = JSON.stringify(result);
+
+  return [...new Set([...output.matchAll(/web-ui\/themes\/([\w-]+)\.css/g)].map(([, name]) => name!))].sort();
+}
+
+test('the themes an application does not import stay out of its build', async () => {
+  const some = await bundledThemes(`
+    import { defineThemes, kittTheme, sandpostTheme } from 'catalog';
+    export const own = defineThemes([sandpostTheme, kittTheme]);
+  `);
+  const all = await bundledThemes(`
+    import { defineThemes, sandpostTheme, themes } from 'catalog';
+    export const own = defineThemes([sandpostTheme, ...themes]);
+  `);
+
+  assert.deepEqual(some, ['kitt', 'sandpost']);
+  assert.equal(all.length, themes.length - 1);
 });
 
 describe.each(themes.map((theme) => [theme.value, theme] as const))('the %s theme', (value, theme) => {

@@ -47,3 +47,27 @@ export function drawnScheme(
 ): 'light' | 'dark' {
   return accent?.scheme ?? theme.scheme ?? requested;
 }
+
+/** The themes an application offers, as `defineThemes` returns them. */
+export interface ThemeList {
+  /** The themes in the order of the application's menu, its default first. */
+  themes: readonly Theme[];
+  /** Finds one of them by its `data-theme` value; an unknown one gives the default. */
+  themeFor: (value: unknown) => Theme;
+}
+
+/**
+ * Makes the list of the themes an application offers. Its order is the menu's, its first theme is
+ * the default, and a theme that is there twice keeps its first place: `[sandpostTheme, ...themes]` is
+ * every theme with Sandpost on top.
+ */
+export function defineThemes(list: readonly [Theme, ...Theme[]]): ThemeList {
+  const themes = list.filter((theme, index) => {
+    return list.findIndex(({ value }) => value === theme.value) === index;
+  });
+
+  return {
+    themes,
+    themeFor: (value) => themes.find((theme) => theme.value === value) ?? themes[0]!,
+  };
+}

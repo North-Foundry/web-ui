@@ -66,8 +66,12 @@ follows an empty line unless it opens the block.
   applications: names, accents, which schemes each has and how to load its stylesheet. It holds no
   colour, and the package's main entry leaves it out, so an application bundles the themes only if
   it asks for them.
-- A new theme adds its bundle, its imports in `tokens.css` and `index.css`, its entry in the catalog
-  and its sample. The `theme-bundles` and `theme-catalog` tests in `storybook` check that every
+- Each theme is an export of its own there, `sandpostTheme` or `windows98Theme`, and `defineThemes` makes
+  an application's own list of them: its order is the menu's and its first theme the default. The order
+  of `themes` is only the package's. Keep the constants free of calls, so a bundler can drop the themes
+  an application does not import; a `theme-catalog` test builds one to check it.
+- A new theme adds its bundle, its imports in `tokens.css` and `index.css`, its constant in the catalog,
+  listed in `themes`, and its sample. The `theme-bundles` and `theme-catalog` tests in `storybook` check that every
   bundle stands on its own and that catalog and samples match the stylesheets.
 
 ## Primitives

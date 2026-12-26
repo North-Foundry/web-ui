@@ -1,2 +1,9 @@
-export { themeFor, themes } from './catalog';
-export { accentFor, drawnScheme, type Theme, type ThemeAccent } from './theme';
+export * from './catalog';
+export {
+  accentFor,
+  defineThemes,
+  drawnScheme,
+  type Theme,
+  type ThemeAccent,
+  type ThemeList,
+} from './theme';
