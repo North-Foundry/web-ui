@@ -1,0 +1,412 @@
+/*
+ * Aqua theme — the first Mac OS X: gel buttons lit from above and glowing at the foot, windows on
+ * fine pinstripes, blue scroll thumbs and a centred title bar with its red button at the left.
+ *
+ * Active on any element with `data-theme="aqua"`, usually `<html>`. It defines the same semantic
+ * contract as `north-foundry.css`, in the same two colour schemes:
+ *
+ * - dark, a night variant that Mac OS X never had, with the same gel over graphite, on the themed
+ *   element and on any `.dark` element inside it;
+ * - paper, the daylight look of 2001, on any `.paper` element inside it or on the themed element
+ *   itself.
+ *
+ * Besides the shared contract it adds chrome tokens (`--gel*`, `--highlight`, `--pinstripe`, `--window-*`,
+ * `--field*`, `--focus-halo`, `--groove*`, `--panel-edge`, `--scrollbar-*`, `--list*`,
+ * `--tooltip*`, `--wheel`) that only `aqua-chrome.css` reads. Its tokens only refer to primitives.
+ *
+ * Text on the gel is dark in every colour, as it was: white would be lost on the bright foot.
+ *
+ * Every shape is North Foundry's own drawing in CSS; nothing is copied from Apple's artwork.
+ */
+
+/* The primitives that only this theme reads. Those it shares with others are in `primitives.css`. */
+[data-theme='aqua'] {
+  /* Aqua: the light that gathers at the foot of the gel. */
+  --nf-aqua-200: #a8ecff;
+
+  /* Type: the system's own faces, not bundled, with common ones as fallbacks. */
+  --nf-font-lucida-grande:
+    'Lucida Grande', 'Lucida Sans Unicode', 'Lucida Sans', Verdana, sans-serif;
+  --nf-font-marker-felt: 'Marker Felt', 'Comic Sans MS', cursive;
+}
+
+/* Shared by both schemes. */
+[data-theme='aqua'] {
+  --radius: var(--nf-radius-md);
+
+  /* Control scale: the compact one, close to Aqua's proportions, with 13-pixel text. */
+  --control-size-xs: var(--nf-control-xp-xs);
+  --control-size-sm: var(--nf-control-xp-sm);
+  --control-size: var(--nf-control-xp-md);
+  --control-size-lg: var(--nf-control-xp-lg);
+  --control-text: var(--nf-text-caption);
+  --control-leading: var(--nf-leading-xp);
+
+  --control-text-touch: var(--nf-text-caption);
+  --control-leading-touch: var(--nf-leading-xp);
+
+  --font-family-sans: var(--nf-font-lucida-grande);
+  --font-family-mono: var(--nf-font-monaco);
+  --font-family-serif: var(--nf-font-palatino);
+  --font-family-hand: var(--nf-font-marker-felt);
+
+  /* The blue gel: a pale sheen, a deep waist and a bright foot. The same on either ground. */
+  --gel-blue: linear-gradient(
+    180deg,
+    var(--nf-blue-200),
+    var(--nf-aero-350) 46%,
+    var(--nf-azure-500) 54%,
+    var(--nf-aero-350) 74%,
+    var(--nf-aqua-200)
+  );
+  --gel-blue-across: linear-gradient(
+    90deg,
+    var(--nf-blue-200),
+    var(--nf-aero-350) 40%,
+    var(--nf-azure-500) 54%,
+    var(--nf-aero-350) 74%,
+    var(--nf-aqua-200)
+  );
+  --gel-blue-pressed: linear-gradient(
+    180deg,
+    var(--nf-aero-350),
+    var(--nf-azure-500) 46%,
+    color-mix(in oklab, var(--nf-azure-500) 75%, var(--nf-blue-700)) 54%,
+    var(--nf-azure-500) 74%,
+    var(--nf-aero-350)
+  );
+  --gel-blue-edge: var(--nf-blue-750);
+
+  /* The same gel in red and in green, for what destroys and what succeeded. */
+  --gel-red: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--nf-ember-300) 50%, var(--nf-graphite-25)),
+    var(--nf-ember-425) 46%,
+    var(--nf-ember-500) 54%,
+    var(--nf-ember-425) 74%,
+    var(--nf-ember-300)
+  );
+  --gel-red-pressed: linear-gradient(
+    180deg,
+    var(--nf-ember-425),
+    var(--nf-ember-500) 54%,
+    var(--nf-ember-425)
+  );
+  --gel-red-edge: var(--nf-red-700);
+
+  --gel-green: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--nf-green-450) 35%, var(--nf-graphite-25)),
+    var(--nf-green-450) 46%,
+    color-mix(in oklab, var(--nf-green-450) 75%, var(--nf-green-600)) 54%,
+    var(--nf-green-450) 74%,
+    color-mix(in oklab, var(--nf-green-450) 50%, var(--nf-graphite-25))
+  );
+  --gel-green-pressed: linear-gradient(
+    180deg,
+    var(--nf-green-450),
+    color-mix(in oklab, var(--nf-green-450) 60%, var(--nf-green-600)) 54%,
+    var(--nf-green-450)
+  );
+  --gel-green-edge: var(--nf-green-650);
+
+  --gel-ink: var(--nf-graphite-950);
+
+  /* A highlighted row: the selection blue under darker stripes, so white text only gains by them. */
+  --highlight:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 2px,
+      color-mix(in srgb, var(--nf-black) 10%, transparent) 2px 4px
+    ),
+    var(--nf-blue-700);
+
+  /* Help tags: black on pale yellow, on either ground. */
+  --tooltip: var(--nf-amber-50);
+  --tooltip-foreground: var(--nf-graphite-950);
+
+  /* The busy pointer's wheel of colours. */
+  --wheel: conic-gradient(
+    var(--nf-ember-500),
+    var(--nf-amber-400),
+    var(--nf-green-450),
+    var(--nf-aero-350),
+    var(--nf-blue-700),
+    var(--nf-violet-400),
+    var(--nf-ember-500)
+  );
+}
+
+/* Dark scheme. */
+[data-theme='aqua'],
+[data-theme='aqua'].dark,
+[data-theme='aqua'] .dark {
+  color-scheme: dark;
+
+  /* Surfaces and text. */
+  --background: var(--nf-silver-900);
+  --foreground: var(--nf-graphite-50);
+
+  --card: var(--nf-ash-850);
+  --card-foreground: var(--nf-graphite-50);
+
+  --popover: var(--nf-ash-850);
+  --popover-foreground: var(--nf-graphite-50);
+
+  --muted: var(--nf-ash-800);
+  --muted-foreground: var(--nf-graphite-250);
+
+  --faint-foreground: var(--nf-graphite-300);
+
+  /* Actions. */
+  --primary: var(--nf-aero-350);
+  --primary-foreground: var(--nf-graphite-950);
+
+  --secondary: var(--nf-ash-750);
+  --secondary-foreground: var(--nf-graphite-50);
+
+  --accent: var(--nf-blue-700);
+  --accent-foreground: var(--nf-graphite-25);
+
+  --success: var(--nf-green-450);
+  --success-foreground: var(--nf-graphite-950);
+
+  --warning: var(--nf-amber-400);
+
+  --destructive: var(--nf-red-400);
+  --destructive-foreground: var(--nf-graphite-950);
+
+  /* Lines and focus. */
+  --border: var(--nf-ash-600);
+  --input: var(--nf-ash-500);
+  --ring: var(--nf-aero-350);
+
+  --rule: var(--nf-ash-600);
+  --rule-strong: var(--nf-ash-300);
+
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-aero-350);
+  --syntax-operator: var(--nf-red-400);
+  --syntax-keyword: var(--nf-violet-400);
+  --syntax-string: var(--nf-green-450);
+  --syntax-number: var(--nf-amber-400);
+
+  /* Editorial. */
+  --signal: var(--nf-aero-350);
+  --signal-soft: color-mix(in oklab, var(--nf-aero-350) 16%, transparent);
+
+  --link: var(--nf-aero-350);
+  --link-decoration: color-mix(in oklab, var(--nf-aero-350) 70%, transparent);
+
+  --selection: var(--nf-blue-700);
+  --selection-foreground: var(--nf-graphite-25);
+
+  --annotation: var(--nf-amber-300);
+  --float-shadow: var(--nf-shadow-float-dark);
+
+  --scrim: color-mix(in oklab, var(--nf-graphite-950) 60%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nf-ash-750);
+  --tone-ink-2: var(--nf-ash-600);
+  --tone-ink-3: var(--nf-ash-500);
+  --tone-ink-4: var(--nf-ash-300);
+  --tone-ink-5: var(--nf-graphite-50);
+
+  --tone-signal-1: var(--nf-blue-800);
+  --tone-signal-2: var(--nf-blue-700);
+  --tone-signal-3: var(--nf-azure-500);
+  --tone-signal-4: var(--nf-aero-350);
+  --tone-signal-5: var(--nf-blue-200);
+
+  /* Chrome: smoked gel over graphite, with the stripes cut into the ground. */
+  --gel: linear-gradient(
+    180deg,
+    var(--nf-ash-600),
+    var(--nf-ash-750) 46%,
+    var(--nf-ash-800) 54%,
+    var(--nf-ash-750) 74%,
+    var(--nf-ash-600)
+  );
+  --gel-pressed: linear-gradient(180deg, var(--nf-silver-900), var(--nf-ash-750));
+  --gel-edge: var(--nf-ash-500);
+  --gel-foreground: var(--nf-graphite-50);
+  --gel-shadow: 0 1px 2px color-mix(in oklab, var(--nf-black) 60%, transparent);
+
+  --pinstripe: repeating-linear-gradient(
+    180deg,
+    transparent 0 2px,
+    color-mix(in srgb, var(--nf-black) 16%, transparent) 2px 4px
+  );
+
+  --window-body: var(--nf-ash-850);
+  --window-edge: var(--nf-ash-500);
+  --window-title: linear-gradient(180deg, var(--nf-ash-600), var(--nf-ash-750) 50%, var(--nf-ash-800));
+  --window-title-edge: var(--nf-black);
+
+  --panel-edge: var(--nf-ash-600);
+
+  --field: var(--nf-graphite-950);
+  --field-edge: var(--nf-ash-500);
+  --field-shade: inset 0 1px 2px color-mix(in oklab, var(--nf-black) 70%, transparent);
+
+  --groove: linear-gradient(180deg, var(--nf-black), var(--nf-ash-750));
+  --groove-edge: var(--nf-ash-500);
+
+  --list: var(--nf-ash-800);
+  --list-edge: var(--nf-black);
+
+  --scrollbar-track: linear-gradient(90deg, var(--nf-black), var(--nf-ash-800) 40%, var(--nf-ash-850));
+  --scrollbar-track-across: linear-gradient(
+    180deg,
+    var(--nf-black),
+    var(--nf-ash-800) 40%,
+    var(--nf-ash-850)
+  );
+}
+
+/* Paper scheme: daylight. The window is a pale grey under its stripes; fields and lists are white. */
+[data-theme='aqua'].paper,
+[data-theme='aqua'] .paper {
+  color-scheme: light;
+
+  /* Surfaces and text. */
+  --background: var(--nf-ash-50);
+  --foreground: var(--nf-graphite-950);
+
+  --card: var(--nf-graphite-25);
+  --card-foreground: var(--nf-graphite-950);
+
+  --popover: var(--nf-graphite-25);
+  --popover-foreground: var(--nf-graphite-950);
+
+  --muted: var(--nf-ash-100);
+  --muted-foreground: var(--nf-alloy-600);
+
+  --faint-foreground: var(--nf-ash-600);
+
+  /* Actions. */
+  --primary: var(--nf-blue-700);
+  --primary-foreground: var(--nf-graphite-25);
+
+  --secondary: var(--nf-ash-100);
+  --secondary-foreground: var(--nf-graphite-950);
+
+  --accent: var(--nf-blue-700);
+  --accent-foreground: var(--nf-graphite-25);
+
+  --success: var(--nf-green-650);
+  --success-foreground: var(--nf-graphite-25);
+
+  --warning: var(--nf-ochre-750);
+
+  --destructive: var(--nf-red-600);
+  --destructive-foreground: var(--nf-graphite-25);
+
+  /* Lines and focus. */
+  --border: var(--nf-ash-200);
+  --input: var(--nf-ash-300);
+  --ring: var(--nf-blue-700);
+
+  --rule: var(--nf-ash-200);
+  --rule-strong: var(--nf-ash-500);
+
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-blue-750);
+  --syntax-operator: var(--nf-red-600);
+  --syntax-keyword: var(--nf-violet-700);
+  --syntax-string: var(--nf-green-650);
+  --syntax-number: var(--nf-ochre-750);
+
+  /* Editorial. */
+  --signal: var(--nf-blue-700);
+  --signal-soft: color-mix(in oklab, var(--nf-blue-700) 12%, transparent);
+
+  --link: var(--nf-blue-750);
+  --link-decoration: color-mix(in oklab, var(--nf-blue-750) 70%, transparent);
+
+  --selection: var(--nf-blue-700);
+  --selection-foreground: var(--nf-graphite-25);
+
+  --annotation: var(--nf-blue-750);
+  --float-shadow: var(--nf-shadow-float-light);
+
+  --scrim: color-mix(in oklab, var(--nf-graphite-950) 30%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nf-ash-150);
+  --tone-ink-2: var(--nf-ash-200);
+  --tone-ink-3: var(--nf-ash-300);
+  --tone-ink-4: var(--nf-ash-500);
+  --tone-ink-5: var(--nf-graphite-950);
+
+  --tone-signal-1: var(--nf-blue-200);
+  --tone-signal-2: var(--nf-aero-350);
+  --tone-signal-3: var(--nf-azure-500);
+  --tone-signal-4: var(--nf-blue-700);
+  --tone-signal-5: var(--nf-blue-800);
+
+  /* Chrome: clear gel and grey stripes. */
+  --gel: linear-gradient(
+    180deg,
+    var(--nf-graphite-25),
+    var(--nf-ash-50) 46%,
+    var(--nf-ash-150) 54%,
+    var(--nf-ash-50) 80%,
+    var(--nf-graphite-25)
+  );
+  --gel-pressed: linear-gradient(
+    180deg,
+    var(--nf-ash-200),
+    var(--nf-ash-150) 46%,
+    var(--nf-ash-200) 54%,
+    var(--nf-ash-100)
+  );
+  --gel-edge: var(--nf-ash-500);
+  --gel-foreground: var(--nf-graphite-950);
+  --gel-shadow: 0 1px 2px color-mix(in oklab, var(--nf-black) 28%, transparent);
+
+  --pinstripe: repeating-linear-gradient(
+    180deg,
+    transparent 0 2px,
+    color-mix(in srgb, var(--nf-ash-200) 32%, transparent) 2px 4px
+  );
+
+  --window-body: var(--nf-ash-50);
+  --window-edge: var(--nf-ash-300);
+  --window-title: linear-gradient(180deg, var(--nf-graphite-25), var(--nf-ash-100) 50%, var(--nf-ash-150));
+  --window-title-edge: var(--nf-ash-300);
+
+  --panel-edge: var(--nf-ash-300);
+
+  --field: var(--nf-graphite-25);
+  --field-edge: var(--nf-ash-500);
+  --field-shade: inset 0 1px 2px color-mix(in oklab, var(--nf-black) 25%, transparent);
+
+  --groove: linear-gradient(180deg, var(--nf-ash-200), var(--nf-graphite-25));
+  --groove-edge: var(--nf-ash-500);
+
+  --list: color-mix(in srgb, var(--nf-iris-200) 28%, var(--nf-graphite-25));
+  --list-edge: var(--nf-ash-300);
+
+  --scrollbar-track: linear-gradient(
+    90deg,
+    var(--nf-ash-200),
+    var(--nf-ash-50) 40%,
+    var(--nf-graphite-25)
+  );
+  --scrollbar-track-across: linear-gradient(
+    180deg,
+    var(--nf-ash-200),
+    var(--nf-ash-50) 40%,
+    var(--nf-graphite-25)
+  );
+}
+
+/* Built from the tokens above, so it is set again wherever a scheme changes them. */
+[data-theme='aqua'],
+[data-theme='aqua'] :is(.dark, .paper) {
+  /* Focus: a crisp blue line, for contrast, inside Aqua's soft halo. */
+  --focus-halo:
+    0 0 0 1px var(--ring), 0 0 0 4px color-mix(in oklab, var(--ring) 45%, transparent);
+}

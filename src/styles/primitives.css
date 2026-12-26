@@ -150,6 +150,24 @@
   --nf-silver-300: #b5b5b5;
   --nf-silver-900: #1f1f1f;
 
+  /*
+   * Ash: neutral greys for window faces, buttons, scroll bars and the charcoals of a dark scheme.
+   * The palest are near graphite steps, whose blue tint would show across a whole window.
+   */
+  --nf-ash-50: #f0f0f0;
+  --nf-ash-100: #e5e5e5;
+  --nf-ash-150: #dadada;
+  --nf-ash-200: #cdcdcd;
+  --nf-ash-300: #a6a6a6;
+  --nf-ash-500: #707070;
+  --nf-ash-600: #606060;
+  --nf-ash-750: #3f3f3f;
+  --nf-ash-800: #333333;
+  --nf-ash-850: #2b2b2b;
+
+  /* Azure: the edge of a focused button and the waist of blue gel. */
+  --nf-azure-500: #569de5;
+
   /* Black: ink with no neighbour in the other families. */
   --nf-black: #000000;
 
@@ -193,6 +211,7 @@
   --nf-font-consolas: Consolas, 'Lucida Console', Menlo, monospace;
   --nf-font-cambria: Cambria, Constantia, Georgia, serif;
   --nf-font-segoe-print: 'Segoe Print', 'Segoe Script', 'Bradley Hand', cursive;
+  --nf-font-monaco: Monaco, Menlo, 'Courier New', monospace;
   --nf-font-segment: 'NF Segment', 'Perfect DOS VGA 437', 'Courier New', monospace;
 
   --nf-weight-book: 450;

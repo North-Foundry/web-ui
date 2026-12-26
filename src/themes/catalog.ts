@@ -56,6 +56,11 @@ export const themes: readonly Theme[] = [
     load: () => import('@north-foundry/web-ui/themes/system.css'),
   },
   {
+    value: 'aqua',
+    name: 'Aqua',
+    load: () => import('@north-foundry/web-ui/themes/aqua.css'),
+  },
+  {
     value: 'pocket-89',
     name: 'Pocket 89',
     accents: [

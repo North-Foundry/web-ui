@@ -111,6 +111,8 @@ follows an empty line unless it opens the block.
   families. The Pocket 89 theme uses only its own three families of four steps, one per accent:
   `pea`, `pewter` and `lagoon`. A console's screen shows four tones and no more, so it reuses no
   other primitive colour, and no other theme reads them.
+  The Aqua theme adds the single `aqua-200`, the glow at the foot of the gel, and reuses ash, azure,
+  aero, blue, ember, green and graphite steps; `ash` and `azure-500` are shared with Windows 8.1.
   The Nova theme uses its own `nova-*` families, Tailwind CSS's seven greys with its red, green and
   amber, kept at Tailwind's values even where another family has a step close by.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
@@ -216,6 +218,16 @@ follows an empty line unless it opens the block.
   like the Windows XP chrome; its pixel glyphs and stepped corners are masks in the text colour. Its
   menu and window shadows are primitives (`--nf-shadow-float-system`, `-dark`). It shares the XP
   control heights with 16-pixel text, set in the bundled Chicago and Geneva recreations.
+- `themes/aqua.css` follows the Aqua of the first Mac OS X, in North Foundry's own drawing: capsules of
+  gel, pinstripes on windows and menus, a blue cap on pop-up menus, a centred title bar with its red
+  button at the left. The dark scheme, which Mac OS X never had, puts the same gel over graphite. Its
+  chrome tokens (`--gel*`, `--highlight`, `--pinstripe`, `--window-*`, `--panel-edge`, `--field*`,
+  `--focus-halo`, `--groove*`, `--list*`, `--scrollbar-*`, `--tooltip*`, `--wheel`) exist only in that
+  theme and are read only by `themes/aqua-chrome.css`. Text on coloured gel is `--gel-ink`, dark in
+  both schemes: the foot of the gel is too bright for white. Here the `default` button variant is
+  blue wherever it is, and pulses in a dialog's footer for five seconds, never with reduced motion.
+  It shares the XP control scale and asks for Lucida Grande and Monaco, which are not free to share,
+  so other systems show the nearest face they have.
 - `themes/windows-phone.css` follows Windows Phone 8's Metro, after the phone's own theme
   resources rather than a CSS project: white on black in the dark scheme, the light theme in the
   paper one, one cobalt accent, no radius, shadow or gradient. Its greys are the phone's white and

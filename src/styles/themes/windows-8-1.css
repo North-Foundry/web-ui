@@ -38,24 +38,9 @@
   --nf-green-700: #107c10;
   --nf-citron-250: #dacb26;
 
-  /*
-   * Ash: neutral greys for the window face, buttons, scroll bars and the charcoals of the dark
-   * scheme. The palest are near graphite steps, whose blue tint would show across a whole window.
-   */
-  --nf-ash-100: #e5e5e5;
-  --nf-ash-150: #dadada;
-  --nf-ash-200: #cdcdcd;
-  --nf-ash-300: #a6a6a6;
-  --nf-ash-500: #707070;
-  --nf-ash-600: #606060;
-  --nf-ash-750: #3f3f3f;
-  --nf-ash-800: #333333;
-  --nf-ash-850: #2b2b2b;
-
-  /* Azure: the pale blues of a hovered button, the edge of a focused one and the list highlight. */
+  /* Azure: the pale blues of a hovered button and the list highlight. */
   --nf-azure-50: #ecf4fc;
   --nf-azure-100: #dcecfc;
-  --nf-azure-500: #569de5;
   --nf-azure-550: #26a0da;
   --nf-azure-600: #3c77dd;
 

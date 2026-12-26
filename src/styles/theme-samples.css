@@ -16,9 +16,8 @@
  * menu shows them before the theme is loaded.
  */
 :root {
-  /* Sand, Ash and White: the grounds of Windows XP, Windows 8.1 and Nova. */
+  /* Sand and White: the grounds of Windows XP and Nova. */
   --nf-sand-100: #ece9d8;
-  --nf-ash-50: #f0f0f0;
   --nf-white: #ffffff;
 
   /* Marine: the Windows 98 title bar's sky blue and navy. */
@@ -93,6 +92,11 @@
 [data-theme-sample='system'] {
   --sample-ground: light-dark(var(--nf-graphite-25), var(--nf-black));
   --sample-ink: light-dark(var(--nf-black), var(--nf-graphite-25));
+}
+
+[data-theme-sample='aqua'] {
+  --sample-ground: light-dark(var(--nf-ash-50), var(--nf-silver-900));
+  --sample-ink: light-dark(var(--nf-blue-700), var(--nf-aero-350));
 }
 
 [data-theme-sample='pocket-89'] {
