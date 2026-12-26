@@ -1,0 +1,338 @@
+/*
+ * Valentine theme — the portable typewriter that Ettore Sottsass and Perry King drew for Olivetti in
+ * 1969: a glossy red case around black keys, one red key among them, two amber spool caps, a white
+ * ruler, and typed sheets of paper.
+ *
+ * Active on any element with `data-theme="valentine"`, usually `<html>`. It defines the same
+ * semantic contract as `north-foundry.css`, in the same two colour schemes:
+ *
+ * - dark, a night variant the machine never had, the same red case on black rubber, on the themed
+ *   element and on any `.dark` element inside it;
+ * - paper, a sheet on a pale desk, on any `.paper` element inside it or on the themed element
+ *   itself.
+ *
+ * Besides the shared contract it adds chrome tokens (`--case*`, `--well`, `--key*`, `--face*`,
+ * `--edge*`, `--bevel*`, `--chosen*`, `--cap`, `--ink-*`, `--window-body`, `--panel`, `--tab`,
+ * `--field*`, `--focus-halo`, `--trough`, `--list`, `--ruler*`, `--caption-font`) that only
+ * `valentine-chrome.css` reads. Its tokens only refer to primitives.
+ *
+ * Red is the main key, the menu bar and thin edges of the case, never a frame around the work. What
+ * destroys is told by darker ink on a pale key.
+ *
+ * Every shape is North Foundry's own drawing in CSS; nothing is copied from Olivetti's artwork.
+ */
+
+/* The primitives that only this theme reads. Those it shares with others are in `primitives.css`. */
+[data-theme='valentine'] {
+  /* Valentine: the red of the case, from its lit top to its shaded side. */
+  --nf-valentine-300: #ff9a85;
+  --nf-valentine-450: #ea3715;
+  --nf-valentine-800: #8a1207;
+
+  /* Sheet: typing paper and the desk under it. */
+  --nf-sheet-50: #fdfbf6;
+  --nf-sheet-200: #e2dccf;
+  --nf-sheet-300: #c9c1b1;
+  --nf-sheet-500: #857d70;
+  --nf-sheet-600: #625b51;
+
+  /* Rubber: the keys, the platen and the well, a warm black. */
+  --nf-rubber-300: #b9b1a5;
+  --nf-rubber-500: #736c64;
+  --nf-rubber-600: #544e48;
+  --nf-rubber-700: #3d3835;
+  --nf-rubber-800: #2a2624;
+  --nf-rubber-950: #121110;
+
+  /* Type: the wide letters of the keys in Sora, and what they type in Courier Prime, both bundled. */
+  --nf-font-sora: Sora, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --nf-font-courier-prime: 'Courier Prime', 'Courier New', Courier, monospace;
+
+  /* The case stands on a desk and casts a soft shadow under it. */
+  --nf-shadow-float-valentine: 0 12px 28px -6px rgb(0 0 0 / 0.4), 0 2px 5px rgb(0 0 0 / 0.2);
+}
+
+/* Shared by both schemes. */
+[data-theme='valentine'] {
+  --radius: 0.375rem;
+
+  /* Control scale: the compact one, with 13-pixel text, as the letters of the keys are wide. */
+  --control-size-xs: var(--nf-control-xp-xs);
+  --control-size-sm: var(--nf-control-xp-sm);
+  --control-size: var(--nf-control-xp-md);
+  --control-size-lg: var(--nf-control-xp-lg);
+  --control-text: var(--nf-text-caption);
+  --control-leading: var(--nf-leading-xp);
+
+  --control-text-touch: var(--nf-text-caption);
+  --control-leading-touch: var(--nf-leading-xp);
+
+  --font-family-sans: var(--nf-font-sora);
+  --font-family-mono: var(--nf-font-courier-prime);
+  --font-family-serif: var(--nf-font-courier-prime);
+  --font-family-hand: var(--nf-font-courier-prime);
+  --caption-font: var(--nf-font-courier-prime);
+
+  /* The case, and the well its keys sit in. */
+  --case: var(--nf-valentine-600);
+  --case-shade: var(--nf-valentine-800);
+  --case-foreground: var(--nf-white);
+  --well: var(--nf-rubber-950);
+
+  /* What is chosen, and the main action, is the one red key. */
+  --chosen: var(--nf-valentine-600);
+  --chosen-pressed: var(--nf-valentine-800);
+  --chosen-foreground: var(--nf-white);
+  --chosen-bevel:
+    inset 0 1px 0 color-mix(in srgb, var(--nf-white) 35%, transparent),
+    inset 0 -3px 0 var(--nf-valentine-800);
+
+  /* A spool cap from above: a wide amber disc with a raised button in the middle. */
+  --cap: radial-gradient(
+    circle closest-side,
+    var(--nf-amber-300) 0 42%,
+    var(--nf-amber-600) 50% 56%,
+    var(--nf-amber-400) 62%
+  );
+
+  /* The ruler of the paper bail: black marks on white, a long one every fifth. */
+  --ruler: var(--nf-white);
+  --ruler-marks:
+    linear-gradient(90deg, currentColor 1px, transparent 1px) 0 100% / 30px 70% repeat-x,
+    linear-gradient(90deg, currentColor 1px, transparent 1px) 0 100% / 6px 40% repeat-x;
+}
+
+/* Dark scheme. */
+[data-theme='valentine'],
+[data-theme='valentine'].dark,
+[data-theme='valentine'] .dark {
+  color-scheme: dark;
+
+  /* Surfaces and text. */
+  --background: var(--nf-rubber-900);
+  --foreground: var(--nf-sheet-100);
+
+  --card: var(--nf-rubber-800);
+  --card-foreground: var(--nf-sheet-100);
+
+  --popover: var(--nf-rubber-800);
+  --popover-foreground: var(--nf-sheet-100);
+
+  --muted: var(--nf-rubber-800);
+  --muted-foreground: var(--nf-sheet-300);
+
+  --faint-foreground: var(--nf-rubber-300);
+
+  /* Actions. */
+  --primary: var(--nf-valentine-600);
+  --primary-foreground: var(--nf-white);
+
+  --secondary: var(--nf-rubber-700);
+  --secondary-foreground: var(--nf-sheet-100);
+
+  --accent: var(--nf-sheet-100);
+  --accent-foreground: var(--nf-rubber-950);
+
+  --success: var(--nf-green-450);
+  --success-foreground: var(--nf-rubber-950);
+
+  --warning: var(--nf-amber-400);
+
+  --destructive: var(--nf-red-400);
+  --destructive-foreground: var(--nf-rubber-950);
+
+  /* Lines and focus. */
+  --border: var(--nf-rubber-600);
+  --input: var(--nf-rubber-500);
+  --ring: var(--nf-blue-500);
+
+  --rule: var(--nf-rubber-600);
+  --rule-strong: var(--nf-rubber-300);
+
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-blue-500);
+  --syntax-operator: var(--nf-valentine-300);
+  --syntax-keyword: var(--nf-violet-400);
+  --syntax-string: var(--nf-green-450);
+  --syntax-number: var(--nf-amber-400);
+
+  /* Editorial. */
+  --signal: var(--nf-valentine-300);
+  --signal-soft: color-mix(in oklab, var(--nf-valentine-450) 24%, transparent);
+
+  --link: var(--nf-valentine-300);
+  --link-decoration: color-mix(in oklab, var(--nf-valentine-300) 70%, transparent);
+
+  --selection: var(--nf-amber-300);
+  --selection-foreground: var(--nf-rubber-950);
+
+  --annotation: var(--nf-amber-300);
+  --float-shadow: var(--nf-shadow-float-valentine);
+
+  --scrim: color-mix(in oklab, var(--nf-rubber-950) 65%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nf-rubber-700);
+  --tone-ink-2: var(--nf-rubber-600);
+  --tone-ink-3: var(--nf-rubber-500);
+  --tone-ink-4: var(--nf-rubber-300);
+  --tone-ink-5: var(--nf-sheet-100);
+
+  --tone-signal-1: color-mix(in oklab, var(--nf-valentine-800) 60%, var(--nf-rubber-950));
+  --tone-signal-2: var(--nf-valentine-800);
+  --tone-signal-3: var(--nf-valentine-600);
+  --tone-signal-4: var(--nf-valentine-450);
+  --tone-signal-5: var(--nf-valentine-300);
+
+  /* Chrome: charcoal keys, and black ones a step deeper. */
+  --face: var(--nf-rubber-700);
+  --face-foreground: var(--nf-sheet-100);
+  --face-pressed: var(--nf-rubber-950);
+  --face-pressed-foreground: var(--nf-white);
+  --edge: var(--nf-rubber-500);
+  --edge-soft: var(--nf-rubber-600);
+  --bevel-light: var(--nf-rubber-600);
+  --bevel-shade: var(--nf-rubber-950);
+
+  --key: var(--nf-rubber-950);
+  --key-foreground: var(--nf-white);
+  --key-light: var(--nf-rubber-700);
+  --key-shade: var(--nf-black);
+
+  --ink-destructive: var(--nf-red-400);
+  --ink-success: var(--nf-green-450);
+
+  --window-body: var(--nf-rubber-800);
+  --panel: var(--nf-rubber-800);
+  --tab: var(--nf-rubber-900);
+
+  --field: var(--nf-rubber-950);
+  --field-line: var(--nf-rubber-300);
+
+  --trough: var(--nf-rubber-600);
+
+  --list: var(--nf-rubber-800);
+}
+
+/* Paper scheme: white sheets on a pale desk, with black keys and pale ones. */
+[data-theme='valentine'].paper,
+[data-theme='valentine'] .paper {
+  color-scheme: light;
+
+  /* Surfaces and text. */
+  --background: var(--nf-sheet-100);
+  --foreground: var(--nf-rubber-900);
+
+  --card: var(--nf-sheet-50);
+  --card-foreground: var(--nf-rubber-900);
+
+  --popover: var(--nf-sheet-50);
+  --popover-foreground: var(--nf-rubber-900);
+
+  --muted: var(--nf-sheet-200);
+  --muted-foreground: var(--nf-rubber-600);
+
+  --faint-foreground: var(--nf-sheet-600);
+
+  /* Actions. */
+  --primary: var(--nf-valentine-600);
+  --primary-foreground: var(--nf-white);
+
+  --secondary: var(--nf-sheet-200);
+  --secondary-foreground: var(--nf-rubber-900);
+
+  --accent: var(--nf-rubber-900);
+  --accent-foreground: var(--nf-white);
+
+  --success: var(--nf-green-650);
+  --success-foreground: var(--nf-white);
+
+  --warning: var(--nf-ochre-750);
+
+  --destructive: var(--nf-red-700);
+  --destructive-foreground: var(--nf-white);
+
+  /* Lines and focus. */
+  --border: var(--nf-sheet-300);
+  --input: var(--nf-sheet-500);
+  --ring: var(--nf-blue-700);
+
+  --rule: var(--nf-sheet-300);
+  --rule-strong: var(--nf-sheet-500);
+
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-blue-750);
+  --syntax-operator: var(--nf-red-700);
+  --syntax-keyword: var(--nf-violet-700);
+  --syntax-string: var(--nf-green-650);
+  --syntax-number: var(--nf-orange-800);
+
+  /* Editorial. */
+  --signal: var(--nf-valentine-600);
+  --signal-soft: color-mix(in oklab, var(--nf-valentine-450) 14%, transparent);
+
+  --link: var(--nf-valentine-600);
+  --link-decoration: color-mix(in oklab, var(--nf-valentine-600) 70%, transparent);
+
+  --selection: var(--nf-amber-300);
+  --selection-foreground: var(--nf-rubber-950);
+
+  --annotation: var(--nf-valentine-800);
+  --float-shadow: var(--nf-shadow-float-valentine);
+
+  --scrim: color-mix(in oklab, var(--nf-rubber-950) 38%, transparent);
+
+  /* Tones. */
+  --tone-ink-1: var(--nf-sheet-200);
+  --tone-ink-2: var(--nf-sheet-300);
+  --tone-ink-3: var(--nf-sheet-500);
+  --tone-ink-4: var(--nf-sheet-600);
+  --tone-ink-5: var(--nf-rubber-900);
+
+  --tone-signal-1: color-mix(in oklab, var(--nf-valentine-300) 40%, var(--nf-sheet-50));
+  --tone-signal-2: var(--nf-valentine-300);
+  --tone-signal-3: var(--nf-valentine-450);
+  --tone-signal-4: var(--nf-valentine-600);
+  --tone-signal-5: var(--nf-valentine-800);
+
+  /* Chrome: pale keys, and black ones beside them. */
+  --face: var(--nf-sheet-50);
+  --face-foreground: var(--nf-rubber-900);
+  --face-pressed: var(--nf-sheet-300);
+  --face-pressed-foreground: var(--nf-rubber-950);
+  --edge: var(--nf-sheet-500);
+  --edge-soft: var(--nf-sheet-300);
+  --bevel-light: var(--nf-white);
+  --bevel-shade: var(--nf-sheet-300);
+
+  --key: var(--nf-rubber-800);
+  --key-foreground: var(--nf-white);
+  --key-light: var(--nf-rubber-600);
+  --key-shade: var(--nf-black);
+
+  --ink-destructive: var(--nf-red-700);
+  --ink-success: color-mix(in oklab, var(--nf-green-650) 82%, var(--nf-black));
+
+  --window-body: var(--nf-sheet-50);
+  --panel: var(--nf-sheet-50);
+  --tab: var(--nf-sheet-200);
+
+  --field: var(--nf-white);
+  --field-line: var(--nf-rubber-700);
+
+  --trough: var(--nf-sheet-300);
+
+  --list: var(--nf-sheet-50);
+}
+
+/* Built from the tokens above, so they are set again wherever a scheme changes them. */
+[data-theme='valentine'],
+[data-theme='valentine'] :is(.dark, .paper) {
+  /* Keys are lit along the top and show their side at the foot; a pressed one has sunk to it. */
+  --bevel: inset 0 1px 0 var(--bevel-light), inset 0 -3px 0 var(--bevel-shade);
+  --bevel-pressed: inset 0 2px 0 color-mix(in srgb, var(--nf-black) 30%, transparent);
+  --key-bevel: inset 0 1px 0 var(--key-light), inset 0 -3px 0 var(--key-shade);
+
+  /* Focus: the blue dot of the ribbon selector, parted from the red case by a line of the ground. */
+  --focus-halo: 0 0 0 2px var(--window-body), 0 0 0 4px var(--ring);
+}

@@ -16,9 +16,8 @@
  * menu shows them before the theme is loaded.
  */
 :root {
-  /* Sand and White: the grounds of Windows XP and Nova. */
+  /* Sand: the ground of Windows XP. */
   --nf-sand-100: #ece9d8;
-  --nf-white: #ffffff;
 
   /* Marine: the Windows 98 title bar's sky blue and navy. */
   --nf-marine-500: #1084d0;
@@ -31,6 +30,11 @@
   /* Lavender: the accent of Platinum, for what is chosen and for an open menu. */
   --nf-lavender-400: #9999ff;
   --nf-lavender-600: #6666cc;
+
+  /* Valentine: the red of its case, on typing paper or on the black rubber of its keys. */
+  --nf-valentine-600: #d0210f;
+  --nf-sheet-100: #f1ede4;
+  --nf-rubber-900: #1c1a18;
 
   /* Pocket 89's screens: Pea, the yellow-green one, whole, and a tone of each of the others. */
   --nf-pea-200: #c6d665;
@@ -106,6 +110,11 @@
 [data-theme-sample='aqua'] {
   --sample-ground: light-dark(var(--nf-ash-50), var(--nf-silver-900));
   --sample-ink: light-dark(var(--nf-blue-700), var(--nf-aero-350));
+}
+
+[data-theme-sample='valentine'] {
+  --sample-ground: light-dark(var(--nf-sheet-100), var(--nf-rubber-900));
+  --sample-ink: var(--nf-valentine-600);
 }
 
 [data-theme-sample='pocket-89'] {

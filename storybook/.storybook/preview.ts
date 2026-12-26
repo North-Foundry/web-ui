@@ -72,6 +72,7 @@ const groups: Record<string, string> = {
   'windows-7': 'MS 2009',
   'windows-phone': 'MS 2012',
   'windows-8-1': 'MS 2013',
+  valentine: 'Olivetti 1969',
   kitt: '1982',
   'pocket-89': '1989',
   minidisc: '1997',

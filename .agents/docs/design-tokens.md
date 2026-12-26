@@ -115,6 +115,8 @@ follows an empty line unless it opens the block.
   aero, blue, ember, green and graphite steps; `ash` and `azure-500` are shared with Windows 8.1.
   The Platinum theme adds `lavender`, the accent of Mac OS 9's controls, whose two middle steps are
   with the theme samples, and reuses ash, graphite, green, red, ember and amber steps.
+  The Valentine theme adds `valentine`, the red of the case, `sheet`, typing paper, and `rubber`, the
+  warm black of the keys, and reuses amber, blue, green, red, ochre, orange and violet steps.
   The Nova theme uses its own `nova-*` families, Tailwind CSS's seven greys with its red, green and
   amber, kept at Tailwind's values even where another family has a step close by.
 - Within a family a higher step is always darker, from 50 to 950. Graphite and navy share their
@@ -231,6 +233,14 @@ follows an empty line unless it opens the block.
   ink. It shares the XP control scale and is set in Gudea, bundled in `styles/fonts/platinum/` in
   place of the Mac's Charcoal, with descriptions in Geneva or, where a system lacks it, in Aqua's
   Istok Web.
+- `themes/valentine.css` follows the Olivetti Valentine typewriter of 1969, in North Foundry's own
+  drawing after photographs: keys that show their side and sink when pressed, fields typed on a line,
+  amber spool caps on switches, sliders and the close button, and the white ruler for progress. The
+  `default` button is the red key, the `secondary` one a black key. Red stays on that key, on the menu
+  bar and on thin edges: dialogs and the calendar are paper sheets under a thin red line, never a red
+  case around the work. `destructive` is told by its ink. The dark scheme is an invention. The shapes
+  are in `themes/valentine-chrome.css`. It shares the XP control scale and is set in Sora and Courier
+  Prime, bundled in `styles/fonts/valentine/`.
 - `themes/aqua.css` follows the Aqua of the first Mac OS X, in North Foundry's own drawing: capsules of
   gel, pinstripes on windows and menus, a blue cap on pop-up menus, a centred title bar with its red
   button at the left. The dark scheme, which Mac OS X never had, puts the same gel over graphite. Its

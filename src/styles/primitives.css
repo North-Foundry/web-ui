@@ -170,6 +170,7 @@
 
   /* Black: ink with no neighbour in the other families. */
   --nf-black: #000000;
+  --nf-white: #ffffff;
 
   /* Alloy: metal greys, for shadows, edges and secondary print. */
   --nf-alloy-500: #74767f;

@@ -22,16 +22,18 @@ Foundry. The Aqua theme is North Foundry's own drawing in CSS, after the look of
 and contains no third-party code, artwork or logo. The Platinum theme is North Foundry's own drawing
 in CSS too, after the look of Mac OS 8 and 9, and contains no third-party code, artwork or logo. They
 bundle the Gudea, Istok Web and Fira Mono fonts, credited below, and name Charcoal, Lucida Grande,
-Geneva and Monaco only as fonts a system may already have.
+Geneva and Monaco only as fonts a system may already have. The Valentine theme is North Foundry's
+own drawing after photographs of the Olivetti Valentine typewriter and contains no third-party
+artwork or logo; it bundles the Sora and Courier Prime fonts, credited below.
 
 Paths below are those of the repository: in the npm package, `src/styles/` is `dist/styles/`.
 
 Windows, Windows 98, Windows XP, Windows Vista, Windows 7, Windows 8.1 and Windows Phone are
 trademarks of Microsoft Corporation, and so is Tahoma. Apple, Macintosh, Mac OS, Aqua, Chicago, Charcoal,
 Geneva and Monaco are trademarks of Apple Inc. MiniDisc is a trademark of Sony Group Corporation. Nintendo and Game Boy are trademarks of
-Nintendo. Knight Rider and KITT are trademarks of their respective owners. These themes are
-unofficial recreations and are not affiliated with or endorsed by Microsoft, Apple, Sony, Nintendo
-or the makers of Knight Rider.
+Nintendo. Olivetti, Knight Rider and KITT are trademarks of their respective owners. These themes
+are unofficial recreations and are not affiliated with or endorsed by Microsoft, Apple, Sony,
+Nintendo, Olivetti or the makers of Knight Rider.
 
 ## XP.css
 
@@ -337,6 +339,17 @@ SOFTWARE.
 - Used in: the Platinum theme's text. The regular and bold weights, Latin and Latin Extended, are
   bundled in `src/styles/fonts/platinum/`, renamed and otherwise unmodified.
 - Licence: SIL Open Font License 1.1, in `src/styles/fonts/platinum/LICENSE`.
+
+## Sora and Courier Prime
+
+- Authors: The Sora Project Authors (Sora); The Courier Prime Project Authors (Courier Prime).
+- Projects: [Sora](https://github.com/sora-xor/sora-font) and
+  [Courier Prime](https://github.com/quoteunquoteapps/CourierPrime), in the subsets that
+  [Fontsource](https://fontsource.org) 6.0.0 distributes.
+- Used in: the Valentine theme, Sora for keys and labels, Courier Prime for fields, descriptions and
+  code. Two weights of each, Latin and Latin Extended, are bundled in
+  `src/styles/fonts/valentine/`, renamed and otherwise unmodified.
+- Licence: SIL Open Font License 1.1, in `src/styles/fonts/valentine/LICENSE`.
 
 ## Istok Web and Fira Mono
 

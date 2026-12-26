@@ -68,6 +68,11 @@ export const themes: readonly Theme[] = [
     load: () => import('@north-foundry/web-ui/themes/windows-8-1.css'),
   },
   {
+    value: 'valentine',
+    name: 'Valentine',
+    load: () => import('@north-foundry/web-ui/themes/valentine.css'),
+  },
+  {
     value: 'kitt',
     name: 'KITT',
     scheme: 'dark',
