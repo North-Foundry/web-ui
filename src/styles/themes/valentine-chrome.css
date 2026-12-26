@@ -27,7 +27,7 @@
   --ink-success: var(--nf-green-450);
   --bevel: inset 0 1px 0 var(--nf-rubber-500), inset 0 -3px 0 var(--nf-black);
   --key-bevel: var(--bevel);
-  --focus-halo: 0 0 0 2px var(--nf-rubber-950), 0 0 0 4px var(--nf-blue-500);
+  --focus-halo: 0 0 0 2px var(--nf-rubber-950), 0 0 0 4px var(--nf-amber-400);
 
   background: var(--well);
   color: var(--foreground);

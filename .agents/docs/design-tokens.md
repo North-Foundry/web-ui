@@ -239,19 +239,20 @@ follows an empty line unless it opens the block.
 - `themes/valentine.css` follows the Olivetti Valentine typewriter of 1969, in North Foundry's own
   drawing after photographs: keys that show their side and sink when pressed, fields typed on a line,
   amber spool caps on switches, sliders and the close button, and the white ruler for progress. The
-  `default` button is the red key, the `secondary` one a black key. Red stays on that key, on the menu
-  bar and on thin edges: dialogs and the calendar are paper sheets under a thin red line, never a red
-  case around the work. `destructive` is told by its ink. The dark scheme is an invention. The shapes
-  are in `themes/valentine-chrome.css`. It shares the XP control scale and is set in Sora and Courier
-  Prime, bundled in `styles/fonts/valentine/`.
+  `default` button is the red key, the `secondary` one a black key. Red stays on that key, on the
+  menu bar and on thin edges: dialogs and the calendar are paper sheets under a thin red line, never
+  a red case around the work. `destructive` is told by its ink. Focus is black by day and amber by
+  night, never blue. The dark scheme is an invention. The shapes are in
+  `themes/valentine-chrome.css`. It shares the XP control scale and is set in Sora and Courier Prime,
+  bundled in `styles/fonts/valentine/`.
 - `themes/divisumma.css` follows the Olivetti Divisumma 18 calculator of 1973, in North Foundry's own
   drawing after photographs: capsule keys that swell from a rubber skin, a yellow shell with a red
   lamp and a silver plate over dialogs, a ribbed slider that uncovers orange for switches, and toasts
   torn from the paper roll. The `default` button is the yellow key and plain ones are beige; the
   number pad is one ochre skin in either scheme. The keys' letters are dark, not white as on most of
-  the machine's, for contrast. The dark scheme is an invention. The shapes are in
-  `themes/divisumma-chrome.css`. It shares the XP control scale and is set in National Park and Red Hat Mono,
-  bundled in `styles/fonts/divisumma/`.
+  the machine's, for contrast. Focus is brown by day and yellow by night, never blue. The dark scheme
+  is an invention. The shapes are in `themes/divisumma-chrome.css`. It shares the XP control scale
+  and is set in National Park and Red Hat Mono, bundled in `styles/fonts/divisumma/`.
 - `themes/aqua.css` follows the Aqua of the first Mac OS X, in North Foundry's own drawing: capsules of
   gel, pinstripes on windows and menus, a blue cap on pop-up menus, a centred title bar with its red
   button at the left. The dark scheme, which Mac OS X never had, puts the same gel over graphite. Its

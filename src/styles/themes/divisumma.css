@@ -164,7 +164,7 @@
   /* Lines and focus. */
   --border: var(--nf-umber-600);
   --input: var(--nf-umber-500);
-  --ring: var(--nf-blue-500);
+  --ring: var(--nf-maize-300);
 
   --rule: var(--nf-umber-600);
   --rule-strong: var(--nf-umber-300);
@@ -275,7 +275,7 @@
   /* Lines and focus. */
   --border: var(--nf-receipt-300);
   --input: var(--nf-receipt-500);
-  --ring: var(--nf-blue-700);
+  --ring: var(--nf-maize-850);
 
   --rule: var(--nf-receipt-300);
   --rule-strong: var(--nf-receipt-500);
@@ -369,5 +369,6 @@
     color-mix(in srgb, var(--pad) 70%, var(--pad-shade))
   );
 
+  /* Focus: the brown of the machine's shadows by day and its yellow by night. */
   --focus-halo: 0 0 0 2px var(--window-body), 0 0 0 4px var(--ring);
 }

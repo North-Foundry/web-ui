@@ -144,7 +144,7 @@
   /* Lines and focus. */
   --border: var(--nf-rubber-600);
   --input: var(--nf-rubber-500);
-  --ring: var(--nf-blue-500);
+  --ring: var(--nf-amber-400);
 
   --rule: var(--nf-rubber-600);
   --rule-strong: var(--nf-rubber-300);
@@ -255,7 +255,7 @@
   /* Lines and focus. */
   --border: var(--nf-sheet-300);
   --input: var(--nf-sheet-500);
-  --ring: var(--nf-blue-700);
+  --ring: var(--nf-rubber-950);
 
   --rule: var(--nf-sheet-300);
   --rule-strong: var(--nf-sheet-500);
@@ -333,6 +333,7 @@
   --bevel-pressed: inset 0 2px 0 color-mix(in srgb, var(--nf-black) 30%, transparent);
   --key-bevel: inset 0 1px 0 var(--key-light), inset 0 -3px 0 var(--key-shade);
 
-  /* Focus: the blue dot of the ribbon selector, parted from the red case by a line of the ground. */
+  /* Focus: the black of the keys by day and the yellow of the spool caps by night, parted from the
+     control by a line of the ground. */
   --focus-halo: 0 0 0 2px var(--window-body), 0 0 0 4px var(--ring);
 }
