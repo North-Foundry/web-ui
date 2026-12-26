@@ -12,7 +12,11 @@ import { computed } from 'vue';
 
 import { cn } from '../../lib/utils';
 import { inputClasses } from '../input/Input';
-import { injectNumberFieldSettings, numberFieldClasses } from './NumberField';
+import {
+  injectNumberFieldSettings,
+  joinedNumberFieldClasses,
+  numberFieldClasses,
+} from './NumberField';
 
 const props = defineProps<NumberFieldInputProps & { class?: HTMLAttributes['class'] }>();
 
@@ -20,7 +24,7 @@ const delegatedProps = reactiveOmit(props, 'class');
 
 const forwarded = useForwardProps(delegatedProps);
 
-const { numpad } = injectNumberFieldSettings();
+const { numpad, variant } = injectNumberFieldSettings();
 
 /** The attributes a numpad adds, left out while they do not apply so the field's own ones stay. */
 const numpadAttributes = computed(() => {
@@ -35,8 +39,12 @@ const numpadAttributes = computed(() => {
 
 <template>
   <NumberFieldInput
-    data-slot="number-field-input"
+    :data-slot="variant === 'joined' ? 'input' : 'number-field-input'"
     v-bind="{ ...forwarded, ...numpadAttributes }"
-    :class="cn(inputClasses, numberFieldClasses.input, props.class)"
+    :class="cn(
+      inputClasses,
+      variant === 'joined' ? joinedNumberFieldClasses.input : numberFieldClasses.input,
+      props.class,
+    )"
   />
 </template>

@@ -11,5 +11,5 @@ export { default as NumberFieldIncrement } from './NumberFieldIncrement.vue';
 export { default as NumberFieldInput } from './NumberFieldInput.vue';
 export { default as NumberFieldNumpad } from './NumberFieldNumpad.vue';
 export { default as NumberFieldNumpadTrigger } from './NumberFieldNumpadTrigger.vue';
-export { numberFieldClasses } from './NumberField';
+export { type NumberFieldVariant, numberFieldClasses } from './NumberField';
 export type { NumberFieldNumpadError, NumberFieldNumpadLabels } from './NumberFieldNumpad';

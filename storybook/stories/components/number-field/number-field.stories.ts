@@ -19,6 +19,7 @@ interface NumberFieldStoryArgs {
   max: number;
   step: number;
   format: 'plain' | 'currency' | 'percent' | 'unit';
+  variant: 'default' | 'joined';
   disabled: boolean;
 }
 
@@ -50,6 +51,7 @@ const meta = {
     max: 20,
     step: 1,
     format: 'plain',
+    variant: 'default',
     disabled: false,
   },
   argTypes: {
@@ -57,6 +59,7 @@ const meta = {
     max: { control: 'number' },
     step: { control: 'number' },
     format: { control: 'inline-radio', options: Object.keys(formats) },
+    variant: { control: 'inline-radio', options: ['default', 'joined'] },
     disabled: { control: 'boolean' },
   },
   /**
@@ -81,6 +84,7 @@ const meta = {
           :max="args.max"
           :step="args.step"
           :format-options="formats[args.format]"
+          :variant="args.variant"
           :disabled="args.disabled"
         >
           <Label for="quantity">Quantity</Label>
@@ -103,7 +107,7 @@ type Story = StoryObj<typeof meta>;
 /** One field with its range, step and format as controls. */
 export const Playground: Story = {};
 
-/** Plain, currency, percent, at its limit and disabled fields, on dark and on paper. */
+/** Plain, currency, percent, at its limit, disabled and joined fields, on dark and on paper. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -128,6 +132,17 @@ export const Overview: Story = {
           { label: 'Opacity', value: 0.8, step: 0.05, max: 1, format: { style: 'percent' } },
           { label: 'At its maximum', value: 10, max: 10 },
           { label: 'Disabled', value: 3, disabled: true },
+          {
+            label: 'Joined',
+            value: 100,
+            min: 70,
+            max: 150,
+            step: 10,
+            format: { style: 'unit', unit: 'percent' },
+            variant: 'joined',
+          },
+          { label: 'Joined at its maximum', value: 10, max: 10, variant: 'joined' },
+          { label: 'Joined and disabled', value: 3, disabled: true, variant: 'joined' },
         ],
       };
     },
@@ -150,6 +165,7 @@ export const Overview: Story = {
             :step="sample.step ?? 1"
             :format-options="sample.format"
             :disabled="sample.disabled"
+            :variant="sample.variant"
           >
             <Label>{{ sample.label }}</Label>
             <NumberFieldContent>

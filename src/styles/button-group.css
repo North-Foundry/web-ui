@@ -37,6 +37,14 @@
   }
 }
 
+/* The value of a joined number field also lies below its buttons, until it needs its own frame. */
+[data-theme]
+  [data-slot='number-field'][data-variant='joined']
+  [data-slot='button-group']
+  > [data-slot='input']:not(:focus-visible, [aria-invalid='true']) {
+  z-index: -1;
+}
+
 [data-theme]
   :is([data-slot='button-group'], [data-slot='toggle-group'])[data-orientation='horizontal']
   > :not([data-slot='button-group']) {

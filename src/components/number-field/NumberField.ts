@@ -1,6 +1,15 @@
 import type { NumberFieldRootProps } from 'reka-ui';
 import { createContext } from 'reka-ui';
-import type { Ref, ShallowRef } from 'vue';
+import type { ComputedRef, Ref, ShallowRef } from 'vue';
+
+import { buttonVariants } from '../button/Button';
+import { buttonGroupVariants } from '../button-group/ButtonGroup';
+
+/**
+ * How a number field looks: as the theme draws one, wherever that puts the buttons, or as a minus
+ * button, the value and a plus button joined into one control in every theme.
+ */
+export type NumberFieldVariant = 'default' | 'joined';
 
 /** The numpad of a number field, as its input and its button see it. */
 export interface NumberFieldNumpadHandle {
@@ -17,6 +26,7 @@ export interface NumberFieldNumpadHandle {
 interface NumberFieldSettings {
   numpad: ShallowRef<NumberFieldNumpadHandle | undefined>;
   props: NumberFieldRootProps;
+  variant: ComputedRef<NumberFieldVariant>;
 }
 
 export const [injectNumberFieldSettings, provideNumberFieldSettings] =
@@ -69,4 +79,21 @@ export const numberFieldClasses = {
   increment: `
     right-1
   `,
+};
+
+/**
+ * Classes of the joined variant's parts. They are a button group of outline buttons around an
+ * input, and carry the same slots, so every theme already draws them.
+ */
+export const joinedNumberFieldClasses = {
+  content: `
+    ${buttonGroupVariants({ orientation: 'horizontal' })}
+
+    w-full
+  `,
+  input: `
+    text-center
+    tabular-nums
+  `,
+  button: buttonVariants({ variant: 'outline', size: 'icon' }),
 };

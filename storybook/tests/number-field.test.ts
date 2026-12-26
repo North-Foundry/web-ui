@@ -81,3 +81,28 @@ test('a number field at its maximum disables only the button that would pass it'
   assert.match(button(html, 'number-field-increment'), / disabled[\s=>]/);
   assert.doesNotMatch(button(html, 'number-field-decrement'), / disabled[\s=>]/);
 });
+
+test('a joined field is a group of outline buttons around an input, as every theme draws them', async () => {
+  const html = await render({ defaultValue: 100, max: 100, variant: 'joined' });
+
+  assert.match(html, /data-slot="number-field"[^>]*data-variant="joined"/);
+  assert.match(html, /data-slot="button-group"[^>]*data-orientation="horizontal"/);
+  assert.match(html, /<input[^>]*data-slot="input"/);
+  assert.doesNotMatch(html, /data-slot="number-field-/);
+
+  const buttons = (html.match(/<button[^>]*>/g) ?? []).map((tag) => tag.replace(/ class="[^"]*"/, ''));
+  assert.equal(buttons.length, 2);
+  for (const tag of buttons) {
+    assert.match(tag, /data-slot="button"/);
+    assert.match(tag, /data-variant="outline"/);
+  }
+  assert.match(buttons[0]!, /aria-label="Decrease"/);
+  assert.match(buttons[1]!, /aria-label="Increase"[^>]* disabled|disabled[^>]*aria-label="Increase"/);
+});
+
+test('a field keeps the look of its theme unless it asks for the joined one', async () => {
+  const html = await render({ defaultValue: 1 });
+
+  assert.match(html, /data-slot="number-field"[^>]*data-variant="default"/);
+  assert.doesNotMatch(html, /data-slot="button/);
+});
