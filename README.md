@@ -64,6 +64,7 @@ covers installation and imports.
 - [ToggleGroup](https://github.com/North-Foundry/web-ui/tree/main/src/components/toggle-group) — Joined buttons that stay down once pressed, to choose one option or several.
 - [Tooltip](https://github.com/North-Foundry/web-ui/tree/main/src/components/tooltip) — A short label shown beside a control under the pointer or with focus.
 - [TreeView](https://github.com/North-Foundry/web-ui/tree/main/src/components/tree-view) — A tree of nested items with branches to open and close.
+- [Typeset](https://github.com/North-Foundry/web-ui/tree/main/src/components/typeset) — A text to read, such as rendered Markdown, set in the theme's type scale.
 - [ViewStack](https://github.com/North-Foundry/web-ui/tree/main/src/components/view-stack) — Views that take each other's place, such as a list and the entry opened from it.
 
 ## Development

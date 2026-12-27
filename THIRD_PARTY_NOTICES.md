@@ -274,7 +274,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 - Project: [shadcn-vue](https://github.com/unovue/shadcn-vue),
   [shadcn-vue.com](https://www.shadcn-vue.com).
 - Used in: `src/styles/themes/new-york.css` and `src/styles/themes/new-york-chrome.css`, whose
-  colour roles, measurements and shapes follow its New York style.
+  colour roles, measurements and shapes follow its New York style, and `src/styles/typeset.css`, after
+  shadcn/typeset.
 
 ```text
 MIT License

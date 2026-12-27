@@ -1,0 +1,205 @@
+/*
+ * Text to read: plain HTML, such as rendered Markdown, inside `.typeset`. After shadcn/typeset
+ * (https://ui.shadcn.com/docs/typeset, MIT), in this package's own type scale: every size is a step
+ * of it, so a text matches the interface around it.
+ *
+ * `:where()` keeps the rules without weight in the components layer, so a utility on an element wins.
+ * What carries a `data-slot` is a component and keeps its look, with the blocks inside it; words in it,
+ * such as a link or code in a table's cell, are still set here. A `.typeset` inside a component sets
+ * that component's text again.
+ */
+@layer components {
+  .typeset {
+    /* A theme with a face of its own for titles uses it here; the others keep the text's. */
+    --typeset-font-heading: var(--font-family-redaction, inherit);
+    --typeset-size: var(--type-body);
+    --typeset-leading: var(--nf-leading-normal);
+    --typeset-flow: 1em;
+
+    --typeset-h1: var(--type-headline);
+    --typeset-h2: var(--type-title);
+    --typeset-h3: var(--type-intro);
+
+    font-size: var(--typeset-size);
+    line-height: var(--typeset-leading);
+    overflow-wrap: break-word;
+  }
+
+  .typeset-compact {
+    --typeset-size: var(--control-text);
+    --typeset-leading: 1.5;
+    --typeset-flow: 0.75em;
+
+    --typeset-h1: var(--type-title);
+    --typeset-h2: var(--type-heading);
+    --typeset-h3: var(--control-text);
+  }
+
+  /* Words, inside components too. */
+  .typeset
+    *:not(:where([data-slot], [data-not-typeset], [data-not-typeset] *)) {
+    &:where(a[href]) {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-color: var(--link-decoration);
+      text-underline-offset: 0.25em;
+    }
+    &:where(a[href]:hover) {
+      text-decoration-color: currentColor;
+    }
+    &:where(strong, b) {
+      font-weight: var(--nf-weight-semibold);
+    }
+    &:where(:not(pre) > code) {
+      padding: 0.125em 0.3em;
+      border-radius: var(--radius);
+      background-color: var(--muted);
+      font-size: 0.9em;
+    }
+    &:where(del, s) {
+      color: var(--muted-foreground);
+    }
+    &:where(abbr[title]) {
+      cursor: help;
+    }
+  }
+
+  /* Blocks, but for those inside a component that is not itself a text. */
+  .typeset
+    *:not(
+      :where(
+        [data-slot],
+        [data-not-typeset],
+        [data-not-typeset] *,
+        .typeset [data-slot]:not(.typeset) *:not(:where(.typeset [data-slot] .typeset *))
+      )
+    ) {
+    &:where(p, ul, ol, dl, blockquote, pre, table, figure, details, img, video) {
+      margin-block: var(--typeset-flow) 0;
+    }
+
+    &:where(h1, h2, h3, h4, h5, h6) {
+      margin-block: calc(var(--typeset-flow) * 1.5) 0;
+      font-family: var(--typeset-font-heading);
+      line-height: var(--nf-leading-snug);
+      scroll-margin-block-start: var(--typeset-scroll-margin, 1.5rem);
+    }
+    &:where(h1) {
+      font-size: var(--typeset-h1);
+    }
+    &:where(h2) {
+      margin-block-start: calc(var(--typeset-flow) * 2);
+      font-size: var(--typeset-h2);
+    }
+    &:where(h3) {
+      font-size: var(--typeset-h3);
+    }
+    &:where(h4, h5, h6) {
+      font-family: inherit;
+    }
+
+    &:where(ul, ol) {
+      padding-inline-start: 1.5em;
+    }
+    &:where(ul) {
+      list-style-type: disc;
+    }
+    &:where(ol) {
+      list-style-type: decimal;
+    }
+    &:where(li + li, li > ul, li > ol) {
+      margin-block-start: 0.5em;
+    }
+    &:where(li)::marker {
+      color: var(--muted-foreground);
+    }
+
+    &:where(dt) {
+      font-weight: var(--nf-weight-medium);
+    }
+    &:where(dd) {
+      color: var(--muted-foreground);
+    }
+    &:where(dd + dt) {
+      margin-block-start: 0.5em;
+    }
+
+    &:where(blockquote) {
+      padding-inline-start: 1em;
+      border-inline-start: 1px solid var(--rule-strong);
+      color: var(--muted-foreground);
+    }
+
+    &:where(pre) {
+      overflow-x: auto;
+      padding: 1rem;
+      border: 1px solid var(--code-border);
+      border-radius: var(--radius);
+      background-color: var(--code-background);
+      color: var(--code-foreground);
+      font-size: var(--control-text);
+      line-height: 1.5;
+      tab-size: 2;
+    }
+
+    &:where(hr) {
+      margin-block: calc(var(--typeset-flow) * 2) 0;
+      border-block-start: 1px solid var(--rule);
+    }
+
+    &:where(table) {
+      font-size: var(--control-text);
+      line-height: var(--control-leading);
+      font-variant-numeric: tabular-nums;
+    }
+    &:where(th, td) {
+      padding: 0.5rem 0.75rem;
+      border-block-end: 1px solid var(--rule);
+      text-align: start;
+      vertical-align: top;
+    }
+    &:where(th) {
+      font-weight: var(--nf-weight-medium);
+    }
+    &:where([align='center']) {
+      text-align: center;
+    }
+    &:where([align='right']) {
+      text-align: end;
+    }
+
+    &:where(img, video) {
+      border-radius: var(--radius);
+    }
+    &:where(figcaption, caption) {
+      margin-block-start: 0.5rem;
+      color: var(--muted-foreground);
+      font-size: var(--type-caption);
+    }
+    &:where(summary) {
+      cursor: pointer;
+      font-weight: var(--nf-weight-medium);
+    }
+
+    /* Space goes between blocks: a heading owns what follows it, and the first of a group adds none. */
+    &:where(:is(h1, h2, h3, h4, h5, h6) + *) {
+      margin-block-start: 0.75em;
+    }
+    &:where(
+      .typeset > :first-child,
+      .typeset > div:first-child > :first-child,
+      :is(li, blockquote, td, th, dd, figure) > :first-child
+    ) {
+      margin-block-start: 0;
+    }
+  }
+
+  /*
+   * A component between the blocks of a text stands off from them as they do. Markdown renderers may
+   * put one more element around the page.
+   */
+  .typeset > :where([data-slot]:not(:first-child)),
+  .typeset > :where(div:not([data-slot], [data-not-typeset])) > :where([data-slot]:not(:first-child)) {
+    margin-block-start: calc(var(--typeset-flow) * 1.5);
+  }
+}
