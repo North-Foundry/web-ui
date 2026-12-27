@@ -8,10 +8,12 @@ import { createSSRApp, h, type VNode } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 
 type TabsModule = typeof import('../../src/components/tabs/index.ts')
+type TabsScrollModule = typeof import('../../src/components/tabs/useTabsScroll.ts')
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 let server: ViteDevServer
 let ui: TabsModule
+let scroll: TabsScrollModule
 
 /**
  * Starts Vite so the tests can render the tabs through Vue SSR.
@@ -26,6 +28,9 @@ beforeAll(async () => {
   ui = await server.ssrLoadModule(
     '/src/components/tabs/index.ts'
   ) as TabsModule
+  scroll = await server.ssrLoadModule(
+    '/src/components/tabs/useTabsScroll.ts'
+  ) as TabsScrollModule
 })
 
 /**
@@ -98,8 +103,58 @@ test('every framed theme draws the three kinds of tabs', () => {
 
 test('tabs that do not fit go on to another row, within the panel', async () => {
   for (const variant of ['box', 'border', 'lift'] as const) {
-    assert.match(tag(await tabs(variant), 'tabs-list'), /\bflex-wrap\b.*\bmax-w-full\b/)
+    assert.match(tag(await tabs(variant), 'tabs-list'), /\bmax-w-full\b.*\bflex-wrap\b/)
   }
+})
+
+test('a scrolling row keeps its tabs on one line, with no arrows until it is measured', async () => {
+  for (const variant of ['box', 'border', 'lift'] as const) {
+    const html = await ssr(() =>
+      h(ui.Tabs, { variant, defaultValue: 'a' }, () =>
+        h(ui.TabsList, { overflow: 'scroll' }, () => h(ui.TabsTrigger, { value: 'a' }, () => 'A')))
+    )
+    const row = tag(html, 'tabs-list')
+    assert.match(row, /\bflex-nowrap\b.*\boverflow-x-auto\b/)
+    assert.doesNotMatch(row, /\bflex-wrap\b/)
+    assert.doesNotMatch(html, /tabs-scroll/)
+  }
+})
+
+test('the active tab is revealed with room beside it, and left alone when it shows', () => {
+  const row = { left: 100, right: 400 }
+  assert.equal(scroll.revealDistance(row, { left: 200, right: 300 }), 0)
+  assert.equal(scroll.revealDistance(row, { left: 380, right: 480 }), 128)
+  assert.equal(scroll.revealDistance(row, { left: 110, right: 200 }), -38)
+  // A tab wider than the row shows its start.
+  assert.equal(scroll.revealDistance(row, { left: 160, right: 900 }), 12)
+})
+
+test('a folder tab that sticks out is cut, unless it could never fit', () => {
+  const room = { left: 100, right: 400 }
+  assert.equal(scroll.isTabCut(room, { left: 100, right: 400 }), false)
+  assert.equal(scroll.isTabCut(room, { left: 90, right: 200 }), true)
+  assert.equal(scroll.isTabCut(room, { left: 350, right: 410 }), true)
+  assert.equal(scroll.isTabCut(room, { left: 90, right: 500 }), false)
+})
+
+test('a vertical wheel moves the row, and only a new gesture at its end moves the page', () => {
+  const wheel = { deltaX: 0, deltaY: 50, deltaMode: 0, ctrlKey: false }
+  const row = { scrollLeft: 0, scrollWidth: 500, clientWidth: 200 }
+  const end = { ...row, scrollLeft: 300 }
+  assert.equal(scroll.wheelDistance(wheel, row, false), 50)
+  assert.equal(scroll.wheelDistance({ ...wheel, deltaY: -50 }, row, false), null)
+  assert.equal(scroll.wheelDistance(wheel, end, true), 50)
+  assert.equal(scroll.wheelDistance(wheel, end, false), null)
+  assert.equal(scroll.wheelDistance({ ...wheel, deltaY: 3, deltaMode: 1 }, row, false), 48)
+  assert.equal(scroll.wheelDistance({ ...wheel, deltaY: 1, deltaMode: 2 }, row, false), 200)
+})
+
+test('the wheel is the browser\'s when it zooms, moves sideways or every tab fits', () => {
+  const wheel = { deltaX: 0, deltaY: 50, deltaMode: 0, ctrlKey: false }
+  const row = { scrollLeft: 0, scrollWidth: 500, clientWidth: 200 }
+  assert.equal(scroll.wheelDistance({ ...wheel, ctrlKey: true }, row, false), null)
+  assert.equal(scroll.wheelDistance({ ...wheel, deltaX: 60 }, row, false), null)
+  assert.equal(scroll.wheelDistance(wheel, { ...row, scrollWidth: 200 }, true), null)
 })
 
 test('underlined tabs keep a wider gap than keys in a tray, and folder tabs none', async () => {

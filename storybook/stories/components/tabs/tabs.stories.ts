@@ -190,6 +190,41 @@ export const Variants: Story = {
   })
 }
 
+/**
+ * Many tabs in a narrow place, on one row that scrolls: with the wheel over the tabs, the arrows at
+ * its ends or the arrow keys.
+ */
+export const Scrolling: Story = {
+  parameters: { layout: 'fullscreen', controls: { disable: true } },
+  /**
+   * Repeats a long row in each kind of tabs.
+   */
+  render: () => ({
+    components: { Tabs, TabsContent, TabsList, TabsTrigger },
+    /**
+     * Exposes the kinds and the tab names to the template.
+     */
+    setup() {
+      const sections = ['General', 'Sharing', 'Security', 'Notifications', 'Integrations', 'Billing']
+      return { sections, variants: ['box', 'border', 'lift'] }
+    },
+    template: `
+      <div class="flex max-w-sm flex-col gap-8 p-6">
+        <Tabs v-for="variant in variants" :key="variant" default-value="General" :variant="variant">
+          <TabsList overflow="scroll" :aria-label="variant">
+            <TabsTrigger v-for="section in sections" :key="section" :value="section">
+              {{ section }}
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent v-for="section in sections" :key="section" :value="section" class="text-sm">
+            {{ section }} settings.
+          </TabsContent>
+        </Tabs>
+      </div>
+    `
+  })
+}
+
 /** Underlined tabs with fields right below them, as in a dialog, to judge the space under the line. */
 export const Fields: Story = {
   args: { variant: 'border' },
