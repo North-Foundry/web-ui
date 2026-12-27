@@ -48,6 +48,7 @@ The stylesheet goes after Tailwind's.
 | `button.css`, `data-table.css`, … | The classes one component needs, on top of `core.css`. |
 | `themes/kitt.css`, … | One more theme, on top of `base.css` or `core.css`. |
 | `tokens.css` | The tokens and fonts of every theme, without Tailwind. |
+| `fonts/sandpost/redaction-35.css`, … | One font family of a theme, as `fonts/<theme>/<font>.css`, without tokens or Tailwind. |
 
 To start with everything:
 

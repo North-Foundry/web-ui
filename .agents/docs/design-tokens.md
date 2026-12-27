@@ -58,7 +58,8 @@ follows an empty line unless it opens the block.
   tokens and fonts without Tailwind.
 - A theme reads nothing from another theme's files. What two themes share, such as the keyframes in
   `hourglass.css`, has a file of its own that both bundles import, and each font family has a
-  stylesheet beside its files in `fonts/`.
+  stylesheet beside its files in `fonts/`, published as `@north-foundry/web-ui/fonts/<theme>/<font>.css`:
+  renaming one is a breaking change. The font files it loads stay private.
 - `theme-samples.css` holds the colours that stand for each theme and accent in a menu. They are the
   primitives the theme itself uses, available before its stylesheet is loaded: it declares those that
   only a sample and its own theme read.
