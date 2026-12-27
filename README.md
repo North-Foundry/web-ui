@@ -1,6 +1,6 @@
 # @north-foundry/web-ui
 
-Shared UI components for North Foundry frontends. [Getting started](https://github.com/North-Foundry/web-ui/blob/main/docs/getting-started.md)
+Shared UI components for North Foundry frontends. [Getting started](https://github.com/North-Foundry/web-ui/blob/main/docs/getting-started.md) · [Typography](https://github.com/North-Foundry/web-ui/blob/main/docs/typography.md)
 covers installation and imports.
 
 - [Accordion](https://github.com/North-Foundry/web-ui/tree/main/src/components/accordion) — Headings that open and close the section under each.

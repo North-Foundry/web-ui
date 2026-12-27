@@ -12,8 +12,8 @@ source of conventions; read applicable documents before editing:
   lists, canonical Tailwind classes over arbitrary values, `rounded` for the
   theme's corner, and a brief comment on every function and method.
 - `.agents/docs/design-tokens.md` — the three tiers of CSS tokens, where a
-  variable is declared, palette naming, colour-scheme rules, themes and the
-  control scale.
+  variable is declared, palette naming, colour-scheme rules, themes, the type
+  scale and the control scale.
 - `.agents/docs/ui.md` — the UI package README as a linked component catalog,
   with brief purpose descriptions and no usage or implementation details.
 
@@ -22,6 +22,12 @@ match all documents present; index only documents inside `.agents/`. Other
 changes do not require an index review.
 
 Apply these conventions rather than introducing competing ones.
+
+## Setting text
+
+Text takes its size from the type scale, through the classes `docs/typography.md` describes. Read it
+before setting any text. Exceptions should be none: never write a size by hand, nor use Tailwind's own
+`text-xs` to `text-9xl`. The `type-scale` test checks it.
 
 ## Adding or changing a CSS variable
 

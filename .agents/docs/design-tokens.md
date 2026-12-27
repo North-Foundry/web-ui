@@ -48,6 +48,11 @@ follows an empty line unless it opens the block.
   the pointer, `--sidebar-active` for the current one, ...), read from semantic ones, and the few
   rules that every theme with a chrome shares. A theme sets the tokens in its chrome if its sidebar
   has colours of its own, and shapes the parts there by their `data-sidebar` name.
+- `type-scale.css` works out every text size from the theme's `--type-scale`. It comes before the
+  themes, so one can set a step again.
+- `typeset.css` sets plain HTML inside `Typeset`, such as rendered Markdown, on the type scale. A theme
+  with a face for titles gives it to the headings through `--font-family-redaction`. What has a `data-slot`
+  keeps its own look.
 - `sheet.css` undoes, for every theme, what suits only a dialog standing free. A sheet carries the
   dialog's slots and `data-side`, so a theme draws it with its dialog's rules and needs none of its
   own unless it places its dialogs differently.
@@ -383,14 +388,35 @@ follows an empty line unless it opens the block.
 - Storybook switches theme from the toolbar's Theme menu and, for a theme that has accents, accent
   from the Accent menu beside it. Both menus read the theme catalog.
 
+## Type scale
+
+What to use, and when, is in the package's documentation, `docs/typography.md`: read it before setting
+any text, here or in an application. This section is about the scale itself.
+
+- `primitives.css` holds the raw steps, `--nf-text-*`. `type-scale.css` multiplies each by the theme's
+  `--type-scale` into the tokens everything reads: `--type-<step>`, and `--control-text` for the
+  interface. Styles read those, never `--nf-text-*`.
+- A theme chooses its size with that one number and keeps the proportions between the steps. Most take
+  `--nf-type-scale` or `--nf-type-scale-compact`. A theme sets a step itself only when its face is drawn
+  in pixels and blurs between sizes, as only Pocket 89 does, and says so in a comment.
+- `--type-micro` and `--type-caption` never go below `--nf-text-minimum`, 11 pixels.
+- A face that looks larger or smaller than the others at the same size is corrected with `size-adjust`
+  in its `@font-face`, not with the scale.
+- A theme's chrome fixes a size only to redraw a detail of the machine it recalls, such as a title bar.
+- A new step is a last resort: it needs a use none of the others covers. Add it to `primitives.css`,
+  `type-scale.css`, `tailwind.css`, `src/lib/utils.ts` and `docs/typography.md`.
+
+The `type-scale` test checks the components and the themes. Its list of fixed sizes may only get shorter:
+change the stylesheets to satisfy it, never the test.
+
 ## Control scale
 
 - Buttons, fields, drop-down triggers, labels and list rows take their height and text from the
   control scale, never from fixed utilities such as `h-9` or `text-sm`: `h-control-xs`,
   `h-control-sm`, `h-control`, `h-control-lg` (also as `size-*`), `text-control`, and
   `text-control-touch` for text fields below `md`.
-- Each theme sets the scale once in its shared block (`--control-size-*`, `--control-text`,
-  `--control-leading`, `--control-*-touch`), so a theme resizes every control while components keep
+- Each theme sets the scale once in its shared block (`--control-size-*`, `--control-leading`,
+  `--control-*-touch`), beside the `--type-scale` its text follows, so a theme resizes every control while components keep
   their size names: `sm` is the theme's compact step, whatever its pixels.
 - A new step of a theme text or spacing scale is also registered with tailwind-merge in
   `src/lib/utils.ts`; otherwise `cn` takes `text-control` for a colour and drops it.
