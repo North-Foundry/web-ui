@@ -1,0 +1,450 @@
+/*
+ * Bold, an accent of the Sandpost theme. ONLY FOR SANDPOST'S WEBSITE: applications never use it, and one
+ * that offers the theme leaves this accent out of its list. The theme's own stylesheet therefore does not
+ * bring it. The complete `styles.css` does, and the site imports it by name, after the theme:
+ *
+ *   @import '@north-foundry/web-ui/themes/sandpost.css';
+ *   @import '@north-foundry/web-ui/accents/sandpost-bold.css';
+ *
+ * and sets `data-theme="sandpost"` and `data-accent="bold"` on `<html>`.
+ *
+ * It is Sandpost a fifth larger, on whole fields of its icon's colours: gold sand by day, a cobalt night
+ * in the dark. The fonts are Sandpost's, and one factor enlarges text and controls alike, so every
+ * proportion of the interface stays. Only its home page's titles have sizes of their own, enlarged by the same
+ * factor. Unlike other accents it changes that scale and, at the end, some shapes; no other accent may.
+ *
+ * A page can change field from one band to the next with the scheme classes: `paper` is the sand, `dark`
+ * the night, and `dark bg-primary!` the cobalt sky, with the same colours for what lies on it.
+ */
+
+/* The primitives that only this accent reads. */
+[data-theme='sandpost'][data-accent='bold'] {
+  /* Cobalt: the blues of the icon, from its lightest edge to the night. */
+  --nf-sandpost-cobalt-100: #c9e4ff;
+  --nf-sandpost-cobalt-450: #5b8fd6;
+  --nf-sandpost-cobalt-600: #2f6bc4;
+  --nf-sandpost-cobalt-800: #183670;
+  --nf-sandpost-cobalt-900: #0e1b37;
+  --nf-sandpost-cobalt-950: #060d1d;
+
+  /* Green and violet deep enough for words on gold. */
+  --nf-sandpost-green-800: #0b4a23;
+  --nf-sandpost-violet-800: #55357f;
+
+  /* The one factor of the accent: text and controls are a fifth larger than Sandpost's. */
+  --nf-sandpost-bold-factor: 1.2;
+
+  /*
+   * The title of a home page and those of its sections, before the factor. They follow the window more
+   * than the theme's own step does: a title of four short words stays on two lines on a phone, and a
+   * section's on one.
+   */
+  --nf-sandpost-bold-text-display: min(8.9vw, 1.09rem + 4.24vw, 5.25rem);
+  --nf-sandpost-bold-text-section: clamp(1.25rem, 0.47rem + 4.22vw, 4.5rem);
+
+  /* One pixel of the icon at this scale: the step that corners are cut in. */
+  --nf-radius-sandpost-bold: 0.25rem;
+}
+
+/* Shared by both schemes. */
+[data-theme='sandpost'][data-accent='bold'] {
+  --radius: var(--nf-radius-sandpost-bold);
+
+  --type-scale: var(--nf-sandpost-bold-factor);
+  --type-display: calc(var(--nf-sandpost-bold-text-display) * var(--nf-sandpost-bold-factor));
+
+  --control-size-xs: calc(var(--nf-control-xs) * var(--nf-sandpost-bold-factor));
+  --control-size-sm: calc(var(--nf-control-sm) * var(--nf-sandpost-bold-factor));
+  --control-size: calc(var(--nf-control-md) * var(--nf-sandpost-bold-factor));
+  --control-size-lg: calc(var(--nf-control-lg) * var(--nf-sandpost-bold-factor));
+  --control-leading: calc(var(--nf-leading-control) * var(--nf-sandpost-bold-factor));
+  --control-leading-touch: calc(var(--nf-leading-control-touch) * var(--nf-sandpost-bold-factor));
+
+  --code-foreground: var(--nf-sandpost-cobalt-100);
+}
+
+/* Dark scheme: the night, with cobalt keys. */
+[data-theme='sandpost'][data-accent='bold'],
+[data-theme='sandpost'][data-accent='bold'].dark,
+[data-theme='sandpost'][data-accent='bold'] .dark {
+  color-scheme: dark;
+
+  /* Surfaces and text. */
+  --background: var(--nf-sandpost-cobalt-900);
+  --foreground: var(--nf-white);
+
+  --card: var(--nf-sandpost-cobalt-800);
+  --card-foreground: var(--nf-white);
+
+  --popover: var(--nf-sandpost-cobalt-800);
+  --popover-foreground: var(--nf-white);
+
+  --muted: var(--nf-sandpost-cobalt-800);
+  --muted-foreground: var(--nf-sandpost-cobalt-100);
+
+  --faint-foreground: var(--nf-sandpost-cobalt-100);
+
+  --primary: var(--nf-blue-750);
+  --primary-foreground: var(--nf-white);
+
+  --secondary: var(--nf-sandpost-cobalt-800);
+  --secondary-foreground: var(--nf-white);
+
+  --accent: var(--nf-sandpost-cobalt-800);
+  --accent-foreground: var(--nf-white);
+
+  /* Lines and focus. */
+  --border: var(--nf-sandpost-cobalt-600);
+  --input: var(--nf-sandpost-cobalt-450);
+  --ring: var(--nf-white);
+
+  --rule: var(--nf-sandpost-cobalt-600);
+  --rule-strong: var(--nf-sandpost-cobalt-450);
+
+  /* Editorial: on blue, what stands out is gold. */
+  --signal: var(--nf-sandpost-gold-300);
+  --signal-soft: color-mix(in oklab, var(--nf-sandpost-gold-300) 18%, transparent);
+
+  --link: var(--nf-white);
+  --link-decoration: color-mix(in oklab, var(--nf-white) 70%, transparent);
+
+  --selection-foreground: var(--nf-sandpost-cobalt-900);
+
+  --annotation: var(--nf-sandpost-cobalt-100);
+
+  --scrim: color-mix(in oklab, var(--nf-sandpost-cobalt-950) 80%, transparent);
+
+  --code-background: var(--nf-sandpost-cobalt-800);
+  --code-border: var(--nf-sandpost-cobalt-800);
+
+  /* Tones. */
+  --tone-ink-1: var(--nf-sandpost-cobalt-800);
+  --tone-ink-2: var(--nf-sandpost-cobalt-600);
+  --tone-ink-3: var(--nf-sandpost-cobalt-450);
+  --tone-ink-4: var(--nf-sandpost-cobalt-100);
+  --tone-ink-5: var(--nf-white);
+
+  --tone-signal-1: var(--nf-sandpost-cobalt-800);
+  --tone-signal-2: var(--nf-blue-750);
+  --tone-signal-3: var(--nf-sandpost-cobalt-600);
+  --tone-signal-4: var(--nf-sandpost-cobalt-450);
+  --tone-signal-5: var(--nf-sandpost-cobalt-100);
+
+  /* Sidebar. */
+  --sidebar: var(--nf-sandpost-cobalt-900);
+  --sidebar-accent: var(--nf-sandpost-cobalt-800);
+  --sidebar-active: var(--nf-blue-750);
+
+  /* Chrome, read by `sandpost-chrome.css`. */
+  --key-face: var(--nf-sandpost-cobalt-800);
+  --key-edge: var(--nf-sandpost-cobalt-950);
+  --field-face: var(--nf-sandpost-cobalt-950);
+  --field-shade: var(--nf-black);
+  --cast: 6px 6px 0 var(--nf-sandpost-cobalt-950);
+  --stripe-blue: var(--nf-sandpost-cobalt-600);
+
+  /* Chrome, read only by the shapes below. */
+  --gold-key: var(--nf-sandpost-gold-400);
+  --quiet-key: var(--nf-sandpost-cobalt-950);
+  --quiet-foot: var(--nf-black);
+}
+
+/* Paper scheme: the sand. */
+[data-theme='sandpost'][data-accent='bold'].paper,
+[data-theme='sandpost'][data-accent='bold'] .paper {
+  color-scheme: light;
+
+  /* Surfaces and text. */
+  --background: var(--nf-sandpost-gold-400);
+  --foreground: var(--nf-sandpost-cobalt-900);
+
+  --card: var(--nf-sandpost-gold-300);
+  --card-foreground: var(--nf-sandpost-cobalt-900);
+
+  --popover: var(--nf-sandpost-gold-100);
+  --popover-foreground: var(--nf-sandpost-cobalt-900);
+
+  --muted: var(--nf-sandpost-gold-300);
+  --muted-foreground: var(--nf-sandpost-cobalt-800);
+
+  --faint-foreground: var(--nf-sandpost-cobalt-800);
+
+  --primary: var(--nf-blue-750);
+  --primary-foreground: var(--nf-white);
+
+  --secondary: var(--nf-sandpost-gold-300);
+  --secondary-foreground: var(--nf-sandpost-cobalt-900);
+
+  --accent: var(--nf-sandpost-gold-300);
+  --accent-foreground: var(--nf-sandpost-cobalt-900);
+
+  /* On gold, states need their deepest steps to be read. */
+  --success: var(--nf-sandpost-green-800);
+  --warning: var(--nf-ochre-850);
+  --destructive-ink: var(--nf-red-750);
+
+  /* Lines and focus. */
+  --border: var(--nf-sandpost-gold-700);
+  --input: var(--nf-sandpost-cobalt-900);
+  --ring: var(--nf-sandpost-cobalt-900);
+
+  --rule: var(--nf-sandpost-gold-700);
+  --rule-strong: var(--nf-sandpost-cobalt-900);
+
+  --syntax-property: var(--nf-blue-750);
+  --syntax-operator: var(--nf-red-750);
+  --syntax-keyword: var(--nf-sandpost-violet-800);
+  --syntax-string: var(--nf-sandpost-green-800);
+  --syntax-number: var(--nf-ochre-850);
+
+  /* Editorial. */
+  --signal: var(--nf-blue-750);
+  --signal-soft: color-mix(in oklab, var(--nf-blue-750) 14%, transparent);
+
+  --link: var(--nf-sandpost-cobalt-900);
+  --link-decoration: color-mix(in oklab, var(--nf-sandpost-cobalt-900) 70%, transparent);
+
+  --selection: var(--nf-blue-750);
+  --selection-foreground: var(--nf-white);
+
+  --annotation: var(--nf-sandpost-cobalt-800);
+
+  --scrim: color-mix(in oklab, var(--nf-sandpost-cobalt-900) 55%, transparent);
+
+  --code-background: var(--nf-sandpost-cobalt-900);
+  --code-border: var(--nf-sandpost-cobalt-900);
+
+  /* Tones: the blues of the icon, which also draw what is built on the sand. */
+  --tone-ink-1: var(--nf-sandpost-gold-300);
+  --tone-ink-2: var(--nf-sandpost-gold-700);
+  --tone-ink-3: var(--nf-sandpost-cobalt-600);
+  --tone-ink-4: var(--nf-sandpost-cobalt-800);
+  --tone-ink-5: var(--nf-sandpost-cobalt-900);
+
+  --tone-signal-1: var(--nf-sandpost-cobalt-100);
+  --tone-signal-2: var(--nf-sandpost-cobalt-450);
+  --tone-signal-3: var(--nf-sandpost-cobalt-600);
+  --tone-signal-4: var(--nf-blue-750);
+  --tone-signal-5: var(--nf-sandpost-cobalt-800);
+
+  /* Sidebar. */
+  --sidebar: var(--nf-sandpost-gold-400);
+  --sidebar-accent: var(--nf-sandpost-gold-300);
+  --sidebar-active: var(--nf-sandpost-gold-300);
+
+  /* Gold cannot mark a place on gold, so the ink does. */
+  --current-mark: var(--nf-sandpost-cobalt-900);
+
+  /* Chrome, read by `sandpost-chrome.css`. */
+  --key-face: var(--nf-sandpost-gold-300);
+  --key-edge: var(--nf-sandpost-gold-700);
+  --field-face: var(--nf-sandpost-gold-100);
+  --field-shade: var(--nf-sandpost-gold-300);
+  --cast: 6px 6px 0 color-mix(in oklab, var(--nf-sandpost-cobalt-900) 22%, transparent);
+  --stripe-blue: var(--nf-blue-750);
+
+  /* Chrome, read only by the shapes below. */
+  --gold-key: var(--nf-sandpost-gold-300);
+  --quiet-key: var(--nf-sandpost-cobalt-900);
+  --quiet-foot: var(--nf-sandpost-cobalt-950);
+}
+
+/*
+ * The shapes that differ at this scale, over those of `sandpost-chrome.css`: buttons are keys with corners
+ * cut in two steps and a thick foot, tabs and the current place are filled with ink, cards are plain
+ * compartments and a line crumbles into sand at its end. Outside any cascade layer, like every chrome.
+ */
+
+/* The title of a section stands a little below the page's, in the same step. */
+[data-theme='sandpost'][data-accent='bold'] h2 {
+  --type-display: calc(var(--nf-sandpost-bold-text-section) * var(--nf-sandpost-bold-factor));
+}
+
+/*
+ * Buttons. The key is drawn behind the label, so the button keeps its own box and the focus goes around
+ * it whole. `--step` is one step of the corner and `--sole` the height of the foot, which goes when
+ * the key is pressed.
+ */
+[data-theme='sandpost'][data-accent='bold']
+  :is(
+    [data-slot='button'],
+    [data-slot='alert-dialog-action'],
+    [data-slot='alert-dialog-cancel'],
+    [data-slot$='-trigger'][data-variant]
+  ):not([data-variant='ghost'], [data-variant='link']) {
+  --step: 4px;
+  --sole: 6px;
+  --face: var(--key);
+
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  font-weight: 700;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(var(--face) calc(100% - var(--sole)), var(--foot) 0);
+    clip-path: polygon(
+      0 calc(2 * var(--step)), var(--step) calc(2 * var(--step)),
+      var(--step) var(--step), calc(2 * var(--step)) var(--step),
+      calc(2 * var(--step)) 0, calc(100% - 2 * var(--step)) 0,
+      calc(100% - 2 * var(--step)) var(--step), calc(100% - var(--step)) var(--step),
+      calc(100% - var(--step)) calc(2 * var(--step)), 100% calc(2 * var(--step)),
+      100% calc(100% - 2 * var(--step)), calc(100% - var(--step)) calc(100% - 2 * var(--step)),
+      calc(100% - var(--step)) calc(100% - var(--step)), calc(100% - 2 * var(--step)) calc(100% - var(--step)),
+      calc(100% - 2 * var(--step)) 100%, calc(2 * var(--step)) 100%,
+      calc(2 * var(--step)) calc(100% - var(--step)), var(--step) calc(100% - var(--step)),
+      var(--step) calc(100% - 2 * var(--step)), 0 calc(100% - 2 * var(--step))
+    );
+  }
+
+  /* The label stands in the middle of the face, above the foot. */
+  &:not([data-size^='icon']) {
+    padding-block-end: var(--sole);
+  }
+
+  &:is(:hover, [data-state='open']) {
+    --face: color-mix(in oklab, var(--key) 88%, var(--nf-white));
+
+    background: none;
+  }
+
+  &:active {
+    --foot: var(--face);
+
+    box-shadow: none;
+    translate: 0 2px;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    box-shadow: none;
+  }
+
+  &:is([data-size$='xs'], [data-size$='sm']) {
+    --step: 2px;
+    --sole: 4px;
+  }
+
+  &[data-variant='secondary'] {
+    --key: var(--gold-key);
+
+    color: var(--nf-sandpost-cobalt-900);
+  }
+
+  /* The quiet key is ink on the sand and a deeper night in the dark. */
+  &[data-variant='outline'] {
+    --key: var(--quiet-key);
+    --foot: var(--quiet-foot);
+
+    &,
+    &:is(:hover, [data-state='open']) {
+      border-color: transparent;
+      background: none;
+      color: var(--nf-white);
+    }
+  }
+
+  /* Next to others in a group a key is a plain block, or its corners would open a gap. */
+  [data-slot='button-group'] > & {
+    --step: 0px;
+  }
+}
+
+/* A flat button that marks the current place is filled like the current tab. */
+[data-theme='sandpost'][data-accent='bold']
+  :is([data-slot='button'], [data-slot$='-trigger']):is([data-variant='ghost'], [data-variant='link']) {
+  font-weight: var(--nf-weight-semibold);
+
+  &:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: -3px;
+    box-shadow: none;
+  }
+}
+
+[data-theme='sandpost'][data-accent='bold']
+  :is([data-slot='button'], [data-slot$='-trigger'])[data-variant='ghost'][aria-current]:not([aria-current='false']) {
+  background-color: var(--current-mark);
+  color: var(--background);
+}
+
+/* Words that are links take the colour of the text around them, and a thick line under the pointer. */
+[data-theme='sandpost'][data-accent='bold'] [data-slot='button'][data-variant='link'] {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* Folder tabs: the open one is ink, like the code or the picture that usually fills its panel. */
+[data-theme='sandpost'][data-accent='bold'] [data-slot='tabs-list'][data-variant='lift'] [data-slot='tabs-trigger'] {
+  border-color: transparent;
+  border-radius: 0;
+  color: var(--foreground);
+  font-weight: var(--nf-weight-semibold);
+
+  &:hover {
+    background-color: var(--card);
+  }
+
+  &[data-state='active'] {
+    background-color: var(--code-background);
+    box-shadow: none;
+    color: var(--nf-white);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    box-shadow: none;
+  }
+}
+
+[data-theme='sandpost'][data-accent='bold'] [data-slot='tabs-content'][data-variant='lift'] {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Cards are plain compartments, told from the ground by their colour alone. */
+[data-theme='sandpost'][data-accent='bold'] [data-slot='card'] {
+  border: 0;
+  border-radius: 0;
+}
+
+[data-theme='sandpost'][data-accent='bold'] [data-slot='card-title'] {
+  font-weight: var(--nf-weight-semibold);
+  letter-spacing: var(--nf-tracking-snug);
+}
+
+/*
+ * A line across the page crumbles into sand at its end, like the envelope of the icon. The grains fall
+ * from a strip in the flow of the line, which is as tall as before, so they take no room below it.
+ */
+[data-theme='sandpost'][data-accent='bold'] [data-slot='separator'][data-orientation='horizontal'] {
+  --strip: min(288px, 100%);
+
+  height: 3px;
+  background: linear-gradient(var(--foreground) 0 0) left / calc(100% - var(--strip)) 100% no-repeat;
+  pointer-events: none;
+
+  &:dir(rtl) {
+    scale: -1 1;
+  }
+
+  &::before {
+    content: '';
+    display: block;
+    width: var(--strip);
+    height: 42px;
+    margin-inline-start: auto;
+    background: var(--foreground);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 14' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM14 3h1v1h-1zM15 0h1v1h-1zM15 2h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM22 10h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM28 1h1v1h-1zM29 0h1v1h-1zM29 1h1v1h-1zM30 0h1v1h-1zM30 8h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM32 1h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM35 1h1v1h-1zM35 5h1v1h-1zM37 1h1v1h-1zM37 3h1v1h-1zM38 0h1v1h-1zM39 0h1v1h-1zM41 0h1v1h-1zM42 0h1v1h-1zM43 0h1v1h-1zM43 8h1v1h-1zM44 0h1v1h-1zM44 2h1v1h-1zM45 0h1v1h-1zM46 0h1v1h-1zM47 0h1v1h-1zM48 0h1v1h-1zM48 2h1v1h-1zM48 6h1v1h-1zM49 0h1v1h-1zM50 1h1v1h-1zM51 0h1v1h-1zM52 0h1v1h-1zM52 1h1v1h-1zM55 0h1v1h-1zM55 2h1v1h-1zM55 6h1v1h-1zM55 10h1v1h-1zM56 1h1v1h-1zM57 0h1v1h-1zM58 0h1v1h-1zM58 2h1v1h-1zM58 8h1v1h-1zM59 0h1v1h-1zM59 3h1v1h-1zM60 0h1v1h-1zM60 4h1v1h-1zM61 0h1v1h-1zM62 0h1v1h-1zM63 0h1v1h-1zM65 0h1v1h-1zM66 0h1v1h-1zM66 2h1v1h-1zM68 4h1v1h-1zM68 8h1v1h-1zM70 3h1v1h-1zM71 0h1v1h-1zM72 7h1v1h-1zM73 1h1v1h-1zM74 0h1v1h-1zM75 0h1v1h-1zM75 2h1v1h-1zM76 2h1v1h-1zM77 0h1v1h-1zM77 4h1v1h-1zM79 0h1v1h-1zM80 0h1v1h-1zM81 8h1v1h-1zM84 0h1v1h-1zM84 1h1v1h-1zM85 1h1v1h-1zM87 0h1v1h-1zM89 1h1v1h-1zM89 4h1v1h-1zM89 8h1v1h-1z'/%3E%3C/svg%3E") left top / 288px 42px no-repeat;
+  }
+}

@@ -23,6 +23,9 @@ const catalog = readFileSync(`${styles}../themes/catalog.ts`, 'utf8')
 /** Themes that take their colour tokens from another theme's file. */
 const tokensOf: Record<string, string> = { 'windows-7': 'windows-vista' }
 
+/** Accents whose stylesheet is apart from their theme's, because applications do not ship it. */
+const separateAccents: Record<string, string> = { sandpost: 'accents/sandpost-bold.css' }
+
 /** Reads a flat stylesheet as its rules, in order: the selectors and the declarations of each. */
 function readRules(file: string) {
   const css = readFileSync(styles + file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
@@ -43,7 +46,10 @@ function tokens(theme: string, scheme: 'light' | 'dark', accent?: string) {
   const other = scheme === 'light' ? 'dark' : 'paper'
   const own = scheme === 'light' ? 'paper' : 'dark'
 
-  for (const { selectors, values: declared } of readRules(`themes/${tokensOf[theme] ?? theme}.css`)) {
+  const separate = separateAccents[theme]
+  const rules = [`themes/${tokensOf[theme] ?? theme}.css`, ...(separate ? [separate] : [])].flatMap(readRules)
+
+  for (const { selectors, values: declared } of rules) {
     const named = /\[data-accent='([\w-]+)'\]/.exec(selectors)?.[1]
     const both = selectors.includes(`.${own}`) || !selectors.includes(`.${other}`)
 
@@ -153,7 +159,10 @@ test('the themes an application does not import stay out of its build', async ()
 })
 
 describe.each(themes.map((theme) => [theme.value, theme] as const))('the %s theme', (value, theme) => {
-  const css = readFileSync(`${styles}themes/${value}.css`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  const css = [`themes/${value}.css`, separateAccents[value]]
+    .map((file) => file ? readFileSync(styles + file, 'utf8') : '')
+    .join('\n')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
 
   test('offers the accents its stylesheet has', () => {
     const styled = new Set([...css.matchAll(/\[data-accent='([\w-]+)'\]/g)].map(([, name]) => name))

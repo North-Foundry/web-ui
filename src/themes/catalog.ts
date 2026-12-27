@@ -9,9 +9,17 @@ import type { Theme } from './theme'
 /** The default look, which is part of `base.css` and so has no stylesheet of its own to load. */
 export const northFoundryTheme: Theme = { value: 'north-foundry', name: 'North Foundry' }
 
+/**
+ * Its `bold` accent is only for Sandpost's website: an application that offers this theme leaves it out
+ * of its list. Its stylesheet is apart, in `accents/sandpost-bold.css`, so `load` does not bring it.
+ */
 export const sandpostTheme: Theme = {
   value: 'sandpost',
   name: 'Sandpost',
+  accents: [
+    { value: 'default', name: 'Default' },
+    { value: 'bold', name: 'Bold (website only)' }
+  ],
   load: () => import('@north-foundry/web-ui/themes/sandpost.css')
 }
 

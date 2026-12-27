@@ -68,6 +68,7 @@
     "./base.css": "./src/styles/base.css",
     "./core.css": "./src/styles/core.css",
     "./themes/*.css": "./src/styles/bundles/*.css",
+    "./accents/*.css": "./src/styles/accents/*.css",
     "./tokens.css": "./src/styles/tokens.css",
     "./fonts/*.css": "./src/styles/fonts/*.css",
     "./package.json": "./package.json"
@@ -111,6 +112,7 @@
       "./base.css": "./dist/styles/base.css",
       "./core.css": "./dist/styles/core.css",
       "./themes/*.css": "./dist/styles/bundles/*.css",
+      "./accents/*.css": "./dist/styles/accents/*.css",
       "./tokens.css": "./dist/styles/tokens.css",
       "./fonts/*.css": "./dist/styles/fonts/*.css",
       "./*.css": "./dist/styles/components/*.css",

@@ -188,6 +188,7 @@
   /* Ochre: dark amber. 750 is every theme's `--warning` on a light ground. */
   --nf-ochre-700: #a8681a;
   --nf-ochre-750: #9a5b00;
+  --nf-ochre-850: #5e3600;
   --nf-ochre-950: #2b1503;
 
   /* Orange: a burnt one, for warm indicators on a pale ground. */

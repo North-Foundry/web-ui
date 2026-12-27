@@ -374,6 +374,14 @@ follows an empty line unless it opens the block.
   `[data-theme='<name>'][data-accent='<accent>']`, so other themes ignore it. It redefines colour
   tokens only, in both schemes, never radius, control scale, fonts or motion, and the chrome never
   reads `data-accent`. The default accent is the theme's own block, so it needs no attribute.
+- One accent is the only exception to that rule: Sandpost's `bold`, in
+  `styles/accents/sandpost-bold.css`, is for Sandpost's website only. It is Sandpost with its own fonts,
+  enlarged by one factor (`--nf-sandpost-bold-factor`) that multiplies text, controls and their line height
+  alike, on fields of the icon's colours and with bolder shapes. The titles of a home page, `text-display`,
+  have sizes of their own under the same factor, smaller in an `h2` than in the `h1`. The catalog and Storybook list it like
+  any accent; an application that offers Sandpost leaves it out when it imports the theme. Its stylesheet is
+  in `styles.css` but not in the theme's bundle, so those applications do not ship it, and the site imports it
+  by name. The `reserved-accents` test checks all of this. Do not add another one.
 - A theme built on another project credits it: its authors, link and licence open the header of
   the theme's token and chrome files, and the project, its use and its licence notice are listed
   in `THIRD_PARTY_NOTICES.md`. Artwork and fonts copied from it keep a `LICENSE` file

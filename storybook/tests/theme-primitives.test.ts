@@ -28,6 +28,11 @@ function ownerOf(file: string): string {
     return 'sample'
   }
 
+  // An accent with a stylesheet of its own is part of its theme.
+  if (file.startsWith('styles/accents/sandpost-')) {
+    return 'sandpost'
+  }
+
   const theme = /^styles\/themes\/(.+?)(?:-chrome)?\.css$/.exec(file)?.[1]
 
   return !theme || theme === 'north-foundry' ? 'base' : theme.replace('windows-7', 'windows-vista')

@@ -47,6 +47,7 @@ The stylesheet goes after Tailwind's.
 | `core.css` | The North Foundry theme, without the classes of any component. |
 | `button.css`, `data-table.css`, … | The classes one component needs, on top of `core.css`. |
 | `themes/kitt.css`, … | One more theme, on top of `base.css` or `core.css`. |
+| `accents/sandpost-bold.css` | The Bold accent of the Sandpost theme, on top of `themes/sandpost.css`. Only for Sandpost's website: applications do not use it. |
 | `tokens.css` | The tokens and fonts of every theme, without Tailwind. |
 | `fonts/sandpost/redaction-35.css`, … | One font family of a theme, as `fonts/<theme>/<font>.css`, without tokens or Tailwind. |
 
@@ -112,6 +113,12 @@ all with one on top, put it before the whole list: a theme that is there twice k
 import { defineThemes, sandpostTheme, themes as everyTheme } from '@north-foundry/web-ui/themes'
 
 export const { themes, themeFor } = defineThemes([sandpostTheme, ...everyTheme])
+```
+
+Sandpost's `bold` accent is only for its website. An application that offers Sandpost leaves it out:
+
+```ts
+defineThemes([{ ...sandpostTheme, accents: undefined }, northFoundryTheme])
 ```
 
 A default other than North Foundry has a stylesheet too, so await its `load` before the first paint.

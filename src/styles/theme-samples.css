@@ -16,10 +16,11 @@
  * menu shows them before the theme is loaded.
  */
 :root {
-  /* Sandpost: its warm page and its night, with the sky blue of its actions at night. */
+  /* Sandpost: its warm page and its night, the sky blue of its actions at night and its gold. */
   --nf-sandpost-dune-25: #fefdfb;
   --nf-sandpost-dusk-900: #101624;
   --nf-sandpost-sky-400: #8cbcf8;
+  --nf-sandpost-gold-400: #f2bf54;
 
   /* Sand: the ground of Windows XP. */
   --nf-sand-100: #ece9d8;
@@ -170,6 +171,14 @@
 [data-theme-sample='kitt'] {
   --sample-ground: color-mix(in srgb, var(--nf-silver-900) 30%, var(--nf-black));
   --sample-ink: var(--nf-scarlet-500);
+}
+
+[data-theme-sample='sandpost'][data-accent-sample='default'] {
+  --sample-accent: var(--nf-blue-750);
+}
+
+[data-theme-sample='sandpost'][data-accent-sample='bold'] {
+  --sample-accent: var(--nf-sandpost-gold-400);
 }
 
 [data-theme-sample='new-york'][data-accent-sample='neutral'] {
