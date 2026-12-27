@@ -1,78 +1,64 @@
+<script setup lang="ts">
+/**
+ * The typefaces of the picked theme, each with what it is for and the tokens that apply it.
+ */
+import { computed } from 'vue'
+
+import { typefacesOf } from '../themeStyles'
+import { useActiveTheme } from '../useActiveTheme'
+
+/** What each family is for, in the words its section shows. */
+const uses: Record<string, string> = {
+  sans: 'body text, headings, buttons and interface labels',
+  mono: 'code, technical details, metadata and compact labels',
+  serif: 'expressive display text on a website',
+  hand: 'occasional annotations and personal notes',
+  segment: 'the figures of a display',
+  redaction: 'titles'
+}
+
+const theme = useActiveTheme()
+const typefaces = computed(() => {
+  return typefacesOf(theme.value.value).map((typeface) => {
+    const purpose = new Intl.ListFormat('en').format(typeface.roles.map((role) => uses[role] ?? role))
+    return { ...typeface, purpose: `For ${purpose}.` }
+  })
+})
+</script>
+
 <template>
   <main class="type-guide">
     <header class="type-guide__intro">
-      <p class="type-guide__eyebrow">North Foundry / Design system</p>
-      <h1>Type with purpose.</h1>
+      <p class="type-guide__eyebrow">Font families</p>
+      <h1 class="font-redaction">{{ theme.name }}</h1>
       <p class="type-guide__description">
-        Four typefaces give the interface, code, annotations and website display their own voices.
-        Use each where its role calls for it.
+        The theme chooses the face behind each family, and brings it with the package.
       </p>
     </header>
 
     <section
+      v-for="typeface in typefaces"
+      :key="typeface.stack"
       class="type-guide__section"
-      aria-labelledby="instrument-heading"
+      :aria-label="typeface.name"
     >
       <div class="type-guide__details">
-        <p class="type-guide__eyebrow">01 / Interface</p>
-        <h2 id="instrument-heading">Instrument Sans</h2>
-        <p>The default voice for body text, headings, buttons and interface labels. North Arrow's typographic marks use it too.</p>
-        <code>--font-family-sans · font-sans</code>
+        <h2>{{ typeface.name }}</h2>
+        <p>{{ typeface.purpose }}</p>
+        <code
+          v-for="role in typeface.roles"
+          :key="role"
+        >--font-family-{{ role }} · font-{{ role }}</code>
+        <p class="type-guide__stack">{{ typeface.stack }}</p>
       </div>
-      <div class="type-guide__sample type-guide__sample--sans">
-        <p class="type-guide__large">Built to be useful.</p>
-        <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp;?!</p>
-      </div>
-    </section>
-
-    <section
-      class="type-guide__section"
-      aria-labelledby="plex-heading"
-    >
-      <div class="type-guide__details">
-        <p class="type-guide__eyebrow">02 / Code &amp; data</p>
-        <h2 id="plex-heading">IBM Plex Mono</h2>
-        <p>For code, technical details, metadata and compact labels where fixed-width characters help scanning.</p>
-        <code>--font-family-mono · font-mono</code>
-      </div>
-      <div class="type-guide__sample type-guide__sample--mono">
-        <p class="type-guide__large">const direction = north;</p>
-        <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 {}[] =&gt;</p>
+      <div
+        class="type-guide__sample"
+        :style="{ fontFamily: `var(--font-family-${typeface.roles[0]})` }"
+      >
+        <p class="type-guide__large">A message in the sand.</p>
+        <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp;?! {}[] =&gt;</p>
       </div>
     </section>
-
-    <section
-      class="type-guide__section"
-      aria-labelledby="newsreader-heading"
-    >
-      <div class="type-guide__details">
-        <p class="type-guide__eyebrow">03 / Website display</p>
-        <h2 id="newsreader-heading">Newsreader</h2>
-        <p>The editorial serif for expressive display text, including italic accents.</p>
-        <code>--font-family-serif · font-serif</code>
-      </div>
-      <div class="type-guide__sample type-guide__sample--serif">
-        <p class="type-guide__large">A little more <em>character.</em></p>
-        <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp;?!</p>
-      </div>
-    </section>
-
-    <section
-      class="type-guide__section"
-      aria-labelledby="architects-heading"
-    >
-      <div class="type-guide__details">
-        <p class="type-guide__eyebrow">04 / Annotations</p>
-        <h2 id="architects-heading">Architects Daughter</h2>
-        <p>A handwritten option for occasional annotations and personal notes.</p>
-        <code>--font-family-hand · font-hand</code>
-      </div>
-      <div class="type-guide__sample type-guide__sample--hand">
-        <p class="type-guide__large">A note in the margin.</p>
-        <p class="type-guide__alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp;?!</p>
-      </div>
-    </section>
-    <footer class="type-guide__footer">Font specimens / Bundled with the package</footer>
   </main>
 </template>
 
@@ -86,8 +72,7 @@
 }
 
 .type-guide__intro,
-.type-guide__section,
-.type-guide__footer {
+.type-guide__section {
   max-width: var(--nf-page-max);
   margin-inline: auto;
 }
@@ -112,8 +97,7 @@
 }
 
 .type-guide__eyebrow,
-.type-guide__details code,
-.type-guide__footer {
+.type-guide__details code {
   font-family: var(--font-family-mono);
   font-size: var(--type-caption);
 }
@@ -144,24 +128,20 @@
 
 .type-guide__details code {
   display: block;
-  margin-top: 1.5rem;
+  margin-top: 0.5rem;
   color: var(--signal);
   overflow-wrap: anywhere;
 }
 
-.type-guide__details code span {
-  color: var(--muted-foreground);
+.type-guide__details .type-guide__stack {
+  margin-top: 1.5rem;
+  font-size: var(--type-caption);
 }
 
 .type-guide__sample {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-
-.type-guide__sample--sans { font-family: var(--font-family-sans); }
-.type-guide__sample--mono { font-family: var(--font-family-mono); }
-.type-guide__sample--serif { font-family: var(--font-family-serif); }
-.type-guide__sample--hand { font-family: var(--font-family-hand); }
 
 .type-guide__large {
   margin: 0 0 2rem;
@@ -170,21 +150,10 @@
   letter-spacing: -0.025em;
 }
 
-.type-guide__sample--mono .type-guide__large {
-  font-size: clamp(1.4rem, 2.6vw, 2.5rem);
-  letter-spacing: 0;
-}
-
 .type-guide__alphabet {
   color: var(--muted-foreground);
   font-size: clamp(1rem, 1.5vw, 1.25rem);
   line-height: 1.8;
-}
-
-.type-guide__footer {
-  padding-top: 2rem;
-  border-top: 1px solid var(--rule);
-  color: var(--muted-foreground);
 }
 
 @media (max-width: 700px) {
