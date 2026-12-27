@@ -2835,7 +2835,7 @@
   border-radius: 3px;
   background: var(--control-face);
   color: var(--control-foreground);
-  font-size: 0.75rem;
+  font-size: var(--type-micro);
   font-weight: 400;
   box-shadow:
     var(--control-rim),

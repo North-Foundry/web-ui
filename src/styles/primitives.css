@@ -220,16 +220,24 @@
   --nf-weight-semibold: 600;
 
   /*
-   * Fluid scale between 22rem and 80rem viewports. Moderate steps up to the headline, then one
-   * large display size that carries the page on its own.
+   * Type scale. The steps of an interface are fixed; those of a page are fluid between 22rem and
+   * 80rem viewports, moderate up to the headline, then one large display size that carries the page
+   * on its own. `type-scale.css` multiplies them by the scale of the theme.
    */
+  --nf-text-minimum: 0.6875rem;
   --nf-text-micro: 0.75rem;
   --nf-text-caption: 0.8125rem;
+  --nf-text-control: 0.875rem;
+  --nf-text-heading: 1.125rem;
   --nf-text-body: 1.0625rem;
-  --nf-text-lede: clamp(1.125rem, 1.04rem + 0.38vw, 1.3125rem);
+  --nf-text-intro: clamp(1.125rem, 1.04rem + 0.38vw, 1.3125rem);
   --nf-text-title: clamp(1.25rem, 1.13rem + 0.55vw, 1.5625rem);
   --nf-text-headline: clamp(1.625rem, 1.33rem + 1.3vw, 2.375rem);
   --nf-text-display: clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem);
+
+  /* What a theme multiplies the type scale by. Compact gives an interface of thirteen pixels. */
+  --nf-type-scale: 1;
+  --nf-type-scale-compact: calc(13 / 14);
 
   --nf-leading-tight: 1.02;
   --nf-leading-snug: 1.22;
@@ -243,14 +251,13 @@
   --nf-control-sm: 2rem;
   --nf-control-md: 2.25rem;
   --nf-control-lg: 2.5rem;
-  --nf-text-control: 0.875rem;
   --nf-leading-control: 1.25rem;
   --nf-text-control-touch: 1rem;
   --nf-leading-control-touch: 1.5rem;
 
   /*
    * XP control scale: XP.css's compact proportions, enlarged to about nine tenths of the default
-   * scale so the theme sits comfortably on modern screens. Its text is `--nf-text-caption`.
+   * scale so the theme sits comfortably on modern screens. It goes with `--nf-type-scale-compact`.
    */
   --nf-control-xp-xs: 1.375rem;
   --nf-control-xp-sm: 1.75rem;

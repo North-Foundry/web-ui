@@ -7,5 +7,5 @@ export const emptyTitleClasses = `
   font-medium
   wrap-anywhere
 
-  group-data-[size=default]/empty:text-lede
+  group-data-[size=default]/empty:text-heading
 `

@@ -49,7 +49,7 @@ export const calendarSurfaceMarkClasses = `
 export const calendarSurfaceTitleClasses = `
   min-w-0
 
-  text-xl
+  text-title
   font-semibold
   tracking-tight
   wrap-anywhere

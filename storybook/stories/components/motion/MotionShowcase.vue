@@ -38,8 +38,8 @@ function playAll(): void {
   <div class="mx-auto flex min-h-dvh max-w-5xl flex-col justify-center gap-6 p-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="text-lg font-medium">Ten ways to leave, and to come back</h1>
-        <p class="text-sm text-muted-foreground">Press a cover to take it off its record.</p>
+        <h1 class="text-heading font-medium">Ten ways to leave, and to come back</h1>
+        <p class="text-control text-muted-foreground">Press a cover to take it off its record.</p>
       </div>
       <Button @click="playAll"><RotateCcw />Play all</Button>
     </div>
@@ -59,8 +59,8 @@ function playAll(): void {
           class="w-full"
         />
         <span>
-          <span class="block font-mono text-sm">{{ effect }}</span>
-          <span class="block text-xs text-muted-foreground">{{ text }}</span>
+          <span class="block font-mono text-control">{{ effect }}</span>
+          <span class="block text-micro text-muted-foreground">{{ text }}</span>
         </span>
       </button>
     </div>

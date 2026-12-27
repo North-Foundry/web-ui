@@ -78,7 +78,7 @@ const meta = {
             :aria-invalid="args.invalid || undefined"
             aria-describedby="textarea-playground-help"
           />
-          <p id="textarea-playground-help" class="wrap-anywhere whitespace-pre-wrap text-sm text-muted-foreground">Current value: {{ value === '' ? '—' : value }}</p>
+          <p id="textarea-playground-help" class="wrap-anywhere whitespace-pre-wrap text-control text-muted-foreground">Current value: {{ value === '' ? '—' : value }}</p>
         </div>
       </div>
     `
@@ -122,7 +122,7 @@ export const Autosize: Story = {
           class="flex flex-col gap-8 p-6 md:p-10"
         >
           <p class="label">.{{ scheme }}</p>
-          <p class="text-sm text-muted-foreground">Each sizing mode shares its text across dark and paper.</p>
+          <p class="text-control text-muted-foreground">Each sizing mode shares its text across dark and paper.</p>
           <div class="grid gap-6">
             <div class="space-y-2">
               <Label :for="'textarea-autosize-' + scheme">Autosize enabled</Label>
@@ -171,7 +171,7 @@ export const Overview: Story = {
                 placeholder="Add a note"
                 :aria-describedby="'textarea-default-help-' + scheme"
               />
-              <p :id="'textarea-default-help-' + scheme" class="text-sm text-muted-foreground">A couple of useful details.</p>
+              <p :id="'textarea-default-help-' + scheme" class="text-control text-muted-foreground">A couple of useful details.</p>
             </div>
 
             <div class="space-y-2">
@@ -199,7 +199,7 @@ export const Overview: Story = {
                 aria-invalid="true"
                 :aria-describedby="'textarea-invalid-error-' + scheme"
               />
-              <p :id="'textarea-invalid-error-' + scheme" class="text-sm text-destructive">Add the project notes before continuing.</p>
+              <p :id="'textarea-invalid-error-' + scheme" class="text-control text-destructive">Add the project notes before continuing.</p>
             </div>
           </div>
         </section>

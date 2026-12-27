@@ -34,6 +34,8 @@
  * The primitives that only this theme reads. Those it shares with others are in `primitives.css`.
  */
 [data-theme='system'] {
+  --nf-type-scale-system: calc(16 / 14);
+
   /*
    * Type, after system.css: Giles Booth's recreations of Chicago 12 and Geneva 9, bundled, then the
    * Mac's own faces where a system still has them. Monaco and New York are not bundled.
@@ -55,6 +57,8 @@
   /* System 6 draws windows, fields and menus square; only push buttons round their corners. */
   --radius: 0;
 
+  --type-scale: var(--nf-type-scale-system);
+
   /*
    * Control scale: the Windows XP theme's heights, with the 16-pixel text the Chicago recreation is
    * drawn for, so its pixels land on the screen's.
@@ -63,7 +67,6 @@
   --control-size-sm: var(--nf-control-xp-sm);
   --control-size: var(--nf-control-xp-md);
   --control-size-lg: var(--nf-control-xp-lg);
-  --control-text: var(--nf-text-control-touch);
   --control-leading: var(--nf-leading-control);
   --control-text-touch: var(--nf-text-control-touch);
   --control-leading-touch: var(--nf-leading-control);

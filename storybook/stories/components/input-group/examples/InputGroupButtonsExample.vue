@@ -81,7 +81,7 @@ function clearQuery(): void {
         </InputGroupAddon>
       </InputGroup>
       <p
-        class="text-sm text-muted-foreground"
+        class="text-control text-muted-foreground"
         aria-live="polite"
       >
         {{ submitted ? `Searched for “${submitted}”.` : 'Press Enter or Search to submit.' }}

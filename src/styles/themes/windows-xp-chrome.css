@@ -2388,7 +2388,6 @@
 
   & h2 {
     font-family: var(--window-title-font);
-    font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0;
     text-shadow: 1px 1px var(--window-frame);

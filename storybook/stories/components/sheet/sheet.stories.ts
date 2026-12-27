@@ -81,7 +81,7 @@ const delivery = `
     <SheetDescription>Forwarded by the Support scope.</SheetDescription>
   </SheetHeader>
   <SheetBody class="grid gap-5">
-    <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+    <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-control">
       <template v-for="fact in facts" :key="fact.term">
         <dt class="text-muted-foreground">{{ fact.term }}</dt>
         <dd class="min-w-0 truncate">{{ fact.value }}</dd>
@@ -89,7 +89,7 @@ const delivery = `
     </dl>
     <Button variant="outline" size="sm" class="justify-self-start">Open message</Button>
     <Separator />
-    <ol class="grid gap-4 text-sm">
+    <ol class="grid gap-4 text-control">
       <li v-for="attempt in attempts" :key="attempt.number" class="grid gap-1">
         <div class="flex items-center gap-2">
           <span class="font-medium">Attempt {{ attempt.number }}</span>

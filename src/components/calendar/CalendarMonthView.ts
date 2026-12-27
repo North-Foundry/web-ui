@@ -43,7 +43,7 @@ export const calendarMonthWeekdayClasses = `
 
   px-2.5
 
-  text-xs
+  text-micro
   font-medium
   text-muted-foreground
   capitalize
@@ -106,7 +106,7 @@ export const calendarMonthDateVariants = cva(
 
     rounded
 
-    text-[13px]
+    text-caption
     font-medium
     tabular-nums
 
@@ -150,7 +150,7 @@ export const calendarMonthOverflowClasses = `
 
   rounded
 
-  text-xs
+  text-micro
   font-medium
   text-muted-foreground
 

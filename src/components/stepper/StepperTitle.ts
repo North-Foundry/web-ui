@@ -6,7 +6,7 @@ export const stepperTitleClasses = `
 
   max-w-full
 
-  text-sm
+  text-control
   font-medium
   text-foreground
   wrap-break-word

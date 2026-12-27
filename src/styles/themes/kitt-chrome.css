@@ -566,7 +566,7 @@
 [data-theme='kitt'] :is([data-slot='label'], [data-slot='field-label']) {
   color: var(--plastic-ink);
   font-family: var(--font-family-sans);
-  font-size: 0.8125rem;
+  font-size: var(--control-text);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1275,7 +1275,7 @@
     [data-slot='select-label']
   ) {
   font-family: var(--font-family-sans);
-  font-size: 0.75rem;
+  font-size: var(--type-micro);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1679,7 +1679,7 @@
     color-mix(in srgb, var(--kt-status-off) 45%, var(--plastic-shadow));
   color: var(--kt-status-core);
   font-family: var(--font-family-sans);
-  font-size: 0.75rem;
+  font-size: var(--type-micro);
   font-weight: 600;
   line-height: 1rem;
   letter-spacing: 0.08em;
@@ -2406,7 +2406,7 @@
   background: var(--kt-key);
   color: var(--lamp-amber-bright);
   font-family: var(--font-family-sans);
-  font-size: 0.75rem;
+  font-size: var(--type-micro);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;

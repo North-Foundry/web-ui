@@ -6,6 +6,6 @@ export const dropdownMenuLabelClasses = `
   py-1.5
   data-inset:pl-8
 
-  text-xs
+  text-micro
   text-muted-foreground
 `

@@ -14,7 +14,7 @@ export const stepperIndicatorClasses = `
   border
   border-input
 
-  text-sm
+  text-control
   font-medium
   text-muted-foreground
   tabular-nums

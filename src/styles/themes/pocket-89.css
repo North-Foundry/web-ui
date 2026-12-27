@@ -30,6 +30,8 @@
  * The steps its sample in a theme menu shows are in `theme-samples.css`.
  */
 [data-theme='pocket-89'] {
+  --nf-type-scale-pocket: calc(12 / 14);
+
   /*
    * Pewter and Lagoon: the warm grey and the backlit blue-green screens, one family per accent.
    * Text in 700 or 900 reads on 200 in every family, and the other way round.
@@ -54,24 +56,29 @@
 [data-theme='pocket-89'] {
   --radius: 0rem;
 
+  --type-scale: var(--nf-type-scale-pocket);
+
   /*
    * Control scale: the default heights, which leave the pixel frames room. The face is wide and
-   * tall for its size, so text is twelve pixels, a step below the other themes, and its font face
-   * draws it at nine. Touch text keeps sixteen, below which a phone zooms into a field.
+   * tall for its size, so its scale gives twelve pixels, a step below the other themes, and its font
+   * face draws it at nine. Touch text keeps sixteen, below which a phone zooms into a field.
    */
   --control-size-xs: var(--nf-control-xs);
   --control-size-sm: var(--nf-control-sm);
   --control-size: var(--nf-control-md);
   --control-size-lg: var(--nf-control-lg);
-  --control-text: var(--nf-text-micro);
   --control-leading: var(--nf-leading-control);
   --control-text-touch: var(--nf-text-control-touch);
   --control-leading-touch: var(--nf-leading-control-touch);
 
   /*
-   * Tailwind's steps join them, a step below the other themes too: small is twelve and large is
-   * sixteen. The face's long tails need looser lines.
+   * An exception to the proportions: the face is drawn in pixels, and between these two sizes it
+   * blurs. The small steps are all twelve pixels and a heading is sixteen. Its long tails need looser
+   * lines. Tailwind's own steps, which an application may still use, join them.
    */
+  --type-micro: var(--nf-text-micro);
+  --type-caption: var(--nf-text-micro);
+  --type-heading: var(--nf-text-control-touch);
   --text-sm: var(--nf-text-micro);
   --text-sm--line-height: 1.5;
   --text-xs--line-height: 1.5;

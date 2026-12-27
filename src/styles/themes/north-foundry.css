@@ -21,6 +21,12 @@
   --radius: var(--nf-radius-md);
 
   /*
+   * Type scale: the one number the size of every text follows, in `type-scale.css`. A theme picks a
+   * scale here and keeps the proportions between the steps.
+   */
+  --type-scale: var(--nf-type-scale);
+
+  /*
    * Control scale: buttons, fields and menu rows read these through the `control` utilities
    * (`h-control`, `size-control-sm`, `text-control`, …), so a theme resizes every control at once
    * while the components keep their size names.
@@ -29,7 +35,6 @@
   --control-size-sm: var(--nf-control-sm);
   --control-size: var(--nf-control-md);
   --control-size-lg: var(--nf-control-lg);
-  --control-text: var(--nf-text-control);
   --control-leading: var(--nf-leading-control);
 
   /* Text fields below `md` use 16 pixels, so iOS does not zoom in on focus. */

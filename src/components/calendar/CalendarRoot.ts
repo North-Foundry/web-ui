@@ -42,7 +42,7 @@ export const calendarNoticeClasses = `
 
   bg-muted
 
-  text-[13px]
+  text-caption
   text-muted-foreground
 
   @max-2xl/calendar:px-3

@@ -143,7 +143,7 @@ const meta = {
             :scrollable="args.scrollable"
           />
         </NumberField>
-        <p class="text-sm text-muted-foreground">Value: {{ value ?? 'empty' }}</p>
+        <p class="text-control text-muted-foreground">Value: {{ value ?? 'empty' }}</p>
       </div>
     `
   })
@@ -212,7 +212,7 @@ export const Errors: Story = {
           </NumberFieldContent>
           <NumberFieldNumpad>
             <template #error="{ message, rule }">
-              <div class="flex flex-col items-start gap-1.5 text-sm">
+              <div class="flex flex-col items-start gap-1.5 text-control">
                 <Badge variant="destructive">{{ message }}</Badge>
                 {{ hints[rule] }}
               </div>
@@ -231,7 +231,7 @@ export const Errors: Story = {
         >
           <div class="flex items-baseline justify-between gap-2">
             <Label for="event-error">By the label</Label>
-            <span class="text-xs text-destructive">{{ error?.message }}</span>
+            <span class="text-micro text-destructive">{{ error?.message }}</span>
           </div>
           <NumberFieldContent>
             <NumberFieldDecrement />

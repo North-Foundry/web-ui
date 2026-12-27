@@ -14,6 +14,7 @@
 @import './fonts/north-foundry/newsreader.css';
 @import './fonts/north-foundry/architects-daughter.css';
 @import './primitives.css';
+@import './type-scale.css';
 @import './themes/north-foundry.css';
 @import './tailwind.css';
 /* vue-sonner's toasts, under the utilities so the Toaster's classes and the chrome restyle them. */

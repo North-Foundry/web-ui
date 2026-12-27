@@ -76,7 +76,7 @@ export const Overview: Story = {
       <div>
         <header class="space-y-2 p-6 md:p-10">
           <h1 class="text-title">Badge variants</h1>
-          <p class="text-sm text-muted-foreground">Labels, icons, counts and links on both colour schemes.</p>
+          <p class="text-control text-muted-foreground">Labels, icons, counts and links on both colour schemes.</p>
         </header>
         <div class="grid md:grid-cols-2">
           <section
@@ -88,7 +88,7 @@ export const Overview: Story = {
             <h2 class="text-title capitalize">{{ scheme }}</h2>
 
             <div v-for="variant in variants" :key="variant" class="flex flex-col gap-3">
-              <h3 class="text-sm text-muted-foreground capitalize">{{ variant }}</h3>
+              <h3 class="text-control text-muted-foreground capitalize">{{ variant }}</h3>
               <div class="flex flex-wrap items-center gap-3">
                 <Badge :variant="variant">{{ variant }}</Badge>
                 <Badge :variant="variant">
@@ -138,7 +138,7 @@ export const Rounding: Story = {
       <div>
         <header class="space-y-2 p-6 md:p-10">
           <h1 class="text-title">Badge rounding</h1>
-          <p class="text-sm text-muted-foreground">Use 2px for compact labels, 4px for controls, and pill shapes for counters.</p>
+          <p class="text-control text-muted-foreground">Use 2px for compact labels, 4px for controls, and pill shapes for counters.</p>
         </header>
         <div class="grid md:grid-cols-2">
           <section
@@ -151,7 +151,7 @@ export const Rounding: Story = {
             <div class="flex flex-wrap items-center gap-6">
               <div v-for="example in examples" :key="example.label" class="flex flex-col gap-3">
                 <Badge :class="example.className">Badge</Badge>
-                <span class="text-sm text-muted-foreground">{{ example.label }}</span>
+                <span class="text-control text-muted-foreground">{{ example.label }}</span>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-3">

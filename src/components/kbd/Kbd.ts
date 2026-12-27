@@ -24,7 +24,7 @@ export const kbdClasses = `
   bg-muted
 
   font-(family-name:--font-family-sans)
-  text-xs
+  text-micro
   leading-none
   font-medium
   tracking-normal

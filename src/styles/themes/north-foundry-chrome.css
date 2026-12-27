@@ -47,7 +47,6 @@
 }
 
 :root:not([data-theme]) :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
-  font-size: 1.25rem;
   font-weight: var(--nf-weight-medium);
   line-height: 1.75rem;
   letter-spacing: var(--nf-tracking-snug);
@@ -143,7 +142,7 @@
 :root:not([data-theme]) [data-sidebar='group-label'] {
   color: var(--faint-foreground);
   font-family: var(--font-family-mono);
-  font-size: var(--nf-text-micro);
+  font-size: var(--type-micro);
   font-weight: 400;
   letter-spacing: var(--nf-tracking-label);
   text-transform: uppercase;

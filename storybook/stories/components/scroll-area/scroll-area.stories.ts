@@ -49,9 +49,9 @@ export const Overview: Story = {
           <p class="label">.{{ scheme }}</p>
           <ScrollArea class="h-72 w-48 rounded border">
             <div class="p-4">
-              <h4 class="mb-4 text-sm leading-none font-medium">Tags</h4>
+              <h4 class="mb-4 text-control leading-none font-medium">Tags</h4>
               <template v-for="tag in tags" :key="tag">
-                <div class="text-sm">{{ tag }}</div>
+                <div class="text-control">{{ tag }}</div>
                 <div class="my-2 h-px bg-border" />
               </template>
             </div>
@@ -60,7 +60,7 @@ export const Overview: Story = {
             <div class="flex w-max gap-4 p-4">
               <figure v-for="swatch in swatches" :key="swatch" class="shrink-0">
                 <div class="size-24 rounded bg-muted" />
-                <figcaption class="pt-2 text-xs text-muted-foreground">{{ swatch }}</figcaption>
+                <figcaption class="pt-2 text-micro text-muted-foreground">{{ swatch }}</figcaption>
               </figure>
             </div>
             <ScrollBar orientation="horizontal" />

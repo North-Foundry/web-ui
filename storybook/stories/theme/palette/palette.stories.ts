@@ -51,7 +51,7 @@ const meta = {
               >
                 Graphite, and one blue.
               </h1>
-              <p class="max-w-[44ch] text-lede text-muted-foreground">
+              <p class="max-w-[44ch] text-intro text-muted-foreground">
                 A dark editorial surface, hairline rules and a single cool accent — the same palette
                 the system shares.
               </p>

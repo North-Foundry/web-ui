@@ -16,7 +16,7 @@ export const calendarEventDetailsDateClasses = `
   items-start
   gap-2
 
-  text-sm
+  text-control
   text-muted-foreground
 
   [&_svg]:mt-0.5
@@ -40,7 +40,7 @@ export const calendarEventDetailsFieldClasses = `
   border-t
   border-rule
 
-  text-sm
+  text-control
 
   *:[dd]:whitespace-pre-wrap
   *:[dd]:wrap-anywhere

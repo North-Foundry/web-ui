@@ -37,7 +37,7 @@ export const datePickerCalendarClasses = {
 
     rounded
 
-    text-sm
+    text-control
     font-medium
 
     outline-none
@@ -77,7 +77,7 @@ export const datePickerCalendarClasses = {
 
     rounded
 
-    text-sm
+    text-control
     text-foreground
 
     outline-none
@@ -99,7 +99,7 @@ export const datePickerCalendarClasses = {
     w-8
     pb-1
 
-    text-xs
+    text-micro
     font-normal
     text-muted-foreground
   `,
@@ -109,7 +109,7 @@ export const datePickerCalendarClasses = {
     p-0.5
 
     text-center
-    text-sm
+    text-control
   `,
   cellTrigger: `
     inline-flex
@@ -156,7 +156,7 @@ export const datePickerCalendarClasses = {
 
     rounded-sm
 
-    text-xs
+    text-micro
     text-muted-foreground
 
     outline-none

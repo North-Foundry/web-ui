@@ -98,7 +98,7 @@ const meta = {
               <Label for="radio-group-playground-pickup">Pickup</Label>
             </div>
           </RadioGroup>
-          <p id="radio-group-playground-description" class="text-sm text-muted-foreground">Current value: {{ value }}</p>
+          <p id="radio-group-playground-description" class="text-control text-muted-foreground">Current value: {{ value }}</p>
         </div>
       </div>
     `
@@ -140,7 +140,7 @@ export const Overview: Story = {
 
           <div class="grid gap-8 sm:grid-cols-2">
             <div class="space-y-3">
-              <p class="text-sm font-medium text-foreground">Default</p>
+              <p class="text-control font-medium text-foreground">Default</p>
               <RadioGroup :id="'radio-default-' + scheme" :name="'delivery-default-' + scheme" default-value="standard" :aria-label="'Default delivery method ' + scheme">
                 <div class="grid gap-3">
                   <div class="flex items-center gap-3">
@@ -160,7 +160,7 @@ export const Overview: Story = {
             </div>
 
             <div class="space-y-3">
-              <p class="text-sm font-medium text-foreground">Disabled group</p>
+              <p class="text-control font-medium text-foreground">Disabled group</p>
               <RadioGroup :id="'radio-disabled-' + scheme" :name="'delivery-disabled-' + scheme" default-value="standard" disabled :aria-label="'Disabled delivery method ' + scheme">
                 <div class="grid gap-3">
                   <div class="group flex items-center gap-3" data-disabled="true">
@@ -176,7 +176,7 @@ export const Overview: Story = {
             </div>
 
             <div class="space-y-3">
-              <p class="text-sm font-medium text-foreground">Individually disabled option</p>
+              <p class="text-control font-medium text-foreground">Individually disabled option</p>
               <RadioGroup :id="'radio-option-disabled-' + scheme" :name="'delivery-option-disabled-' + scheme" default-value="standard" :aria-label="'Delivery with unavailable express option ' + scheme">
                 <div class="grid gap-3">
                   <div class="flex items-center gap-3">
@@ -196,7 +196,7 @@ export const Overview: Story = {
             </div>
 
             <div class="space-y-3">
-              <p class="text-sm font-medium text-foreground">Invalid</p>
+              <p class="text-control font-medium text-foreground">Invalid</p>
               <RadioGroup
                 :id="'radio-invalid-' + scheme"
                 :name="'delivery-invalid-' + scheme"
@@ -216,7 +216,7 @@ export const Overview: Story = {
                   </div>
                 </div>
               </RadioGroup>
-              <p :id="'radio-invalid-error-' + scheme" class="text-sm text-destructive">Choose an available delivery method.</p>
+              <p :id="'radio-invalid-error-' + scheme" class="text-control text-destructive">Choose an available delivery method.</p>
             </div>
           </div>
         </section>

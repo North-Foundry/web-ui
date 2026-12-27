@@ -15,7 +15,7 @@ export const accordionTriggerClasses = `
   rounded
 
   text-left
-  text-sm
+  text-control
   font-medium
 
   transition-all

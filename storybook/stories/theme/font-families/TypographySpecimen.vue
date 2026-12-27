@@ -99,7 +99,7 @@
 .type-guide__intro h1 {
   max-width: 12ch;
   margin: 1.5rem 0;
-  font-size: var(--nf-text-display);
+  font-size: var(--type-display);
   font-weight: var(--nf-weight-medium);
   line-height: var(--nf-leading-tight);
   letter-spacing: var(--nf-tracking-tight);
@@ -108,14 +108,14 @@
 .type-guide__description {
   max-width: 52ch;
   color: var(--muted-foreground);
-  font-size: var(--nf-text-lede);
+  font-size: var(--type-intro);
 }
 
 .type-guide__eyebrow,
 .type-guide__details code,
 .type-guide__footer {
   font-family: var(--font-family-mono);
-  font-size: var(--nf-text-caption);
+  font-size: var(--type-caption);
 }
 
 .type-guide__eyebrow {
@@ -134,7 +134,7 @@
 
 .type-guide__details h2 {
   margin: 1rem 0;
-  font-size: var(--nf-text-title);
+  font-size: var(--type-title);
 }
 
 .type-guide__details > p:not(.type-guide__eyebrow) {

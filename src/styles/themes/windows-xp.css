@@ -66,6 +66,8 @@
 [data-theme='windows-xp'] {
   --radius: var(--nf-radius-md);
 
+  --type-scale: var(--nf-type-scale-compact);
+
   /*
    * Control scale: XP.css's compact controls, a step smaller than the default scale but not its
    * 23-pixel original, with 13-pixel text.
@@ -74,7 +76,6 @@
   --control-size-sm: var(--nf-control-xp-sm);
   --control-size: var(--nf-control-xp-md);
   --control-size-lg: var(--nf-control-xp-lg);
-  --control-text: var(--nf-text-caption);
   --control-leading: var(--nf-leading-xp);
 
   /* XP keeps its compact field text on small screens too; iOS may zoom in on focus. */

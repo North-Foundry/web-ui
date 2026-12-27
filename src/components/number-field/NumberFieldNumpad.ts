@@ -55,9 +55,9 @@ export const numberFieldNumpadDialogClasses = {
     h-12
 
     text-center
-    text-2xl
+    text-title
     tabular-nums
-    md:text-2xl
+    md:text-title
   `,
   pad: `
     short:col-start-2
@@ -71,7 +71,7 @@ export const numberFieldNumpadDialogClasses = {
   action: `
     h-11
 
-    text-base
+    text-control-touch
   `
 }
 

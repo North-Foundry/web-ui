@@ -130,8 +130,8 @@ function duplicate(event: CalendarEntry<Booking>, close: () => void): void {
           size="md"
         />
         <div class="min-w-0">
-          <p class="text-sm font-medium">{{ event.data?.owner }}</p>
-          <p class="text-sm text-muted-foreground">{{ event.data?.room }}</p>
+          <p class="text-control font-medium">{{ event.data?.owner }}</p>
+          <p class="text-control text-muted-foreground">{{ event.data?.room }}</p>
         </div>
         <Badge
           v-if="event.data?.priority === 'high'"
@@ -143,7 +143,7 @@ function duplicate(event: CalendarEntry<Booking>, close: () => void): void {
       </div>
       <p
         v-if="event.data?.owner !== me"
-        class="mt-4 text-sm text-muted-foreground"
+        class="mt-4 text-control text-muted-foreground"
       >
         Only {{ event.data?.owner }} can move this booking.
       </p>

@@ -544,7 +544,7 @@ export const LongContent: Story = {
               <DialogTitle>Terms of use</DialogTitle>
               <DialogDescription>Read them to the end before you accept.</DialogDescription>
             </DialogHeader>
-            <DialogBody class="grid gap-4 text-sm">
+            <DialogBody class="grid gap-4 text-control">
               <p v-for="clause in 14" :key="clause">
                 {{ clause }}. The foundry lends its tools as they are. Keep them clean, return them
                 to their place and tell us when one breaks, so the next person finds it ready.

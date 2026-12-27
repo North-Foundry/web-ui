@@ -31,7 +31,7 @@ const events: CalendarEntry[] = [
     />
   </div>
   <p
-    class="mt-3 text-sm text-muted-foreground"
+    class="mt-3 text-control text-muted-foreground"
     aria-live="polite"
   >
     {{ selection ? `Selected: ${selection}` : 'Select an agenda entry.' }}

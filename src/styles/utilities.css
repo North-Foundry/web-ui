@@ -8,7 +8,7 @@
  */
 @utility label {
   font-family: var(--font-family-mono);
-  font-size: var(--nf-text-micro);
+  font-size: var(--type-micro);
   line-height: 1.4;
   letter-spacing: var(--nf-tracking-label);
   text-transform: uppercase;

@@ -338,7 +338,7 @@ export const InDialog: Story = {
                     v-else
                     tabindex="-1"
                     aria-label="Summary"
-                    class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm outline-none"
+                    class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-control outline-none"
                   >
                     <dt class="text-muted-foreground">To</dt>
                     <dd class="min-w-0 text-end wrap-break-word">
@@ -362,7 +362,7 @@ export const InDialog: Story = {
             </DialogFooter>
           </DialogContent>
         </Dialog>
-        <p role="status" class="min-h-5 text-sm text-muted-foreground">
+        <p role="status" class="min-h-5 text-control text-muted-foreground">
           <template v-if="sentTo">Invoice sent to {{ sentTo }}.</template>
         </p>
       </div>
@@ -388,7 +388,7 @@ export const Overview: Story = {
           <div class="w-full max-w-140 rounded-lg border border-border bg-card p-4 text-card-foreground sm:p-6">
             <div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h2 class="font-medium">Your parcel is on its way</h2>
-              <p class="text-sm text-muted-foreground">Order NF-1042</p>
+              <p class="text-control text-muted-foreground">Order NF-1042</p>
             </div>
             ${parcelStepper}
           </div>

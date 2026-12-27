@@ -119,8 +119,8 @@ onBeforeUnmount(stopCheck)
     >
       <header class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-xl font-bold tracking-widest uppercase">Knight ’82</h1>
-          <p class="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+          <h1 class="text-title font-bold tracking-widest uppercase">Knight ’82</h1>
+          <p class="text-micro font-semibold tracking-widest text-muted-foreground uppercase">
             System diagnostics · Series 2000
           </p>
         </div>
@@ -143,7 +143,7 @@ onBeforeUnmount(stopCheck)
           >
             <h2
               id="kitt-control"
-              class="text-sm font-semibold tracking-widest uppercase"
+              class="text-control font-semibold tracking-widest uppercase"
             >
               Control
             </h2>
@@ -252,7 +252,7 @@ onBeforeUnmount(stopCheck)
           >
             <h2
               id="kitt-instruments"
-              class="text-sm font-semibold tracking-widest uppercase"
+              class="text-control font-semibold tracking-widest uppercase"
             >
               Instruments
             </h2>
@@ -265,19 +265,19 @@ onBeforeUnmount(stopCheck)
                 <span
                   data-segment
                   data-ghost="888"
-                  class="text-6xl"
+                  class="text-display"
                 >{{
                   String(output[0]).padStart(3, ' ')
                 }}</span>
-                <span class="text-sm">km/h</span>
+                <span class="text-control">km/h</span>
               </p>
-              <p class="flex flex-col items-end gap-1 text-sm">
+              <p class="flex flex-col items-end gap-1 text-control">
                 <span class="text-muted-foreground">Power</span>
                 <span>
                   <span
                     data-segment
                     data-ghost="888"
-                    class="text-2xl"
+                    class="text-title"
                   >{{
                     String(outputPercent).padStart(3, ' ')
                   }}</span>
@@ -294,7 +294,7 @@ onBeforeUnmount(stopCheck)
                 aria-labelledby="kitt-output"
               />
               <div
-                class="flex justify-between px-1.5 text-xs text-muted-foreground tabular-nums"
+                class="flex justify-between px-1.5 text-micro text-muted-foreground tabular-nums"
                 aria-hidden="true"
               >
                 <span
@@ -329,7 +329,7 @@ onBeforeUnmount(stopCheck)
           >
             <h2
               id="kitt-modules"
-              class="text-sm font-semibold tracking-widest uppercase"
+              class="text-control font-semibold tracking-widest uppercase"
             >
               Modules
             </h2>
@@ -337,7 +337,7 @@ onBeforeUnmount(stopCheck)
               data-glass
               class="overflow-x-auto"
             >
-              <table class="text-sm">
+              <table class="text-control">
                 <thead>
                   <tr>
                     <th
@@ -385,7 +385,7 @@ onBeforeUnmount(stopCheck)
         <TabsContent value="log">
           <ol
             data-glass
-            class="min-h-48 px-3 py-2 text-sm whitespace-pre-wrap"
+            class="min-h-48 px-3 py-2 text-control whitespace-pre-wrap"
           >
             <li
               v-for="line in log"
@@ -410,7 +410,7 @@ onBeforeUnmount(stopCheck)
           aria-hidden="true"
         />
         <p
-          class="text-xs font-semibold tracking-widest uppercase"
+          class="text-micro font-semibold tracking-widest uppercase"
           role="status"
         >
           {{ statusText }}

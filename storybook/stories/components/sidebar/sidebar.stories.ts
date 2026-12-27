@@ -181,7 +181,7 @@ const meta = {
         <SidebarInset>
           <header class="flex items-center gap-2 border-b border-border p-2">
             <SidebarTrigger />
-            <h1 class="text-sm font-medium">{{ active }}</h1>
+            <h1 class="text-control font-medium">{{ active }}</h1>
           </header>
         </SidebarInset>
       </SidebarProvider>

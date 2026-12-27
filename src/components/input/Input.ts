@@ -39,7 +39,7 @@ export const inputClasses = `
   file:h-7
   file:border-0
   file:bg-transparent
-  file:text-sm
+  file:text-control
   file:font-medium
   file:text-foreground
 

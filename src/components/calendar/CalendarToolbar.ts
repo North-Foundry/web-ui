@@ -56,12 +56,12 @@ export const calendarPeriodClasses = `
   min-w-0
   ms-1
 
-  text-lg
+  text-heading
   font-semibold
   tracking-tight
   capitalize
 
-  @max-2xl/calendar:text-base
+  @max-2xl/calendar:text-control
 `
 
 /**
@@ -83,6 +83,6 @@ export const calendarShortcutClasses = `
   ps-4
 
   font-mono
-  text-[11px]
+  text-micro
   text-muted-foreground
 `

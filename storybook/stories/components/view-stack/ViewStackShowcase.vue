@@ -97,8 +97,8 @@ const revealed = ref(false)
             class="flex flex-col gap-2"
           >
             <p class="font-medium">Ada Marsh</p>
-            <p class="text-sm text-muted-foreground">4 Quay Street</p>
-            <p class="text-sm text-muted-foreground">1.2 kg, ring twice</p>
+            <p class="text-control text-muted-foreground">4 Quay Street</p>
+            <p class="text-control text-muted-foreground">1.2 kg, ring twice</p>
           </ViewStackItem>
           <ViewStackItem
             value="sent"
@@ -108,7 +108,7 @@ const revealed = ref(false)
               class="size-14 text-success"
               aria-hidden="true"
             />
-            <p class="text-lg font-medium">On its way</p>
+            <p class="text-heading font-medium">On its way</p>
           </ViewStackItem>
         </ViewStack>
         <div class="flex justify-between gap-2">
@@ -144,11 +144,11 @@ const revealed = ref(false)
               class="size-14"
               aria-hidden="true"
             />
-            <p class="text-lg font-medium">Make sure nobody is looking</p>
+            <p class="text-heading font-medium">Make sure nobody is looking</p>
           </ViewStackItem>
           <ViewStackItem
             value="key"
-            class="grid h-88 grid-cols-3 content-center justify-items-center gap-4 rounded border bg-muted p-6 font-mono text-lg"
+            class="grid h-88 grid-cols-3 content-center justify-items-center gap-4 rounded border bg-muted p-6 font-mono text-heading"
           >
             <span
               v-for="word in ['ember', 'quay', 'atlas', 'foghorn', 'slate', 'rivet', 'tide', 'lamp', 'north']"

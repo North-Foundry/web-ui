@@ -60,7 +60,7 @@ const meta = {
             <TabsTrigger value="billing" :disabled="args.disabled">Billing</TabsTrigger>
           </TabsList>
           <TabsContent value="account" class="grid gap-4 rounded-lg border border-border p-4">
-            <p class="text-sm text-muted-foreground">
+            <p class="text-control text-muted-foreground">
               Make changes to your account here. Click save when you're done.
             </p>
             <div class="grid gap-2">
@@ -74,7 +74,7 @@ const meta = {
             <Button class="justify-self-start">Save changes</Button>
           </TabsContent>
           <TabsContent value="password" class="grid gap-4 rounded-lg border border-border p-4">
-            <p class="text-sm text-muted-foreground">
+            <p class="text-control text-muted-foreground">
               Change your password here. After saving, you'll be logged out.
             </p>
             <div class="grid gap-2">
@@ -87,7 +87,7 @@ const meta = {
             </div>
             <Button class="justify-self-start">Save password</Button>
           </TabsContent>
-          <TabsContent value="billing" class="rounded-lg border border-border p-4 text-sm">
+          <TabsContent value="billing" class="rounded-lg border border-border p-4 text-control">
             No invoices yet.
           </TabsContent>
         </Tabs>
@@ -135,7 +135,7 @@ export const PropertySheet: Story = {
             v-for="sheet in sheets"
             :key="sheet"
             :value="sheet"
-            class="grid min-h-40 content-start gap-3 p-4 text-sm"
+            class="grid min-h-40 content-start gap-3 p-4 text-control"
           >
             <p>{{ sheet }} settings for this display.</p>
             <div class="flex items-center gap-2">
@@ -173,15 +173,15 @@ export const Variants: Story = {
         >
           <p class="label">.{{ scheme }}</p>
           <div v-for="variant in variants" :key="variant" class="grid max-w-sm gap-3">
-            <p class="text-xs text-muted-foreground">{{ variant }}</p>
+            <p class="text-micro text-muted-foreground">{{ variant }}</p>
             <Tabs default-value="general" :variant="variant">
               <TabsList>
                 <TabsTrigger value="general">General</TabsTrigger>
                 <TabsTrigger value="sharing">Sharing</TabsTrigger>
                 <TabsTrigger value="security" disabled>Security</TabsTrigger>
               </TabsList>
-              <TabsContent value="general" class="p-4 text-sm">General properties.</TabsContent>
-              <TabsContent value="sharing" class="p-4 text-sm">Sharing properties.</TabsContent>
+              <TabsContent value="general" class="p-4 text-control">General properties.</TabsContent>
+              <TabsContent value="sharing" class="p-4 text-control">Sharing properties.</TabsContent>
             </Tabs>
           </div>
         </section>
@@ -216,7 +216,7 @@ export const Scrolling: Story = {
               {{ section }}
             </TabsTrigger>
           </TabsList>
-          <TabsContent v-for="section in sections" :key="section" :value="section" class="text-sm">
+          <TabsContent v-for="section in sections" :key="section" :value="section" class="text-control">
             {{ section }} settings.
           </TabsContent>
         </Tabs>
@@ -295,8 +295,8 @@ export const Overview: Story = {
               <TabsTrigger value="sharing">Sharing</TabsTrigger>
               <TabsTrigger value="security" disabled>Security</TabsTrigger>
             </TabsList>
-            <TabsContent value="general" class="p-4 text-sm">General properties.</TabsContent>
-            <TabsContent value="sharing" class="p-4 text-sm">Sharing properties.</TabsContent>
+            <TabsContent value="general" class="p-4 text-control">General properties.</TabsContent>
+            <TabsContent value="sharing" class="p-4 text-control">Sharing properties.</TabsContent>
           </Tabs>
         </section>
       </div>

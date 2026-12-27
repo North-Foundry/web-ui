@@ -19,7 +19,7 @@ export const calendarEventVariants = cva(
     rounded
 
     text-start
-    text-xs
+    text-micro
     text-foreground
 
     focus-visible:z-3
@@ -41,7 +41,6 @@ export const calendarEventVariants = cva(
 
           @max-2xl/calendar:mx-px
           @max-2xl/calendar:px-0.5
-          @max-2xl/calendar:text-[11px]
           @max-2xl/calendar:before:hidden
         `,
         bar: `
@@ -56,7 +55,6 @@ export const calendarEventVariants = cva(
 
           @max-2xl/calendar:mx-px
           @max-2xl/calendar:px-0.5
-          @max-2xl/calendar:text-[11px]
         `,
         timed: `
           absolute
@@ -79,7 +77,6 @@ export const calendarEventVariants = cva(
 
           @max-2xl/calendar:px-0.75
           @max-2xl/calendar:py-0.5
-          @max-2xl/calendar:text-[11px]
         `,
         agenda: `
           gap-3
@@ -89,7 +86,7 @@ export const calendarEventVariants = cva(
           px-2.5
           py-1.5
 
-          text-sm
+          text-control
 
           hover:bg-accent
 
@@ -221,7 +218,7 @@ export const calendarEventClockVariants = cva(
         month: `
           ms-auto
 
-          text-[11px]
+          text-micro
 
           @max-2xl/calendar:hidden
         `,
@@ -259,7 +256,7 @@ export const calendarEventBodyClasses = `
 export const calendarEventMetaClasses = `
   truncate
 
-  text-xs
+  text-micro
   text-muted-foreground
   tabular-nums
 `

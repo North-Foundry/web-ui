@@ -67,7 +67,7 @@ function selectRange({ draft }: CalendarRangeIntent): void {
   >
     <CalendarToolbar />
     <p
-      class="border-b px-4 py-2 text-sm text-muted-foreground"
+      class="border-b px-4 py-2 text-control text-muted-foreground"
       aria-live="polite"
     >
       {{ notice }}
@@ -80,7 +80,7 @@ function selectRange({ draft }: CalendarRangeIntent): void {
         aria-label="Event panel"
       >
         <div class="flex items-start justify-between gap-2">
-          <h3 class="text-lg font-semibold">{{ selected.title }}</h3>
+          <h3 class="text-heading font-semibold">{{ selected.title }}</h3>
           <Button
             type="button"
             variant="ghost"

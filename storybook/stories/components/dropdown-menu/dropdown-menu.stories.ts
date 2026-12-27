@@ -155,7 +155,7 @@ export const AccountMenu: Story = {
             <DropdownMenuTrigger class="flex w-60 items-center gap-3 rounded border border-rule bg-card px-2.5 py-2 text-left">
               <Avatar name="Ada Lovelace" />
               <span class="flex min-w-0 flex-col">
-                <span class="truncate text-sm font-medium">Ada Lovelace</span>
+                <span class="truncate text-control font-medium">Ada Lovelace</span>
                 <span class="truncate text-caption text-muted-foreground">ada@example.com</span>
               </span>
             </DropdownMenuTrigger>
@@ -163,7 +163,7 @@ export const AccountMenu: Story = {
               <DropdownMenuAccount name="Ada Lovelace" description="ada@example.com" :avatar="args.avatar" />
               <DropdownMenuSeparator />
               <div class="flex items-center justify-between gap-2 py-0.5 pr-1 pl-2">
-                <span class="text-sm">Theme</span>
+                <span class="text-control">Theme</span>
                 <DropdownMenuRadioGroup v-model="theme" class="flex items-center gap-0.5">
                   <DropdownMenuRadioItem
                     v-for="option in themes"

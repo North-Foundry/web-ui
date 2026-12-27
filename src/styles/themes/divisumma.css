@@ -78,12 +78,13 @@
 [data-theme='divisumma'] {
   --radius: 0.625rem;
 
+  --type-scale: var(--nf-type-scale-compact);
+
   /* Control scale: the compact one, with the text of a desktop application. */
   --control-size-xs: var(--nf-control-xp-xs);
   --control-size-sm: var(--nf-control-xp-sm);
   --control-size: var(--nf-control-xp-md);
   --control-size-lg: var(--nf-control-xp-lg);
-  --control-text: var(--nf-text-caption);
   --control-leading: var(--nf-leading-xp);
 
   --control-text-touch: var(--nf-text-caption);

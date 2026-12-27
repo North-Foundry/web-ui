@@ -962,7 +962,7 @@
   border-radius: 5px;
   background: var(--nf-rubber-950);
   color: var(--nf-white);
-  font-size: var(--nf-text-micro);
+  font-size: var(--type-micro);
   line-height: var(--control-leading);
   box-shadow: none;
 
@@ -1388,7 +1388,7 @@
   ) {
   padding: 0.25rem 1rem 0.125rem 1.75rem;
   color: var(--muted-foreground);
-  font-size: var(--nf-text-micro);
+  font-size: var(--type-micro);
   font-weight: 600;
 }
 
@@ -1442,7 +1442,7 @@
 
 [data-theme='valentine'] [data-slot='select-label'] {
   color: var(--muted-foreground);
-  font-size: var(--nf-text-micro);
+  font-size: var(--type-micro);
   font-weight: 600;
 }
 
@@ -1593,7 +1593,6 @@
   background: linear-gradient(var(--case) 0 5px, var(--window-body) 5px);
 
   & h2 {
-    font-size: 1rem;
     letter-spacing: normal;
   }
 }

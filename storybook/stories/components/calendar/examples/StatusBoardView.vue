@@ -23,7 +23,7 @@ const columns = computed(() =>
       :key="column.status"
       class="rounded border bg-muted/40 p-2"
     >
-      <h3 class="px-1 pb-2 text-sm font-semibold">
+      <h3 class="px-1 pb-2 text-control font-semibold">
         {{ column.label }} <span class="text-muted-foreground">{{ column.events.length }}</span>
       </h3>
       <ul class="grid gap-1">
@@ -35,7 +35,7 @@ const columns = computed(() =>
             :event="event"
             variant="agenda"
           />
-          <p class="px-2 pb-1 text-xs text-muted-foreground">
+          <p class="px-2 pb-1 text-micro text-muted-foreground">
             {{ eventDateLabel(event, calendar.locale.value) }}
           </p>
         </li>

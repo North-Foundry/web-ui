@@ -19,7 +19,7 @@ const event: CalendarEntry = {
 
 <template>
   <article class="max-w-lg rounded border bg-card p-5">
-    <h2 class="text-lg font-semibold">{{ event.title }}</h2>
+    <h2 class="text-heading font-semibold">{{ event.title }}</h2>
     <CalendarEventDetails :event="event" />
   </article>
 </template>

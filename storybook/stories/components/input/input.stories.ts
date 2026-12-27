@@ -82,7 +82,7 @@ const meta = {
             :aria-invalid="args.invalid || undefined"
             aria-describedby="input-playground-help"
           />
-          <p id="input-playground-help" class="wrap-anywhere whitespace-pre-wrap text-sm text-muted-foreground">Current value: {{ value === '' ? '—' : value }}</p>
+          <p id="input-playground-help" class="wrap-anywhere whitespace-pre-wrap text-control text-muted-foreground">Current value: {{ value === '' ? '—' : value }}</p>
         </div>
       </div>
     `
@@ -129,7 +129,7 @@ export const Overview: Story = {
             <div class="space-y-2">
               <Label :for="'input-default-' + scheme">Default</Label>
               <Input :id="'input-default-' + scheme" placeholder="Add a title" :aria-describedby="'input-default-help-' + scheme" />
-              <p :id="'input-default-help-' + scheme" class="text-sm text-muted-foreground">A short, descriptive title.</p>
+              <p :id="'input-default-help-' + scheme" class="text-control text-muted-foreground">A short, descriptive title.</p>
             </div>
 
             <div class="space-y-2">
@@ -156,14 +156,14 @@ export const Overview: Story = {
                 aria-invalid="true"
                 :aria-describedby="'input-invalid-error-' + scheme"
               />
-              <p :id="'input-invalid-error-' + scheme" class="text-sm text-destructive">Enter a valid email address.</p>
+              <p :id="'input-invalid-error-' + scheme" class="text-control text-destructive">Enter a valid email address.</p>
             </div>
           </div>
 
           <div class="max-w-xl space-y-5">
             <div>
-              <h2 class="text-base font-semibold text-foreground">Field composition</h2>
-              <p class="mt-1 text-sm text-muted-foreground">Labels and controls share one quiet type scale.</p>
+              <h2 class="text-heading font-semibold text-foreground">Field composition</h2>
+              <p class="mt-1 text-control text-muted-foreground">Labels and controls share one quiet type scale.</p>
             </div>
             <div class="grid gap-4 sm:grid-cols-2">
               <div class="space-y-2">

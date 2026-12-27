@@ -54,12 +54,13 @@
 [data-theme='windows-8-1'] {
   --radius: 0rem;
 
+  --type-scale: var(--nf-type-scale-compact);
+
   /* Control scale: the desktop kept XP's 23-pixel push button, so it shares that compact scale. */
   --control-size-xs: var(--nf-control-xp-xs);
   --control-size-sm: var(--nf-control-xp-sm);
   --control-size: var(--nf-control-xp-md);
   --control-size-lg: var(--nf-control-xp-lg);
-  --control-text: var(--nf-text-caption);
   --control-leading: var(--nf-leading-xp);
 
   /* Field text stays compact on small screens too; iOS may zoom in on focus. */

@@ -30,12 +30,12 @@ export const calendarEventEditorRowClasses = `
 /**
  * Classes of the time summary of the quick form.
  */
-export const calendarEventEditorWhenClasses = 'text-sm text-muted-foreground'
+export const calendarEventEditorWhenClasses = 'text-control text-muted-foreground'
 
 /**
  * Classes of the range error.
  */
-export const calendarEventEditorErrorClasses = 'text-[13px] text-destructive'
+export const calendarEventEditorErrorClasses = 'text-caption text-destructive'
 
 /**
  * Classes of the form's buttons.

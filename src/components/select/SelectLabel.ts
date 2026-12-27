@@ -5,6 +5,6 @@ export const selectLabelClasses = `
   px-2
   py-1.5
 
-  text-xs
+  text-micro
   text-muted-foreground
 `

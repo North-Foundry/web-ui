@@ -136,7 +136,7 @@ const meta = {
           :lines="args.lines"
           :disabled="args.disabled"
         />
-        <p class="text-sm text-muted-foreground">Selected: {{ summary() }}</p>
+        <p class="text-control text-muted-foreground">Selected: {{ summary() }}</p>
       </div>
     `
   })
@@ -206,7 +206,7 @@ export const Lines: Story = {
     template: `
       <div class="flex flex-wrap gap-6">
         <div v-for="lines in [true, false]" :key="String(lines)" class="flex w-72 flex-col gap-2">
-          <p class="text-sm text-muted-foreground">{{ lines ? 'With lines' : 'Without lines' }}</p>
+          <p class="text-control text-muted-foreground">{{ lines ? 'With lines' : 'Without lines' }}</p>
           <TreeView
             :aria-label="lines ? 'Files with lines' : 'Files without lines'"
             class="rounded border border-border bg-card"
@@ -349,7 +349,7 @@ export const Large: Story = {
             </Button>
           </template>
         </TreeView>
-        <p class="text-sm text-muted-foreground">{{ added ? 'New scope inside ' + added : 'Nothing added yet' }}</p>
+        <p class="text-control text-muted-foreground">{{ added ? 'New scope inside ' + added : 'Nothing added yet' }}</p>
       </div>
     `
   })

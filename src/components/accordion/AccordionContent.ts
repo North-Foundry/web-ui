@@ -5,7 +5,7 @@
 export const accordionContentClasses = `
   overflow-hidden
 
-  text-sm
+  text-control
 
   motion-safe:data-[state=closed]:animate-accordion-up
   motion-safe:data-[state=open]:animate-accordion-down

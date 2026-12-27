@@ -27,7 +27,7 @@ const prompt = ref('')
           </InputGroupButton>
         </template>
       </ChatInput>
-      <p class="text-sm text-muted-foreground">
+      <p class="text-control text-muted-foreground">
         Starts expanded and stays so for short messages; collapses once a long text is shortened to one row.
       </p>
     </section>
@@ -49,7 +49,7 @@ const prompt = ref('')
           </InputGroupButton>
         </template>
       </ChatInput>
-      <p class="text-sm text-muted-foreground">
+      <p class="text-control text-muted-foreground">
         Always expanded, as on the start screen of an assistant.
       </p>
     </section>

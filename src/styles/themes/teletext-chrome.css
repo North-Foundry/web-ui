@@ -1868,7 +1868,7 @@
   background: none;
   color: var(--tt-quiet);
   font-family: var(--font-family-sans);
-  font-size: 0.75rem;
+  font-size: var(--type-micro);
   font-weight: 400;
   box-shadow: none;
 

@@ -69,7 +69,7 @@ const meta = {
             :orientation="args.orientation"
             :indicator="args.indicator"
           />
-          <p class="text-sm text-muted-foreground">Current value: {{ value[0] }}</p>
+          <p class="text-control text-muted-foreground">Current value: {{ value[0] }}</p>
         </div>
       </div>
     `

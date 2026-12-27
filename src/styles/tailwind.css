@@ -177,22 +177,29 @@
   --default-font-family: var(--font-family-sans);
   --default-mono-font-family: var(--font-family-mono);
 
-  --text-micro: var(--nf-text-micro);
+  --text-micro: var(--type-micro);
   --text-micro--line-height: 1.4;
   
-  --text-caption: var(--nf-text-caption);
+  --text-caption: var(--type-caption);
   --text-caption--line-height: 1.45;
   
-  --text-lede: var(--nf-text-lede);
+  --text-heading: var(--type-heading);
+  --text-heading--line-height: 1.35;
+
+  --text-intro: var(--type-intro);
+  --text-intro--line-height: 1.5;
+
+  /* The former name of `text-intro`, kept for applications that still use it. */
+  --text-lede: var(--type-intro);
   --text-lede--line-height: 1.5;
   
-  --text-title: var(--nf-text-title);
+  --text-title: var(--type-title);
   --text-title--line-height: var(--nf-leading-snug);
   
-  --text-headline: var(--nf-text-headline);
+  --text-headline: var(--type-headline);
   --text-headline--line-height: 1.12;
   
-  --text-display: var(--nf-text-display);
+  --text-display: var(--type-display);
   --text-display--line-height: var(--nf-leading-tight);
 
   /* The control scale: `h-control`, `size-control-sm`, `text-control` and so on. */

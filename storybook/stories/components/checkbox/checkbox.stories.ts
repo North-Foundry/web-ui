@@ -67,10 +67,10 @@ const meta = {
             />
             <div class="grid gap-1">
               <Label for="checkbox-playground">Studio updates</Label>
-              <p id="checkbox-playground-description" class="text-sm text-muted-foreground">Receive occasional notes about new materials and finishes.</p>
+              <p id="checkbox-playground-description" class="text-control text-muted-foreground">Receive occasional notes about new materials and finishes.</p>
             </div>
           </div>
-          <p class="text-sm text-muted-foreground">Current value: {{ value }}</p>
+          <p class="text-control text-muted-foreground">Current value: {{ value }}</p>
         </div>
       </div>
     `
@@ -147,7 +147,7 @@ export const Overview: Story = {
               <Checkbox :id="'checkbox-composition-' + scheme" :default-value="true" />
               <div class="grid gap-1">
                 <Label :for="'checkbox-composition-' + scheme">Keep me informed</Label>
-                <p class="text-sm text-muted-foreground">Get a short monthly note about studio materials.</p>
+                <p class="text-control text-muted-foreground">Get a short monthly note about studio materials.</p>
               </div>
             </div>
           </div>

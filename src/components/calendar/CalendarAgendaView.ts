@@ -56,7 +56,7 @@ export const calendarAgendaDateVariants = cva(
  * Classes of the weekday in a date block.
  */
 export const calendarAgendaWeekdayClasses = `
-  text-[11px]
+  text-micro
   font-semibold
   tracking-label
   uppercase
@@ -67,7 +67,7 @@ export const calendarAgendaWeekdayClasses = `
  */
 export const calendarAgendaNumberVariants = cva(
   `
-    text-[26px]/[1.1]
+    text-title/[1.1]
     font-book
     tabular-nums
   `,
@@ -81,7 +81,7 @@ export const calendarAgendaNumberVariants = cva(
 /**
  * Classes of the month and year in a date block.
  */
-export const calendarAgendaMonthClasses = 'text-[11px]'
+export const calendarAgendaMonthClasses = 'text-micro'
 
 /**
  * Classes of the empty state shown when the period has no entries.

@@ -1231,7 +1231,7 @@
   padding: 0 0 2px;
   border-bottom: 2px dotted var(--pocket-deep);
   color: var(--pocket-deep);
-  font-size: 0.75rem;
+  font-size: var(--type-micro);
   font-weight: 400;
 }
 
@@ -1614,7 +1614,7 @@
   padding-inline-start: 24px;
   white-space: nowrap;
   color: var(--pocket-deep);
-  font-size: 0.75rem;
+  font-size: var(--type-micro);
   letter-spacing: normal;
 }
 
@@ -1626,7 +1626,7 @@
     [data-slot='select-label']) {
   padding: 4px 8px 2px;
   color: var(--pocket-deep);
-  font-size: 0.75rem;
+  font-size: var(--type-micro);
   font-weight: 400;
 }
 
@@ -1869,7 +1869,6 @@
   border-bottom: 2px solid var(--pocket-ink);
 
   & h2 {
-    font-size: 1rem;
     font-weight: 400;
     letter-spacing: 0;
   }
@@ -2024,7 +2023,7 @@
   padding: 0 4px;
   color: var(--pocket-ink);
   font-family: var(--font-family-sans);
-  font-size: 0.75rem;
+  font-size: var(--type-micro);
   font-weight: 400;
 
   :disabled & {

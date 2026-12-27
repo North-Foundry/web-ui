@@ -116,7 +116,7 @@ export const Overview: Story = {
           <p class="label">.{{ scheme }}</p>
           <Collapsible class="max-w-sm">
             <CollapsibleTrigger>Supported features (12)</CollapsibleTrigger>
-            <CollapsibleContent class="text-sm">Every client draws these.</CollapsibleContent>
+            <CollapsibleContent class="text-control">Every client draws these.</CollapsibleContent>
           </Collapsible>
           <Collapsible default-open class="max-w-sm">
             <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>
@@ -131,7 +131,7 @@ export const Overview: Story = {
           </Collapsible>
           <Collapsible disabled class="max-w-sm">
             <CollapsibleTrigger>Delivery history</CollapsibleTrigger>
-            <CollapsibleContent class="text-sm">Nothing yet.</CollapsibleContent>
+            <CollapsibleContent class="text-control">Nothing yet.</CollapsibleContent>
           </Collapsible>
           <Collapsible v-slot="{ open }" default-open class="max-w-sm">
             <CollapsibleTrigger as-child>
@@ -141,7 +141,7 @@ export const Overview: Story = {
                 <ChevronDown data-icon="inline-end" :class="open && 'rotate-180'" />
               </Button>
             </CollapsibleTrigger>
-            <CollapsibleContent class="text-sm text-muted-foreground">
+            <CollapsibleContent class="text-control text-muted-foreground">
               Compare a field with a value, and join comparisons with and or or.
             </CollapsibleContent>
           </Collapsible>

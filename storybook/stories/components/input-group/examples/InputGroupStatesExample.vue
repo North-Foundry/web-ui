@@ -64,7 +64,7 @@ async function copyKey(): Promise<void> {
       </InputGroup>
       <p
         :id="`${id}-invalid-error`"
-        class="text-sm text-destructive"
+        class="text-control text-destructive"
       >
         Enter a complete email address.
       </p>
@@ -92,7 +92,7 @@ async function copyKey(): Promise<void> {
       </InputGroup>
       <p
         :id="`${id}-readonly-help`"
-        class="text-sm text-muted-foreground"
+        class="text-control text-muted-foreground"
       >
         Focusable and selectable, but not editable.
       </p>

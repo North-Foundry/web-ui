@@ -67,7 +67,7 @@ export const numpadSizeClasses: Record<NumpadSize, { root: string, key: string, 
       h-control
       pointer-coarse:h-11
 
-      text-base
+      text-control-touch
     `,
     icon: ''
   },
@@ -78,7 +78,7 @@ export const numpadSizeClasses: Record<NumpadSize, { root: string, key: string, 
     key: `
       h-12
 
-      text-lg
+      text-heading
     `,
     icon: `
       size-5

@@ -48,12 +48,12 @@ const selected = computed(() => (value.value ? `${value.value.name} <${value.val
           <span class="truncate">{{ option.name }}</span>
         </template>
         <template #option="{ option }">
-          <span class="grid size-7 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium">
+          <span class="grid size-7 shrink-0 place-items-center rounded-full bg-muted text-micro font-medium">
             {{ initials(option.name) }}
           </span>
           <span class="flex min-w-0 flex-1 flex-col">
             <span class="truncate">{{ option.name }}</span>
-            <span class="truncate text-xs text-muted-foreground">{{ option.email }}</span>
+            <span class="truncate text-micro text-muted-foreground">{{ option.email }}</span>
           </span>
           <Badge variant="outline">{{ option.team }}</Badge>
         </template>

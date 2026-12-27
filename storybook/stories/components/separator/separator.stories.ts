@@ -18,7 +18,7 @@ const components = { Bold, Button, Italic, Separator, Underline }
 
 /** A heading over a row of links: one line across, two between the links. */
 const links = `
-  <div class="w-full max-w-sm text-sm">
+  <div class="w-full max-w-sm text-control">
     <p class="font-medium">North Foundry UI</p>
     <p class="text-muted-foreground">Components for every machine.</p>
     <Separator class="my-4" />
@@ -34,7 +34,7 @@ const links = `
 
 /** Settings one above the other, with a line between each and the next. */
 const list = `
-  <dl class="w-full max-w-sm text-sm">
+  <dl class="w-full max-w-sm text-control">
     <template v-for="([name, value], index) in settings" :key="name">
       <Separator v-if="index > 0" class="my-2" />
       <div class="flex justify-between gap-4">
@@ -83,7 +83,7 @@ const meta = {
     },
     template: `
       <div
-        class="flex w-64 gap-4 text-sm"
+        class="flex w-64 gap-4 text-control"
         :class="args.orientation === 'horizontal' ? 'flex-col' : 'flex-row justify-center'"
       >
         <span>Before</span>

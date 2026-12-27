@@ -27,7 +27,7 @@ export const badgeVariants = cva(
     rounded-sm
     border
 
-    text-xs
+    text-micro
     font-medium
 
     transition-[color,box-shadow]

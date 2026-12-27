@@ -908,7 +908,7 @@
   border-radius: 4px;
   background: var(--plate);
   color: var(--key-ink);
-  font-size: var(--nf-text-micro);
+  font-size: var(--type-micro);
   line-height: var(--control-leading);
   box-shadow: none;
 
@@ -1337,7 +1337,7 @@
   ) {
   padding: 0.25rem 1rem 0.125rem 1.75rem;
   color: var(--muted-foreground);
-  font-size: var(--nf-text-micro);
+  font-size: var(--type-micro);
   font-weight: 600;
 }
 
@@ -1391,7 +1391,7 @@
 
 [data-theme='divisumma'] [data-slot='select-label'] {
   color: var(--muted-foreground);
-  font-size: var(--nf-text-micro);
+  font-size: var(--type-micro);
   font-weight: 600;
 }
 
@@ -1576,7 +1576,6 @@
     var(--window-body);
 
   & h2 {
-    font-size: 1rem;
     letter-spacing: normal;
   }
 }

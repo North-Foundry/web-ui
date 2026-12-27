@@ -69,7 +69,7 @@ export const calendarTimeGridZoneClasses = `
 
   bg-card
 
-  text-[10px]
+  text-micro
   text-muted-foreground
 
   @max-2xl/calendar:px-1
@@ -109,13 +109,12 @@ export const calendarTimeGridHeadingVariants = cva(
  */
 export const calendarTimeGridWeekdayVariants = cva(
   `
-    text-[11px]
+    text-micro
     font-semibold
     tracking-label
     text-muted-foreground
     uppercase
 
-    @max-2xl/calendar:text-[10px]
     @max-2xl/calendar:tracking-normal
   `,
   {
@@ -139,7 +138,7 @@ export const calendarTimeGridDateVariants = cva(
 
     rounded-lg
 
-    text-xl
+    text-title
     font-book
     text-foreground
     tabular-nums
@@ -147,7 +146,7 @@ export const calendarTimeGridDateVariants = cva(
     @max-2xl/calendar:min-w-7
     @max-2xl/calendar:h-6.5
     @max-2xl/calendar:px-0.75
-    @max-2xl/calendar:text-base
+    @max-2xl/calendar:text-heading
   `,
   {
     variants: {
@@ -193,11 +192,10 @@ export const calendarTimeGridAllDayGutterClasses = `
   bg-card
 
   text-end
-  text-[11px]
+  text-micro
   text-muted-foreground
 
   @max-2xl/calendar:px-1
-  @max-2xl/calendar:text-[10px]
 `
 
 /**
@@ -255,7 +253,7 @@ export const calendarTimeGridMoreClasses = `
 
   rounded
 
-  text-[11px]
+  text-micro
   font-medium
   text-muted-foreground
 
@@ -285,7 +283,7 @@ export const calendarTimeGridHourClasses = `
   -translate-y-1/2
 
   text-end
-  text-[11px]/none
+  text-micro/none
   text-muted-foreground
   tabular-nums
 `

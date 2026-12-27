@@ -93,7 +93,7 @@ export const Thread: Story = {
                   :scroll-anchor="message.role === 'user'"
                 >
                   <p
-                    class="text-sm"
+                    class="text-control"
                     :class="message.role === 'user' ? 'ml-auto w-fit max-w-[80%] rounded-lg bg-muted px-3 py-2' : ''"
                   >{{ message.text }}</p>
                 </MessageScrollerItem>

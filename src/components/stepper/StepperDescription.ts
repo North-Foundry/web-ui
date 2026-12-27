@@ -6,7 +6,7 @@ export const stepperDescriptionClasses = `
 
   max-w-full
 
-  text-xs
+  text-micro
   text-muted-foreground
   wrap-break-word
 `

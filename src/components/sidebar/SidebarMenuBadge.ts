@@ -24,7 +24,7 @@ export const sidebarMenuBadgeClasses = `
 
   rounded
 
-  text-xs
+  text-micro
   font-medium
   text-sidebar-foreground
   tabular-nums

@@ -54,7 +54,7 @@ function goToToday(): void {
       @update:view="selectView"
     />
     <p
-      class="text-sm text-muted-foreground"
+      class="text-control text-muted-foreground"
       aria-live="polite"
     >
       {{ announcement || `Current view: ${view}` }}

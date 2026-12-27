@@ -21,7 +21,7 @@ export const toastClasses: ToastClasses = {
 
     bg-popover
 
-    text-sm
+    text-control
     text-popover-foreground
 
     shadow-float
@@ -51,7 +51,7 @@ export const toastClasses: ToastClasses = {
 
     bg-primary
 
-    text-xs
+    text-micro
     font-medium
     text-primary-foreground
 
@@ -68,7 +68,7 @@ export const toastClasses: ToastClasses = {
 
     bg-muted
 
-    text-xs
+    text-micro
     font-medium
     text-muted-foreground
 

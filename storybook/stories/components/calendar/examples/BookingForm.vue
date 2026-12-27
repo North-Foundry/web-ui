@@ -51,7 +51,7 @@ function selectRoom(value: unknown): void {
     class="mt-4 grid gap-4"
     @submit.prevent="submit"
   >
-    <p class="text-sm text-muted-foreground">{{ eventDateLabel({ ...draft, id: '' }, 'en-US') }}</p>
+    <p class="text-control text-muted-foreground">{{ eventDateLabel({ ...draft, id: '' }, 'en-US') }}</p>
     <div class="grid gap-1.5">
       <Label for="booking-title">Booking name</Label>
       <Input
@@ -61,7 +61,7 @@ function selectRoom(value: unknown): void {
       />
     </div>
     <fieldset class="grid gap-2">
-      <legend class="mb-2 text-sm font-medium">Room</legend>
+      <legend class="mb-2 text-control font-medium">Room</legend>
       <RadioGroup
         :model-value="room"
         @update:model-value="selectRoom"
@@ -69,7 +69,7 @@ function selectRoom(value: unknown): void {
         <label
           v-for="option in ROOMS"
           :key="option"
-          class="flex items-center gap-2 text-sm"
+          class="flex items-center gap-2 text-control"
         >
           <RadioGroupItem :value="option" /> {{ option }}
         </label>

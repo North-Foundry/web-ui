@@ -29,7 +29,7 @@ const dimensions = `
   <div class="grid gap-4">
     <div class="grid gap-1.5">
       <h4 class="font-medium leading-none">Dimensions</h4>
-      <p class="text-sm text-muted-foreground">Set the size of the frame.</p>
+      <p class="text-control text-muted-foreground">Set the size of the frame.</p>
     </div>
     <div class="grid gap-2">
       <div class="grid grid-cols-3 items-center gap-4">

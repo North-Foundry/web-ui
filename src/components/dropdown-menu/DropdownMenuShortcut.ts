@@ -5,7 +5,7 @@ export const dropdownMenuShortcutClasses = `
   ml-auto
   pl-4
 
-  text-xs
+  text-micro
   tracking-widest
   text-muted-foreground
 `

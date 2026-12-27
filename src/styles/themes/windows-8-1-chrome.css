@@ -2208,7 +2208,6 @@
   background: var(--window-footer);
 
   & h2 {
-    font-size: 1rem;
     font-weight: 400;
     letter-spacing: 0;
   }
@@ -2427,7 +2426,7 @@
   border-radius: 0;
   background: var(--control-face);
   color: var(--control-foreground);
-  font-size: 0.75rem;
+  font-size: var(--type-micro);
   font-weight: 400;
   box-shadow: none;
 

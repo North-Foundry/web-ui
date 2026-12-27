@@ -177,7 +177,7 @@ export const treeViewContentClasses = `
 export const treeViewDescriptionClasses = `
   max-w-full
 
-  text-xs
+  text-micro
   opacity-75
 
   truncate

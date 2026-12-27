@@ -7,7 +7,7 @@ export const breadcrumbListClasses = `
   items-center
   gap-1.5
 
-  text-sm
+  text-control
   text-muted-foreground
   wrap-break-word
 `

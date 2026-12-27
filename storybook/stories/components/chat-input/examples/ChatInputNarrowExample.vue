@@ -11,7 +11,7 @@ const message = ref('')
 <template>
   <aside class="flex w-full max-w-72 flex-col gap-4 border border-rule p-3">
     <p class="label">Assistant</p>
-    <p class="text-sm wrap-break-word text-muted-foreground">
+    <p class="text-control wrap-break-word text-muted-foreground">
       The input follows its container, not the viewport. Try a long word or a link:
       https://example.com/condominium/regulations/article-1123-extraordinary-expenses
     </p>

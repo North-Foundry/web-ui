@@ -113,7 +113,7 @@ onBeforeUnmount(() => clearTimeout(timer))
         </InputGroupButton>
       </template>
     </ChatInput>
-    <div class="flex items-center justify-between gap-4 text-sm text-muted-foreground">
+    <div class="flex items-center justify-between gap-4 text-control text-muted-foreground">
       <span>{{ generating ? 'Generating a reply…' : 'Idle' }}</span>
       <span>{{ message.length }} characters</span>
     </div>

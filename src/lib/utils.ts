@@ -12,6 +12,8 @@ const twMerge = extendTailwindMerge({
       text: [
         'micro',
         'caption',
+        'heading',
+        'intro',
         'lede',
         'title',
         'headline',

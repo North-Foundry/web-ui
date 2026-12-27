@@ -69,8 +69,8 @@ function play(index: number): void {
           class="w-full"
         />
         <span class="w-full min-w-0">
-          <span class="block truncate text-sm font-medium">{{ entry.title }}</span>
-          <span class="block truncate text-xs text-muted-foreground">{{ entry.artist }}</span>
+          <span class="block truncate text-control font-medium">{{ entry.title }}</span>
+          <span class="block truncate text-micro text-muted-foreground">{{ entry.artist }}</span>
         </span>
       </button>
     </ViewStackItem>
@@ -95,8 +95,8 @@ function play(index: number): void {
           class="w-36 shrink-0"
         />
         <div class="min-w-0">
-          <p class="text-lg font-medium">{{ record.title }}</p>
-          <p class="text-sm text-muted-foreground">{{ record.artist }}</p>
+          <p class="text-heading font-medium">{{ record.title }}</p>
+          <p class="text-control text-muted-foreground">{{ record.artist }}</p>
         </div>
       </div>
       <ItemGroup joined>
@@ -142,8 +142,8 @@ function play(index: number): void {
         class="mx-auto w-64"
       />
       <div class="text-center">
-        <p class="text-lg font-medium">{{ record.tracks[song] }}</p>
-        <p class="text-sm text-muted-foreground">{{ record.artist }}</p>
+        <p class="text-heading font-medium">{{ record.tracks[song] }}</p>
+        <p class="text-control text-muted-foreground">{{ record.artist }}</p>
       </div>
       <Progress
         :model-value="38"

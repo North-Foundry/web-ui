@@ -69,7 +69,7 @@ function showOverflow(day: CalendarDate, entries: CalendarEntry[]): void {
       />
     </div>
     <p
-      class="text-sm text-muted-foreground"
+      class="text-control text-muted-foreground"
       aria-live="polite"
     >
       {{ announcement }}

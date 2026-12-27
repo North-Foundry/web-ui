@@ -56,7 +56,7 @@ const events: CalendarEntry[] = [
   />
   <p
     v-if="range"
-    class="mt-3 text-sm text-muted-foreground"
+    class="mt-3 text-control text-muted-foreground"
     aria-live="polite"
   >
     Visible range: {{ range.start }} to {{ range.end }} (exclusive)

@@ -62,7 +62,7 @@ function accept(text: string): void {
       v-model="message"
       @submit="accept"
     />
-    <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+    <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-control">
       <dt class="text-muted-foreground">Characters</dt>
       <dd>{{ message.length }}</dd>
       <dt class="text-muted-foreground">Submitted</dt>

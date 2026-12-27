@@ -38,7 +38,7 @@ function selectEvent(selection: CalendarEventSelection): void {
       />
     </div>
     <p
-      class="text-sm text-muted-foreground"
+      class="text-control text-muted-foreground"
       aria-live="polite"
     >
       {{ announcement }}

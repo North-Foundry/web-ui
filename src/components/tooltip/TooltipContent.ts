@@ -15,7 +15,7 @@ export const tooltipContentClasses = `
 
   bg-foreground
 
-  text-xs
+  text-micro
   text-balance
   text-background
 

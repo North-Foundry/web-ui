@@ -23,7 +23,7 @@ const stage = useTemplateRef('stage')
       :leave="leave"
       class="w-80 max-w-full"
     />
-    <code class="text-center font-mono text-sm text-muted-foreground">
+    <code class="text-center font-mono text-control text-muted-foreground">
       &lt;Motion enter="<span class="text-foreground">{{ enter }}</span>"
       leave="<span class="text-foreground">{{ leave }}</span>"&gt;
     </code>

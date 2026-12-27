@@ -163,12 +163,12 @@ function saveEntry(): void {
   <div class="flex min-h-dvh items-center justify-center p-3 sm:p-9">
     <div
       class="
-        grid w-full max-w-2xl overflow-hidden rounded-lg border bg-card text-sm
+        grid w-full max-w-2xl overflow-hidden rounded-lg border bg-card text-control
         text-card-foreground sm:min-h-104 sm:grid-cols-[9.5rem_1fr]
       "
     >
       <aside class="flex flex-col border-b px-3 py-3.5 sm:border-r sm:border-b-0">
-        <h1 class="px-2 pt-0.5 pb-3.5 text-base font-semibold tracking-tight">Ledgerline</h1>
+        <h1 class="px-2 pt-0.5 pb-3.5 text-heading font-semibold tracking-tight">Ledgerline</h1>
 
         <nav
           aria-label="Accounts"
@@ -191,7 +191,7 @@ function saveEntry(): void {
             {{ item.name }}
             <span
               v-if="item.id === 'rules'"
-              class="font-mono text-[0.78125rem] font-normal"
+              class="font-mono text-caption font-normal"
             >
               {{ activeRules }}<span class="sr-only"> active</span>
             </span>
@@ -201,7 +201,7 @@ function saveEntry(): void {
         <div class="hidden px-1.5 pb-0.5 sm:mt-auto sm:block">
           <p class="mb-1.75 flex items-baseline justify-between text-caption font-medium">
             Budget
-            <span class="font-mono text-[0.78125rem] font-normal text-muted-foreground">
+            <span class="font-mono text-caption font-normal text-muted-foreground">
               {{ budget }}%
             </span>
           </p>
@@ -216,7 +216,7 @@ function saveEntry(): void {
         <header class="flex flex-wrap items-center gap-2 border-b px-3.5 py-3">
           <h2
             v-if="view === 'rules'"
-            class="mr-auto text-base font-semibold"
+            class="mr-auto text-heading font-semibold"
           >
             Rules
           </h2>
@@ -267,7 +267,7 @@ function saveEntry(): void {
               class="min-w-0 flex-1 cursor-pointer"
             >
               <span class="block truncate font-medium">{{ rule.name }}</span>
-              <span class="block truncate text-[0.78125rem] text-faint-foreground">
+              <span class="block truncate text-caption text-faint-foreground">
                 {{ rule.detail }}
               </span>
             </label>
@@ -288,7 +288,7 @@ function saveEntry(): void {
                 <p class="text-caption font-medium text-faint-foreground">
                   Balance{{ inspected ? `, ${inspected.label}` : '' }}
                 </p>
-                <p class="text-3xl/tight font-medium tracking-[-0.03em] tabular-nums">
+                <p class="text-headline/tight font-medium tracking-[-0.03em] tabular-nums">
                   {{ formatBalance(inspected ? inspected.value : balance) }}
                 </p>
               </div>
@@ -329,7 +329,7 @@ function saveEntry(): void {
                   <span class="block truncate font-medium">{{ entry.title }}</span>
                   <span
                     :class="[
-                      'block truncate text-[0.78125rem]',
+                      'block truncate text-caption',
                       entry.id !== selected && 'text-faint-foreground',
                     ]"
                   >
@@ -348,7 +348,7 @@ function saveEntry(): void {
                 </Badge>
                 <span
                   :class="[
-                    'font-mono text-[0.78125rem] whitespace-nowrap',
+                    'font-mono text-caption whitespace-nowrap',
                     entry.id !== selected && 'text-faint-foreground',
                   ]"
                 >

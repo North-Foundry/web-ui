@@ -21,7 +21,7 @@ function send(text: string): void {
       v-model="message"
       @submit="send"
     />
-    <p class="text-sm text-muted-foreground">
+    <p class="text-control text-muted-foreground">
       {{ lastSent ? `Sent: ${lastSent}` : 'Enter sends, Shift+Enter adds a line.' }}
     </p>
   </div>

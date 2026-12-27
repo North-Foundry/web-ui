@@ -34,12 +34,13 @@
   /* 98 draws every corner square. */
   --radius: 0;
 
+  --type-scale: var(--nf-type-scale-compact);
+
   /* Control scale: the Windows XP theme's, a step smaller than the default with 13-pixel text. */
   --control-size-xs: var(--nf-control-xp-xs);
   --control-size-sm: var(--nf-control-xp-sm);
   --control-size: var(--nf-control-xp-md);
   --control-size-lg: var(--nf-control-xp-lg);
-  --control-text: var(--nf-text-caption);
   --control-leading: var(--nf-leading-xp);
 
   /* 98 keeps its compact field text on small screens too; iOS may zoom in on focus. */

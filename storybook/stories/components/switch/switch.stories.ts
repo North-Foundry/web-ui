@@ -61,10 +61,10 @@ const meta = {
             />
             <div class="grid gap-1">
               <Label for="switch-playground" class="min-h-5">Studio updates</Label>
-              <p id="switch-playground-description" class="text-sm text-muted-foreground">Receive occasional notes about new materials and finishes.</p>
+              <p id="switch-playground-description" class="text-control text-muted-foreground">Receive occasional notes about new materials and finishes.</p>
             </div>
           </div>
-          <p class="text-sm text-muted-foreground">Current value: {{ value }}</p>
+          <p class="text-control text-muted-foreground">Current value: {{ value }}</p>
         </div>
       </div>
     `
@@ -145,7 +145,7 @@ export const Overview: Story = {
               />
               <div class="grid gap-1">
                 <Label :for="'switch-composition-' + scheme" class="min-h-5">Studio updates</Label>
-                <p :id="'switch-composition-description-' + scheme" class="text-sm text-muted-foreground">Receive occasional notes about new materials and finishes.</p>
+                <p :id="'switch-composition-description-' + scheme" class="text-control text-muted-foreground">Receive occasional notes about new materials and finishes.</p>
               </div>
             </div>
           </div>

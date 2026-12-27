@@ -38,12 +38,13 @@
   /* Metro draws every edge square. */
   --radius: 0;
 
+  --type-scale: var(--nf-type-scale);
+
   /* Control scale: the default scale; the phone's controls were sized for a finger. */
   --control-size-xs: var(--nf-control-xs);
   --control-size-sm: var(--nf-control-sm);
   --control-size: var(--nf-control-md);
   --control-size-lg: var(--nf-control-lg);
-  --control-text: var(--nf-text-control);
   --control-leading: var(--nf-leading-control);
   --control-text-touch: var(--nf-text-control-touch);
   --control-leading-touch: var(--nf-leading-control-touch);

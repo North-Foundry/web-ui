@@ -127,7 +127,7 @@ export const Overview: Story = {
           <div class="flex flex-col gap-3">
             <p class="font-mono text-caption text-muted-foreground">colour</p>
             <div class="flex flex-col gap-2">
-              <p v-for="colour in colours" :key="colour" :class="colour" class="flex items-center gap-2 text-sm">
+              <p v-for="colour in colours" :key="colour" :class="colour" class="flex items-center gap-2 text-control">
                 <Icon :icon="ArrowRight" />
                 {{ colour }}
               </p>

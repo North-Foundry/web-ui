@@ -17,9 +17,9 @@ export const avatarVariants = cva(
   {
     variants: {
       size: {
-        sm: 'size-7 text-xs',
-        md: 'size-8 text-xs',
-        lg: 'size-10 text-sm'
+        sm: 'size-7 text-micro',
+        md: 'size-8 text-micro',
+        lg: 'size-10 text-control'
       }
     },
     defaultVariants: {

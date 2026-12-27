@@ -105,10 +105,10 @@ onBeforeUnmount(() => {
     >
       <header class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-baseline gap-x-2">
-          <span class="text-xs font-bold tracking-widest uppercase">North Foundry</span>
+          <span class="text-micro font-bold tracking-widest uppercase">North Foundry</span>
           <span
             class="
-              text-xs font-bold tracking-widest whitespace-nowrap text-muted-foreground uppercase
+              text-micro font-bold tracking-widest whitespace-nowrap text-muted-foreground uppercase
             "
           >
             MD-NF1 · Portable recorder
@@ -126,12 +126,12 @@ onBeforeUnmount(() => {
         class="grid gap-2 px-3 py-2.5 sm:grid-cols-[1fr_auto] sm:items-end"
       >
         <div class="flex min-w-0 flex-col gap-1">
-          <div class="flex items-center gap-3 text-sm">
+          <div class="flex items-center gap-3 text-control">
             <span>TRACK {{ String(current + 1).padStart(2, '0') }}/{{ tracks.length }}</span>
             <span>{{ mode.toUpperCase() }} STEREO</span>
             <span v-if="bassBoost">BASS</span>
           </div>
-          <p class="truncate text-lg">{{ track.title }}</p>
+          <p class="truncate text-heading">{{ track.title }}</p>
           <Progress
             :model-value="position"
             aria-label="Track position"
@@ -142,14 +142,14 @@ onBeforeUnmount(() => {
           <span
             data-segment
             data-ghost="88:88"
-            class="text-5xl"
+            class="text-display"
             role="timer"
             :aria-label="`Elapsed ${clock(elapsed)}`"
           >{{ clock(elapsed) }}</span>
           <span
             data-segment
             data-ghost="-88:88"
-            class="text-xl"
+            class="text-title"
             aria-hidden="true"
           >-{{ clock(remaining) }}</span>
         </div>
@@ -208,7 +208,7 @@ onBeforeUnmount(() => {
           <span
             data-segment
             data-ghost="88"
-            class="text-lg"
+            class="text-heading"
             aria-hidden="true"
           >{{ String(volume[0]).padStart(2, ' ') }}</span>
         </div>
@@ -224,7 +224,7 @@ onBeforeUnmount(() => {
         <TabsContent value="tracks">
           <ol
             data-lcd
-            class="max-h-48 overflow-y-auto py-1 text-base"
+            class="max-h-48 overflow-y-auto py-1 text-heading"
             aria-label="Track list"
           >
             <li
@@ -304,7 +304,7 @@ onBeforeUnmount(() => {
             <Label>Disc space</Label>
             <span
               data-lcd
-              class="px-2 text-sm"
+              class="px-2 text-control"
             >{{ totalMinutes }} / 80 MIN</span>
           </div>
           <Progress

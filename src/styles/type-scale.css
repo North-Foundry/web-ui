@@ -1,0 +1,24 @@
+/*
+ * The type scale: every text size of every theme, worked out from the theme's `--type-scale`.
+ *
+ * The steps keep the same proportions in all themes, so a title stands out from the text around it
+ * as much in one as in another. A theme makes all its text larger or smaller with that one number. It
+ * sets a step here again only when its face cannot follow, such as one drawn in pixels.
+ *
+ * Declared on every theme, not on the root alone, so a theme nested in another has its own sizes.
+ */
+:root,
+[data-theme] {
+  /* The interface. Its smallest steps stop where text is still readable. */
+  --type-micro: max(var(--nf-text-minimum), calc(var(--nf-text-micro) * var(--type-scale)));
+  --type-caption: max(var(--nf-text-minimum), calc(var(--nf-text-caption) * var(--type-scale)));
+  --control-text: calc(var(--nf-text-control) * var(--type-scale));
+  --type-heading: calc(var(--nf-text-heading) * var(--type-scale));
+
+  /* Pages to read, whose larger steps also follow the width of the window. */
+  --type-body: calc(var(--nf-text-body) * var(--type-scale));
+  --type-intro: calc(var(--nf-text-intro) * var(--type-scale));
+  --type-title: calc(var(--nf-text-title) * var(--type-scale));
+  --type-headline: calc(var(--nf-text-headline) * var(--type-scale));
+  --type-display: calc(var(--nf-text-display) * var(--type-scale));
+}

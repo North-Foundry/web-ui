@@ -14,7 +14,7 @@ export const fieldLegendVariants = cva(
   {
     variants: {
       variant: {
-        legend: 'text-base',
+        legend: 'text-heading',
         label: 'text-control'
       }
     },

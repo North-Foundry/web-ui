@@ -3,7 +3,7 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@north-fou
 </script>
 
 <template>
-  <div class="h-80 w-2xl max-w-full rounded border text-sm">
+  <div class="h-80 w-2xl max-w-full rounded border text-control">
     <ResizablePanelGroup direction="horizontal">
       <ResizablePanel
         :default-size="30"

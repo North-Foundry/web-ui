@@ -43,7 +43,7 @@ onBeforeUnmount(() => clearTimeout(timer))
       @stop="stop"
     />
     <p
-      class="text-sm text-muted-foreground"
+      class="text-control text-muted-foreground"
       aria-live="polite"
     >
       {{ status }}

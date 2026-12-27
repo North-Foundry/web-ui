@@ -32,7 +32,7 @@ export const sidebarMenuSubButtonClasses = `
   aria-disabled:opacity-50
   data-active:bg-sidebar-active
   data-active:text-sidebar-active-foreground
-  data-[size=sm]:text-xs
+  data-[size=sm]:text-micro
 
   [&>span:last-child]:truncate
   [&>svg]:size-4

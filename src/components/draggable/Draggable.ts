@@ -47,7 +47,7 @@ const countClasses = `
   bg-primary
 
   text-center
-  text-xs
+  text-micro
   leading-5
   font-medium
   text-primary-foreground

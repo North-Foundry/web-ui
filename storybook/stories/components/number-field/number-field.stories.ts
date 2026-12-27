@@ -98,7 +98,7 @@ const meta = {
             <NumberFieldIncrement />
           </NumberFieldContent>
         </NumberField>
-        <p class="text-sm text-muted-foreground">Value: {{ value ?? 'empty' }}</p>
+        <p class="text-control text-muted-foreground">Value: {{ value ?? 'empty' }}</p>
       </div>
     `
   })

@@ -11,7 +11,7 @@ export const sidebarGroupLabelClasses = `
 
   rounded
 
-  text-xs
+  text-micro
   font-medium
   text-sidebar-foreground/70
 

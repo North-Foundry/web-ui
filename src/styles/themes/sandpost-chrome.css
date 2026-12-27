@@ -335,7 +335,7 @@
   ):not(:has(*)) {
   color: var(--faint-foreground);
   font-family: var(--font-family-mono);
-  font-size: var(--nf-text-micro);
+  font-size: var(--type-micro);
   font-weight: 400;
 }
 
@@ -562,7 +562,6 @@
 
 [data-theme='sandpost'] :is([data-slot='alert-dialog-title'], [data-slot='dialog-title']) {
   font-family: var(--font-family-redaction);
-  font-size: 1rem;
   font-weight: 700;
   line-height: 1.75rem;
 }
@@ -651,7 +650,7 @@
 [data-theme='sandpost'] [data-sidebar='group-label'] {
   color: var(--faint-foreground);
   font-family: var(--font-family-mono);
-  font-size: var(--nf-text-micro);
+  font-size: var(--type-micro);
   font-weight: 400;
   letter-spacing: var(--nf-tracking-label);
   text-transform: uppercase;

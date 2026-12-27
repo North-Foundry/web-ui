@@ -61,7 +61,7 @@ const meta = {
           :disabled="args.disabled"
           :week-starts-on="args.weekStartsOn"
         />
-        <p class="text-sm text-muted-foreground">Chosen: {{ date?.toString() ?? 'none' }}</p>
+        <p class="text-control text-muted-foreground">Chosen: {{ date?.toString() ?? 'none' }}</p>
       </div>
     `
   })

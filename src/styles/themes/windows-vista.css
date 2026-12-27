@@ -105,6 +105,8 @@
 :is([data-theme='windows-vista'], [data-theme='windows-7']) {
   --radius: var(--nf-radius-md);
 
+  --type-scale: var(--nf-type-scale-compact);
+
   /*
    * Control scale: Vista kept XP's 23-pixel push button, so it shares the Windows XP theme's
    * compact scale and its 13-pixel text.
@@ -113,7 +115,6 @@
   --control-size-sm: var(--nf-control-xp-sm);
   --control-size: var(--nf-control-xp-md);
   --control-size-lg: var(--nf-control-xp-lg);
-  --control-text: var(--nf-text-caption);
   --control-leading: var(--nf-leading-xp);
 
   /* Vista keeps its compact field text on small screens too; iOS may zoom in on focus. */

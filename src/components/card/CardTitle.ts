@@ -4,11 +4,11 @@
 export const cardTitleClasses = `
   min-w-0
 
-  text-base
+  text-heading
   leading-snug
   font-medium
   wrap-anywhere
 
   group-data-[size=sm]/card:text-control
-  group-data-[size=lg]/card:text-xl
+  group-data-[size=lg]/card:text-title
 `

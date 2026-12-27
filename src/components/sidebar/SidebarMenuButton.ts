@@ -62,7 +62,7 @@ export const sidebarMenuButtonVariants = cva(
       },
       size: {
         default: 'h-control text-control',
-        sm: 'h-control-sm text-xs',
+        sm: 'h-control-sm text-micro',
         /*
          * Two lines of text and a picture, so it is as tall as its content needs in every theme. The
          * icon rail keeps the picture, which fills the square.
