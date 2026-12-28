@@ -14,7 +14,6 @@ const twMerge = extendTailwindMerge({
         'caption',
         'heading',
         'intro',
-        'lede',
         'title',
         'headline',
         'display',

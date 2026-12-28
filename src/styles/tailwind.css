@@ -188,10 +188,6 @@
 
   --text-intro: var(--type-intro);
   --text-intro--line-height: 1.5;
-
-  /* The former name of `text-intro`, kept for applications that still use it. */
-  --text-lede: var(--type-intro);
-  --text-lede--line-height: 1.5;
   
   --text-title: var(--type-title);
   --text-title--line-height: var(--nf-leading-snug);

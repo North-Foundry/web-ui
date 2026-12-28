@@ -30,9 +30,6 @@ Only content that is not the application's own is left alone, such as the previe
 
 The sizes are those of the North Foundry theme. Where there are two, the size follows the width of the window.
 
-`text-lede` is the former name of `text-intro`. It still works until version 1.0, which removes it; do not use
-it in new code.
-
 ### In an application
 
 Use only the first five: `text-micro`, `text-caption`, `text-control`, `text-heading` and `text-title`. When in doubt, use `text-control`. The others are for websites and documentation.
