@@ -123,7 +123,7 @@ type Story = StoryObj<typeof meta>
 /** A toaster placed by the controls, with a button per kind of toast. */
 export const Playground: Story = {}
 
-/** Every kind of toast, spread out and kept open, on dark and on paper. */
+/** Every kind of toast, spread out and kept open, on dark and on light. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -137,9 +137,9 @@ export const Overview: Story = {
     setup() {
       onMounted(() => {
         void sendAll({ toasterId: 'dark', duration: Infinity })
-        void sendAll({ toasterId: 'paper', duration: Infinity })
+        void sendAll({ toasterId: 'light', duration: Infinity })
       })
-      return { schemes: ['dark', 'paper'] }
+      return { schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

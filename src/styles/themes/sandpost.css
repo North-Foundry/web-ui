@@ -5,7 +5,7 @@
  *
  * Active under `[data-theme='sandpost']`, usually on `<html>`. It writes the contract of
  * `north-foundry.css` in both schemes. Every selector carries the theme's attribute, and the blocks
- * match `.dark` and `.paper` elements too, so each one outranks its North Foundry counterpart and the
+ * match `.dark` and `.light` elements too, so each one outranks its North Foundry counterpart and the
  * scheme classes nest as they do there. Its tokens only refer to primitives.
  */
 
@@ -14,14 +14,14 @@
  * those its sample in a theme menu shows in `theme-samples.css`.
  */
 [data-theme='sandpost'] {
-  /* Dune: warm whites and sandy greys, for the grounds, lines and quiet parts of the paper scheme. */
+  /* Dune: warm whites and sandy greys, for the grounds, lines and quiet parts of the light scheme. */
   --nf-sandpost-dune-50: #f8f5ef;
   --nf-sandpost-dune-100: #f2eee5;
   --nf-sandpost-dune-200: #e8e2d6;
   --nf-sandpost-dune-300: #d3cbbb;
   --nf-sandpost-dune-500: #978f7e;
 
-  /* Dusk: the blue night of the dark scheme, and in 850 the ink of the paper one. */
+  /* Dusk: the blue night of the dark scheme, and in 850 the ink of the light one. */
   --nf-sandpost-dusk-950: #0c111d;
   --nf-sandpost-dusk-875: #161d2d;
   --nf-sandpost-dusk-850: #14203a;
@@ -32,7 +32,7 @@
   --nf-sandpost-dusk-600: #404b62;
   --nf-sandpost-red-400: #f2645a;
 
-  /* Mist: secondary text, 250 and 350 at night, 500 and 600 on paper; 50 is the ivory of night text. */
+  /* Mist: secondary text, 250 and 350 at night, 500 and 600 on light grounds; 50 is the ivory of night text. */
   --nf-sandpost-mist-50: #f3efe6;
   --nf-sandpost-mist-250: #b1b3ba;
   --nf-sandpost-mist-350: #979ba7;
@@ -40,7 +40,7 @@
   --nf-sandpost-mist-500: #6b6f7b;
   --nf-sandpost-mist-600: #5c6170;
 
-  /* Gold: where one is. The pale steps fill on paper, 850 and 900 at night, and the others mark. */
+  /* Gold: where one is. The pale steps fill on light grounds, 850 and 900 at night, and the others mark. */
   --nf-sandpost-gold-100: #fbf0d3;
   --nf-sandpost-gold-200: #fae7b8;
   --nf-sandpost-gold-300: #fadb8a;
@@ -132,7 +132,7 @@
 
   --warning: var(--nf-amber-400);
 
-  /* The same red as on paper; words and thin lines need a lighter one to be read at night. */
+  /* The same red as on light grounds; words and thin lines need a lighter one to be read at night. */
   --destructive: var(--nf-red-600);
   --destructive-foreground: var(--nf-white);
   --destructive-ink: var(--nf-sandpost-red-400);
@@ -152,7 +152,7 @@
   --syntax-string: var(--nf-green-450);
   --syntax-number: var(--nf-amber-400);
 
-  /* Editorial: the signal can be text, for which gold is too pale on paper, so it is blue. */
+  /* Editorial: the signal can be text, for which gold is too pale on light grounds, so it is blue. */
   --signal: var(--nf-sandpost-sky-400);
   --signal-soft: color-mix(in oklab, var(--nf-sandpost-sky-400) 14%, transparent);
 
@@ -197,9 +197,9 @@
   --stripe-blue: var(--nf-blue-600);
 }
 
-/* Paper scheme. */
-[data-theme='sandpost'].paper,
-[data-theme='sandpost'] .paper {
+/* Light scheme. */
+[data-theme='sandpost'].light,
+[data-theme='sandpost'] .light {
   color-scheme: light;
 
   /* Surfaces and text. */
@@ -251,7 +251,7 @@
   --syntax-string: var(--nf-green-650);
   --syntax-number: var(--nf-ochre-750);
 
-  /* Editorial: the signal can be text, for which gold is too pale on paper, so it is blue. */
+  /* Editorial: the signal can be text, for which gold is too pale on light grounds, so it is blue. */
   --signal: var(--nf-blue-750);
   --signal-soft: color-mix(in oklab, var(--nf-blue-750) 12%, transparent);
 

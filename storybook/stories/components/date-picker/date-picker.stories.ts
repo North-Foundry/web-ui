@@ -74,7 +74,7 @@ type Story = StoryObj<typeof meta>
 /** One picker with its locale, size and first weekday as controls. */
 export const Playground: Story = {}
 
-/** An empty field, a filled one and an open calendar, on dark and on paper. */
+/** An empty field, a filled one and an open calendar, on dark and on light. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -87,7 +87,7 @@ export const Overview: Story = {
      */
     setup() {
       return {
-        schemes: ['dark', 'paper'],
+        schemes: ['dark', 'light'],
         empty: ref<DateValue>(),
         chosen: ref<DateValue>(new CalendarDate(2026, 12, 21)),
         /**

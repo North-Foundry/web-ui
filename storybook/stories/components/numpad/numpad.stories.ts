@@ -323,7 +323,7 @@ export const Standalone: Story = {
   })
 }
 
-/** An open field and every arrangement of the last row, on dark and on paper. */
+/** An open field and every arrangement of the last row, on dark and on light. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -335,7 +335,7 @@ export const Overview: Story = {
      * Exposes the scheme names and the format to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], format: formats.currency }
+      return { schemes: ['dark', 'light'], format: formats.currency }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

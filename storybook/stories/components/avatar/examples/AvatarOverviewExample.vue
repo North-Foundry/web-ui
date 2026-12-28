@@ -8,7 +8,7 @@ const names = ['Ada Lovelace', 'grace.hopper@example.com', 'Linus']
 <template>
   <div class="grid min-h-screen md:grid-cols-2">
     <section
-      v-for="scheme in ['dark', 'paper']"
+      v-for="scheme in ['dark', 'light']"
       :key="scheme"
       :class="scheme"
       class="flex flex-col gap-6 bg-background p-10"

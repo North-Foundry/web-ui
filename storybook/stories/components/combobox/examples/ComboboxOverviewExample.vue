@@ -18,7 +18,7 @@ function isUnavailable(material: string): boolean {
 <template>
   <div class="grid min-h-screen md:grid-cols-2">
     <section
-      v-for="scheme in ['dark', 'paper']"
+      v-for="scheme in ['dark', 'light']"
       :key="scheme"
       :class="scheme"
       class="flex flex-col gap-8 p-10"

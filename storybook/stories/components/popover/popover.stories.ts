@@ -89,7 +89,7 @@ type Story = StoryObj<typeof meta>
 /** One popover with its placement as controls. */
 export const Playground: Story = {}
 
-/** An open popover on dark and on paper. */
+/** An open popover on dark and on light. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -101,7 +101,7 @@ export const Overview: Story = {
      * Exposes the scheme names to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] }
+      return { schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

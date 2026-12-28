@@ -46,7 +46,7 @@
 
   /*
    * Blue: the only accent hue. 350, the pale sky, is the accent on dark grounds and 750, the
-   * cobalt, the accent on paper, where the lighter steps lack contrast. The other steps serve the
+   * cobalt, the accent on light grounds, where the lighter steps lack contrast. The other steps serve the
    * tone ramps and artwork. Plates use the same hue family, defined in @north-foundry/imaging's
    * palette.
    */
@@ -67,7 +67,7 @@
   --nf-pencil: #a7b6c6;
 
   /*
-   * Red: errors, 400 on dark grounds and 600 on paper. 500, 525, 700 and 750 are the bright and
+   * Red: errors, 400 on dark grounds and 600 on light ones. 500, 525, 700 and 750 are the bright and
    * deep reds of close buttons, recording lights and failed progress bars.
    */
   --nf-red-400: #e8877d;
@@ -279,7 +279,7 @@
 
   /*
    * Only floating layers cast shadows. On a dark ground they read as depth, not decoration; on
-   * paper the same lift needs far less black.
+   * light grounds the same lift needs far less black.
    */
   --nf-shadow-float-dark: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 18px 40px -12px rgb(0 0 0 / 0.7);
   --nf-shadow-float-light: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 18px 40px -12px rgb(14 17 22 / 0.18);

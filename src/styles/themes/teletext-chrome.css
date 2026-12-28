@@ -1971,7 +1971,7 @@
 
 /* Sidebars are the index of the service: magenta headings and the current page filled. */
 [data-theme='teletext'],
-[data-theme='teletext'] :is(.dark, .paper) {
+[data-theme='teletext'] :is(.dark, .light) {
   --sidebar: var(--tt-ground);
   --sidebar-foreground: var(--tt-ink);
   --sidebar-accent: var(--tt-glow);

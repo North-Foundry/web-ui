@@ -99,7 +99,7 @@ export const Playground: Story = {
 }
 
 /**
- * Default, filled, disabled, read-only and invalid fields on dark and paper, plus a compact
+ * Default, filled, disabled, read-only and invalid fields on dark and light, plus a compact
  * composition that uses the shared field, select, label and button components.
  */
 export const Overview: Story = {
@@ -113,7 +113,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] }
+      return { schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

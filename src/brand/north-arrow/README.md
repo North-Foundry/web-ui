@@ -87,5 +87,5 @@ effects and helpers into their corresponding files here, so the two do not drift
 At mount, `mount.ts` reads the theme's `--tone-ink-*` and `--tone-signal-*` tokens where the canvas
 sits, so the mark follows any override of those tokens around it. When the surrounding scheme is
 not the requested ground, it reads them through a hidden probe that carries the ground's scheme
-class (`dark` or `paper`). If the tokens are absent, the renderer uses the built-in `TONES` in
+class (`dark` or `light`). If the tokens are absent, the renderer uses the built-in `TONES` in
 `engine/surface.ts`.

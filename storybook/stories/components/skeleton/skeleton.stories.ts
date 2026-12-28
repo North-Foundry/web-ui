@@ -69,7 +69,7 @@ export const Overview: Story = {
         { from: 'elena', subject: 'Re: Friday design review', date: 'Oct 3' },
         { from: 'billing', subject: 'Invoice NF-2026-031', date: 'Oct 2' }
       ]
-      return { schemes: ['dark', 'paper'], messages }
+      return { schemes: ['dark', 'light'], messages }
     },
     template: `
       <div class="grid md:grid-cols-2">

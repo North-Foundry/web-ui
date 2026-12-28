@@ -14,9 +14,9 @@
  *
  * Every accent defines the same semantic contract as `north-foundry.css` in the same two colour
  * schemes. A recorder is the same object by day and by night, so the schemes share every colour
- * but the display's: on paper the LCD only reflects the light, while the dark scheme turns its
+ * but the display's: on light grounds the LCD only reflects the light, while the dark scheme turns its
  * backlight on. Every selector carries the theme's attribute, and the colour blocks match `.dark`
- * and `.paper` elements too, so each one outranks its North Foundry counterpart and the scheme
+ * and `.light` elements too, so each one outranks its North Foundry counterpart and the scheme
  * classes nest as they do there.
  *
  * Besides the shared contract, control scale included, it adds chrome tokens (`--metal-*`,
@@ -94,7 +94,7 @@
 /* Silver, the default accent: brushed aluminium, a reflective green LCD and cobalt-blue keys. */
 [data-theme='minidisc'],
 [data-theme='minidisc'] .dark,
-[data-theme='minidisc'] .paper {
+[data-theme='minidisc'] .light {
   /* Surfaces and text: the enclosure, lighter where a panel stands off it. */
   --background: var(--nf-graphite-200);
   --foreground: var(--nf-graphite-850);
@@ -218,9 +218,9 @@
   --lcd-backlight: color-mix(in oklab, var(--nf-olive-100) 60%, transparent);
 }
 
-/* Silver, paper scheme. */
-[data-theme='minidisc'].paper,
-[data-theme='minidisc'] .paper {
+/* Silver, light scheme. */
+[data-theme='minidisc'].light,
+[data-theme='minidisc'] .light {
   color-scheme: light;
 
   /* In daylight the display only reflects. */
@@ -231,7 +231,7 @@
 /* Titanium accent: a dark gunmetal enclosure, an amber LCD and warm orange indicators. */
 [data-theme='minidisc'][data-accent='titanium'],
 [data-theme='minidisc'][data-accent='titanium'] .dark,
-[data-theme='minidisc'][data-accent='titanium'] .paper {
+[data-theme='minidisc'][data-accent='titanium'] .light {
   /* Surfaces and text: the enclosure, lighter where a panel stands off it. */
   --background: var(--nf-alloy-600);
   --foreground: var(--nf-graphite-50);
@@ -355,9 +355,9 @@
   --lcd-backlight: color-mix(in oklab, var(--nf-amber-300) 60%, transparent);
 }
 
-/* Titanium, paper scheme. */
-[data-theme='minidisc'][data-accent='titanium'].paper,
-[data-theme='minidisc'][data-accent='titanium'] .paper {
+/* Titanium, light scheme. */
+[data-theme='minidisc'][data-accent='titanium'].light,
+[data-theme='minidisc'][data-accent='titanium'] .light {
   color-scheme: dark;
 
   /* In daylight the display only reflects. */
@@ -368,7 +368,7 @@
 /* Ice Blue accent: pale blue anodised aluminium, a blue backlit LCD and deep blue indicators. */
 [data-theme='minidisc'][data-accent='ice-blue'],
 [data-theme='minidisc'][data-accent='ice-blue'] .dark,
-[data-theme='minidisc'][data-accent='ice-blue'] .paper {
+[data-theme='minidisc'][data-accent='ice-blue'] .light {
   /* Surfaces and text: the enclosure, lighter where a panel stands off it. */
   --background: var(--nf-steel-150);
   --foreground: var(--nf-graphite-850);
@@ -492,9 +492,9 @@
   --lcd-backlight: color-mix(in oklab, var(--nf-blue-200) 60%, transparent);
 }
 
-/* Ice Blue, paper scheme. */
-[data-theme='minidisc'][data-accent='ice-blue'].paper,
-[data-theme='minidisc'][data-accent='ice-blue'] .paper {
+/* Ice Blue, light scheme. */
+[data-theme='minidisc'][data-accent='ice-blue'].light,
+[data-theme='minidisc'][data-accent='ice-blue'] .light {
   color-scheme: light;
 
   /* In daylight the display only reflects. */

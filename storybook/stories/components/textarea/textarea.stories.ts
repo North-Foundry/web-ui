@@ -111,7 +111,7 @@ export const Autosize: Story = {
       const initialValue = 'A note from the bench.\nKeep the edges clean.\nMatch the existing finish.\nCheck the spacing.\nReview both schemes.\nReady for the next step.'
       const autosizeValue = ref<string | number>(initialValue)
       const fixedValue = ref<string | number>(initialValue)
-      return { autosizeValue, fixedValue, schemes: ['dark', 'paper'] }
+      return { autosizeValue, fixedValue, schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -122,7 +122,7 @@ export const Autosize: Story = {
           class="flex flex-col gap-8 p-6 md:p-10"
         >
           <p class="label">.{{ scheme }}</p>
-          <p class="text-control text-muted-foreground">Each sizing mode shares its text across dark and paper.</p>
+          <p class="text-control text-muted-foreground">Each sizing mode shares its text across dark and light.</p>
           <div class="grid gap-6">
             <div class="space-y-2">
               <Label :for="'textarea-autosize-' + scheme">Autosize enabled</Label>
@@ -139,7 +139,7 @@ export const Autosize: Story = {
   })
 }
 
-/** Default, filled, disabled, read-only and invalid fields on dark and paper. */
+/** Default, filled, disabled, read-only and invalid fields on dark and light. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -151,7 +151,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] }
+      return { schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

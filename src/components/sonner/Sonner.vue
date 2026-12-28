@@ -7,7 +7,7 @@
  * A spread stack stays open while the pointer is over it, also where a toast has just gone.
  * The Windows XP and Vista themes redraw the toasts as their notification balloons.
  *
- * Toasts take the scheme of the band the toaster sits in, so a toaster inside `.paper` shows paper
+ * Toasts take the scheme of the band the toaster sits in, so a toaster inside `.light` shows light
  * toasts. Give a toaster an `id` and pass the same `toasterId` to `toast()` to aim at it.
  */
 import { CircleCheck, CircleX, Info, TriangleAlert, X } from '@lucide/vue'

@@ -124,7 +124,7 @@ export const Playground: Story = {}
 /**
  * An account menu: the account's heading, with its avatar as a control, a theme switcher of radio
  * segments that keeps the menu open, a row radio group and sign-out, on the dark scheme and on
- * paper side by side.
+ * light side by side.
  */
 export const AccountMenu: Story = {
   args: { avatar: false },
@@ -140,7 +140,7 @@ export const AccountMenu: Story = {
     setup() {
       const theme = ref('system')
       const density = ref('comfortable')
-      return { args, theme, density, themes, schemes: ['dark', 'paper'], ...icons }
+      return { args, theme, density, themes, schemes: ['dark', 'light'], ...icons }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">
@@ -195,7 +195,7 @@ export const AccountMenu: Story = {
 
 /**
  * An application's View menu with every kind of row: options that turn on and off, a radio group
- * of layouts, submenus, an icon, shortcuts and a disabled item, on the dark scheme and on paper
+ * of layouts, submenus, an icon, shortcuts and a disabled item, on the dark scheme and on the light one
  * side by side. Checks and the layout keep the menu open, as they do in a desktop app.
  */
 export const ViewMenu: Story = {
@@ -220,7 +220,7 @@ export const ViewMenu: Story = {
         preview,
         layout,
         sort,
-        schemes: ['dark', 'paper'],
+        schemes: ['dark', 'light'],
         ...icons
       }
     },

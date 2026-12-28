@@ -715,7 +715,7 @@ export const LongName: Story = {
   })
 }
 
-/** Triggers on a dark band and on a paper band, to compare the window on both schemes. */
+/** Triggers on a dark band and on a light band, to compare the window on both schemes. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -727,7 +727,7 @@ export const Overview: Story = {
      * Exposes the schemes and the form fields to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], name: ref('Ada Lovelace'), handle: ref('@ada') }
+      return { schemes: ['dark', 'light'], name: ref('Ada Lovelace'), handle: ref('@ada') }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">

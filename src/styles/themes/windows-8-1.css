@@ -2,7 +2,7 @@
  * Windows 8.1 theme — the flat desktop Windows 8 brought in and Windows 8.1 kept: square corners,
  * thin grey edges, pale two-tone push buttons that turn sky blue, plain coloured window frames with
  * a centred caption, and no glass. The controls are the same in both versions, so one theme covers
- * them. The paper scheme copies the values of WPF's Aero2 theme, Microsoft's own description of
+ * them. The light scheme copies the values of WPF's Aero2 theme, Microsoft's own description of
  * these controls. Windows 8.1 has no dark desktop: the dark scheme is North Foundry's own, the same
  * shapes on neutral charcoal.
  *
@@ -10,7 +10,7 @@
  * semantic contract as `north-foundry.css`, in the same two colour schemes:
  *
  * - dark, on the themed element and on any `.dark` element inside it;
- * - paper, on any `.paper` element inside it or on the themed element itself.
+ * - light, on any `.light` element inside it or on the themed element itself.
  *
  * Every selector carries `[data-theme='windows-8-1']`, so each one outranks its North Foundry
  * counterpart and the scheme classes nest as they do there. Besides the shared contract, control
@@ -289,9 +289,9 @@
   --scrollbar-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%23c0c0c0' d='M7 5h2l3.5 3.5L9 12H7l3.5-3.5z'/%3E%3C/svg%3E");
 }
 
-/* Paper scheme: the desktop as it shipped, a light grey dialog face with white fields and lists. */
-[data-theme='windows-8-1'].paper,
-[data-theme='windows-8-1'] .paper {
+/* Light scheme: the desktop as it shipped, a light grey dialog face with white fields and lists. */
+[data-theme='windows-8-1'].light,
+[data-theme='windows-8-1'] .light {
   color-scheme: light;
 
   /* Surfaces and text. */

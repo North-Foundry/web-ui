@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * The backdrop and the panel at the side of the screen, teleported to `body` and wrapped in the
- * trigger's scheme class, so a sheet opened from a `.paper` band opens on paper. A click on the
+ * trigger's scheme class, so a sheet opened from a `.light` band opens in light. A click on the
  * backdrop, Escape or the button in its corner closes it. Put the content in a `SheetBody`, the part
  * that scrolls while the title and the buttons stay in view.
  *

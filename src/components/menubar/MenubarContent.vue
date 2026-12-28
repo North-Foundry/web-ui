@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * A menu's floating panel, teleported to `body`. It wraps itself in the title's scheme class, so a
- * menu opened from a `.paper` band opens a paper panel.
+ * menu opened from a `.light` band opens a light panel.
  */
 import { reactiveOmit } from '@vueuse/core'
 import type { MenubarContentEmits, MenubarContentProps } from 'reka-ui'

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * The backdrop and the dialog panel, teleported to `body` and wrapped in the trigger's scheme
- * class, so a dialog opened from a `.paper` band opens on paper. The panel shares the alert
+ * class, so a dialog opened from a `.light` band opens in light. The panel shares the alert
  * dialog's surface and adds a close button in its corner; pass `:show-close-button="false"` to
  * leave it out. Unlike an alert dialog, a click on the backdrop or Escape closes it.
  *

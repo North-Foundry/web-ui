@@ -82,7 +82,7 @@ export const Overview: Story = {
      * Exposes the sizes and the schemes to the template.
      */
     setup() {
-      return { sizes: ['default', 'compact'], schemes: ['dark', 'paper'] }
+      return { sizes: ['default', 'compact'], schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">

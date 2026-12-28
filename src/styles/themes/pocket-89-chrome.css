@@ -2168,7 +2168,7 @@
  * row, which is filled like a tree view's. The account at the foot is the player's own box.
  */
 [data-theme='pocket-89'],
-[data-theme='pocket-89'] :is(.dark, .paper) {
+[data-theme='pocket-89'] :is(.dark, .light) {
   --sidebar: var(--pocket-ground);
   --sidebar-foreground: var(--pocket-ink);
   --sidebar-accent: var(--pocket-pale);

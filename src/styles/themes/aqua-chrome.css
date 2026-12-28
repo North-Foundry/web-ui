@@ -1870,7 +1870,7 @@
  * and the chosen row in blue from edge to edge.
  */
 [data-theme='aqua'],
-[data-theme='aqua'] :is(.dark, .paper) {
+[data-theme='aqua'] :is(.dark, .light) {
   --sidebar: var(--list);
   --sidebar-accent: var(--signal-soft);
   --sidebar-accent-foreground: var(--foreground);

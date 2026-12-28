@@ -320,7 +320,7 @@ export const Overview: Story = {
       return {
         ...setup(),
         filters: ref<FilterState>({ status: ['Due', 'Late'], amount: { from: 600 } }),
-        schemes: ['dark', 'paper']
+        schemes: ['dark', 'light']
       }
     },
     template: `

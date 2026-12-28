@@ -208,7 +208,7 @@ export const InTooltip: Story = composition(tooltip, true)
 export const InMenu: Story = composition(menu)
 
 /**
- * Every composition on the dark and paper schemes side by side, the tooltips open.
+ * Every composition on the dark and light schemes side by side, the tooltips open.
  */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
@@ -221,7 +221,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template and opens the tooltips.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], open: true }
+      return { schemes: ['dark', 'light'], open: true }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

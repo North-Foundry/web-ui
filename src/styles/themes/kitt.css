@@ -6,9 +6,9 @@
  * Active under `[data-theme='kitt']`, usually on `<html>`. It defines the same semantic contract as
  * `north-foundry.css` in the same two colour schemes. A dashboard is black by day and by night, so
  * the schemes share every lamp and display and differ in the light that falls on the plastic: the
- * dark scheme is a cabin at night, where the lamps bloom, and paper is the same cabin in daylight,
+ * dark scheme is a cabin at night, where the lamps bloom, and light is the same cabin in daylight,
  * its plastic a lighter charcoal, its print brighter and its lamps without a halo. Every selector
- * carries the theme's attribute, and the colour blocks match `.dark` and `.paper` elements too, so
+ * carries the theme's attribute, and the colour blocks match `.dark` and `.light` elements too, so
  * each one outranks its North Foundry counterpart and the scheme classes nest as they do there.
  *
  * Besides the shared contract, control scale included, it adds chrome tokens (`--plastic-*`,
@@ -78,7 +78,7 @@
 /* The lamps, the displays and what follows from them, the same in both schemes. */
 [data-theme='kitt'],
 [data-theme='kitt'] .dark,
-[data-theme='kitt'] .paper {
+[data-theme='kitt'] .light {
   color-scheme: dark;
 
   /* Actions: the red lamp, the amber lamp, and a dim red behind the pointer. */
@@ -228,9 +228,9 @@
   --lamp-bloom: 45%;
 }
 
-/* Paper scheme: the cabin in daylight. */
-[data-theme='kitt'].paper,
-[data-theme='kitt'] .paper {
+/* Light scheme: the cabin in daylight. */
+[data-theme='kitt'].light,
+[data-theme='kitt'] .light {
   /* Surfaces and print: charcoal plastic, a shade lighter where a panel stands off it. */
   --background: var(--nf-alloy-850);
   --foreground: var(--nf-graphite-75);

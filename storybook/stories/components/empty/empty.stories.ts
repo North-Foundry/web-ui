@@ -107,7 +107,7 @@ export const Overview: Story = {
      * Exposes the schemes to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] }
+      return { schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid md:grid-cols-2">

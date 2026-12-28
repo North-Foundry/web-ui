@@ -80,7 +80,7 @@ export const Playground: Story = {
   parameters: { layout: 'fullscreen' }
 }
 
-/** Unchecked, checked, disabled and invalid states on dark and paper. */
+/** Unchecked, checked, disabled and invalid states on dark and light. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -92,7 +92,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] }
+      return { schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

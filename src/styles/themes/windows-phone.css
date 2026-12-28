@@ -7,7 +7,7 @@
  * own two themes:
  *
  * - dark, white text on black, on the themed element and on any `.dark` element inside it;
- * - paper, the light theme, near-black text on white, on any `.paper` element inside it or on the
+ * - light, the light theme, near-black text on white, on any `.light` element inside it or on the
  *   themed element itself.
  *
  * Every selector carries `[data-theme='windows-phone']`, so each one outranks its North Foundry
@@ -185,9 +185,9 @@
   --window-body: var(--nf-silver-900);
 }
 
-/* Paper scheme: the phone's light theme, near-black on white. */
-[data-theme='windows-phone'].paper,
-[data-theme='windows-phone'] .paper {
+/* Light scheme: the phone's light theme, near-black on white. */
+[data-theme='windows-phone'].light,
+[data-theme='windows-phone'] .light {
   color-scheme: light;
 
   /* Surfaces and text. */

@@ -196,7 +196,7 @@ type Story = StoryObj<typeof meta>
 /** The sidebar beside a page, with its side, kind and way of collapsing as controls. */
 export const Playground: Story = {}
 
-/** The same navigation, always open, on dark and paper. */
+/** The same navigation, always open, on dark and light. */
 export const Overview: Story = {
   parameters: { controls: { disable: true } },
   /**
@@ -212,7 +212,7 @@ export const Overview: Story = {
     },
     template: `
       <div class="grid sm:grid-cols-2">
-        <div v-for="scheme in ['dark', 'paper']" :key="scheme" :class="scheme" class="bg-background p-6">
+        <div v-for="scheme in ['dark', 'light']" :key="scheme" :class="scheme" class="bg-background p-6">
           <SidebarProvider default-open class="min-h-0">
             <Sidebar collapsible="none" class="border border-sidebar-border">
               ${navigation}

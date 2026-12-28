@@ -151,7 +151,7 @@ export const Playground: Story = {
   parameters: { layout: 'fullscreen' }
 }
 
-/** The same tree on dark and paper, with a selected file. */
+/** The same tree on dark and light, with a selected file. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -164,7 +164,7 @@ export const Overview: Story = {
      */
     setup() {
       const layout = files[0]?.children?.[2]
-      return { schemes: ['dark', 'paper'], files, getKey, opened, layout }
+      return { schemes: ['dark', 'light'], files, getKey, opened, layout }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

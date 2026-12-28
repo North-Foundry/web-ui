@@ -67,7 +67,7 @@ export const Playground: Story = {
   parameters: { layout: 'fullscreen' }
 }
 
-/** Empty, partly filled, complete, paused, failed and indeterminate bars on dark and paper. */
+/** Empty, partly filled, complete, paused, failed and indeterminate bars on dark and light. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -88,7 +88,7 @@ export const Overview: Story = {
         { label: 'Error', value: 60, status: 'error' },
         { label: 'Indeterminate', value: null }
       ]
-      return { schemes: ['dark', 'paper'], states }
+      return { schemes: ['dark', 'light'], states }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

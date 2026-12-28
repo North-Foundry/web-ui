@@ -113,7 +113,7 @@ export const Overview: Story = {
      * Exposes the list's rows and the schemes to the template.
      */
     setup() {
-      return { settings, schemes: ['dark', 'paper'] }
+      return { settings, schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">

@@ -164,7 +164,7 @@ onBeforeUnmount(() => underlay?.destroy())
 
 /*
  * Each gradient is fixed artwork that looks the same on either colour scheme, so it reads palette
- * primitives directly instead of the semantic tokens that `.paper` remaps.
+ * primitives directly instead of the semantic tokens that `.light` remaps.
  */
 .nf-dither-underlay__gradient {
   position: absolute;

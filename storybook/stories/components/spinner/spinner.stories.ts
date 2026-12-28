@@ -52,7 +52,7 @@ type Story = StoryObj<typeof meta>
 /** One spinner with its size and label as controls. */
 export const Playground: Story = {}
 
-/** Every size, inside buttons and enlarged, on dark and paper. */
+/** Every size, inside buttons and enlarged, on dark and light. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -64,7 +64,7 @@ export const Overview: Story = {
      * Exposes the scheme names and the size steps to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], sizes: ['xs', 'sm', 'md', 'lg'] }
+      return { schemes: ['dark', 'light'], sizes: ['xs', 'sm', 'md', 'lg'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

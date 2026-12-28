@@ -258,8 +258,8 @@
   --sidebar: var(--new-york-900);
 }
 
-[data-theme='new-york'].paper,
-[data-theme='new-york'] .paper {
+[data-theme='new-york'].light,
+[data-theme='new-york'] .light {
   --sidebar: var(--new-york-50);
 }
 

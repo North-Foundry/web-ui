@@ -138,7 +138,7 @@ export const Overview: Story = {
      * Exposes the examples to the template.
      */
     setup() {
-      return { schemes: ['paper', 'dark'], scopes, deliveries }
+      return { schemes: ['light', 'dark'], scopes, deliveries }
     },
     template: `
       <div>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * The backdrop and the dialog panel, teleported to `body`. Both are wrapped in the trigger's
- * scheme class, so a dialog opened from a `.paper` band opens on paper.
+ * scheme class, so a dialog opened from a `.light` band opens in light.
  */
 import { reactiveOmit } from '@vueuse/core'
 import type { AlertDialogContentEmits, AlertDialogContentProps } from 'reka-ui'

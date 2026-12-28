@@ -7,7 +7,7 @@
  *
  * - dark, a night variant that Mac OS X never had, with the same gel over graphite, on the themed
  *   element and on any `.dark` element inside it;
- * - paper, the daylight look of 2001, on any `.paper` element inside it or on the themed element
+ * - light, the daylight look of 2001, on any `.light` element inside it or on the themed element
  *   itself.
  *
  * Besides the shared contract it adds chrome tokens (`--gel*`, `--highlight`, `--pinstripe`, `--window-*`,
@@ -272,9 +272,9 @@
   );
 }
 
-/* Paper scheme: daylight. The window is a pale grey under its stripes; fields and lists are white. */
-[data-theme='aqua'].paper,
-[data-theme='aqua'] .paper {
+/* Light scheme: daylight. The window is a pale grey under its stripes; fields and lists are white. */
+[data-theme='aqua'].light,
+[data-theme='aqua'] .light {
   color-scheme: light;
 
   /* Surfaces and text. */
@@ -417,7 +417,7 @@
 
 /* Built from the tokens above, so it is set again wherever a scheme changes them. */
 [data-theme='aqua'],
-[data-theme='aqua'] :is(.dark, .paper) {
+[data-theme='aqua'] :is(.dark, .light) {
   /* Glass: the round ends of a capsule fall into shade. */
   --gel-glass:
     inset 5px 0 4px -4px var(--gel-shade), inset -5px 0 4px -4px var(--gel-shade), var(--gel-shadow);

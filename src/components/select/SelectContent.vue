@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * The floating list of options, teleported to `body`. It wraps itself in the trigger's scheme
- * class, so a select inside a `.paper` band opens a paper list.
+ * class, so a select inside a `.light` band opens a light list.
  */
 import { reactiveOmit } from '@vueuse/core'
 import type { SelectContentEmits, SelectContentProps } from 'reka-ui'

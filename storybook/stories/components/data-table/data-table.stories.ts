@@ -78,7 +78,7 @@ function setup() {
     loadOnRetry,
     money,
     none,
-    schemes: ['dark', 'paper'],
+    schemes: ['dark', 'light'],
     several,
     sort,
     sum,

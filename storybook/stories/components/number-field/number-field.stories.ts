@@ -111,7 +111,7 @@ type Story = StoryObj<typeof meta>
 /** One field with its range, step and format as controls. */
 export const Playground: Story = {}
 
-/** Plain, currency, percent, at its limit, disabled and joined fields, on dark and on paper. */
+/** Plain, currency, percent, at its limit, disabled and joined fields, on dark and on light. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -124,7 +124,7 @@ export const Overview: Story = {
      */
     setup() {
       return {
-        schemes: ['dark', 'paper'],
+        schemes: ['dark', 'light'],
         samples: [
           { label: 'Copies', value: 2, min: 1, max: 99 },
           {

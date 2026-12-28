@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Every colour of the picked theme: the primitives it reads, then its tokens in the dark and paper
+ * Every colour of the picked theme: the primitives it reads, then its tokens in the dark and light
  * schemes side by side.
  */
 import { computed } from 'vue'
@@ -12,7 +12,7 @@ import { useActiveTheme } from '../useActiveTheme'
 
 const schemes = [
   { name: 'dark', ground: 'dark' },
-  { name: 'paper', ground: 'light' }
+  { name: 'light', ground: 'light' }
 ] as const
 
 const theme = useActiveTheme()

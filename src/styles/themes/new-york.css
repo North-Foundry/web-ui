@@ -22,7 +22,7 @@
  * theme does not have. An accent sets one ramp, `--new-york-50` to `--new-york-950`; both schemes write the
  * contract of `north-foundry.css` in it.
  *
- * Every selector carries the theme's attribute, and the blocks match `.dark` and `.paper` elements
+ * Every selector carries the theme's attribute, and the blocks match `.dark` and `.light` elements
  * too, so each one outranks its North Foundry counterpart and the scheme classes nest as they do
  * there. Its tokens only refer to primitives.
  */
@@ -117,11 +117,11 @@
   --nf-new-york-taupe-100: #f3f1f1;
   --nf-new-york-taupe-50: #fbfaf9;
 
-  /* Red: errors, 600 on paper and 400 on the dark scheme. */
+  /* Red: errors, 600 on light grounds and 400 on the dark scheme. */
   --nf-new-york-red-600: #e7000b;
   --nf-new-york-red-400: #ff6467;
 
-  /* Green and Amber: success and warnings, 700 on paper and 400 on the dark scheme. */
+  /* Green and Amber: success and warnings, 700 on light grounds and 400 on the dark scheme. */
   --nf-new-york-green-700: #008236;
   --nf-new-york-green-400: #05df72;
   --nf-new-york-amber-700: #bb4d00;
@@ -364,9 +364,9 @@
   --switch-thumb-off: var(--foreground);
 }
 
-/* Paper scheme. */
-[data-theme='new-york'].paper,
-[data-theme='new-york'] .paper {
+/* Light scheme. */
+[data-theme='new-york'].light,
+[data-theme='new-york'] .light {
   color-scheme: light;
 
   /* Surfaces and text. */

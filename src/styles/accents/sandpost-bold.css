@@ -13,7 +13,7 @@
  * proportion of the interface stays. Only its home page's titles have sizes of their own, enlarged by the same
  * factor. Unlike other accents it changes that scale and, at the end, some shapes; no other accent may.
  *
- * A page can change field from one band to the next with the scheme classes: `paper` is the sand, `dark`
+ * A page can change field from one band to the next with the scheme classes: `light` is the sand, `dark`
  * the night, and `dark bg-primary!` the cobalt sky, with the same colours for what lies on it.
  */
 
@@ -149,9 +149,9 @@
   --quiet-foot: var(--nf-black);
 }
 
-/* Paper scheme: the sand. */
-[data-theme='sandpost'][data-accent='bold'].paper,
-[data-theme='sandpost'][data-accent='bold'] .paper {
+/* Light scheme: the sand. */
+[data-theme='sandpost'][data-accent='bold'].light,
+[data-theme='sandpost'][data-accent='bold'] .light {
   color-scheme: light;
 
   /* Surfaces and text. */

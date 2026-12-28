@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * The tooltip's label, teleported to `body` beside its trigger. It wraps itself in the trigger's
- * scheme class, so a tooltip opened from a `.paper` band is a paper one.
+ * scheme class, so a tooltip opened from a `.light` band is a light one.
  */
 import { reactiveOmit } from '@vueuse/core'
 import type { TooltipContentEmits, TooltipContentProps } from 'reka-ui'

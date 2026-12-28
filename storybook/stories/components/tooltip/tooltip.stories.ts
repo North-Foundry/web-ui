@@ -71,7 +71,7 @@ type Story = StoryObj<typeof meta>
 /** One tooltip with its text and placement as controls. */
 export const Playground: Story = {}
 
-/** An open tooltip on dark and on paper, beside a toolbar whose buttons share one delay. */
+/** An open tooltip on dark and on light, beside a toolbar whose buttons share one delay. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -84,7 +84,7 @@ export const Overview: Story = {
      */
     setup() {
       return {
-        schemes: ['dark', 'paper'],
+        schemes: ['dark', 'light'],
         tools: [
           { label: 'Bold (Ctrl+B)', icon: Bold },
           { label: 'Italic (Ctrl+I)', icon: Italic },

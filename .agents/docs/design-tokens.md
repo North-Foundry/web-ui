@@ -153,8 +153,8 @@ follows an empty line unless it opens the block.
 
 ## Semantic tokens
 
-- Two colour schemes define exactly the same set of tokens: dark on `:root` and `.dark`, paper on
-  `.paper`. Adding a token to one scheme means adding it to the other.
+- Two colour schemes define exactly the same set of tokens: dark on `:root` and `.dark`, light on
+  `.light`. Adding a token to one scheme means adding it to the other.
 - `--warning` colours the frame and icon of something that works but needs care, `--destructive`
   an error. Themes without colour for states set both to their ink and tell them apart by shape.
 - `--success` marks something that worked: icons, frames and, with `--success-foreground`, the filled
@@ -215,8 +215,8 @@ follows an empty line unless it opens the block.
   control scale. In every Windows desktop theme the `default` button variant is a plain push button;
   Windows' mark of the button that Enter presses goes only to the default one of a dialog's footer,
   of a numpad's actions or of a form (`type="submit"`), and moves to a push button with focus.
-- `themes/windows-vista.css` follows Windows Vista's Aero after 7.css, whose values the paper scheme
-  copies: black glass on the dark scheme, the daylight window on paper. Its chrome tokens
+- `themes/windows-vista.css` follows Windows Vista's Aero after 7.css, whose values the light scheme
+  copies: black glass on the dark scheme, the daylight window on the light one. Its chrome tokens
   (`--control-*` faces, edges and rims, `--badge-*`, `--check-*`, `--radio-*`, `--switch-on`,
   `--field-*` (`--field-edges` holds four edge colours), `--window-*`, `--menu-*`, `--dropdown-*`,
   `--scrollbar-*`, `--trackbar-*`, `--tree-*`, `--progress-*`, `--spinner-*`, `--tab-*`,
@@ -231,7 +231,7 @@ follows an empty line unless it opens the block.
   Sky-blue window and menu glass, the caption close button). `themes/windows-7-chrome.css`, loaded
   after the Vista chrome, holds its few shape differences.
 - `themes/windows-8-1.css` follows the flat desktop of Windows 8 and 8.1, whose controls are the
-  same, after WPF's Aero2 theme, whose values the paper scheme copies; Windows 8.1 has no dark
+  same, after WPF's Aero2 theme, whose values the light scheme copies; Windows 8.1 has no dark
   desktop, so the dark scheme is the same shapes on neutral charcoal. Its chrome tokens
   (`--control-*` faces and edges, `--check-*`, `--switch-*`, `--field-*`, `--item-*` for every row
   under the pointer or chosen, `--window-*`, `--menu-*`, `--glyph*`, `--scrollbar-*`,
@@ -239,7 +239,7 @@ follows an empty line unless it opens the block.
   `--tooltip-*`) exist only in that theme and are read only by `themes/windows-8-1-chrome.css`,
   which works like the Windows XP chrome. It shares the XP control scale, has no radius and uses
   system faces only.
-- `themes/windows-98.css` follows Windows 98 after 98.css, whose values the paper scheme copies:
+- `themes/windows-98.css` follows Windows 98 after 98.css, whose values the light scheme copies:
   silver faces, white sunken fields and a navy title bar; the dark scheme casts the same bevels in
   graphite. Each scheme names four bevel greys (`--bevel-highlight`, `-light`, `-shadow`, `-dark`)
   and builds the composite bevels (`--bevel-raised`, `-pressed`, `-default`, `-window`, `-field`,
@@ -250,7 +250,7 @@ follows an empty line unless it opens the block.
   by `themes/windows-98-chrome.css`, which works like the Windows XP chrome. It shares the XP
   control scale and the Windows XP theme's bundled fonts.
 - `themes/system.css` follows the classic Mac's System 6 after system.css, whose values the
-  paper scheme copies: black ink on white; the dark scheme is the same screen inverted. Every
+  light scheme copies: black ink on white; the dark scheme is the same screen inverted. Every
   colour is the ink, the paper or one of system.css's greys, and `--dither` lays the Mac's
   checkerboard grey. Its chrome tokens (`--control-face`, `--control-foreground`, `--control-edge`,
   `--control-edge-disabled`, `--field`, `--field-disabled`, `--dither`, `--window-body`,
@@ -300,7 +300,7 @@ follows an empty line unless it opens the block.
   System and Platinum themes take the same Fira Mono for code.
 - `themes/windows-phone.css` follows Windows Phone 8's Metro, after the phone's own theme
   resources rather than a CSS project: white on black in the dark scheme, the light theme in the
-  paper one, one cobalt accent, no radius, shadow or gradient. Its greys are the phone's white and
+  light one, one cobalt accent, no radius, shadow or gradient. Its greys are the phone's white and
   black opacities mixed on the page. Its chrome tokens (`--control-edge`, `--control-foreground`,
   `--control-hover`, `--control-pressed`, `--control-disabled`, `--field`, `--field-focus`,
   `--field-focus-edge`, `--field-foreground`, `--field-placeholder`, `--menu-*`, `--track`,
@@ -333,7 +333,7 @@ follows an empty line unless it opens the block.
   Bedstead, bundled in three widths in `styles/fonts/teletext/`.
 - `themes/ident.css` follows the station idents of television around 1984, in North Foundry's own
   drawing. Each scheme sets only the `--id-*` tokens, and the contract and
-  `themes/ident-chrome.css` are written in them: dark is the ident on the screen, paper the same
+  `themes/ident-chrome.css` are written in them: dark is the ident on the screen, light the same
   drawing as a printed poster, without glow (`--id-halo`, `--id-glow`). The main button is a slanted
   red slab between two stripes, drawn on `::before` so that its box and focus stay whole; whatever
   fills up has the four stripes of `--id-stripes`, and windows have the arc of `--id-arc`. When the
@@ -345,7 +345,7 @@ follows an empty line unless it opens the block.
   `styles/fonts/ident/`.
 - `themes/kitt.css` follows the dashboard of a 1982 television car: moulded black plastic, smoked
   glass, backlit keys and lamps in red, amber and green. The dark scheme is the cabin at night, the
-  paper one the same cabin in daylight, with charcoal plastic, brighter print and less bloom; the
+  light one the same cabin in daylight, with charcoal plastic, brighter print and less bloom; the
   displays stay dark in both. Its chrome tokens (`--plastic-*`, `--glass-*`, `--lamp-*`)
   exist only in that theme and are read only by `themes/kitt-chrome.css`, which
   mixes its materials from them as `--kt-*` recipes and scales its motion by `--kt-motion` (0 with
@@ -360,7 +360,7 @@ follows an empty line unless it opens the block.
 - `themes/pocket-89.css` follows the handheld game consoles born in 1989, in three accents: `green`
   (the default), `grey` and `teal`. Each accent and scheme sets only four tokens,
   `--pocket-ground`, `--pocket-pale`, `--pocket-deep` and `--pocket-ink`, and the whole contract is
-  written in them; the dark scheme is paper's four tones turned round. Text goes in ink on ground
+  written in them; the dark scheme is the light one's four tones turned round. Text goes in ink on ground
   or pale, in deep on ground, and in ground on deep or ink; no other pair is legible.
   `themes/pocket-89-chrome.css` draws one frame of two-pixel bars for every framed part, which a
   part adjusts through `--pk-edge`, `--pk-face`, `--pk-foot`, `--pk-sink`, `--pk-shade` and

@@ -25,7 +25,7 @@ function setup() {
     translate: (code, params) =>
       (messages as Record<string, string>)[code]?.replace('{pageCount}', String(params.pageCount)) ?? code
   })
-  return { few: ref(2), many: ref(1280), open: ref(1), schemes: ['dark', 'paper'] }
+  return { few: ref(2), many: ref(1280), open: ref(1), schemes: ['dark', 'light'] }
 }
 
 const examples = `

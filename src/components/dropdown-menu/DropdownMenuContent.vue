@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * The floating menu panel, teleported to `body`. It wraps itself in the trigger's scheme class,
- * so a menu opened from a `.paper` band opens a paper panel.
+ * so a menu opened from a `.light` band opens a light panel.
  */
 import { reactiveOmit } from '@vueuse/core'
 import type { DropdownMenuContentEmits, DropdownMenuContentProps } from 'reka-ui'

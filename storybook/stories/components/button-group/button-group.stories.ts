@@ -269,7 +269,7 @@ export const Fields: Story = composition(fields)
 export const Vertical: Story = composition(vertical)
 
 /**
- * Every composition on the dark and paper schemes side by side.
+ * Every composition on the dark and light schemes side by side.
  */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
@@ -282,7 +282,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] }
+      return { schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

@@ -178,7 +178,7 @@ export const Playground: StoryObj<Meta<PlaygroundArgs>> = {
 }
 
 /**
- * The main compositions on the dark and paper schemes side by side.
+ * The main compositions on the dark and light schemes side by side.
  */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', docs: { codePanel: false } },
@@ -197,7 +197,7 @@ export const Overview: Story = {
      * Exposes the two scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] }
+      return { schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

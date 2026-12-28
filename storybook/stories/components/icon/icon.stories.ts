@@ -83,7 +83,7 @@ type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
 
 /**
- * The four size steps and the text colours an icon inherits, on dark and paper.
+ * The four size steps and the text colours an icon inherits, on dark and light.
  */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
@@ -101,7 +101,7 @@ export const Overview: Story = {
         sizes,
         colours: ['text-foreground', 'text-muted-foreground', 'text-primary', 'text-destructive'],
         ArrowRight,
-        schemes: ['dark', 'paper']
+        schemes: ['dark', 'light']
       }
     },
     template: `

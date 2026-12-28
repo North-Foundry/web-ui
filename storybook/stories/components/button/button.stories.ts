@@ -2,7 +2,7 @@
  * Stories for the shadcn-vue button on the North Foundry theme.
  *
  * Every story can be judged on both colour schemes, because the same component has to read on
- * the dark ground and on paper bands.
+ * the dark ground and on light bands.
  */
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { ArrowRight, Plus } from '@lucide/vue'
@@ -76,7 +76,7 @@ export const Playground: Story = {}
 
 /**
  * Every variant at every size, with icons, disabled and as a link, on the dark scheme and on
- * paper side by side.
+ * light side by side.
  */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
@@ -89,7 +89,7 @@ export const Overview: Story = {
      * Exposes the variant and size lists and the glyphs to the template.
      */
     setup() {
-      return { variants, textSizes, iconSizes, ArrowRight, Plus, schemes: ['dark', 'paper'] }
+      return { variants, textSizes, iconSizes, ArrowRight, Plus, schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid md:grid-cols-2">

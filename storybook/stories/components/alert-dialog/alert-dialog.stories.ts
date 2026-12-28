@@ -162,7 +162,7 @@ export const Controlled: Story = {
 }
 
 /**
- * The same dialog opened from a dark band and from a paper band, to compare backdrop and panel on
+ * The same dialog opened from a dark band and from a light band, to compare backdrop and panel on
  * both schemes.
  */
 export const Overview: Story = {
@@ -176,7 +176,7 @@ export const Overview: Story = {
      * Exposes the schemes to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] }
+      return { schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">

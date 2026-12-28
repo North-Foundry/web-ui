@@ -1897,7 +1897,7 @@
 }
 
 /**
- * The muted grey is a little pale for small text on paper.
+ * The muted grey is a little pale for small text on light grounds.
  */
 [data-theme='windows-phone'] [data-slot='stepper-item'] {
   &[data-state='inactive'] :is([data-slot='stepper-indicator'], [data-slot='stepper-title']),
@@ -1991,7 +1991,7 @@
  * the accordions'. The chosen row is a block of the accent.
  */
 [data-theme='windows-phone'],
-[data-theme='windows-phone'] :is(.dark, .paper) {
+[data-theme='windows-phone'] :is(.dark, .light) {
   --sidebar: var(--background);
   --sidebar-accent: var(--control-hover);
   --sidebar-accent-foreground: var(--foreground);

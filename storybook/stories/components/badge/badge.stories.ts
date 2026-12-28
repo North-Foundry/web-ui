@@ -70,7 +70,7 @@ export const Overview: Story = {
      * Exposes the variant list, the check glyph and schemes to the template.
      */
     setup() {
-      return { variants, Check, schemes: ['dark', 'paper'] }
+      return { variants, Check, schemes: ['dark', 'light'] }
     },
     template: `
       <div>
@@ -125,7 +125,7 @@ export const Rounding: Story = {
      */
     setup() {
       return {
-        schemes: ['dark', 'paper'],
+        schemes: ['dark', 'light'],
         examples: [
           { label: 'rounded-none', className: 'rounded-none' },
           { label: 'default · 2px', className: '' },

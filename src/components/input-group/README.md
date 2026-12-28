@@ -48,7 +48,7 @@ the shared radius, `shadow-xs` and the field surface used by `Input`. No compone
 ## Limitations
 
 - The `input` border token is shared with `Input`, `Textarea` and `Select`, and its contrast
-  with the ground is below 3:1 on both schemes, about 3:1 on dark and 1.5:1 on paper.
+  with the ground is below 3:1 on both schemes, about 3:1 on dark and 1.5:1 on light.
 - The standalone `Input`, `Textarea` and `Select` show hover as a lighter background on the dark
   scheme only; the group shows it as a stronger border on both schemes.
 - `InputGroupInput` and `InputGroupTextarea` clear each surface utility of `Input` and `Textarea`

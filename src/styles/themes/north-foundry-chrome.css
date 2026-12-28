@@ -134,7 +134,7 @@
  * at rest step back, and only the current one is filled, with its icon in the signal colour.
  */
 :root:not([data-theme]),
-:root:not([data-theme]) :is(.dark, .paper) {
+:root:not([data-theme]) :is(.dark, .light) {
   --sidebar-accent: color-mix(in oklab, var(--accent) 55%, transparent);
   --sidebar-border: color-mix(in oklab, var(--rule) 60%, transparent);
 }

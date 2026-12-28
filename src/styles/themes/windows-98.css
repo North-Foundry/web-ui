@@ -8,7 +8,7 @@
  *
  * - dark, a night variant with the same bevels cast in graphite, on the themed element and on any
  *   `.dark` element inside it;
- * - paper, the classic silver look, on any `.paper` element inside it or on the themed element
+ * - light, the classic silver look, on any `.light` element inside it or on the themed element
  *   itself.
  *
  * Every selector carries `[data-theme='windows-98']`, so each one outranks its North Foundry
@@ -165,7 +165,7 @@
   --tone-signal-4: var(--nf-luna-450);
   --tone-signal-5: var(--nf-luna-300);
 
-  /* Chrome: 98's bevels cast in graphite, lit from the upper left as on paper. */
+  /* Chrome: 98's bevels cast in graphite, lit from the upper left as on light grounds. */
   --bevel-highlight: var(--nf-graphite-500);
   --bevel-light: var(--nf-graphite-600);
   --bevel-shadow: var(--nf-graphite-850);
@@ -243,11 +243,11 @@
 }
 
 /*
- * Paper scheme: the classic desktop. Windows, menus and the page share the silver face; fields
+ * Light scheme: the classic desktop. Windows, menus and the page share the silver face; fields
  * are white and sunken.
  */
-[data-theme='windows-98'].paper,
-[data-theme='windows-98'] .paper {
+[data-theme='windows-98'].light,
+[data-theme='windows-98'] .light {
   color-scheme: light;
 
   /* Surfaces and text. */

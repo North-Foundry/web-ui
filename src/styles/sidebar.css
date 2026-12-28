@@ -6,7 +6,7 @@
  */
 :root,
 .dark,
-.paper {
+.light {
   --sidebar: var(--muted);
   --sidebar-foreground: var(--foreground);
   --sidebar-accent: var(--accent);

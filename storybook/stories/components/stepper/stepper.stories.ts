@@ -103,7 +103,7 @@ function setup() {
     checkoutStep: ref(2),
     workspaceStep: ref(2),
     parcelStep: ref(3),
-    schemes: ['dark', 'paper']
+    schemes: ['dark', 'light']
   }
 }
 

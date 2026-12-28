@@ -133,7 +133,7 @@ export const InADialog: Story = {
   })
 }
 
-/** Every state on dark and paper. */
+/** Every state on dark and light. */
 export const Overview: Story = {
   parameters: { ...sourceOf(codeEditorStatesSource), layout: 'fullscreen' },
   /**
@@ -143,7 +143,7 @@ export const Overview: Story = {
     components: { CodeEditorStatesExample },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
-        <section v-for="scheme in ['dark', 'paper']" :key="scheme" :class="scheme" class="min-w-0 p-6 md:p-10">
+        <section v-for="scheme in ['dark', 'light']" :key="scheme" :class="scheme" class="min-w-0 p-6 md:p-10">
           <CodeEditorStatesExample />
         </section>
       </div>

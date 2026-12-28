@@ -444,7 +444,7 @@ export const Overview: Story = {
      * Starts with some rows selected.
      */
     setup() {
-      return { ...setup(), schemes: ['dark', 'paper'], selected: ref(['NF-10', 'NF-14']) }
+      return { ...setup(), schemes: ['dark', 'light'], selected: ref(['NF-10', 'NF-14']) }
     },
     template: `
       <div class="grid min-h-screen lg:grid-cols-2">

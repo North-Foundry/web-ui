@@ -1828,7 +1828,7 @@
  * Sidebars are a sheet with plain captions and the chosen row as a black key, or a pale one at night.
  */
 [data-theme='valentine'],
-[data-theme='valentine'] :is(.dark, .paper) {
+[data-theme='valentine'] :is(.dark, .light) {
   --sidebar: var(--list);
   --sidebar-accent: var(--signal-soft);
   --sidebar-accent-foreground: var(--foreground);

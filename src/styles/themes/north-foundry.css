@@ -1,5 +1,5 @@
 /*
- * North Foundry theme — high-contrast editorial: a near-black night ground with paper bands.
+ * North Foundry theme — high-contrast editorial: a near-black night ground with light bands.
  *
  * Maps primitives onto the semantic contract every component reads. Names follow shadcn-vue
  * (`--background`, `--primary`, …) with an editorial extension (`--rule-*`, `--signal`, `--tone-*`,
@@ -10,7 +10,7 @@
  * Two colour schemes define exactly the same set of tokens:
  *
  * - dark, the identity and the default, on `:root` and on any `.dark` element;
- * - paper, a light ground, on any `.paper` element.
+ * - light, a light ground, on any `.light` element.
  *
  * A scheme class remaps every token inside it, so the two nest in either direction. Tokens that do
  * not depend on the ground are shared and defined once, in the first block.
@@ -151,11 +151,11 @@
 }
 
 /*
- * Paper scheme: the same roles on a light ground. Raised layers (cards, popovers) are lighter than
+ * Light scheme: the same roles on a light ground. Raised layers (cards, popovers) are lighter than
  * the ground, as they are on dark, and fills step down from it: muted and secondary first, then
  * accent, so a highlighted item still shows on a popover.
  */
-.paper {
+.light {
   color-scheme: light;
 
   /* Surfaces and text. */
@@ -219,7 +219,7 @@
   --annotation: var(--nf-blue-750);
   --float-shadow: var(--nf-shadow-float-light);
 
-  /* Dimming with ink rather than a lighter wash keeps the paper panel the brightest surface. */
+  /* Dimming with ink rather than a lighter wash keeps the light panel the brightest surface. */
   --scrim: color-mix(in oklab, var(--nf-graphite-950) 45%, transparent);
 
   /* Tones. */
@@ -238,7 +238,7 @@
 
 /* A scheme class also paints its own ground, so a band switches scheme with one class. */
 .dark,
-.paper {
+.light {
   background-color: var(--background);
   color: var(--foreground);
 }

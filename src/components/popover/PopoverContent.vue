@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * The floating panel, teleported to `body`. It wraps itself in the trigger's scheme class, so a
- * popover opened from a `.paper` band opens a paper panel.
+ * popover opened from a `.light` band opens a light panel.
  */
 import { reactiveOmit } from '@vueuse/core'
 import type { PopoverContentEmits, PopoverContentProps } from 'reka-ui'

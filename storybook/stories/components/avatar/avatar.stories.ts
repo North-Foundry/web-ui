@@ -63,7 +63,7 @@ export const Playground: Story = {
   }
 }
 
-/** Every size, with names and an email, on the dark scheme and on paper side by side. */
+/** Every size, with names and an email, on the dark scheme and on the light one side by side. */
 export const Overview: Story = {
   parameters: {
     layout: 'fullscreen',

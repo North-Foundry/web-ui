@@ -58,7 +58,7 @@
  * a little darker and a reflection at the top. It never takes the pointer, does not move, and goes
  * for whoever asks for more contrast and in print.
  */
-[data-theme='ident']:root:not(.paper) {
+[data-theme='ident']:root:not(.light) {
   --id-halo:
     drop-shadow(-0.6px 0 var(--nf-ident-gun-red))
     drop-shadow(0.6px 0 var(--nf-ident-gun-blue))
@@ -92,7 +92,7 @@
 }
 
 @media print, (prefers-contrast: more), (forced-colors: active) {
-  [data-theme='ident']:root:not(.paper)::after {
+  [data-theme='ident']:root:not(.light)::after {
     display: none;
   }
 }
@@ -1067,7 +1067,7 @@
 
 /* Sidebars are the evening's programmes: violet headings and the one that is on lit up. */
 [data-theme='ident'],
-[data-theme='ident'] :is(.dark, .paper) {
+[data-theme='ident'] :is(.dark, .light) {
   --sidebar: var(--id-panel);
   --sidebar-foreground: var(--id-ink);
   --sidebar-accent: var(--id-row);

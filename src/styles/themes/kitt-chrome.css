@@ -28,11 +28,11 @@
  */
 
 /*
- * The material recipes, resolved again on every scheme element so a nested `.dark` or `.paper`
+ * The material recipes, resolved again on every scheme element so a nested `.dark` or `.light`
  * region gets its own light.
  */
 [data-theme='kitt'],
-[data-theme='kitt'] :is(.dark, .paper) {
+[data-theme='kitt'] :is(.dark, .light) {
   /* Motion scale: 1, or 0 with reduced motion. */
   --kt-motion: 1;
   /* A moulded piece: light from the upper left, falling into black and rising at the far edge. */
@@ -2343,7 +2343,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   [data-theme='kitt'],
-  [data-theme='kitt'] :is(.dark, .paper) {
+  [data-theme='kitt'] :is(.dark, .light) {
     --kt-motion: 0;
   }
 
@@ -2611,7 +2611,7 @@
  * smoked glass.
  */
 [data-theme='kitt'],
-[data-theme='kitt'] :is(.dark, .paper) {
+[data-theme='kitt'] :is(.dark, .light) {
   --sidebar: var(--plastic-face);
   --sidebar-foreground: var(--plastic-ink);
   --sidebar-accent-foreground: var(--plastic-ink-bright);

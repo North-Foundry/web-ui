@@ -2477,7 +2477,7 @@
  * under the pointer. A group's name stands over a double line, like a window's header.
  */
 [data-theme='system'],
-[data-theme='system'] :is(.dark, .paper) {
+[data-theme='system'] :is(.dark, .light) {
   --sidebar: var(--window-body);
   --sidebar-accent: transparent;
   --sidebar-accent-foreground: var(--foreground);

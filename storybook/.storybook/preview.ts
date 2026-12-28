@@ -10,7 +10,7 @@ import { accentFor, themeFor, themes } from '@north-foundry/web-ui/themes'
  */
 const backgrounds = {
   dark: { name: 'Dark', value: 'var(--background)' },
-  light: { name: 'Paper', value: 'var(--background)' }
+  light: { name: 'Light', value: 'var(--background)' }
 }
 
 /**
@@ -22,7 +22,7 @@ const withScheme: Decorator = (story, context) => {
   const { backgrounds } = context.globals as { backgrounds?: { value?: string } }
   const background = backgrounds?.value
   const root = document.documentElement
-  root.classList.toggle('paper', background === 'light')
+  root.classList.toggle('light', background === 'light')
   root.classList.toggle('dark', background !== 'light')
   return story()
 }

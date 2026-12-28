@@ -136,7 +136,7 @@ export const Overview: Story = {
      * Exposes the questions and the schemes to the template.
      */
     setup() {
-      return { questions, schemes: ['dark', 'paper'] }
+      return { questions, schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">

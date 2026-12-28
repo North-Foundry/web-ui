@@ -7,8 +7,8 @@
  * contract as `north-foundry.css`, in the same two colour schemes:
  *
  * - dark, the ident on the screen, on the themed element and on any `.dark` element inside it;
- * - paper, an invention: the same drawing printed as a poster, with neither glow nor glass, on any
- *   `.paper` element inside it or on the themed element itself.
+ * - light, an invention: the same drawing printed as a poster, with neither glow nor glass, on any
+ *   `.light` element inside it or on the themed element itself.
  *
  * Each scheme only sets the `--id-*` tokens; the whole contract, and `ident-chrome.css`, are written
  * in them. Every shape is North Foundry's own drawing; nothing is copied from a station's ident.
@@ -90,7 +90,7 @@
 /* The contract, in the colours of whichever scheme is set where it applies. */
 [data-theme='ident'],
 [data-theme='ident'] .dark,
-[data-theme='ident'] .paper {
+[data-theme='ident'] .light {
   /* Surfaces and text. */
   --background: var(--id-ground);
   --foreground: var(--id-ink);
@@ -202,9 +202,9 @@
     0 0 24px color-mix(in srgb, var(--nf-ident-orange) 20%, transparent);
 }
 
-/* Paper scheme: the poster. */
-[data-theme='ident'].paper,
-[data-theme='ident'] .paper {
+/* Light scheme: the poster. */
+[data-theme='ident'].light,
+[data-theme='ident'] .light {
   color-scheme: light;
 
   --id-ground: var(--nf-ident-paper);

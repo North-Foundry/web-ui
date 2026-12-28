@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * The panel of a submenu, teleported to `body` beside its sub-trigger. Like the menu's panel, it
- * wraps itself in the title's scheme class, so a submenu of a paper menu is paper too.
+ * wraps itself in the title's scheme class, so a submenu of a light menu is light too.
  */
 import { reactiveOmit } from '@vueuse/core'
 import type { MenubarSubContentEmits, MenubarSubContentProps } from 'reka-ui'

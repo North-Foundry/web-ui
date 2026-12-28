@@ -8,7 +8,7 @@
  *
  * - dark, a night variant the machine never had, the same red case on black rubber, on the themed
  *   element and on any `.dark` element inside it;
- * - paper, a sheet on a pale desk, on any `.paper` element inside it or on the themed element
+ * - light, a sheet on a pale desk, on any `.light` element inside it or on the themed element
  *   itself.
  *
  * Besides the shared contract it adds chrome tokens (`--case*`, `--well`, `--key*`, `--face*`,
@@ -215,9 +215,9 @@
   --list: var(--nf-rubber-800);
 }
 
-/* Paper scheme: white sheets on a pale desk, with black keys and pale ones. */
-[data-theme='valentine'].paper,
-[data-theme='valentine'] .paper {
+/* Light scheme: white sheets on a pale desk, with black keys and pale ones. */
+[data-theme='valentine'].light,
+[data-theme='valentine'] .light {
   color-scheme: light;
 
   /* Surfaces and text. */
@@ -328,7 +328,7 @@
 
 /* Built from the tokens above, so they are set again wherever a scheme changes them. */
 [data-theme='valentine'],
-[data-theme='valentine'] :is(.dark, .paper) {
+[data-theme='valentine'] :is(.dark, .light) {
   /* Keys are lit along the top and show their side at the foot; a pressed one has sunk to it. */
   --bevel: inset 0 1px 0 var(--bevel-light), inset 0 -3px 0 var(--bevel-shade);
   --bevel-pressed: inset 0 2px 0 color-mix(in srgb, var(--nf-black) 30%, transparent);

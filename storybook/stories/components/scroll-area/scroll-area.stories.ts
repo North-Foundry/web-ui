@@ -28,7 +28,7 @@ type Story = StoryObj<typeof meta>
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
-   * Repeats both scroll areas in the dark and paper schemes.
+   * Repeats both scroll areas in the dark and light schemes.
    */
   render: () => ({
     components: { ScrollArea, ScrollBar },
@@ -36,7 +36,7 @@ export const Overview: Story = {
      * Exposes the scheme names and the sample content to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], tags, swatches }
+      return { schemes: ['dark', 'light'], tags, swatches }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

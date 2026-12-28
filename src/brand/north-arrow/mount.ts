@@ -28,14 +28,14 @@ const MIN_GRID = 8
  */
 const SCHEMES: Record<Ground, { className: string, colorScheme: string }> = {
   dark: { className: 'dark', colorScheme: 'dark' },
-  light: { className: 'paper', colorScheme: 'light' }
+  light: { className: 'light', colorScheme: 'light' }
 }
 
 /**
  * Reads the theme's `--tone-ink-*` and `--tone-signal-*` ramps for `ground`, as they resolve where
  * the canvas sits, so overrides of those tokens around the mark apply. When the surrounding scheme
  * is not the ground's, a hidden probe carries the ground's scheme class instead, so a light mark
- * on a dark page still gets the paper tones. Returns `undefined` when any tone is missing or is not
+ * on a dark page still gets the light tones. Returns `undefined` when any tone is missing or is not
  * an opaque colour, and the surface then keeps its built-in tones.
  */
 function readThemeTones(canvas: HTMLCanvasElement, ground: Ground): Tones | undefined {
@@ -97,7 +97,7 @@ export interface NorthArrowOptions {
   cell?: number,
   /**
    * Palette to dither against. `dark` (the default) is the site ground; `light` is for pale pages.
-   * The tones come from the theme's `--tone-*` tokens in the matching scheme (`.dark` or `.paper`),
+   * The tones come from the theme's `--tone-*` tokens in the matching scheme (`.dark` or `.light`),
    * read at mount and again whenever the page's theme changes; without the theme stylesheet the
    * built-in North Foundry tones are used.
    */

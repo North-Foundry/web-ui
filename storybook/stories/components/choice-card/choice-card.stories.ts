@@ -85,7 +85,7 @@ export const Overview: Story = {
      * Exposes the schemes and the chosen values to the template.
      */
     setup() {
-      return { schemes: ['paper', 'dark'], mode: ref('mirror'), plan: ref('studio') }
+      return { schemes: ['light', 'dark'], mode: ref('mirror'), plan: ref('studio') }
     },
     template: `
       <div class="grid md:grid-cols-2">

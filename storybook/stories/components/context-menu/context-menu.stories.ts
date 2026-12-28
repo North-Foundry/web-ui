@@ -142,7 +142,7 @@ type Story = StoryObj<typeof meta>
 /** One area, with every kind of row in its menu. */
 export const Playground: Story = {}
 
-/** The same area on the dark scheme and on paper, side by side. */
+/** The same area on the dark scheme and on the light one, side by side. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -154,7 +154,7 @@ export const Overview: Story = {
      * Exposes the area's state and the schemes to the template.
      */
     setup() {
-      return { ...areaState(), schemes: ['dark', 'paper'] }
+      return { ...areaState(), schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-screen md:grid-cols-2">

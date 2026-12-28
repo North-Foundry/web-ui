@@ -8,7 +8,7 @@
  *
  * - dark, a night variant that Mac OS 9 never had, with the same bevels in charcoal, on the themed
  *   element and on any `.dark` element inside it;
- * - paper, the platinum grey itself, on any `.paper` element inside it or on the themed element
+ * - light, the platinum grey itself, on any `.light` element inside it or on the themed element
  *   itself.
  *
  * Besides the shared contract it adds chrome tokens (`--face*`, `--edge*`, `--bevel*`, `--ridges`,
@@ -197,9 +197,9 @@
   --list: var(--nf-ash-850);
 }
 
-/* Paper scheme: platinum. Windows are light grey, their panels a shade paler; fields and lists are white. */
-[data-theme='platinum'].paper,
-[data-theme='platinum'] .paper {
+/* Light scheme: platinum. Windows are light grey, their panels a shade paler; fields and lists are white. */
+[data-theme='platinum'].light,
+[data-theme='platinum'] .light {
   color-scheme: light;
 
   /* Surfaces and text. */
@@ -316,7 +316,7 @@
 
 /* Built from the tokens above, so it is set again wherever a scheme changes them. */
 [data-theme='platinum'],
-[data-theme='platinum'] :is(.dark, .paper) {
+[data-theme='platinum'] :is(.dark, .light) {
   /* Focus: the thick lavender line that Mac OS 8 put around a field. */
   --focus-halo: 0 0 0 3px var(--ring);
 }

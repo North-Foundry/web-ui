@@ -13,14 +13,14 @@
  * Green is the theme's own block, so it also applies without the attribute or with an accent the
  * theme does not have.
  *
- * Each accent has two schemes. Paper is the screen as it was, dark pixels on a pale ground; the
+ * Each accent has two schemes. Light is the screen as it was, dark pixels on a pale ground; the
  * dark scheme turns the same four tones round. They are the tokens `--pocket-ground`, the screen,
  * `--pocket-pale`, a tint for shaded areas, `--pocket-deep`, for quiet text and filled controls,
  * and `--pocket-ink`, for text and frames. The whole semantic contract of `north-foundry.css`, and
  * `pocket-89-chrome.css`, are written in these four, so an accent or a scheme only sets them.
  * Without a red, errors show by shape: a thicker frame and an exclamation mark.
  *
- * Every selector carries the theme's attribute, and the blocks match `.dark` and `.paper` elements
+ * Every selector carries the theme's attribute, and the blocks match `.dark` and `.light` elements
  * too, so each one outranks its North Foundry counterpart and the scheme classes nest as they do
  * there. Its tokens only refer to primitives.
  */
@@ -93,7 +93,7 @@
 /* The contract, in whichever four tones are set where it applies. */
 [data-theme='pocket-89'],
 [data-theme='pocket-89'] .dark,
-[data-theme='pocket-89'] .paper {
+[data-theme='pocket-89'] .light {
   /* Two tones in a checkerboard of single pixels, tiled at four CSS pixels: the shade between. */
   --pocket-dither: repeating-conic-gradient(var(--pocket-pale) 0 25%, var(--pocket-ground) 0 50%);
 
@@ -174,7 +174,7 @@
   --tone-signal-5: var(--pocket-ink);
 }
 
-/* Green, the default accent: the dark scheme, then paper. */
+/* Green, the default accent: the dark scheme, then light. */
 [data-theme='pocket-89'],
 [data-theme='pocket-89'].dark,
 [data-theme='pocket-89'] .dark {
@@ -186,8 +186,8 @@
   --pocket-ink: var(--nf-pea-200);
 }
 
-[data-theme='pocket-89'].paper,
-[data-theme='pocket-89'] .paper {
+[data-theme='pocket-89'].light,
+[data-theme='pocket-89'] .light {
   color-scheme: light;
 
   --pocket-ground: var(--nf-pea-200);
@@ -196,7 +196,7 @@
   --pocket-ink: var(--nf-pea-900);
 }
 
-/* Grey: the dark scheme, then paper. */
+/* Grey: the dark scheme, then light. */
 [data-theme='pocket-89'][data-accent='grey'],
 [data-theme='pocket-89'][data-accent='grey'].dark,
 [data-theme='pocket-89'][data-accent='grey'] .dark {
@@ -208,8 +208,8 @@
   --pocket-ink: var(--nf-pewter-200);
 }
 
-[data-theme='pocket-89'][data-accent='grey'].paper,
-[data-theme='pocket-89'][data-accent='grey'] .paper {
+[data-theme='pocket-89'][data-accent='grey'].light,
+[data-theme='pocket-89'][data-accent='grey'] .light {
   color-scheme: light;
 
   --pocket-ground: var(--nf-pewter-200);
@@ -218,7 +218,7 @@
   --pocket-ink: var(--nf-pewter-900);
 }
 
-/* Teal: the dark scheme, then paper. */
+/* Teal: the dark scheme, then light. */
 [data-theme='pocket-89'][data-accent='teal'],
 [data-theme='pocket-89'][data-accent='teal'].dark,
 [data-theme='pocket-89'][data-accent='teal'] .dark {
@@ -230,8 +230,8 @@
   --pocket-ink: var(--nf-lagoon-200);
 }
 
-[data-theme='pocket-89'][data-accent='teal'].paper,
-[data-theme='pocket-89'][data-accent='teal'] .paper {
+[data-theme='pocket-89'][data-accent='teal'].light,
+[data-theme='pocket-89'][data-accent='teal'] .light {
   color-scheme: light;
 
   --pocket-ground: var(--nf-lagoon-200);

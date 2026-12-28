@@ -7,7 +7,7 @@
  *
  * - dark, a night variant with the same blue chrome, on the themed element and on any `.dark`
  *   element inside it;
- * - paper, the classic daylight look, on any `.paper` element inside it or on the themed element
+ * - light, the classic daylight look, on any `.light` element inside it or on the themed element
  *   itself.
  *
  * Every selector carries `[data-theme='windows-xp']`, so each one outranks its North Foundry
@@ -469,11 +469,11 @@
 }
 
 /*
- * Paper scheme: the daylight desktop. Windows and the page share the sand face; fields, cards and
+ * Light scheme: the daylight desktop. Windows and the page share the sand face; fields, cards and
  * menus are white, as they were.
  */
-[data-theme='windows-xp'].paper,
-[data-theme='windows-xp'] .paper {
+[data-theme='windows-xp'].light,
+[data-theme='windows-xp'] .light {
   color-scheme: light;
 
   /* Surfaces and text. */

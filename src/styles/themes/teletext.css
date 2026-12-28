@@ -8,8 +8,8 @@
  *
  * - dark, white, cyan and yellow characters on a black screen, on the themed element and on any
  *   `.dark` element inside it;
- * - paper, the white panels with black text and blue page numbers of the later pages, on any
- *   `.paper` element inside it or on the themed element itself.
+ * - light, the white panels with black text and blue page numbers of the later pages, on any
+ *   `.light` element inside it or on the themed element itself.
  *
  * Each scheme only sets the `--tt-*` tokens; the whole contract, and `teletext-chrome.css`, are
  * written in them. The colours are the eight of a page and, where one of those is too light to read
@@ -79,7 +79,7 @@
 /* The contract, in the colours of whichever scheme is set where it applies. */
 [data-theme='teletext'],
 [data-theme='teletext'] .dark,
-[data-theme='teletext'] .paper {
+[data-theme='teletext'] .light {
   /* Surfaces and text. */
   --background: var(--tt-ground);
   --foreground: var(--tt-ink);
@@ -197,9 +197,9 @@
   --tt-off: var(--nf-teletext-grey);
 }
 
-/* Paper scheme: the white panel. */
-[data-theme='teletext'].paper,
-[data-theme='teletext'] .paper {
+/* Light scheme: the white panel. */
+[data-theme='teletext'].light,
+[data-theme='teletext'] .light {
   color-scheme: light;
 
   --tt-ground: var(--nf-white);

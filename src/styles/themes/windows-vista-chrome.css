@@ -2863,7 +2863,7 @@
 }
 
 /*
- * The menu bar, after 7.css's: a glossy strip, pale blue on paper and black in the dark, whose
+ * The menu bar, after 7.css's: a glossy strip, pale blue on light grounds and black in the dark, whose
  * titles take the menus' glassy highlight under the pointer and while their menu is open. The menu
  * hangs from its title; its margins take back the gap and the shift that the component leaves for
  * floating panels.
@@ -3002,7 +3002,7 @@
  * glass once chosen, and the account on a band of the window's glass.
  */
 :is([data-theme='windows-vista'], [data-theme='windows-7']),
-:is([data-theme='windows-vista'], [data-theme='windows-7']) :is(.dark, .paper) {
+:is([data-theme='windows-vista'], [data-theme='windows-7']) :is(.dark, .light) {
   --sidebar: var(--window-footer);
   --sidebar-accent: transparent;
   --sidebar-accent-foreground: var(--menu-highlight-foreground);

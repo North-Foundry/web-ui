@@ -149,7 +149,7 @@ export const PropertySheet: Story = {
   })
 }
 
-/** The three kinds of tabs on dark and paper; every theme draws all of them. */
+/** The three kinds of tabs on dark and light; every theme draws all of them. */
 export const Variants: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -161,7 +161,7 @@ export const Variants: Story = {
      * Exposes the kinds and the scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], variants: ['box', 'border', 'lift'] }
+      return { schemes: ['dark', 'light'], variants: ['box', 'border', 'lift'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">
@@ -266,7 +266,7 @@ export const Fields: Story = {
   })
 }
 
-/** The same tabs on dark and paper, in the kind that is the theme's own. */
+/** The same tabs on dark and light, in the kind that is the theme's own. */
 export const Overview: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   /**
@@ -278,7 +278,7 @@ export const Overview: Story = {
      * Exposes the scheme names to the comparison template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'] }
+      return { schemes: ['dark', 'light'] }
     },
     template: `
       <div class="grid min-h-dvh md:grid-cols-2">

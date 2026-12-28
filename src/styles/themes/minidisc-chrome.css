@@ -24,11 +24,11 @@
  */
 
 /*
- * The material recipes, resolved again on every scheme element so a nested `.dark` or `.paper`
+ * The material recipes, resolved again on every scheme element so a nested `.dark` or `.light`
  * region gets its own display light.
  */
 [data-theme='minidisc'],
-[data-theme='minidisc'] :is(.dark, .paper) {
+[data-theme='minidisc'] :is(.dark, .light) {
   /* Motion scale: 1, or 0 with reduced motion. */
   --md-motion: 1;
   /* Brushing: hairlines in three periods, so the grain never repeats visibly. */
@@ -1831,7 +1831,7 @@
   }
 
   [data-theme='minidisc'],
-  [data-theme='minidisc'] :is(.dark, .paper) {
+  [data-theme='minidisc'] :is(.dark, .light) {
     --md-motion: 0;
   }
 
@@ -2299,7 +2299,7 @@
  * its rows on an LCD below, like a track list. The chosen row is inverted.
  */
 [data-theme='minidisc'],
-[data-theme='minidisc'] :is(.dark, .paper) {
+[data-theme='minidisc'] :is(.dark, .light) {
   --sidebar: var(--metal-face);
   --sidebar-foreground: var(--metal-ink);
   --sidebar-accent: color-mix(in oklab, var(--metal-highlight) 45%, transparent);

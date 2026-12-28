@@ -21,7 +21,7 @@ export interface Theme {
   name: string,
   /** The accents it offers, its default first. */
   accents?: readonly ThemeAccent[],
-  /** False when the `dark` and `paper` classes change nothing. */
+  /** False when the `dark` and `light` classes change nothing. */
   schemes?: false,
   /** The colour scheme it is always drawn in, whatever the class. */
   scheme?: 'light' | 'dark',

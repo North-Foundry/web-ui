@@ -1,7 +1,7 @@
 /*
  * Windows Vista theme — a nostalgic desktop skin after Windows Vista's Aero: translucent, blurred
  * glass frames with diagonal reflections, two-tone glossy buttons that light up blue, sunken fields
- * with a darker top edge, soft menu shadows and wide window shadows. The paper scheme copies
+ * with a darker top edge, soft menu shadows and wide window shadows. The light scheme copies
  * 7.css's values as closely as our components allow; the dark scheme carries them over to black
  * glass.
  *
@@ -10,7 +10,7 @@
  *
  * - dark, the black glass of Vista's taskbar and Start menu, on the themed element and on any
  *   `.dark` element inside it;
- * - paper, the classic Aero window in daylight, on any `.paper` element inside it or on the themed
+ * - light, the classic Aero window in daylight, on any `.light` element inside it or on the themed
  *   element itself.
  *
  * Every selector carries `[data-theme='windows-vista']`, so each one outranks its North Foundry
@@ -663,11 +663,11 @@
 }
 
 /*
- * Paper scheme: the Aero window in daylight. The page takes Vista's light grey dialog face; fields,
+ * Light scheme: the Aero window in daylight. The page takes Vista's light grey dialog face; fields,
  * cards and dialog bodies are white.
  */
-:is([data-theme='windows-vista'], [data-theme='windows-7']).paper,
-:is([data-theme='windows-vista'], [data-theme='windows-7']) .paper {
+:is([data-theme='windows-vista'], [data-theme='windows-7']).light,
+:is([data-theme='windows-vista'], [data-theme='windows-7']) .light {
   color-scheme: light;
 
   /* Surfaces and text. */

@@ -91,7 +91,7 @@ export const Overview: Story = {
      */
     setup() {
       return {
-        schemes: ['paper', 'dark'],
+        schemes: ['light', 'dark'],
         security: ref('starttls'),
         parent: ref('support'),
         status: ref('all'),

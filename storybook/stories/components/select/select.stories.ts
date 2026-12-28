@@ -101,7 +101,7 @@ export const ScrollSpeed: Story = {
 
 /**
  * Sizes, groups with labels, a disabled item, a long list and the invalid and disabled states, on
- * the dark scheme and on paper side by side.
+ * the dark scheme and on the light one side by side.
  */
 export const Overview: Story = {
   parameters: {

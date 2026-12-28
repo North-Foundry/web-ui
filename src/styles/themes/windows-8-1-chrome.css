@@ -2609,7 +2609,7 @@
  * rows take the list's pale blue and its thin edge. The account at the foot is a solid tile.
  */
 [data-theme='windows-8-1'],
-[data-theme='windows-8-1'] :is(.dark, .paper) {
+[data-theme='windows-8-1'] :is(.dark, .light) {
   --sidebar: var(--window-body);
   --sidebar-accent: var(--item-hover);
   --sidebar-accent-foreground: var(--foreground);

@@ -152,7 +152,7 @@ export const RemoteSearch: StoryObj<RemoteStoryArgs> = {
 }
 
 /**
- * Sizes, a disabled option, and the invalid and disabled states, on the dark scheme and on paper
+ * Sizes, a disabled option, and the invalid and disabled states, on the dark scheme and on the light one
  * side by side.
  */
 export const Overview: Story = {

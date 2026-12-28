@@ -112,7 +112,7 @@ export const Sizes: Story = {
         { name: 'Deployments', filter: 'subject:deployment from:ci@northstar.dev' },
         { name: 'Newsletters', filter: 'list:weekly' }
       ]
-      return { schemes: ['dark', 'paper'], sizes, folders }
+      return { schemes: ['dark', 'light'], sizes, folders }
     },
     template: `
       <div class="grid md:grid-cols-2">
@@ -239,7 +239,7 @@ export const Overview: Story = {
      * Exposes the schemes and variants to the template.
      */
     setup() {
-      return { schemes: ['dark', 'paper'], variants }
+      return { schemes: ['dark', 'light'], variants }
     },
     template: `
       <div class="grid md:grid-cols-2">

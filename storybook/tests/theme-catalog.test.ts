@@ -43,15 +43,14 @@ function readRules(file: string) {
 /** A theme's tokens in one scheme, for its default accent or another, down to the primitives. */
 function tokens(theme: string, scheme: 'light' | 'dark', accent?: string) {
   const values = new Map<string, string>()
-  const other = scheme === 'light' ? 'dark' : 'paper'
-  const own = scheme === 'light' ? 'paper' : 'dark'
+  const other = scheme === 'light' ? 'dark' : 'light'
 
   const separate = separateAccents[theme]
   const rules = [`themes/${tokensOf[theme] ?? theme}.css`, ...(separate ? [separate] : [])].flatMap(readRules)
 
   for (const { selectors, values: declared } of rules) {
     const named = /\[data-accent='([\w-]+)'\]/.exec(selectors)?.[1]
-    const both = selectors.includes(`.${own}`) || !selectors.includes(`.${other}`)
+    const both = selectors.includes(`.${scheme}`) || !selectors.includes(`.${other}`)
 
     if (both && (!named || named === accent)) {
       declared.forEach((value, name) => values.set(name, value))

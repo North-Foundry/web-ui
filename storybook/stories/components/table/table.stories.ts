@@ -88,7 +88,7 @@ function setup() {
     invoices,
     variants,
     total,
-    schemes: ['dark', 'paper'],
+    schemes: ['dark', 'light'],
     selected,
     all,
     toggleAll,

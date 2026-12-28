@@ -8,7 +8,7 @@
  *
  * - dark, a night variant the machine never had, ochre keys on dark umber, on the themed element and
  *   on any `.dark` element inside it;
- * - paper, yellow and beige rubber around a sheet of the roll, on any `.paper` element inside it or
+ * - light, yellow and beige rubber around a sheet of the roll, on any `.light` element inside it or
  *   on the themed element itself.
  *
  * Besides the shared contract it adds chrome tokens (`--shell*`, `--key*`, `--face*`, `--edge*`,
@@ -235,9 +235,9 @@
   --list: var(--nf-umber-800);
 }
 
-/* Paper scheme: printed paper, with yellow keys and beige ones. */
-[data-theme='divisumma'].paper,
-[data-theme='divisumma'] .paper {
+/* Light scheme: printed paper, with yellow keys and beige ones. */
+[data-theme='divisumma'].light,
+[data-theme='divisumma'] .light {
   color-scheme: light;
 
   /* Surfaces and text. */
@@ -348,7 +348,7 @@
 
 /* Built from the tokens above, so they are set again wherever a scheme changes them. */
 [data-theme='divisumma'],
-[data-theme='divisumma'] :is(.dark, .paper) {
+[data-theme='divisumma'] :is(.dark, .light) {
   /* A key swells from the skin: lit from above, with the rubber drawn up around its rim. */
   --key-yellow: radial-gradient(120% 130% at 50% 10%, var(--shell-light), var(--shell) 62%);
   --key-yellow-rim: color-mix(in srgb, var(--shell) 72%, var(--shell-shade));

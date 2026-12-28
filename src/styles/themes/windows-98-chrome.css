@@ -2661,7 +2661,7 @@
  * the foot sits in a status bar's sunken field.
  */
 [data-theme='windows-98'],
-[data-theme='windows-98'] :is(.dark, .paper) {
+[data-theme='windows-98'] :is(.dark, .light) {
   --sidebar: var(--control-face);
   --sidebar-accent: transparent;
   --sidebar-accent-foreground: var(--foreground);
