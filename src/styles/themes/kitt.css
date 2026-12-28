@@ -167,7 +167,6 @@
 }
 
 /* Dark scheme: the cabin at night. */
-[data-theme='kitt'],
 [data-theme='kitt'].dark,
 [data-theme='kitt'] .dark {
   /* Surfaces and print: black plastic, a shade lighter where a panel stands off it. */
@@ -229,6 +228,7 @@
 }
 
 /* Light scheme: the cabin in daylight. */
+[data-theme='kitt'],
 [data-theme='kitt'].light,
 [data-theme='kitt'] .light {
   /* Surfaces and print: charcoal plastic, a shade lighter where a panel stands off it. */

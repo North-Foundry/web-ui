@@ -8,7 +8,7 @@ export type Scheme = 'dark' | 'light'
 
 /**
  * Returns the scheme class of the nearest `.dark` or `.light` ancestor of `element`, or
- * `undefined` on the default dark ground. Content teleported to `body`, such as a select's list,
+ * `undefined` on the default light ground. Content teleported to `body`, such as a select's list,
  * leaves its trigger's scheme behind and needs this class to get it back.
  *
  * Vue does not track classes in the DOM, so while `open` is true a mutation observer watches class

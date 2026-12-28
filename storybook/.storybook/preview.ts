@@ -16,14 +16,14 @@ const backgrounds = {
 /**
  * Puts the scheme matching the toolbar background on `<html>`, so the whole canvas switches,
  * including content teleported to `body` such as select lists and dialogs. Without a background
- * the canvas falls back to the dark scheme, the theme's default.
+ * the canvas falls back to the light scheme, the default.
  */
 const withScheme: Decorator = (story, context) => {
   const { backgrounds } = context.globals as { backgrounds?: { value?: string } }
   const background = backgrounds?.value
   const root = document.documentElement
-  root.classList.toggle('light', background === 'light')
-  root.classList.toggle('dark', background !== 'light')
+  root.classList.toggle('light', background !== 'dark')
+  root.classList.toggle('dark', background === 'dark')
   return story()
 }
 

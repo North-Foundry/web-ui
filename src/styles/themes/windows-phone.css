@@ -6,9 +6,10 @@
  * semantic contract as `north-foundry.css`, in the same two colour schemes, which are the phone's
  * own two themes:
  *
- * - dark, white text on black, on the themed element and on any `.dark` element inside it;
- * - light, the light theme, near-black text on white, on any `.light` element inside it or on the
- *   themed element itself.
+ * - dark, white text on black, on any `.dark` element inside it or on the themed element
+ *   itself;
+ * - light, the light theme, near-black text on white, on the themed element and on any `.light`
+ *   element inside it.
  *
  * Every selector carries `[data-theme='windows-phone']`, so each one outranks its North Foundry
  * counterpart and the scheme classes nest as they do there. Besides the shared contract, control
@@ -67,7 +68,6 @@
 }
 
 /* Dark scheme: the phone's dark theme, white on black. */
-[data-theme='windows-phone'],
 [data-theme='windows-phone'].dark,
 [data-theme='windows-phone'] .dark {
   color-scheme: dark;
@@ -186,6 +186,7 @@
 }
 
 /* Light scheme: the phone's light theme, near-black on white. */
+[data-theme='windows-phone'],
 [data-theme='windows-phone'].light,
 [data-theme='windows-phone'] .light {
   color-scheme: light;

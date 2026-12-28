@@ -252,12 +252,12 @@
 }
 
 /* The sidebar is half a step away from the page, so its current row shows, and focus is its own ring. */
-[data-theme='new-york'],
 [data-theme='new-york'].dark,
 [data-theme='new-york'] .dark {
   --sidebar: var(--new-york-900);
 }
 
+[data-theme='new-york'],
 [data-theme='new-york'].light,
 [data-theme='new-york'] .light {
   --sidebar: var(--new-york-50);

@@ -9,8 +9,8 @@
  * Active on any element with `data-theme="windows-8-1"`, usually `<html>`. It defines the same
  * semantic contract as `north-foundry.css`, in the same two colour schemes:
  *
- * - dark, on the themed element and on any `.dark` element inside it;
- * - light, on any `.light` element inside it or on the themed element itself.
+ * - dark, on any `.dark` element inside it or on the themed element itself;
+ * - light, on the themed element and on any `.light` element inside it.
  *
  * Every selector carries `[data-theme='windows-8-1']`, so each one outranks its North Foundry
  * counterpart and the scheme classes nest as they do there. Besides the shared contract, control
@@ -104,7 +104,6 @@
 }
 
 /* Dark scheme. */
-[data-theme='windows-8-1'],
 [data-theme='windows-8-1'].dark,
 [data-theme='windows-8-1'] .dark {
   color-scheme: dark;
@@ -290,6 +289,7 @@
 }
 
 /* Light scheme: the desktop as it shipped, a light grey dialog face with white fields and lists. */
+[data-theme='windows-8-1'],
 [data-theme='windows-8-1'].light,
 [data-theme='windows-8-1'] .light {
   color-scheme: light;

@@ -72,6 +72,9 @@ To ship only the classes of the components you use, name each of them:
 Set `data-theme` on `<html>` to change theme, such as `data-theme="windows-98"`. Without it the page
 is in the North Foundry theme.
 
+A page is light. Put the class `dark` on `<html>` for the dark scheme; `dark` and `light` also work on any
+element inside it, which then has colours of its own.
+
 Every font a theme uses comes with it, so the page asks no font service for one.
 
 To let people choose, `@north-foundry/web-ui/themes` lists the themes with their names, accents and

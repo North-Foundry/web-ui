@@ -102,7 +102,6 @@
 }
 
 /* Dark: the Sky-blue glass of Windows 7's taskbar and Start menu, on windows and menus. */
-[data-theme='windows-7'],
 [data-theme='windows-7'].dark,
 [data-theme='windows-7'] .dark {
   --window-glass:

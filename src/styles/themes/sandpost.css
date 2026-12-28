@@ -97,7 +97,6 @@
 }
 
 /* Dark scheme. */
-[data-theme='sandpost'],
 [data-theme='sandpost'].dark,
 [data-theme='sandpost'] .dark {
   color-scheme: dark;
@@ -198,6 +197,7 @@
 }
 
 /* Light scheme. */
+[data-theme='sandpost'],
 [data-theme='sandpost'].light,
 [data-theme='sandpost'] .light {
   color-scheme: light;

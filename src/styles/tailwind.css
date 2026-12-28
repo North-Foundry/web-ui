@@ -11,14 +11,14 @@
 
 /*
  * shadcn-vue components style the dark scheme with `dark:`. It follows the theme's schemes rather
- * than the operating system: dark everywhere outside `.light`, and inside a `.dark` element nested
- * in light. A light band inside such a nested dark element is the one case it reads as dark.
+ * than the operating system: dark inside `.dark`, but not in a `.light` element nested in it, unless
+ * that holds a `.dark` one again.
  */
 @custom-variant dark {
-  &:not(:where(.light, .light *)) {
+  &:where(.dark, .dark *):not(:where(.dark .light, .dark .light *)) {
     @slot;
   }
-  &:where(.light .dark, .light .dark *) {
+  &:where(.dark .light .dark, .dark .light .dark *) {
     @slot;
   }
 }

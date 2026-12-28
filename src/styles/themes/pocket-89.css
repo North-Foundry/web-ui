@@ -175,7 +175,6 @@
 }
 
 /* Green, the default accent: the dark scheme, then light. */
-[data-theme='pocket-89'],
 [data-theme='pocket-89'].dark,
 [data-theme='pocket-89'] .dark {
   color-scheme: dark;
@@ -186,6 +185,7 @@
   --pocket-ink: var(--nf-pea-200);
 }
 
+[data-theme='pocket-89'],
 [data-theme='pocket-89'].light,
 [data-theme='pocket-89'] .light {
   color-scheme: light;
@@ -197,7 +197,6 @@
 }
 
 /* Grey: the dark scheme, then light. */
-[data-theme='pocket-89'][data-accent='grey'],
 [data-theme='pocket-89'][data-accent='grey'].dark,
 [data-theme='pocket-89'][data-accent='grey'] .dark {
   color-scheme: dark;
@@ -208,6 +207,7 @@
   --pocket-ink: var(--nf-pewter-200);
 }
 
+[data-theme='pocket-89'][data-accent='grey'],
 [data-theme='pocket-89'][data-accent='grey'].light,
 [data-theme='pocket-89'][data-accent='grey'] .light {
   color-scheme: light;
@@ -219,7 +219,6 @@
 }
 
 /* Teal: the dark scheme, then light. */
-[data-theme='pocket-89'][data-accent='teal'],
 [data-theme='pocket-89'][data-accent='teal'].dark,
 [data-theme='pocket-89'][data-accent='teal'] .dark {
   color-scheme: dark;
@@ -230,6 +229,7 @@
   --pocket-ink: var(--nf-lagoon-200);
 }
 
+[data-theme='pocket-89'][data-accent='teal'],
 [data-theme='pocket-89'][data-accent='teal'].light,
 [data-theme='pocket-89'][data-accent='teal'] .light {
   color-scheme: light;

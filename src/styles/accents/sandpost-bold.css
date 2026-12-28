@@ -64,7 +64,6 @@
 }
 
 /* Dark scheme: the night, with cobalt keys. */
-[data-theme='sandpost'][data-accent='bold'],
 [data-theme='sandpost'][data-accent='bold'].dark,
 [data-theme='sandpost'][data-accent='bold'] .dark {
   color-scheme: dark;
@@ -93,6 +92,10 @@
   --accent: var(--nf-sandpost-cobalt-800);
   --accent-foreground: var(--nf-white);
 
+  --success: var(--nf-green-450);
+  --warning: var(--nf-amber-400);
+  --destructive-ink: var(--nf-sandpost-red-400);
+
   /* Lines and focus. */
   --border: var(--nf-sandpost-cobalt-600);
   --input: var(--nf-sandpost-cobalt-450);
@@ -101,6 +104,13 @@
   --rule: var(--nf-sandpost-cobalt-600);
   --rule-strong: var(--nf-sandpost-cobalt-450);
 
+  /* Syntax: the words of a query or a script, on the ground of the page. */
+  --syntax-property: var(--nf-aero-350);
+  --syntax-operator: var(--nf-red-400);
+  --syntax-keyword: var(--nf-violet-400);
+  --syntax-string: var(--nf-green-450);
+  --syntax-number: var(--nf-amber-400);
+
   /* Editorial: on blue, what stands out is gold. */
   --signal: var(--nf-sandpost-gold-300);
   --signal-soft: color-mix(in oklab, var(--nf-sandpost-gold-300) 18%, transparent);
@@ -108,6 +118,7 @@
   --link: var(--nf-white);
   --link-decoration: color-mix(in oklab, var(--nf-white) 70%, transparent);
 
+  --selection: var(--nf-sandpost-gold-400);
   --selection-foreground: var(--nf-sandpost-cobalt-900);
 
   --annotation: var(--nf-sandpost-cobalt-100);
@@ -135,6 +146,9 @@
   --sidebar-accent: var(--nf-sandpost-cobalt-800);
   --sidebar-active: var(--nf-blue-750);
 
+  /* Gold marks where one is. */
+  --current-mark: var(--nf-sandpost-gold-400);
+
   /* Chrome, read by `sandpost-chrome.css`. */
   --key-face: var(--nf-sandpost-cobalt-800);
   --key-edge: var(--nf-sandpost-cobalt-950);
@@ -150,6 +164,7 @@
 }
 
 /* Light scheme: the sand. */
+[data-theme='sandpost'][data-accent='bold'],
 [data-theme='sandpost'][data-accent='bold'].light,
 [data-theme='sandpost'][data-accent='bold'] .light {
   color-scheme: light;

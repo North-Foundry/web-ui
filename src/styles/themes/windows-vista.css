@@ -8,10 +8,10 @@
  * Active on any element with `data-theme="windows-vista"`, usually `<html>`. It defines the same
  * semantic contract as `north-foundry.css`, in the same two colour schemes:
  *
- * - dark, the black glass of Vista's taskbar and Start menu, on the themed element and on any
- *   `.dark` element inside it;
- * - light, the classic Aero window in daylight, on any `.light` element inside it or on the themed
- *   element itself.
+ * - dark, the black glass of Vista's taskbar and Start menu, on any `.dark` element inside it
+ *   or on the themed element itself;
+ * - light, the classic Aero window in daylight, on the themed element and on any `.light`
+ *   element inside it.
  *
  * Every selector carries `[data-theme='windows-vista']`, so each one outranks its North Foundry
  * counterpart and the scheme classes nest as they do there. Every selector also matches
@@ -309,7 +309,6 @@
 }
 
 /* Dark scheme. */
-:is([data-theme='windows-vista'], [data-theme='windows-7']),
 :is([data-theme='windows-vista'], [data-theme='windows-7']).dark,
 :is([data-theme='windows-vista'], [data-theme='windows-7']) .dark {
   color-scheme: dark;
@@ -666,6 +665,7 @@
  * Light scheme: the Aero window in daylight. The page takes Vista's light grey dialog face; fields,
  * cards and dialog bodies are white.
  */
+:is([data-theme='windows-vista'], [data-theme='windows-7']),
 :is([data-theme='windows-vista'], [data-theme='windows-7']).light,
 :is([data-theme='windows-vista'], [data-theme='windows-7']) .light {
   color-scheme: light;

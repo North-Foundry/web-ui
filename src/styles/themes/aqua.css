@@ -5,10 +5,10 @@
  * Active on any element with `data-theme="aqua"`, usually `<html>`. It defines the same semantic
  * contract as `north-foundry.css`, in the same two colour schemes:
  *
- * - dark, a night variant that Mac OS X never had, with the same gel over graphite, on the themed
- *   element and on any `.dark` element inside it;
- * - light, the daylight look of 2001, on any `.light` element inside it or on the themed element
- *   itself.
+ * - dark, a night variant that Mac OS X never had, with the same gel over graphite, on any
+ *   `.dark` element inside it or on the themed element itself;
+ * - light, the daylight look of 2001, on the themed element and on any `.light` element inside
+ *   it.
  *
  * Besides the shared contract it adds chrome tokens (`--gel*`, `--highlight`, `--pinstripe`, `--window-*`,
  * `--field*`, `--focus-halo`, `--groove*`, `--panel-edge`, `--scrollbar-*`, `--list*`,
@@ -141,7 +141,6 @@
 }
 
 /* Dark scheme. */
-[data-theme='aqua'],
 [data-theme='aqua'].dark,
 [data-theme='aqua'] .dark {
   color-scheme: dark;
@@ -273,6 +272,7 @@
 }
 
 /* Light scheme: daylight. The window is a pale grey under its stripes; fields and lists are white. */
+[data-theme='aqua'],
 [data-theme='aqua'].light,
 [data-theme='aqua'] .light {
   color-scheme: light;

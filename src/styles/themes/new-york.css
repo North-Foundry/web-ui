@@ -275,7 +275,6 @@
 }
 
 /* Dark scheme. */
-[data-theme='new-york'],
 [data-theme='new-york'].dark,
 [data-theme='new-york'] .dark {
   color-scheme: dark;
@@ -365,6 +364,7 @@
 }
 
 /* Light scheme. */
+[data-theme='new-york'],
 [data-theme='new-york'].light,
 [data-theme='new-york'] .light {
   color-scheme: light;

@@ -6,10 +6,9 @@
  * Active on any element with `data-theme="valentine"`, usually `<html>`. It defines the same
  * semantic contract as `north-foundry.css`, in the same two colour schemes:
  *
- * - dark, a night variant the machine never had, the same red case on black rubber, on the themed
- *   element and on any `.dark` element inside it;
- * - light, a sheet on a pale desk, on any `.light` element inside it or on the themed element
- *   itself.
+ * - dark, a night variant the machine never had, the same red case on black rubber, on any
+ *   `.dark` element inside it or on the themed element itself;
+ * - light, a sheet on a pale desk, on the themed element and on any `.light` element inside it.
  *
  * Besides the shared contract it adds chrome tokens (`--case*`, `--well`, `--key*`, `--face*`,
  * `--edge*`, `--bevel*`, `--chosen*`, `--cap`, `--ink-*`, `--window-body`, `--panel`, `--tab`,
@@ -104,7 +103,6 @@
 }
 
 /* Dark scheme. */
-[data-theme='valentine'],
 [data-theme='valentine'].dark,
 [data-theme='valentine'] .dark {
   color-scheme: dark;
@@ -216,6 +214,7 @@
 }
 
 /* Light scheme: white sheets on a pale desk, with black keys and pale ones. */
+[data-theme='valentine'],
 [data-theme='valentine'].light,
 [data-theme='valentine'] .light {
   color-scheme: light;

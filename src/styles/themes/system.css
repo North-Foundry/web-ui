@@ -6,10 +6,10 @@
  * Active on any element with `data-theme="system"`, usually `<html>`. It defines the same
  * semantic contract as `north-foundry.css`, in the same two colour schemes:
  *
- * - dark, the same screen inverted, white ink on black, on the themed element and on any `.dark`
- *   element inside it;
- * - light, the classic black-and-white screen, on any `.light` element inside it or on the themed
- *   element itself.
+ * - dark, the same screen inverted, white ink on black, on any `.dark` element inside it or on
+ *   the themed element itself;
+ * - light, the classic black-and-white screen, on the themed element and on any `.light`
+ *   element inside it.
  *
  * Every selector carries `[data-theme='system']`, so each one outranks its North Foundry
  * counterpart and the scheme classes nest as they do there. Besides the shared contract, control
@@ -83,7 +83,6 @@
 }
 
 /* Dark scheme: the light scheme inverted. */
-[data-theme='system'],
 [data-theme='system'].dark,
 [data-theme='system'] .dark {
   color-scheme: dark;
@@ -194,6 +193,7 @@
 }
 
 /* Light scheme: the classic black-and-white screen. */
+[data-theme='system'],
 [data-theme='system'].light,
 [data-theme='system'] .light {
   color-scheme: light;

@@ -153,8 +153,8 @@ follows an empty line unless it opens the block.
 
 ## Semantic tokens
 
-- Two colour schemes define exactly the same set of tokens: dark on `:root` and `.dark`, light on
-  `.light`. Adding a token to one scheme means adding it to the other.
+- Two colour schemes define exactly the same set of tokens: light on `:root` and `.light`, dark on
+  `.dark`. Adding a token to one scheme means adding it to the other.
 - `--warning` colours the frame and icon of something that works but needs care, `--destructive`
   an error. Themes without colour for states set both to their ink and tell them apart by shape.
 - `--success` marks something that worked: icons, frames and, with `--success-foreground`, the filled

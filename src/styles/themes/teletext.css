@@ -6,10 +6,10 @@
  * Active on any element with `data-theme="teletext"`, usually `<html>`. It defines the same semantic
  * contract as `north-foundry.css`, in the same two colour schemes, both as broadcast:
  *
- * - dark, white, cyan and yellow characters on a black screen, on the themed element and on any
- *   `.dark` element inside it;
- * - light, the white panels with black text and blue page numbers of the later pages, on any
- *   `.light` element inside it or on the themed element itself.
+ * - dark, white, cyan and yellow characters on a black screen, on any `.dark` element inside it
+ *   or on the themed element itself;
+ * - light, the white panels with black text and blue page numbers of the later pages, on the
+ *   themed element and on any `.light` element inside it.
  *
  * Each scheme only sets the `--tt-*` tokens; the whole contract, and `teletext-chrome.css`, are
  * written in them. The colours are the eight of a page and, where one of those is too light to read
@@ -158,7 +158,6 @@
 }
 
 /* Dark scheme: the black screen. */
-[data-theme='teletext'],
 [data-theme='teletext'].dark,
 [data-theme='teletext'] .dark {
   color-scheme: dark;
@@ -198,6 +197,7 @@
 }
 
 /* Light scheme: the white panel. */
+[data-theme='teletext'],
 [data-theme='teletext'].light,
 [data-theme='teletext'] .light {
   color-scheme: light;

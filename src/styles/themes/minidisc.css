@@ -208,7 +208,6 @@
 }
 
 /* Silver, dark scheme. */
-[data-theme='minidisc'],
 [data-theme='minidisc'].dark,
 [data-theme='minidisc'] .dark {
   color-scheme: light;
@@ -219,6 +218,7 @@
 }
 
 /* Silver, light scheme. */
+[data-theme='minidisc'],
 [data-theme='minidisc'].light,
 [data-theme='minidisc'] .light {
   color-scheme: light;
@@ -345,7 +345,6 @@
 }
 
 /* Titanium, dark scheme. */
-[data-theme='minidisc'][data-accent='titanium'],
 [data-theme='minidisc'][data-accent='titanium'].dark,
 [data-theme='minidisc'][data-accent='titanium'] .dark {
   color-scheme: dark;
@@ -356,6 +355,7 @@
 }
 
 /* Titanium, light scheme. */
+[data-theme='minidisc'][data-accent='titanium'],
 [data-theme='minidisc'][data-accent='titanium'].light,
 [data-theme='minidisc'][data-accent='titanium'] .light {
   color-scheme: dark;
@@ -482,7 +482,6 @@
 }
 
 /* Ice Blue, dark scheme. */
-[data-theme='minidisc'][data-accent='ice-blue'],
 [data-theme='minidisc'][data-accent='ice-blue'].dark,
 [data-theme='minidisc'][data-accent='ice-blue'] .dark {
   color-scheme: light;
@@ -493,6 +492,7 @@
 }
 
 /* Ice Blue, light scheme. */
+[data-theme='minidisc'][data-accent='ice-blue'],
 [data-theme='minidisc'][data-accent='ice-blue'].light,
 [data-theme='minidisc'][data-accent='ice-blue'] .light {
   color-scheme: light;

@@ -6,9 +6,10 @@
  * Active on any element with `data-theme="ident"`, usually `<html>`. It defines the same semantic
  * contract as `north-foundry.css`, in the same two colour schemes:
  *
- * - dark, the ident on the screen, on the themed element and on any `.dark` element inside it;
- * - light, an invention: the same drawing printed as a poster, with neither glow nor glass, on any
- *   `.light` element inside it or on the themed element itself.
+ * - dark, the ident on the screen, on any `.dark` element inside it or on the themed element
+ *   itself;
+ * - light, an invention: the same drawing printed as a poster, with neither glow nor glass, on
+ *   the themed element and on any `.light` element inside it.
  *
  * Each scheme only sets the `--id-*` tokens; the whole contract, and `ident-chrome.css`, are written
  * in them. Every shape is North Foundry's own drawing; nothing is copied from a station's ident.
@@ -169,7 +170,6 @@
 }
 
 /* Dark scheme: the ident on the screen. */
-[data-theme='ident'],
 [data-theme='ident'].dark,
 [data-theme='ident'] .dark {
   color-scheme: dark;
@@ -203,6 +203,7 @@
 }
 
 /* Light scheme: the poster. */
+[data-theme='ident'],
 [data-theme='ident'].light,
 [data-theme='ident'] .light {
   color-scheme: light;
